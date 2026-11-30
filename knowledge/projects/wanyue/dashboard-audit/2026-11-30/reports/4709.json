@@ -1,0 +1,72 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Text",
+          "paramDisplay": "用户首次出现渠道ID",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "账号首次出现时间",
+          "paramRemark": "",
+          "paramName": "time4",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ndate(openid_create_role) \"新增日期\",\n--- \"ad_platform\" \"媒体平台\",\n\ncount(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)) \"新增\",\ncount(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END)) \"新增首日付费人数\",\nsum((CASE WHEN days=1 AND pay_times>0 THEN payment END)) \"新增首日付费金额\",\n\nCAST(if(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0, ---- 首日登录人数\nround(count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END))*1.00*100/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) AS varchar) || '%' \"新增首日付费率\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days=1 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"新增首日人均付费次数\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END))=0,0, ---- 首日付费人数\nround(sum((CASE WHEN days=1 AND pay_times>0 THEN payment END))/count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"新增首日ARPPU\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days=1 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV1\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=2 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV2\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=3 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV3\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=4 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV4\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=5 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV5\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=6 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV6\",\n\nif(count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=7 AND payment>0 THEN payment END))*1.00/count(DISTINCT (CASE WHEN days=1 AND login_times>0 THEN \"nb_open_id\" END)),2)) \"LTV7\",\n\n\nif(count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days=1 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days=1 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D1人均付费次数\",\n\n\n--- sum((CASE WHEN days<=2 AND pay_times>0 THEN pay_times END)) \"D2累计付费次数\",\n--- count(DISTINCT (CASE WHEN days<=2 AND pay_times>0 THEN \"nb_open_id\" END)) \"D2累计付费人数\",\nif(count(DISTINCT (CASE WHEN days<=2 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=2 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days<=2 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D2累计人均付费次数\",\n\n\n\n--- sum((CASE WHEN days<=3 AND pay_times>0 THEN pay_times END)) \"D3累计付费次数\",\n--- count(DISTINCT (CASE WHEN days<=3 AND pay_times>0 THEN \"nb_open_id\" END)) \"D3累计付费人数\",\nif(count(DISTINCT (CASE WHEN days<=3 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=3 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days<=3 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D3累计人均付费次数\",\n\n--- sum((CASE WHEN days<=4 AND pay_times>0 THEN pay_times END)) \"D4累计付费次数\",\n--- count(DISTINCT (CASE WHEN days<=4 AND pay_times>0 THEN \"nb_open_id\" END)) \"D4累计付费人数\",\nif(count(DISTINCT (CASE WHEN days<=4 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=4 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days<=4 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D4累计人均付费次数\",\n\n\n--- sum((CASE WHEN days<=5 AND pay_times>0 THEN pay_times END)) \"D5累计付费次数\",\n--- count(DISTINCT (CASE WHEN days<=5 AND pay_times>0 THEN \"nb_open_id\" END)) \"D5累计付费人数\",\nif(count(DISTINCT (CASE WHEN days<=5 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=5 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days<=5 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D5累计人均付费次数\",\n\n\n--- sum((CASE WHEN days<=6 AND pay_times>0 THEN pay_times END)) \"D6累计付费次数\",\n--- count(DISTINCT (CASE WHEN days<=6 AND pay_times>0 THEN \"nb_open_id\" END)) \"D6累计付费人数\",\nif(count(DISTINCT (CASE WHEN days<=6 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=6 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days<=6 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D6累计人均付费次数\",\n\n\n--- sum((CASE WHEN days<=7 AND pay_times>0 THEN pay_times END)) \"D7累计付费次数\",\n--- count(DISTINCT (CASE WHEN days<=7 AND pay_times>0 THEN \"nb_open_id\" END)) \"D7累计付费人数\",\nif(count(DISTINCT (CASE WHEN days<=7 AND pay_times>0 THEN \"nb_open_id\" END))=0,0,\nround(sum((CASE WHEN days<=7 AND pay_times>0 THEN pay_times END))*1.00/count(DISTINCT (CASE WHEN days<=7 AND pay_times>0 THEN \"nb_open_id\" END)),2)) \"D7累计人均付费次数\"\n\n\n\n\n\nFROM \n(\nSELECT t_1.\"#account_id\",\"nb_open_id\",\"open_id\", \"ad_platform\",openid_create_role,active_channel,\"region_id\"\n,date_diff('day',date(openid_create_role),date(\"$part_date\"))+1 days\n,\"$part_date\",login_times,pay_times,payment\n\nFROM \n(\nSELECT \"#account_id\",\"$part_date\"\n,min(DISTINCT (CASE WHEN \"$part_event\"='in_out_log' THEN \"#event_time\" ELSE NULL END)) first_login_time\n,count(DISTINCT (CASE WHEN \"$part_event\"='in_out_log' THEN \"#event_time\" ELSE NULL END)) login_times\n,count(DISTINCT (CASE WHEN \"$part_event\"='pay_log' AND \"payment\">0 THEN \"#event_time\" ELSE NULL END)) pay_times\n,sum((CASE WHEN \"$part_event\"='pay_log' AND \"payment\">0 THEN (\"payment\"/100) ELSE 0 END)) payment\nFROM ta.v_event_44 WHERE \"$part_event\" in ('in_out_log','pay_log') \nAND \"$part_date\">='2025-10-16' AND  date_format(\"#event_time\", '%Y-%m-%d %T:%M')>='2025-10-16 09:45'  ----- 限制事件时间\nGROUP BY \"#account_id\",\"$part_date\"\n) t_1\nLEFT JOIN\n(\nSELECT \n\"#account_id\",\"nick_name\",\"region_id\"-- ,\"season\"\n,\"nb_open_id\",\"open_id\" ,if(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\"\n,from_unixtime(\"create_role_time\") create_time\n,min(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role\n,\"channel_id\" reg_channel\n,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel\n,\"#active_time\",\"#reg_time\",\"latest_online_time\"\nFROM ta.v_user_44   WHERE  \"domain\"='release' \n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\"\nWHERE  active_channel${Text:text2}\nAND \"ad_platform\"${Text:text3} \n)\nWHERE date(openid_create_role)${Time:time4} \nGROUP BY date(openid_create_role)\nORDER BY date(openid_create_role) DESC\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2025/12/01 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-01 00:00:00",
+          "paramName": "time4",
+          "endTime": "2026-11-20 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 3768,
+  "reportDesc": "",
+  "reportId": 4709,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【汇总】投放数据"
+}

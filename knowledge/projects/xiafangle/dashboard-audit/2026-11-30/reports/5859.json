@@ -1,0 +1,63 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "统计周期",
+          "paramRemark": "",
+          "paramName": "date2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "活跃限制（用于统计活跃和分层）",
+          "paramRemark": "",
+          "paramName": "selector2",
+          "selectorItems": [
+            {
+              "selectorName": "夏日海滩",
+              "selectorValue": ">=8"
+            }
+          ],
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    row_number() OVER (\r\n        ORDER BY q.\"区间起始\"\r\n    ) AS \"序号\",\r\n\r\n    concat(\r\n        cast(q.\"区间起始\" AS varchar),\r\n        '-',\r\n        cast(q.\"区间起始\" + 9 AS varchar)\r\n    ) AS \"累计能量电池消耗区间\",\r\n\r\n    q.\"抽取人数\",\r\n    q.\"大奖获取人数\",\r\n\r\n    round(\r\n        q.\"大奖获取人数\" * 1.0000\r\n        / nullif(q.\"抽取人数\", 0),\r\n        4\r\n    ) AS \"人数大奖概率\",\r\n\r\n    q.\"累计抽取次数\",\r\n    q.\"大奖获取次数\",\r\n\r\n    round(\r\n        q.\"大奖获取次数\" * 1.0000\r\n        / nullif(q.\"累计抽取次数\", 0),\r\n        4\r\n    ) AS \"次数大奖概率\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        p.\"区间起始\",\r\n\r\n        count(*) AS \"抽取人数\",\r\n\r\n        sum(\r\n            p.\"该区间是否获取大奖\"\r\n        ) AS \"大奖获取人数\",\r\n\r\n        sum(\r\n            p.\"截至该区间累计抽取次数\"\r\n        ) AS \"累计抽取次数\",\r\n\r\n        sum(\r\n            p.\"该区间大奖获取次数\"\r\n        ) AS \"大奖获取次数\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            y.\"#account_id\",\r\n            y.\"区间起始\",\r\n\r\n            max(\r\n                y.\"抽取序号\"\r\n            ) AS \"截至该区间累计抽取次数\",\r\n\r\n            max(\r\n                y.\"是否获取大奖\"\r\n            ) AS \"该区间是否获取大奖\",\r\n\r\n            sum(\r\n                y.\"大奖获取次数\"\r\n            ) AS \"该区间大奖获取次数\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                z.\"#account_id\",\r\n                z.\"抽取序号\",\r\n                z.\"累计能量电池消耗\",\r\n\r\n                cast(\r\n                    floor(\r\n                        (\r\n                            z.\"累计能量电池消耗\" - 1\r\n                        ) / 10.0\r\n                    ) * 10 + 1\r\n                    AS bigint\r\n                ) AS \"区间起始\",\r\n\r\n                z.\"是否获取大奖\",\r\n                z.\"大奖获取次数\",\r\n\r\n                min(\r\n                    CASE\r\n                        WHEN z.\"是否获取大奖\" = 1\r\n                            THEN z.\"抽取序号\"\r\n                    END\r\n                ) OVER (\r\n                    PARTITION BY\r\n                        z.\"#account_id\"\r\n                ) AS \"首次中大奖抽取序号\"\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    draw.\"#account_id\",\r\n                    draw.\"抽取序号\",\r\n                    draw.\"抽取时间\",\r\n                    draw.\"下一次抽取时间\",\r\n                    draw.\"累计能量电池消耗\",\r\n\r\n                    CASE\r\n                        WHEN count(\r\n                            reward.\"#account_id\"\r\n                        ) > 0\r\n                            THEN 1\r\n                        ELSE 0\r\n                    END AS \"是否获取大奖\",\r\n\r\n                    CASE\r\n                        WHEN count(\r\n                            reward.\"#account_id\"\r\n                        ) > 0\r\n                            THEN 1\r\n                        ELSE 0\r\n                    END AS \"大奖获取次数\"\r\n\r\n                FROM\r\n                (\r\n                    SELECT\r\n                        x.\"#account_id\",\r\n                        x.\"抽取时间\",\r\n                        x.\"单次能量电池消耗\",\r\n\r\n                        row_number() OVER (\r\n                            PARTITION BY\r\n                                x.\"#account_id\"\r\n                            ORDER BY\r\n                                x.\"抽取时间\"\r\n                        ) AS \"抽取序号\",\r\n\r\n                        sum(\r\n                            x.\"单次能量电池消耗\"\r\n                        ) OVER (\r\n                            PARTITION BY\r\n                                x.\"#account_id\"\r\n                            ORDER BY\r\n                                x.\"抽取时间\"\r\n                            ROWS BETWEEN UNBOUNDED PRECEDING\r\n                                 AND CURRENT ROW\r\n                        ) AS \"累计能量电池消耗\",\r\n\r\n                        lead(\r\n                            x.\"抽取时间\"\r\n                        ) OVER (\r\n                            PARTITION BY\r\n                                x.\"#account_id\"\r\n                            ORDER BY\r\n                                x.\"抽取时间\"\r\n                        ) AS \"下一次抽取时间\"\r\n\r\n                    FROM\r\n                    (\r\n                        SELECT\r\n                            cast(\r\n                                e.\"#account_id\"\r\n                                AS varchar\r\n                            ) AS \"#account_id\",\r\n\r\n                            cast(\r\n                                e.\"#event_time\"\r\n                                AS timestamp\r\n                            ) AS \"抽取时间\",\r\n\r\n                            CASE\r\n                                WHEN coalesce(\r\n                                    try_cast(\r\n                                        e.\"item_num\"\r\n                                        AS double\r\n                                    ),\r\n                                    0\r\n                                ) < 0\r\n                                    THEN 0 - coalesce(\r\n                                        try_cast(\r\n                                            e.\"item_num\"\r\n                                            AS double\r\n                                        ),\r\n                                        0\r\n                                    )\r\n                                ELSE coalesce(\r\n                                    try_cast(\r\n                                        e.\"item_num\"\r\n                                        AS double\r\n                                    ),\r\n                                    0\r\n                                )\r\n                            END AS \"单次能量电池消耗\"\r\n\r\n                        FROM ta.v_event_41 e\r\n\r\n                        INNER JOIN ta.v_user_41 u\r\n                            ON cast(\r\n                                e.\"#account_id\"\r\n                                AS varchar\r\n                            )\r\n                            =\r\n                            cast(\r\n                                u.\"#account_id\"\r\n                                AS varchar\r\n                            )\r\n\r\n                        WHERE ${PartDate:date2}\r\n                          AND e.\"domain\" = 'release'\r\n                          AND u.\"domain\" = 'release'\r\n                          AND e.\"$part_event\" = 'item_log'\r\n                          AND e.\"#account_id\" IS NOT NULL\r\n                          AND u.\"server_open_time\" IS NOT NULL\r\n\r\n                          AND cast(\r\n                                e.\"item_name\"\r\n                                AS varchar\r\n                              ) = '能量电池'\r\n\r\n                          AND try_cast(\r\n                                e.\"change_type\"\r\n                                AS bigint\r\n                              ) = 2\r\n\r\n                          AND coalesce(\r\n                                try_cast(\r\n                                    e.\"item_num\"\r\n                                    AS double\r\n                                ),\r\n                                0\r\n                              ) <> 0\r\n\r\n                          AND\r\n                          (\r\n                              date_diff(\r\n                                  'day',\r\n                                  date(\r\n                                      u.\"server_open_time\"\r\n                                  ),\r\n                                  date(\r\n                                      e.\"#event_time\"\r\n                                  )\r\n                              ) + 1\r\n                          ) ${Selector:selector2}\r\n                    ) x\r\n                ) draw\r\n\r\n                LEFT JOIN\r\n                (\r\n                    SELECT\r\n                        cast(\r\n                            e.\"#account_id\"\r\n                            AS varchar\r\n                        ) AS \"#account_id\",\r\n\r\n                        cast(\r\n                            e.\"#event_time\"\r\n                            AS timestamp\r\n                        ) AS \"获取时间\"\r\n\r\n                    FROM ta.v_event_41 e\r\n\r\n                    INNER JOIN ta.v_user_41 u\r\n                        ON cast(\r\n                            e.\"#account_id\"\r\n                            AS varchar\r\n                        )\r\n                        =\r\n                        cast(\r\n                            u.\"#account_id\"\r\n                            AS varchar\r\n                        )\r\n\r\n                    WHERE ${PartDate:date2}\r\n                      AND e.\"domain\" = 'release'\r\n                      AND u.\"domain\" = 'release'\r\n                      AND e.\"$part_event\" = 'item_log'\r\n                      AND e.\"#account_id\" IS NOT NULL\r\n                      AND u.\"server_open_time\" IS NOT NULL\r\n\r\n                      AND cast(\r\n                            e.\"item_name\"\r\n                            AS varchar\r\n                          ) = '夏日海滩'\r\n\r\n                      AND try_cast(\r\n                            e.\"change_type\"\r\n                            AS bigint\r\n                          ) = 1\r\n\r\n                      AND try_cast(\r\n                            e.\"change_reason\"\r\n                            AS bigint\r\n                          ) = 14817\r\n\r\n                      AND\r\n                      (\r\n                          date_diff(\r\n                              'day',\r\n                              date(\r\n                                  u.\"server_open_time\"\r\n                              ),\r\n                              date(\r\n                                  e.\"#event_time\"\r\n                              )\r\n                          ) + 1\r\n                      ) ${Selector:selector2}\r\n                ) reward\r\n\r\n                    ON draw.\"#account_id\"\r\n                     = reward.\"#account_id\"\r\n\r\n                   AND reward.\"获取时间\"\r\n                        >= draw.\"抽取时间\"\r\n\r\n                   AND\r\n                   (\r\n                       draw.\"下一次抽取时间\" IS NULL\r\n\r\n                       OR reward.\"获取时间\"\r\n                            < draw.\"下一次抽取时间\"\r\n                   )\r\n\r\n                GROUP BY\r\n                    draw.\"#account_id\",\r\n                    draw.\"抽取序号\",\r\n                    draw.\"抽取时间\",\r\n                    draw.\"下一次抽取时间\",\r\n                    draw.\"累计能量电池消耗\"\r\n            ) z\r\n        ) y\r\n\r\n        WHERE\r\n            y.\"首次中大奖抽取序号\" IS NULL\r\n\r\n            OR y.\"抽取序号\"\r\n                <= y.\"首次中大奖抽取序号\"\r\n\r\n        GROUP BY\r\n            y.\"#account_id\",\r\n            y.\"区间起始\"\r\n    ) p\r\n\r\n    GROUP BY\r\n        p.\"区间起始\"\r\n) q\r\n\r\nORDER BY\r\n    q.\"区间起始\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-09-28",
+          "paramName": "date2",
+          "endTime": "2026-10-07",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "夏日海滩",
+          "paramName": "selector2"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1177,
+  "reportDesc": "",
+  "reportId": 5859,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "抽奖概率-夏日海滩"
+}

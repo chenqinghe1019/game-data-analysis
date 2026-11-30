@@ -1,0 +1,61 @@
+- link "AE Agent":
+  - /url: /agent?projectId=41
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=41"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 下
+- generic: 下方了
+- main:
+  - button:
+  - generic: 首日付费分层（创角）
+  - button:
+  - text: 数据详情
+  - text: 版本管理
+  - generic: 有历史版本
+  - generic: 自动更新
+  - generic: 自动备份
+  - generic: 标签类型
+  - generic "tag_condition_default":
+    - text: 条件标签
+    - text: 查看配置
+  - generic: 标签名
+  - generic: rclass_level_role
+  - generic: 显示名
+  - generic: 首日付费分层（创角）
+  - generic: 数据类型
+  - generic: 文本
+  - generic: 分析主体
+  - generic: 用户
+  - generic: 创建人
+  - generic: 王斌
+  - generic: 时区
+  - generic: 当地时间
+  - generic: 数据更新时间
+  - generic: 2026-11-30 00:03:05
+  - generic: 更新频率
+  - generic: 每天 00:00
+  - generic: 最新版本用户数
+  - generic: 3,517,678
+  - generic: 备注
+  - generic: "-"
+
+分组名称：a_free, b_(0,6], c_(6,30], d_(30,100], e_(100,300], f_(300,500], g_(500,1000], h_(1000+)
+后续已展开配置，详见同目录 rclass_level_role-rules.json。

@@ -1,0 +1,81 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"STACK_BAR\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50}},\"filterFieds\":[{\"id\":\"7b8293df16124cf05efceebd0a7c8106\",\"name\":\"create_time\",\"dataType\":\"datetime\",\"value\":\"create_time@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"9e57bafef375584b91cacddc030ec919\",\"name\":\"#account_id\",\"dataType\":\"string\",\"value\":\"#account_id@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"name\":\"map_id\",\"dataType\":\"number\",\"value\":\"map_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],[{\"id\":\"bf2bd846dbcb927bf59b6802b38cef91\",\"name\":\"product_id\",\"dataType\":\"number\",\"value\":\"product_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"map_id@~@1\":{\"type\":\"order\",\"orderName\":\"map_id@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"#account_id@~@1\":\"BAR\"},\"opr\":{\"#account_id@~@1\":\"count\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"#account_id@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 850,
+    "graphType": "STACK_BAR",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4735,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"map_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"abf9de94befd43f04170fc19549a8128\",\"schema\":\"ta\",\"table\":\"v_event_44\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"product_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"bf2bd846dbcb927bf59b6802b38cef91\",\"schema\":\"ta\",\"table\":\"v_event_44\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"#account_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"0fca0427722b66e411f00df71329ce07\",\"schema\":\"ta\",\"table\":\"v_event_44\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "map_id",
+          "columnName": "map_id"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "product_id",
+          "columnName": "product_id"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "string",
+          "index": 0,
+          "analysis": "A100",
+          "columnDesc": "#account_id",
+          "columnName": "#account_id"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "map_id",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT c.\"#account_id\",\"ad_platform\",\"region_id\",date(create_time) create_time,end_time,\"battle_type\",\"map_id\",\"battle_result\",paydate,paytime,\"product_id\",\"product_name\",\"product_type\", payment,longtime,first_pay\nFROM \n\n(\nSELECT \"#account_id\",end_time,\"battle_type\",\"map_id\",\"battle_result\",paydate,paytime,\"product_id\",\"product_name\",\"product_type\", payment,longtime,first_pay\nFROM \n(\n\nSELECT  a.\"#account_id\",a.\"#event_time\" end_time,\"power\",\"battle_uid\",\"battle_type\",\"map_id\",\"battle_result\",\npaydate,b.\"#event_time\" paytime,\"product_id\",\"product_name\",\"product_type\", payment,first_pay,\ndate_diff('second',a.\"#event_time\",b.\"#event_time\") longtime,\nrank() over(partition by a.\"#account_id\" ORDER BY date_diff('second',a.\"#event_time\",b.\"#event_time\")) paixu\n\nFROM \n(\nSELECT \"#account_id\",\"#event_time\",\"$part_date\",\"power\",\"battle_uid\",\"battle_type\",\"map_id\",\"battle_array\",battle_result battle_result\nFROM v_event_44 WHERE \"$part_event\"='battle_result' \nAND \"$part_date\">='2025-12-19' AND  date_format(\"#event_time\", '%Y-%m-%d %T:%M')>='2025-12-19 11:53'  ----- 限制事件时间\nAND date(\"$part_date\")${Time:time1} \n) a\nLEFT JOIN \n(\nSELECT \"#account_id\",\"$part_date\" paydate,\"#event_time\",\"product_id\",\"product_name\",\"product_type\",(\"payment\"/100) payment\n,min(\"#event_time\") over(partition by \"#account_id\") first_paytime\n,if(min(\"#event_time\") over(partition by \"#account_id\")=\"#event_time\",1,0) first_pay\nFROM v_event_44 WHERE \"$part_event\" in ('pay_log') \nAND \"$part_date\">='2025-12-19' AND  date_format(\"#event_time\", '%Y-%m-%d %T:%M')>='2025-12-19 11:53'  ----- 限制事件时间\nAND date(\"$part_date\")${Time:time1} AND \"payment\">0\n) b\nON a.\"#account_id\"=b.\"#account_id\" AND a.\"#event_time\"<=b.\"#event_time\"\n)\nWHERE paixu=1 AND first_pay=1\n) c\nLEFT JOIN \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",\nfrom_unixtime(\"create_role_time\") create_time,\nmin(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role,\n\"channel_id\" reg_channel,\nFIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel,\n\"latest_online_time\",\nif(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\",\"domain\"\nFROM ta.v_user_44  WHERE  \"domain\"='release'\n) d\nON c.\"#account_id\"=d.\"#account_id\"\nAND date(create_time)${Time:time1} "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2026-05-28 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-06-03 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 864,
+  "reportDesc": "",
+  "reportId": 4735,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "首充对应关卡位置"
+}

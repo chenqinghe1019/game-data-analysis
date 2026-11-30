@@ -1,0 +1,95 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"0274e7446e6122a6f40faab51de1e0df\",\"name\":\"是否认证\",\"dataType\":\"string\",\"value\":\"是否认证@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"9e57bafef375584b91cacddc030ec919\",\"name\":\"#account_id\",\"dataType\":\"string\",\"value\":\"#account_id@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"90397e7fafdc743fdc2496a1d2b51491\",\"name\":\"season\",\"dataType\":\"number\",\"value\":\"season@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"#account_id@~@1\":\"LINE\"},\"opr\":{\"#account_id@~@1\":\"count\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"#account_id@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1043,
+    "graphType": "TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5670,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"season\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"90397e7fafdc743fdc2496a1d2b51491\",\"schema\":\"ta\",\"table\":\"v_user_41\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"#account_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"9e57bafef375584b91cacddc030ec919\",\"schema\":\"ta\",\"table\":\"v_event_41\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "season",
+          "columnName": "season"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "string",
+          "index": 0,
+          "analysis": "A100",
+          "columnDesc": "#account_id",
+          "columnName": "#account_id"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Number",
+          "paramDisplay": "距今未登录天数",
+          "paramRemark": "按源看板口径筛选流失天数。",
+          "paramName": "number3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "历史累充金额",
+          "paramRemark": "单位：元。",
+          "paramName": "number2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "最后登出时间",
+          "paramRemark": "默认最近14天。",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \r\n    \"#account_id\",\r\n    \"nick_name\",\r\n    if(\"认证时间\" IS NULL, '未认证', '已认证') AS \"是否认证\",\r\n    R,\r\n    total_payment,\r\n    \"season\",\r\n    \"region_id\",\r\n    \"channel_id\",\r\n    create_role_time,\r\n    last_online_time,\r\n    lost_days\r\nFROM \r\n(\r\n    SELECT \r\n        c.\"#account_id\",\r\n        \"nick_name\",\r\n        \"season\",\r\n        \"channel_id\",\r\n        \"region_id\",\r\n        create_role_time,\r\n        last_online_time,\r\n        total_payment,\r\n        R,\r\n        \"认证时间\",\r\n        date_diff(\r\n            'day',\r\n            date(last_online_time),\r\n            date(now())\r\n        ) + 1 AS lost_days\r\n    FROM \r\n    (\r\n        SELECT \r\n            a.\"#account_id\",\r\n            \"nick_name\",\r\n            \"season\",\r\n            \"channel_id\",\r\n            \"region_id\",\r\n            create_role_time,\r\n            last_online_time,\r\n            total_payment,\r\n            CASE \r\n                WHEN total_payment = 0 OR total_payment IS NULL \r\n                    THEN 'a_free'\r\n                WHEN total_payment >= 1 AND total_payment < 500 \r\n                    THEN 'b_[1, 500)'\r\n                WHEN total_payment >= 500 AND total_payment < 2000 \r\n                    THEN 'c_[500, 2k)'\r\n                WHEN total_payment >= 2000 AND total_payment < 5000 \r\n                    THEN 'd_[2k, 5k)'\r\n                WHEN total_payment >= 5000 AND total_payment < 10000 \r\n                    THEN 'e_[5k, 1w)'\r\n                WHEN total_payment >= 10000 AND total_payment < 30000 \r\n                    THEN 'f_[1w, 3w)'\r\n                WHEN total_payment >= 30000 AND total_payment < 50000 \r\n                    THEN 'g_[3w, 5w)'\r\n                WHEN total_payment >= 50000 AND total_payment < 100000 \r\n                    THEN 'h_[5w, 10w)'\r\n                WHEN total_payment >= 100000 AND total_payment < 200000 \r\n                    THEN 'i_[10w, 20w)'\r\n                WHEN total_payment >= 200000 AND total_payment < 300000 \r\n                    THEN 'j_[20w, 30w)'\r\n                WHEN total_payment >= 300000 AND total_payment < 400000 \r\n                    THEN 'k_[30w, 40w)'\r\n                WHEN total_payment >= 400000 AND total_payment < 500000 \r\n                    THEN 'l_[40w, 50w)'\r\n                WHEN total_payment >= 500000 AND total_payment < 600000 \r\n                    THEN 'm_[50w, 60w)'\r\n                WHEN total_payment >= 600000 AND total_payment < 700000 \r\n                    THEN 'n_[60w, 70w)'\r\n                WHEN total_payment >= 700000 AND total_payment < 800000 \r\n                    THEN 'o_[70w, 80w)'\r\n                WHEN total_payment >= 800000 AND total_payment < 900000 \r\n                    THEN 'p_[80w, 90w)'\r\n                WHEN total_payment >= 900000 AND total_payment < 1000000 \r\n                    THEN 'q_[90w, 100w)'\r\n                WHEN total_payment >= 1000000 \r\n                    THEN 'r_[100w, +)'\r\n            END AS R\r\n        FROM \r\n        (\r\n            SELECT \r\n                \"#account_id\",\r\n                max(\"#event_time\") AS last_online_time,\r\n                max(\"total_payment\") / 100.0 AS total_payment\r\n            FROM v_event_41\r\n            WHERE \"$part_event\" = 'in_out_log'\r\n              AND \"domain\" = 'release'\r\n              AND \"$part_date\" >= '2024-08-01'\r\n            GROUP BY \"#account_id\"\r\n        ) a\r\n        LEFT JOIN \r\n        (\r\n            SELECT \r\n                \"#account_id\",\r\n                \"nick_name\",\r\n                \"nb_open_id\",\r\n                \"open_id\",\r\n                \"season\",\r\n                \"channel_id\",\r\n                \"region_id\",\r\n                \"create_role_time\" AS create_role_time\r\n            FROM ta.v_user_41\r\n            WHERE \"domain\" = 'release'\r\n        ) b\r\n            ON a.\"#account_id\" = b.\"#account_id\"\r\n    ) c\r\n    LEFT JOIN \r\n    (\r\n        SELECT \r\n            \"#account_id@account_id\",\r\n            min(date(\"#account_id@authentication_time\")) AS \"认证时间\"\r\n        FROM ta_dim.dim_41_0_16377\r\n        WHERE \"#account_id@authentication_time\" IS NOT NULL\r\n        GROUP BY \"#account_id@account_id\"\r\n    ) d\r\n        ON c.\"#account_id\" = d.\"#account_id@account_id\"\r\n)\r\nWHERE lost_days ${Number:number3}\r\n  AND total_payment ${Number:number2}\r\n  AND date(last_online_time) ${Time:time1}"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Number",
+          "paramExpress": "3",
+          "quota": "C03",
+          "paramName": "number3"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "2000",
+          "quota": "C030",
+          "paramName": "number2"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-14",
+          "startToNow": -1,
+          "startTime": "2026-08-28 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-09-10 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1044,
+  "reportDesc": "按赛季汇总VIP已流失规模；默认流失>3天、历史累充≥2000元。",
+  "reportId": 5670,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【VIP】【分赛季】流失规模"
+}

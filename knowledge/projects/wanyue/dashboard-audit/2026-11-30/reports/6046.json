@@ -1,0 +1,52 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {},
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "text1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "WITH\n\n-- 1. 商品配置表\nproduct_config AS (\n    SELECT\n        CAST(product_id AS varchar) AS product_id,\n        MAX(CAST(name AS varchar)) AS product_name\n    FROM ta_ext.product_id_44\n    GROUP BY 1\n),\n\n-- 2. 每个角色首次创角信息\nfirst_create AS (\n    SELECT\n        CAST(vu.\"#account_id\" AS varchar) AS account_id,\n\n        MIN(\n            TRY_CAST(vu.create_role_time AS double)\n        ) AS first_create_time,\n\n        MIN_BY(\n            COALESCE(\n                NULLIF(\n                    TRIM(CAST(vu.ad_platform AS varchar)),\n                    ''\n                ),\n                '自然量'\n            ),\n            TRY_CAST(vu.create_role_time AS double)\n        ) AS ad_platform,\n\n        MIN_BY(\n            CAST(vu.channel_id AS varchar),\n            TRY_CAST(vu.create_role_time AS double)\n        ) AS first_channel_id\n\n    FROM ta.v_user_44 vu\n\n    WHERE vu.domain = 'release'\n      AND vu.\"#account_id\" IS NOT NULL\n      AND TRY_CAST(vu.create_role_time AS double) IS NOT NULL\n\n    GROUP BY 1\n),\n\n-- 3. 转换角色首次创角时间\nfirst_create_date AS (\n    SELECT\n        account_id,\n        ad_platform,\n        first_channel_id,\n\n        CAST(\n            FROM_UNIXTIME(\n                CASE\n                    WHEN first_create_time >= 100000000000\n                    THEN first_create_time / 1000.0\n                    ELSE first_create_time\n                END\n            ) AS date\n        ) AS new_date\n\n    FROM first_create\n),\n\n-- 4. 指定渠道新增角色\nnew_users AS (\n    SELECT\n        a.account_id,\n        a.new_date\n\n    FROM (\n        SELECT\n            *,\n            CAST(new_date AS varchar) AS \"$part_date\"\n        FROM first_create_date\n    ) a\n\n    WHERE ${PartDate:date}\n      AND a.ad_platform ${Text:text1}\n      AND a.first_channel_id = '3057310'\n),\n\n-- 5. 新增首日有效付费流水\nfirst_day_pay AS (\n    SELECT\n        u.account_id,\n        u.new_date,\n\n        p.\"#event_time\" AS pay_time,\n        p.order_id,\n        p.product_id,\n\n        COALESCE(\n            NULLIF(\n                TRIM(pc.product_name),\n                ''\n            ),\n            CONCAT(\n                '未知商品ID_',\n                COALESCE(\n                    CAST(p.product_id AS varchar),\n                    '空'\n                )\n            )\n        ) AS product_name,\n\n        TRY_CAST(p.payment AS double) AS payment_cent\n\n    FROM new_users u\n\n    JOIN ta.v_event_44 p\n      ON CAST(p.\"#account_id\" AS varchar) = u.account_id\n     AND p.domain = 'release'\n     AND p.\"$part_event\" = 'pay_log'\n     AND p.\"$part_date\" = CAST(u.new_date AS varchar)\n     AND TRY_CAST(p.payment AS double) > 0\n\n    LEFT JOIN product_config pc\n      ON CAST(p.product_id AS varchar) = pc.product_id\n),\n\n-- 6. 每个角色首日支付顺序\npay_order AS (\n    SELECT\n        *,\n\n        ROW_NUMBER() OVER (\n            PARTITION BY account_id\n            ORDER BY\n                pay_time,\n                COALESCE(CAST(order_id AS varchar), ''),\n                COALESCE(CAST(product_id AS varchar), ''),\n                COALESCE(product_name, ''),\n                COALESCE(payment_cent, 0)\n        ) AS pay_no\n\n    FROM first_day_pay\n),\n\n-- 7. 每个角色完整首日付费路径\nplayer_path AS (\n    SELECT\n        account_id,\n\n        COUNT(*) AS pay_count,\n\n        SUM(payment_cent) / 100.0 AS first_day_payment,\n\n        ARRAY_JOIN(\n            ARRAY_AGG(\n                product_name\n                ORDER BY pay_no\n            ),\n            ' → '\n        ) AS pay_path\n\n    FROM pay_order\n\n    GROUP BY 1\n),\n\n-- 8. 合并首日未付费玩家\nall_player_path AS (\n    SELECT\n        u.account_id,\n\n        COALESCE(p.pay_count, 0) AS pay_count,\n\n        COALESCE(\n            p.first_day_payment,\n            0\n        ) AS first_day_payment,\n\n        COALESCE(\n            p.pay_path,\n            '无付费'\n        ) AS pay_path\n\n    FROM new_users u\n\n    LEFT JOIN player_path p\n      ON u.account_id = p.account_id\n),\n\n-- 9. 首日付费分层\nplayer_layer AS (\n    SELECT\n        *,\n\n        CASE\n            WHEN first_day_payment = 0\n                THEN 'a_R0_免费'\n            WHEN first_day_payment <= 6\n                THEN 'b_(0,6]'\n            WHEN first_day_payment <= 30\n                THEN 'c_(6,30]'\n            WHEN first_day_payment <= 100\n                THEN 'd_(30,100]'\n            WHEN first_day_payment <= 300\n                THEN 'e_(100,300]'\n            WHEN first_day_payment <= 500\n                THEN 'f_(300,500]'\n            WHEN first_day_payment <= 1000\n                THEN 'g_(500,1000]'\n            ELSE 'h_1000+'\n        END AS payment_layer\n\n    FROM all_player_path\n),\n\n-- 10. 付费分层 × 完整付费路径\npath_detail AS (\n    SELECT\n        payment_layer,\n        pay_path,\n\n        COUNT(DISTINCT account_id) AS player_count,\n\n        SUM(pay_count) AS total_pay_count,\n\n        ROUND(\n            SUM(first_day_payment),\n            2\n        ) AS total_payment,\n\n        ROUND(\n            AVG(first_day_payment),\n            2\n        ) AS avg_payment\n\n    FROM player_layer\n\n    GROUP BY\n        payment_layer,\n        pay_path\n),\n\n-- 11. 总汇总 × 完整付费路径\ntotal_path_detail AS (\n    SELECT\n        '总汇总' AS payment_layer,\n        pay_path,\n\n        COUNT(DISTINCT account_id) AS player_count,\n\n        SUM(pay_count) AS total_pay_count,\n\n        ROUND(\n            SUM(first_day_payment),\n            2\n        ) AS total_payment,\n\n        ROUND(\n            AVG(first_day_payment),\n            2\n        ) AS avg_payment\n\n    FROM player_layer\n\n    GROUP BY pay_path\n),\n\n-- 12. 合并两套路径统计\ncombined_result AS (\n\n    SELECT\n        payment_layer,\n        0 AS row_type,\n        pay_path,\n        player_count,\n        total_pay_count,\n        total_payment,\n        avg_payment\n\n    FROM total_path_detail\n\n    UNION ALL\n\n    SELECT\n        payment_layer,\n        1 AS row_type,\n        pay_path,\n        player_count,\n        total_pay_count,\n        total_payment,\n        avg_payment\n\n    FROM path_detail\n),\n\n-- 13. 各组内部路径人数排名及占比分母\nfinal_ranked AS (\n    SELECT\n        *,\n\n        ROW_NUMBER() OVER (\n            PARTITION BY payment_layer\n            ORDER BY\n                player_count DESC,\n                total_payment DESC,\n                pay_path\n        ) AS path_rank,\n\n        -- 当前分层总付费人数，排除免费玩家\n        SUM(\n            CASE\n                WHEN total_pay_count > 0\n                THEN player_count\n                ELSE 0\n            END\n        ) OVER (\n            PARTITION BY payment_layer\n        ) AS layer_pay_player_count,\n\n        -- 当前分层总付费金额\n        SUM(total_payment) OVER (\n            PARTITION BY payment_layer\n        ) AS layer_total_payment\n\n    FROM combined_result\n)\n\n-- 14. 最终结果\nSELECT\n    payment_layer AS \"首日付费分层\",\n\n    path_rank AS \"路径人数排名\",\n\n    pay_path AS \"首日付费路径\",\n\n    player_count AS \"人数\",\n\n    -- 新增：付费人数占比\n    CONCAT(\n        CAST(\n            COALESCE(\n                ROUND(\n                    CASE\n                        WHEN total_pay_count > 0\n                        THEN player_count * 100.0\n                            / NULLIF(layer_pay_player_count, 0)\n                        ELSE 0.0\n                    END,\n                    2\n                ),\n                0.0\n            ) AS varchar\n        ),\n        '%'\n    ) AS \"付费人数占比\",\n\n    total_pay_count AS \"总付费次数\",\n\n    total_payment AS \"首日付费总金额\",\n\n    -- 新增：付费金额占比\n    CONCAT(\n        CAST(\n            COALESCE(\n                ROUND(\n                    total_payment * 100.0\n                    / NULLIF(layer_total_payment, 0),\n                    2\n                ),\n                0.0\n            ) AS varchar\n        ),\n        '%'\n    ) AS \"付费金额占比\",\n\n    avg_payment AS \"人均首日付费金额\"\n\nFROM final_ranked\n\nORDER BY\n    row_type,\n    payment_layer,\n    path_rank;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-3",
+          "startToNow": -1,
+          "startTime": "2026-11-21",
+          "paramName": "date",
+          "endTime": "2026-11-23",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text1"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1699,
+  "reportDesc": "",
+  "reportId": 6046,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "首日付费路径观察"
+}

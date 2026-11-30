@@ -1,0 +1,45 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nwith\n-- 1. 所选日期内的战令相关数据\nrole_data as (\n    select      cast(e.\"#account_id\" as varchar) role_id,\n\n                -- 2012累计获取数量\n                sum(\n                    case\n                        when e.\"$part_event\" in ('item_log','money_log')\n                         and try_cast(e.item_id as bigint) = 2012\n                         and try_cast(e.change_type as double) = 1\n                         and try_cast(e.item_num as double) > 0\n                        then try_cast(e.item_num as double)\n                        else 0\n                    end\n                ) total_2012,\n\n                -- 道具8012\n                sum(\n                    case\n                        when e.change_reason = '战令奖励领取'\n                         and try_cast(e.item_id as bigint) = 8012\n                         and try_cast(e.item_num as double) > 0\n                        then try_cast(e.item_num as double)\n                        else 0\n                    end\n                ) item_8012,\n\n                -- 道具321\n                sum(\n                    case\n                        when e.change_reason = '战令奖励领取'\n                         and try_cast(e.item_id as bigint) = 321\n                         and try_cast(e.item_num as double) > 0\n                        then try_cast(e.item_num as double)\n                        else 0\n                    end\n                ) item_321,\n\n                -- 道具8011\n                sum(\n                    case\n                        when e.change_reason = '战令奖励领取'\n                         and try_cast(e.item_id as bigint) = 8011\n                         and try_cast(e.item_num as double) > 0\n                        then try_cast(e.item_num as double)\n                        else 0\n                    end\n                ) item_8011,\n\n                -- 道具1\n                sum(\n                    case\n                        when e.change_reason = '战令奖励领取'\n                         and try_cast(e.item_id as bigint) = 1\n                         and try_cast(e.item_num as double) > 0\n                        then try_cast(e.item_num as double)\n                        else 0\n                    end\n                ) item_1,\n\n                -- 道具30\n                sum(\n                    case\n                        when e.change_reason = '战令奖励领取'\n                         and try_cast(e.item_id as bigint) = 30\n                         and try_cast(e.item_num as double) > 0\n                        then try_cast(e.item_num as double)\n                        else 0\n                    end\n                ) item_30\n\n    from        ta.v_event_51 e\n\n    where       e.domain = 'release'\n                and try_cast(e.region_id as bigint) < 1000\n                and e.\"#account_id\" is not null\n                and ${PartDate:date1}\n\n                and (\n                    (\n                        e.\"$part_event\" in ('item_log','money_log')\n                        and (\n                            try_cast(e.item_id as bigint) = 2012\n                            or (\n                                e.change_reason = '战令奖励领取'\n                                and try_cast(e.item_id as bigint)\n                                    in (8012,321,8011,1,30)\n                            )\n                        )\n                    )\n                    or (\n                        e.\"$part_event\" = 'pay_log'\n                        and e.product_name = '竞技场战令(首轮）'\n                        and try_cast(e.payment as double) > 0\n                    )\n                )\n\n    group by    1\n),\n\n-- 2. 历史是否购买战令\npass_pay as (\n    select      cast(e.\"#account_id\" as varchar) role_id\n\n    from        ta.v_event_51 e\n\n    where       e.\"$part_event\" = 'pay_log'\n                and e.domain = 'release'\n                and try_cast(e.region_id as bigint) < 1000\n                and e.product_name = '竞技场战令(首轮）'\n                and try_cast(e.payment as double) > 0\n                and e.\"#account_id\" is not null\n\n    group by    1\n)\n\n-- 3. 最终角色明细\nselect      r.role_id \"角色ID\",\n\n            least(\n                15,\n                cast(\n                    floor(coalesce(r.total_2012,0)/60)\n                    as bigint\n                )\n            ) \"战令等级\",\n\n            case\n                when p.role_id is not null then '已购买'\n                else '未购买'\n            end \"是否购买战令\",\n\n            cast(coalesce(r.item_8012,0) as bigint)\n                \"道具8012获取数量\",\n\n            cast(coalesce(r.item_321,0) as bigint)\n                \"道具321获取数量\",\n\n            cast(coalesce(r.item_8011,0) as bigint)\n                \"道具8011获取数量\",\n\n            cast(coalesce(r.item_1,0) as bigint)\n                \"道具1获取数量\",\n\n            cast(coalesce(r.item_30,0) as bigint)\n                \"道具30获取数量\"\n\nfrom        role_data r\n\nleft join   pass_pay p\n    on r.role_id = p.role_id\n\norder by    2 desc,1\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-11-16",
+          "paramName": "date1",
+          "endTime": "2026-11-19",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 15168,
+  "reportDesc": "",
+  "reportId": 6301,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "战令领取情况"
+}

@@ -1,0 +1,43 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nWITH\n-- 1. 角色首次创角日期\nuser_create AS (\n    SELECT\n        CAST(\"#account_id\" AS VARCHAR) AS pid,\n        MIN(DATE(create_role_time)) AS reg_day\n    FROM ta.v_user_41\n    WHERE domain = 'release'\n      AND \"#account_id\" IS NOT NULL\n      AND create_role_time IS NOT NULL\n    GROUP BY 1\n),\n\n-- 2. 新增角色筛选\ncohort AS (\n    SELECT\n        u.pid,\n        u.reg_day\n    FROM (\n        SELECT\n            pid,\n            reg_day,\n            CAST(reg_day AS VARCHAR) AS \"$part_date\"\n        FROM user_create\n    ) u\n    WHERE ${PartDate:date}\n      AND DATE_ADD('day', 4, u.reg_day) < CURRENT_DATE\n),\n\n-- 3. 首日真实现金付费\n-- 不限制pay_result\n-- 不计入token_payment\nfirst_day_pay AS (\n    SELECT\n        c.pid,\n        c.reg_day,\n        SUM(\n            COALESCE(TRY_CAST(e.payment AS DOUBLE), 0)\n        ) / 100.0000 AS first_pay\n    FROM cohort c\n    INNER JOIN ta.v_event_41 e\n        ON CAST(e.\"#account_id\" AS VARCHAR) = c.pid\n       AND e.\"$part_date\" = CAST(c.reg_day AS VARCHAR)\n       AND DATE(e.\"#event_time\") = c.reg_day\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.domain = 'release'\n      AND TRY_CAST(e.payment AS DOUBLE) > 0\n    GROUP BY 1, 2\n),\n\n-- 4. 只保留首日付费300元以上\npaid_roles AS (\n    SELECT\n        pid,\n        reg_day,\n        first_pay,\n        CASE\n            WHEN first_pay <= 500 THEN 'f_(300,500]'\n            WHEN first_pay <= 1000 THEN 'g_(500,1000]'\n            ELSE 'h_(1000,+)'\n        END AS pay_tier\n    FROM first_day_pay\n    WHERE first_pay > 300\n),\n\n-- 5. 商品二级分类维表\nproduct_cfg AS (\n    SELECT\n        TRY_CAST(product_id AS BIGINT) AS product_id,\n        CAST(product_name AS VARCHAR) AS product_name,\n\n        CASE\n            WHEN COUNT(\n                DISTINCT NULLIF(\n                    TRIM(CAST(product_type_two AS VARCHAR)), ''\n                )\n            ) > 1\n                THEN '分类冲突'\n            ELSE MAX(\n                NULLIF(\n                    TRIM(CAST(product_type_two AS VARCHAR)), ''\n                )\n            )\n        END AS product_type_two\n\n    FROM ta_ext.product_id_name_41\n    WHERE product_id IS NOT NULL\n      AND product_name IS NOT NULL\n    GROUP BY 1, 2\n),\n\n-- 6. 前4日实际购买的付费小类\n-- 同一个角色同一小类只保留一次\npurchase_categories AS (\n    SELECT\n        p.pid,\n\n        COALESCE(\n            cfg.product_type_two,\n            '未匹配付费小类'\n        ) AS product_type_two,\n\n        MAX(\n            CASE\n                WHEN cfg.product_type_two IS NULL\n                  OR cfg.product_type_two = '分类冲突'\n                THEN 1\n                ELSE 0\n            END\n        ) AS is_unmatched\n\n    FROM paid_roles p\n    INNER JOIN ta.v_event_41 e\n        ON CAST(e.\"#account_id\" AS VARCHAR) = p.pid\n       AND e.\"$part_date\" BETWEEN\n           CAST(p.reg_day AS VARCHAR)\n           AND CAST(\n               DATE_ADD('day', 3, p.reg_day) AS VARCHAR\n           )\n       AND DATE(e.\"#event_time\") BETWEEN\n           p.reg_day\n           AND DATE_ADD('day', 3, p.reg_day)\n\n    LEFT JOIN product_cfg cfg\n        ON TRY_CAST(e.product_id AS BIGINT) = cfg.product_id\n       AND CAST(e.product_name AS VARCHAR) = cfg.product_name\n\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.domain = 'release'\n\n      -- 不限制pay_result\n      -- 现金购买、代金券消费都计入\n      AND (\n          COALESCE(TRY_CAST(e.payment AS DOUBLE), 0) > 0\n          OR COALESCE(TRY_CAST(e.token_payment AS DOUBLE), 0) > 0\n      )\n\n      -- 排除购买代金券本身\n      AND COALESCE(cfg.product_type_two, '') <> '代金券'\n\n      -- 排除非钻石直充\n      AND (\n          COALESCE(CAST(e.product_type AS VARCHAR), '') <> '直充'\n          OR STRPOS(\n              COALESCE(CAST(e.product_name AS VARCHAR), ''),\n              '钻石'\n          ) > 0\n      )\n\n      -- 未匹配维表时，按商品名称补充排除\n      AND STRPOS(\n          COALESCE(CAST(e.product_name AS VARCHAR), ''),\n          '代金券'\n      ) = 0\n\n    GROUP BY\n        p.pid,\n        COALESCE(\n            cfg.product_type_two,\n            '未匹配付费小类'\n        )\n),\n\n-- 7. 生成付费小类组合\n-- 按名称排序，保证A+B和B+A是同一组合\nproduct_combo AS (\n    SELECT\n        pid,\n\n        COUNT(*) AS category_count,\n\n        SUM(is_unmatched) AS unmatched_count,\n\n        ARRAY_JOIN(\n            ARRAY_SORT(\n                ARRAY_AGG(product_type_two)\n            ),\n            ' + '\n        ) AS category_combo\n\n    FROM purchase_categories\n    GROUP BY 1\n),\n\n-- 8. D5活跃角色\nd5_login AS (\n    SELECT DISTINCT\n        p.pid\n    FROM paid_roles p\n    INNER JOIN ta.v_event_41 e\n        ON CAST(e.\"#account_id\" AS VARCHAR) = p.pid\n       AND e.\"$part_date\" =\n           CAST(DATE_ADD('day', 4, p.reg_day) AS VARCHAR)\n       AND DATE(e.\"#event_time\") =\n           DATE_ADD('day', 4, p.reg_day)\n\n    WHERE e.\"$part_event\" = 'in_out_log'\n      AND e.domain = 'release'\n),\n\n-- 9. 角色数据\nrole_data AS (\n    SELECT\n        p.pid,\n        p.pay_tier,\n        p.first_pay,\n\n        COALESCE(pc.category_count, 0) AS category_count,\n        COALESCE(pc.unmatched_count, 0) AS unmatched_count,\n\n        COALESCE(\n            pc.category_combo,\n            '未购买有效付费项目'\n        ) AS category_combo,\n\n        IF(d.pid IS NOT NULL, 1, 0) AS is_d5_retained\n\n    FROM paid_roles p\n    LEFT JOIN product_combo pc\n        ON p.pid = pc.pid\n    LEFT JOIN d5_login d\n        ON p.pid = d.pid\n),\n\n-- 10. 付费层整体数据\ntier_stats AS (\n    SELECT\n        pay_tier,\n        COUNT(*) AS tier_users,\n        SUM(is_d5_retained) AS tier_d5_users\n    FROM role_data\n    GROUP BY 1\n),\n\n-- 11. 付费小类组合数据\ncombo_stats AS (\n    SELECT\n        pay_tier,\n        category_count,\n        unmatched_count,\n        category_combo,\n\n        COUNT(*) AS combo_users,\n        SUM(is_d5_retained) AS d5_users,\n        ROUND(AVG(first_pay), 2) AS avg_first_pay\n\n    FROM role_data\n    GROUP BY 1, 2, 3, 4\n)\n\n-- 12. 最终输出\nSELECT\n    a.pay_tier AS \"首日付费分层\",\n\n    a.category_combo AS \"前4日付费小类组合\",\n\n    a.category_count AS \"付费小类数量\",\n\n    a.unmatched_count AS \"未匹配或分类冲突小类数\",\n\n    b.tier_users AS \"该分层总人数\",\n\n    a.combo_users AS \"组合人数\",\n\n    ROUND(\n        a.combo_users * 1.0000\n        / NULLIF(b.tier_users, 0),\n        4\n    ) AS \"组合人数占比\",\n\n    a.avg_first_pay AS \"人均首日付费金额\",\n\n    a.d5_users AS \"D5留存人数\",\n\n    ROUND(\n        a.d5_users * 1.0000\n        / NULLIF(a.combo_users, 0),\n        4\n    ) AS \"D5留存率\",\n\n    ROUND(\n        b.tier_d5_users * 1.0000\n        / NULLIF(b.tier_users, 0),\n        4\n    ) AS \"该分层整体D5留存率\",\n\n    ROUND(\n        a.d5_users * 1.0000\n        / NULLIF(a.combo_users, 0)\n        -\n        b.tier_d5_users * 1.0000\n        / NULLIF(b.tier_users, 0),\n        4\n    ) AS \"留存率差值\"\n\nFROM combo_stats a\nLEFT JOIN tier_stats b\n    ON a.pay_tier = b.pay_tier\n\nORDER BY\n    a.pay_tier,\n    a.combo_users DESC,\n    a.category_combo\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-11-10",
+          "paramName": "date",
+          "endTime": "2026-11-16"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 9994,
+  "reportDesc": "",
+  "reportId": 6258,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "付费留存分析"
+}

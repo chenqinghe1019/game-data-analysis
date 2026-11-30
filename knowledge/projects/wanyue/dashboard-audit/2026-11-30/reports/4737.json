@@ -1,0 +1,97 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"LINE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"在线人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"6e75e55bdaab6dd7115c24af3747c8d4\",\"name\":\"在线人数\",\"dataType\":\"number\",\"value\":\"在线人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"name\":\"日期\",\"dataType\":\"datetime\",\"value\":\"日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"1aa9f9962f49d0da8b8f2b6515c0039f\",\"name\":\"hour\",\"dataType\":\"number\",\"value\":\"hour@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"611c2ea87de836298795c5d8c488e8a6\",\"name\":\"minute\",\"dataType\":\"number\",\"value\":\"minute@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"日期@~@1\":{\"type\":\"order\",\"orderName\":\"日期@~@1\",\"orderType\":\"asc\"},\"hour@~@1\":{\"type\":\"order\",\"orderName\":\"hour@~@1\",\"orderType\":\"asc\"},\"minute@~@1\":{\"type\":\"order\",\"orderName\":\"minute@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"在线人数@~@1\":\"LINE\"},\"opr\":{\"在线人数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"在线人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"在线人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 852,
+    "graphType": "LINE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4737,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"hour\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"1aa9f9962f49d0da8b8f2b6515c0039f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"minute\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"611c2ea87de836298795c5d8c488e8a6\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"在线人数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"6e75e55bdaab6dd7115c24af3747c8d4\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "日期",
+          "columnName": "日期"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "hour",
+          "columnName": "hour"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "minute",
+          "columnName": "minute"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "在线人数",
+          "columnName": "在线人数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "date",
+          "columnName": "日期",
+          "order": "asc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "bigint",
+          "columnName": "hour",
+          "order": "asc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "bigint",
+          "columnName": "minute",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT date(\"#event_time\") \"日期\",hour(\"#event_time\") hour,minute(\"#event_time\") minute,sum(\"online_count\") \"在线人数\" \nFROM v_event_44 WHERE \"$part_event\"='online_log' AND  ${PartDate:date1}\nGROUP BY date(\"#event_time\"),hour(\"#event_time\"),minute(\"#event_time\")\nORDER BY date(\"#event_time\") DESC ,hour(\"#event_time\") DESC ,minute(\"#event_time\")DESC "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-1",
+          "startToNow": -1,
+          "startTime": "2026-06-03",
+          "paramName": "date1",
+          "endTime": "2026-06-03",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 214,
+  "reportDesc": "",
+  "reportId": 4737,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【不分服】当天实时在线人数（1min刷新）"
+}

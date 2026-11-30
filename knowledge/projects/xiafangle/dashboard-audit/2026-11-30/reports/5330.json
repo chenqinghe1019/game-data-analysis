@@ -1,0 +1,65 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Text",
+          "paramDisplay": "渠道ID（channel_id）",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体平台",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \r\n    \"日期\", \r\n    \"channel_id\", \r\n    \"包体\", \r\n    \"优化师\", \r\n    \"媒体平台\", \r\n    \"消耗\", \r\n    \"再归因_标准_注册数\", \r\n    \"再归因_标准_首日付费人数\", \r\n    \"再归因_标准_首日付费金额\", \r\n \r\n    if( \r\n        coalesce(\"再归因_标准_首日付费人数\",0)=0, \r\n        0, \r\n        round( \r\n            \"再归因_标准_首日付费金额\"*1.0000 \r\n            /\"再归因_标准_首日付费人数\", \r\n            2 \r\n        ) \r\n    ) AS \"再归因_新增首日arppu\", \r\n \r\n    if( \r\n        coalesce(\"再归因_标准_首日付费人数\",0)=0, \r\n        0, \r\n        round( \r\n            \"消耗\"*1.0000 \r\n            /\"再归因_标准_首日付费人数\", \r\n            2 \r\n        ) \r\n    ) AS \"再归因_付费成本\", \r\n \r\n    if( \r\n        coalesce(\"再归因_标准_注册数\",0)=0, \r\n        0, \r\n        round( \r\n            \"消耗\"*1.0000 \r\n            /\"再归因_标准_注册数\", \r\n            2 \r\n        ) \r\n    ) AS \"再归因_注册成本\", \r\n \r\n    \"再归因_首日ROI\", \r\n    \"再归因_ROI2\", \r\n    \"再归因_ROI3\", \r\n    \"再归因_ROI4\", \r\n    \"再归因_ROI5\", \r\n    \"再归因_ROI6\", \r\n    \"再归因_ROI7\", \r\n    \"再归因_ROI10\", \r\n    \"再归因_ROI14\", \r\n    \"再归因_ROI21\", \r\n    \"再归因_ROI30\", \r\n    \"再归因_ROI45\", \r\n    \"再归因_ROI60\", \r\n    \"再归因_ROI75\", \r\n    \"再归因_ROI90\", \r\n    \"再归因_ROI105\", \r\n    \"再归因_ROI120\", \r\n    \"再归因_ROI135\", \r\n    \"再归因_ROI150\", \r\n    \"再归因_ROI180\" \r\n \r\nFROM \r\n( \r\n    SELECT \r\n        e.\"$part_date\" AS \"更新日期\", \r\n \r\n        rank() over( \r\n            partition by \r\n                e.\"ge_date\", \r\n                cast( \r\n                    try_cast( \r\n                        trim(\r\n                            cast(\r\n                                e.\"ge_app_id\" \r\n                                AS varchar\r\n                            )\r\n                        ) \r\n                        AS double \r\n                    ) AS bigint \r\n                ), \r\n                coalesce( \r\n                    nullif(\r\n                        trim(\r\n                            cast(\r\n                                e.\"ge_ad_platform\" \r\n                                AS varchar\r\n                            )\r\n                        ),\r\n                        ''\r\n                    ), \r\n                    'natural' \r\n                ), \r\n                e.\"ge_operator\" \r\n            ORDER BY \r\n                e.\"#event_time\" DESC \r\n        ) AS \"paixu\", \r\n \r\n        e.\"#event_time\" AS \"更新时间\", \r\n        e.\"ge_date\" AS \"日期\", \r\n \r\n        cast(\r\n            channel_cfg.\"channel_id\"\r\n            AS varchar\r\n        ) AS \"channel_id\", \r\n \r\n        coalesce(\r\n            cast(\r\n                channel_cfg.\"channel_name\"\r\n                AS varchar\r\n            ),\r\n            '未配置APPID'\r\n        ) AS \"包体\", \r\n \r\n        coalesce( \r\n            nullif(\r\n                trim(\r\n                    cast(\r\n                        e.\"ge_ad_platform\" \r\n                        AS varchar\r\n                    )\r\n                ),\r\n                ''\r\n            ), \r\n            'natural' \r\n        ) AS \"媒体平台\", \r\n \r\n        e.\"ge_advertiser_id\" AS \"广告主账号\", \r\n        e.\"ge_operator\" AS \"优化师\", \r\n        e.\"ge_ad_cost\" AS \"消耗\", \r\n \r\n        e.\"ge_app_re_attribution_register_standard\" \r\n            AS \"再归因_标准_注册数\", \r\n \r\n        e.\"ge_app_first_day_pay_user_cnt_standard_re_attributed\" \r\n            AS \"再归因_标准_首日付费人数\", \r\n \r\n        e.\"ge_app_first_day_pay_amount_standard_re_attributed\" \r\n            AS \"再归因_标准_首日付费金额\", \r\n \r\n        e.\"ge_app_first_day_pay_roi_all\" \r\n            AS \"再归因_首日ROI\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_2\" \r\n            AS \"再归因_ROI2\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_3\" \r\n            AS \"再归因_ROI3\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_4\" \r\n            AS \"再归因_ROI4\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_5\" \r\n            AS \"再归因_ROI5\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_6\" \r\n            AS \"再归因_ROI6\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_7\" \r\n            AS \"再归因_ROI7\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_10\" \r\n            AS \"再归因_ROI10\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_14\" \r\n            AS \"再归因_ROI14\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_21\" \r\n            AS \"再归因_ROI21\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_30\" \r\n            AS \"再归因_ROI30\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_45\" \r\n            AS \"再归因_ROI45\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_60\" \r\n            AS \"再归因_ROI60\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_75\" \r\n            AS \"再归因_ROI75\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_90\" \r\n            AS \"再归因_ROI90\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_105\" \r\n            AS \"再归因_ROI105\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_120\" \r\n            AS \"再归因_ROI120\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_135\" \r\n            AS \"再归因_ROI135\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_150\" \r\n            AS \"再归因_ROI150\", \r\n \r\n        e.\"ge_app_multi_day_revenue_roi_all_180\" \r\n            AS \"再归因_ROI180\" \r\n \r\n    FROM ta.v_event_41 e\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            cast(\r\n                \"channel_id\"\r\n                AS varchar\r\n            ) AS \"channel_id\",\r\n\r\n            cast(\r\n                \"channel_type\"\r\n                AS varchar\r\n            ) AS \"channel_type\",\r\n\r\n            cast(\r\n                \"channel_name\"\r\n                AS varchar\r\n            ) AS \"channel_name\",\r\n\r\n            cast(\r\n                try_cast(\r\n                    trim(\r\n                        cast(\r\n                            \"gravity_app_id\"\r\n                            AS varchar\r\n                        )\r\n                    )\r\n                    AS double\r\n                )\r\n                AS bigint\r\n            ) AS \"gravity_app_id\"\r\n\r\n        FROM ta_ext.channel_id_41\r\n\r\n        WHERE \"gravity_app_id\" IS NOT NULL\r\n\r\n          AND\r\n          (\r\n              cast(\r\n                  try_cast(\r\n                      trim(\r\n                          cast(\r\n                              \"gravity_app_id\"\r\n                              AS varchar\r\n                          )\r\n                      )\r\n                      AS double\r\n                  )\r\n                  AS bigint\r\n              ) <> 25437280\r\n\r\n              OR cast(\r\n                  \"channel_name\"\r\n                  AS varchar\r\n              ) = '官方Android渠道'\r\n          )\r\n\r\n        GROUP BY\r\n            1,\r\n            2,\r\n            3,\r\n            4\r\n    ) channel_cfg\r\n\r\n        ON cast(\r\n            try_cast(\r\n                trim(\r\n                    cast(\r\n                        e.\"ge_app_id\"\r\n                        AS varchar\r\n                    )\r\n                )\r\n                AS double\r\n            )\r\n            AS bigint\r\n           ) = channel_cfg.\"gravity_app_id\"\r\n \r\n    WHERE e.\"$part_event\" = 'roi_operator' \r\n      AND e.\"$part_date\" >= '2025-03-13' \r\n) t\r\n \r\nWHERE \"paixu\" = 1 \r\n \r\n  AND \"channel_id\" ${Text:text2} \r\n  AND \"媒体平台\" ${Text:text3} \r\n \r\nORDER BY \r\n    \"日期\", \r\n    \"channel_id\", \r\n    \"包体\", \r\n    \"优化师\", \r\n    \"媒体平台\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "uiCommonConfig": {
+        "tableSorts": [
+          {
+            "columnType": "datetime",
+            "sortMethod": "DESC",
+            "columnOriginalType": "varchar",
+            "sortFieldId": "日期_[¥¥]_0"
+          }
+        ]
+      }
+    }
+  },
+  "queryDurationMs": 877,
+  "reportDesc": "",
+  "reportId": 5330,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【引力】分媒体平台&投手_再归因"
+}

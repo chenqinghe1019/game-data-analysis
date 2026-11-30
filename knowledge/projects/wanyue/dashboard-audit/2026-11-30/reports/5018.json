@@ -1,0 +1,581 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "columnSortType": -2,
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "总流水",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      },
+      {
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "安卓/鸿蒙/PC流水",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      },
+      {
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "ios官方支付、安卓流水比",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_rmb.A103/pay_log.#vp@payment_rmb.A103",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "ios官方支付流水占比",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "ios客服支付、安卓流水比",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_rmb.A103/pay_log.#vp@payment_rmb.A103",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "ios客服支付流水占比",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"YgPoDT29\",\"stage\":\"sum\"},{\"eventUuid\":\"-8MXPyQrkGf_5mZd\",\"stage\":\"sum\"},{\"eventUuid\":\"OA69KkNGNJK8QEdZ\",\"stage\":\"sum\"},{\"eventUuid\":\"7IdW6wy4Ed_X5WJ2\",\"stage\":\"anv\"},{\"eventUuid\":\"xfxC6uahIiSPtJMw\",\"stage\":\"sum\"},{\"eventUuid\":\"lLXQCFmdBqqCW4kY\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"总流水\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"YgPoDT29\"},{\"name\":\"安卓/鸿蒙/PC流水\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"-8MXPyQrkGf_5mZd\"},{\"name\":\"ios官方支付、安卓流水比\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"OA69KkNGNJK8QEdZ\"},{\"name\":\"ios官方支付流水占比\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"7IdW6wy4Ed_X5WJ2\"},{\"name\":\"ios客服支付、安卓流水比\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"xfxC6uahIiSPtJMw\"},{\"name\":\"ios客服支付流水占比\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"lLXQCFmdBqqCW4kY\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2}",
+    "markLineInfo": [],
+    "rowSpanType": "fold",
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "总流水",
+        "show": false,
+        "eventUuid": "YgPoDT29",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "安卓/鸿蒙/PC流水",
+        "show": false,
+        "eventUuid": "-8MXPyQrkGf_5mZd",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ios官方支付、安卓流水比",
+        "show": false,
+        "eventUuid": "OA69KkNGNJK8QEdZ",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ios官方支付流水占比",
+        "show": false,
+        "eventUuid": "7IdW6wy4Ed_X5WJ2",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ios客服支付、安卓流水比",
+        "show": false,
+        "eventUuid": "xfxC6uahIiSPtJMw",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ios客服支付流水占比",
+        "show": false,
+        "eventUuid": "lLXQCFmdBqqCW4kY",
+        "type": "line"
+      }
+    ],
+    "comparedTimeStages": [],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "总体"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "sum",
+        "eventUuid": "YgPoDT29"
+      },
+      {
+        "stage": "sum",
+        "eventUuid": "-8MXPyQrkGf_5mZd"
+      },
+      {
+        "stage": "sum",
+        "eventUuid": "OA69KkNGNJK8QEdZ"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "7IdW6wy4Ed_X5WJ2"
+      },
+      {
+        "stage": "sum",
+        "eventUuid": "xfxC6uahIiSPtJMw"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "lLXQCFmdBqqCW4kY"
+      }
+    ],
+    "stageFlag": true,
+    "byType": "event",
+    "layerExpandedIndex": "",
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "总流水",
+        "eventUuid": "YgPoDT29",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "android",
+              "other",
+              "harmony",
+              "default",
+              "$mjc"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "calcuSymbol": "C00",
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "应用（ios/安卓）",
+            "columnName": "system",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "安卓/鸿蒙/PC流水",
+        "eventUuid": "-8MXPyQrkGf_5mZd",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "wechat_iap"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "calcuSymbol": "C00",
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "",
+            "columnName": "payment_method",
+            "timeUnit": ""
+          },
+          {
+            "ftv": [
+              "ios"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "calcuSymbol": "C00",
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "应用（ios/安卓）",
+            "columnName": "system",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "ios官方支付、安卓流水比",
+        "eventUuid": "OA69KkNGNJK8QEdZ",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "7IdW6wy4Ed_X5WJ2",
+        "quotaEntities": [],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_rmb.SUM/pay_log.#vp@payment_rmb.SUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "付费金额（元）",
+                "columnName": "#vp@payment_rmb"
+              },
+              "event": {
+                "eventDesc": "付费",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "付费金额（元）",
+                "columnName": "#vp@payment_rmb"
+              },
+              "event": {
+                "eventDesc": "付费",
+                "eventName": "pay_log"
+              }
+            }
+          ]
+        },
+        "eventName": "ios官方支付流水占比",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "wechat_iap"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "calcuSymbol": "C00",
+                "selectType": "string",
+                "specifiedClusterDate": "2026-06-30",
+                "filterType": "SIMPLE",
+                "columnDesc": "",
+                "columnName": "payment_method",
+                "timeUnit": ""
+              },
+              {
+                "ftv": [
+                  "ios"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "calcuSymbol": "C00",
+                "selectType": "string",
+                "specifiedClusterDate": "2026-06-30",
+                "filterType": "SIMPLE",
+                "columnDesc": "应用（ios/安卓）",
+                "columnName": "system",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "android",
+                  "default",
+                  "other",
+                  "harmony"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "subTableType": "",
+                "calcuSymbol": "C00",
+                "selectType": "string",
+                "specifiedClusterDate": "2026-06-30",
+                "filterType": "SIMPLE",
+                "columnDesc": "应用（ios/安卓）",
+                "columnName": "system",
+                "timeUnit": ""
+              }
+            ],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "customer_pay"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "calcuSymbol": "C00",
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "",
+            "columnName": "payment_method",
+            "timeUnit": ""
+          },
+          {
+            "ftv": [
+              "ios"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "calcuSymbol": "C00",
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "应用（ios/安卓）",
+            "columnName": "system",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "ios客服支付、安卓流水比",
+        "eventUuid": "xfxC6uahIiSPtJMw",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "lLXQCFmdBqqCW4kY",
+        "quotaEntities": [],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_rmb.SUM/pay_log.#vp@payment_rmb.SUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "付费金额（元）",
+                "columnName": "#vp@payment_rmb"
+              },
+              "event": {
+                "eventDesc": "付费",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "付费金额（元）",
+                "columnName": "#vp@payment_rmb"
+              },
+              "event": {
+                "eventDesc": "付费",
+                "eventName": "pay_log"
+              }
+            }
+          ]
+        },
+        "eventName": "ios客服支付流水占比",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "customer_pay"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "calcuSymbol": "C00",
+                "selectType": "string",
+                "specifiedClusterDate": "2026-06-30",
+                "filterType": "SIMPLE",
+                "columnDesc": "",
+                "columnName": "payment_method",
+                "timeUnit": ""
+              },
+              {
+                "ftv": [
+                  "ios"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "calcuSymbol": "C00",
+                "selectType": "string",
+                "specifiedClusterDate": "2026-06-30",
+                "filterType": "SIMPLE",
+                "columnDesc": "应用（ios/安卓）",
+                "columnName": "system",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "android",
+                  "default",
+                  "other",
+                  "harmony"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "subTableType": "",
+                "calcuSymbol": "C00",
+                "selectType": "string",
+                "specifiedClusterDate": "2026-06-30",
+                "filterType": "SIMPLE",
+                "columnDesc": "应用（ios/安卓）",
+                "columnName": "system",
+                "timeUnit": ""
+              }
+            ],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "1"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-06-30",
+          "filterType": "SIMPLE",
+          "columnDesc": "变化原因",
+          "columnName": "change_reason",
+          "timeUnit": ""
+        },
+        {
+          "ftv": [
+            "2"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2026-06-30",
+          "filterType": "SIMPLE",
+          "columnDesc": "",
+          "columnName": "channel_id",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "1-7",
+      "startTime": "2026-06-24 00:00:00",
+      "endTime": "2026-06-30 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5018,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "每日ios支付占比-汇总"
+}

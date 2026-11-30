@@ -1,0 +1,71 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "激活渠道ID",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ndate(openid_create_role) \"新增日期\",\n--- \"ad_platform\" \"媒体平台\",\ncount(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) \"新增\",\ncast(\nif( (count(distinct if(login_days=2,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=2,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"2留\",\ncast(\nif( (count(distinct if(login_days=3,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=3,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"3留\",\ncast(\nif( (count(distinct if(login_days=4,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=4,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"4留\",\ncast(\nif( (count(distinct if(login_days=5,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=5,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"5留\",\ncast(\nif( (count(distinct if(login_days=6,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=6,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"6留\",\ncast(\nif( (count(distinct if(login_days=7,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=7,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"7留\",\ncast(\nif( (count(distinct if(login_days=8,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=8,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"8留\",\ncast(\nif( (count(distinct if(login_days=9,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=9,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"9留\",\ncast(\nif( (count(distinct if(login_days=10,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=10,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"10留\",\ncast(\nif( (count(distinct if(login_days=11,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=11,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"11留\",\ncast(\nif( (count(distinct if(login_days=12,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=12,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"12留\",\ncast(\nif( (count(distinct if(login_days=13,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=13,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"13留\",\n\ncast(\nif( (count(distinct if(login_days=14,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=14,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"14留\",\ncast(\nif( (count(distinct if(login_days=21,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=21,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"21留\",\ncast(\nif( (count(distinct if(login_days=30,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=30,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"30留\",\ncast(\nif( (count(distinct if(login_days=45,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=45,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"45留\",\ncast(\nif( (count(distinct if(login_days=60,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=60,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"60留\",\ncast(\nif( (count(distinct if(login_days=75,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=75,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"75留\",\ncast(\nif( (count(distinct if(login_days=90,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=90,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"90留\",\ncast(\nif( (count(distinct if(login_days=105,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=105,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"105留\",\ncast(\nif( (count(distinct if(login_days=120,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=120,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"120留\",\ncast(\nif( (count(distinct if(login_days=135,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=135,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"135留\",\ncast(\nif( (count(distinct if(login_days=150,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=150,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"150留\",\ncast(\nif( (count(distinct if(login_days=180,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=180,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"180留\",\ncast(\nif( (count(distinct if(login_days=210,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=210,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"210留\",\ncast(\nif( (count(distinct if(login_days=240,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=240,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"240留\",\ncast(\nif( (count(distinct if(login_days=270,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=270,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"270留\",\ncast(\nif( (count(distinct if(login_days=300,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=300,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"300留\",\ncast(\nif( (count(distinct if(login_days=330,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=330,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"330留\",\ncast(\nif( (count(distinct if(login_days=360,\"nb_open_id\",null))=0 or count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0 ),0,\ncount(distinct if(login_days=360,\"nb_open_id\",null))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) )as varchar )||'%' \"360留\"\n\n\nFROM \n(\n\nSELECT t_3.\"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",active_channel,openid_create_role,\"ad_platform\",\n\"system\",logindate,paydate,payment,\ndate_diff('day',date(openid_create_role),date(logindate))+1 login_days,\ndate_diff('day',date(openid_create_role),date(paydate))+1 pay_days\n\nFROM \n(\nSELECT t_1.\"#account_id\",logindate,paydate,\"system\",payment\nFROM \n(\nSELECT \"#account_id\",\"$part_date\" logindate,count(1) logintimes\nFROM ta.v_event_44 WHERE \"$part_event\" in ('ta_mg_show','active_log','in_out_log') AND ${PartDate:date1} \nGROUP BY \"#account_id\",\"$part_date\"\n) t_1\nLEFT JOIN \n(\nSELECT \"system\",\"#account_id\",\"$part_event\",\"$part_date\" paydate,(\"payment\"/100) payment\nFROM ta.v_event_44 WHERE \"$part_event\" in ('pay_log') AND ${PartDate:date1}  AND \"payment\">0 \n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\" AND t_1.logindate=t_2.paydate\n) t_3\nLEFT JOIN \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",\nfrom_unixtime(\"create_role_time\") create_time,\nmin(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role,\n\"channel_id\" reg_channel,\nFIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel,\n\"latest_online_time\",\nif(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\",\"domain\"\nFROM ta.v_user_44  WHERE  \"domain\"='release'\n) t_4\nON t_3.\"#account_id\"=t_4.\"#account_id\"\nWHERE \"domain\"='release' \n)\nWHERE date_format(openid_create_role, '%Y-%m-%d %T:%M')>='2025-12-19 11:53'  ----- 限制事件时间 \nAND active_channel${Number:number4} \nAND \"ad_platform\"${Text:text3} \n\nGROUP BY date(openid_create_role)\nORDER BY date(openid_create_role) DESC "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/10 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-10",
+          "paramName": "date1",
+          "endTime": "2026-06-01",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number4"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 998,
+  "reportDesc": "",
+  "reportId": 4710,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "注册留存（nb_open_ID）"
+}

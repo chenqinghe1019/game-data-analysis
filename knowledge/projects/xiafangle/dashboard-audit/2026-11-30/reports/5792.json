@@ -1,0 +1,58 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角日期",
+          "paramRemark": "",
+          "paramName": "time",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "新增观察天数",
+          "paramRemark": "",
+          "paramName": "number6"
+        }
+      ],
+      "sql": "SELECT \r\n    cumulative_payment_R, \r\n    active_days, \r\n    count(\"最高战力\") AS \"战力人数\", \r\n    round(avg(\"最高战力\"), 2) AS \"均值最高战力\", \r\n    round(min(\"最高战力\"), 2) AS \"P0战力\", \r\n    round(approx_percentile(\"最高战力\", 0.25), 2) AS \"P25战力\", \r\n    round(approx_percentile(\"最高战力\", 0.50), 2) AS \"P50战力\", \r\n    round(approx_percentile(\"最高战力\", 0.75), 2) AS \"P75战力\", \r\n    round(max(\"最高战力\"), 2) AS \"P100战力\" \r\nFROM \r\n( \r\n    SELECT \r\n        a.\"#account_id\", \r\n        a.active_days, \r\n \r\n        CASE \r\n            WHEN a.cumulative_payment <= 0 THEN 'a_free' \r\n            WHEN a.cumulative_payment <= 6 THEN 'b_(0,6]' \r\n            WHEN a.cumulative_payment <= 30 THEN 'c_(6,30]' \r\n            WHEN a.cumulative_payment <= 100 THEN 'd_(30,100]' \r\n            WHEN a.cumulative_payment <= 300 THEN 'e_(100,300]' \r\n            WHEN a.cumulative_payment <= 500 THEN 'f_(300,500]' \r\n            WHEN a.cumulative_payment <= 1000 THEN 'g_(500,1000]' \r\n            ELSE 'h_(1000,+)' \r\n        END AS cumulative_payment_R, \r\n \r\n        b.power AS \"最高战力\" \r\n \r\n    FROM \r\n    ( \r\n        SELECT \r\n            x.\"#account_id\", \r\n            x.create_role_time, \r\n            x.\"$part_date\", \r\n            x.active_days, \r\n \r\n            sum(x.daily_payment) OVER \r\n            ( \r\n                PARTITION BY x.\"#account_id\" \r\n                ORDER BY x.active_days \r\n                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW \r\n            ) AS cumulative_payment \r\n \r\n        FROM \r\n        ( \r\n            SELECT \r\n                e.\"#account_id\", \r\n                u.create_role_time, \r\n                e.\"$part_date\", \r\n \r\n                date_diff( \r\n                    'day', \r\n                    date(u.create_role_time), \r\n                    date(e.\"$part_date\") \r\n                ) + 1 AS active_days, \r\n \r\n                sum( \r\n                    CASE \r\n                        WHEN e.\"$part_event\" <> 'pay_log' \r\n                            THEN 0 \r\n \r\n                        WHEN e.\"product_type\" = '直充' \r\n                         AND NOT regexp_like( \r\n                             coalesce(cast(e.\"product_name\" AS varchar), ''), \r\n                             '钻石' \r\n                         ) \r\n                            THEN 0 \r\n \r\n                        WHEN coalesce( \r\n                            try_cast(e.\"payment\" AS double), \r\n                            0 \r\n                        ) > 0 \r\n                            THEN coalesce( \r\n                                try_cast(e.\"payment\" AS double), \r\n                                0 \r\n                            ) / 100.0 \r\n \r\n                        WHEN coalesce( \r\n                            try_cast(e.\"token_payment\" AS double), \r\n                            0 \r\n                        ) > 0 \r\n                            THEN coalesce( \r\n                                try_cast(e.\"token_payment\" AS double), \r\n                                0 \r\n                            ) / 100.0 \r\n \r\n                        ELSE 0 \r\n                    END \r\n                ) AS daily_payment \r\n \r\n            FROM ta.v_event_41 e \r\n \r\n            JOIN \r\n            ( \r\n                SELECT \r\n                    \"#account_id\", \r\n                    create_role_time \r\n                FROM ta.v_user_41 \r\n                WHERE \"domain\" = 'release' \r\n                  AND create_role_time ${Time:time} \r\n            ) u \r\n                ON e.\"#account_id\" = u.\"#account_id\" \r\n \r\n            WHERE e.\"domain\" = 'release' \r\n              AND e.\"$part_event\" IN \r\n              ( \r\n                  'ta_app_start', \r\n                  'ta_app_end', \r\n                  'active_log', \r\n                  'in_out_log', \r\n                  'pay_log' \r\n              ) \r\n              AND date_diff( \r\n                    'day', \r\n                    date(u.create_role_time), \r\n                    date(e.\"$part_date\") \r\n                  ) BETWEEN 0 AND 6 \r\n \r\n            GROUP BY \r\n                e.\"#account_id\", \r\n                u.create_role_time, \r\n                e.\"$part_date\", \r\n                date_diff( \r\n                    'day', \r\n                    date(u.create_role_time), \r\n                    date(e.\"$part_date\") \r\n                ) + 1 \r\n        ) x \r\n    ) a \r\n \r\n    LEFT JOIN \r\n    ( \r\n        SELECT \r\n            e.\"#account_id\", \r\n            e.\"$part_date\", \r\n            max(try_cast(e.\"after\" AS double)) AS power \r\n \r\n        FROM ta.v_event_41 e \r\n \r\n        JOIN \r\n        ( \r\n            SELECT \r\n                \"#account_id\", \r\n                create_role_time \r\n            FROM ta.v_user_41 \r\n            WHERE \"domain\" = 'release' \r\n              AND create_role_time ${Time:time} \r\n        ) u \r\n            ON e.\"#account_id\" = u.\"#account_id\" \r\n \r\n        WHERE e.\"domain\" = 'release' \r\n          AND e.\"$part_event\" = 'change_power_log'\r\n          AND date_diff( \r\n                'day', \r\n                date(u.create_role_time), \r\n                date(e.\"$part_date\") \r\n              ) BETWEEN 0 AND 6 \r\n \r\n        GROUP BY \r\n            e.\"#account_id\", \r\n            e.\"$part_date\" \r\n    ) b \r\n        ON a.\"#account_id\" = b.\"#account_id\" \r\n       AND a.\"$part_date\" = b.\"$part_date\" \r\n \r\n    WHERE a.active_days${Number:number6} \r\n) \r\n \r\nGROUP BY \r\n    cumulative_payment_R, \r\n    active_days \r\n \r\nORDER BY \r\n    active_days, \r\n    cumulative_payment_R"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "",
+          "startToNow": "",
+          "startTime": "2026-09-13 00:00:00",
+          "paramName": "time",
+          "endTime": "2026-09-19 00:00:00",
+          "startToYesterday": ""
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C020",
+          "paramName": "number6"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 4322,
+  "reportDesc": "",
+  "reportId": 5792,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "新增战力观察（累充分层-含代币消耗）"
+}

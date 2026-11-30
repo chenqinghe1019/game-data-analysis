@@ -1,0 +1,188 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "directConversion": false,
+    "hideIncompleteData": true,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "total": false,
+    "displayQuotas": [
+      {
+        "eventDesc": "付费",
+        "eventNameDisplay": "",
+        "eventName": "pay_log",
+        "checked": 0,
+        "eventType": "event",
+        "type": 0
+      },
+      {
+        "eventDesc": "登录登出",
+        "eventNameDisplay": "",
+        "eventName": "in_out_log",
+        "checked": 0,
+        "eventType": "event",
+        "type": 1
+      }
+    ],
+    "rtnRateOrNum": "R1",
+    "relationProps": false,
+    "retentionTableShowType": "date",
+    "retentionCollectSet": {
+      "collectType": "week",
+      "collectFirstDay": 1,
+      "useCollect": false
+    },
+    "chartSort": "num-desc",
+    "uiCommonConfig": "{\"useRoi\":false,\"tableSorts\":[],\"retentionLineType\":\"rate\",\"retentionDisplaySet\":{},\"retentionCollectSet\":{\"useCollect\":false,\"collectType\":\"week\",\"collectFirstDay\":1},\"chartSort\":\"num-desc\",\"showChartLabel\":false,\"retentionTableShowType\":\"date\",\"relationProps\":false}",
+    "collectFirstDay": 1,
+    "retentionLineType": "rate",
+    "retentionDisplaySet": {},
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 10,
+      "type": "less"
+    },
+    "useRoi": false,
+    "retentionType": "retention",
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "总体"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "b_(0,6]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "c_(6,30]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "d_(30,100]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "e_(100,300]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "f_(300,500]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "g_(500,1000]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "h_(1000+)"
+        ],
+        "checked": 1
+      }
+    ],
+    "relationPropSplit": true,
+    "graphShape": "L4"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数（事件-创角）",
+            "columnName": "#vp@active_days_create",
+            "timeUnit": ""
+          },
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "greater",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C03",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-07-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "支付金额（元）",
+            "columnName": "#vp@payment_rmb",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "",
+        "type": "first",
+        "relation": "and",
+        "relationUser": "and",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "type": "second",
+        "relation": "and",
+        "relationUser": "and",
+        "eventName": "in_out_log"
+      }
+    ],
+    "eventView": {
+      "statType": "retention",
+      "collectFirstDay": 1,
+      "hideIncompleteData": true,
+      "filts": [],
+      "unitNum": 7,
+      "groupBy": [
+        {
+          "clusterDatePolicy": "LATEST",
+          "tableType": "user_cluster",
+          "subTableType": "tag_by_dynamic_condition",
+          "propertyRange": "",
+          "specifiedClusterDate": "2026-08-11",
+          "columnDesc": "首日付费分层（创角）",
+          "columnName": "rclass_level_role"
+        }
+      ],
+      "timeParticleSize": "day",
+      "taIdMeasureVo": {
+        "tableType": "event",
+        "columnDesc": "账户ID",
+        "columnName": "#account_id"
+      },
+      "relation": "and",
+      "recentDay": "1-7",
+      "startTime": "2026-08-04 00:00:00",
+      "endTime": "2026-08-10 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5581,
+  "reportModel": 1,
+  "reportModelDesc": "RETENTION",
+  "reportName": "付费留存（角色）"
+}

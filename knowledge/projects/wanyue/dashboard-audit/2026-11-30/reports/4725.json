@@ -1,0 +1,1140 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [
+      {
+        "code": "_date",
+        "index": 1,
+        "key": "_date",
+        "order": "desc"
+      },
+      {
+        "code": "服务器id@@region_id@@1@@",
+        "name": "服务器id",
+        "index": 2,
+        "removeSameName": false,
+        "key": "服务器id@@region_id@@1@@",
+        "order": "desc"
+      },
+      {
+        "name": "总体",
+        "order": "desc"
+      }
+    ],
+    "columnSortType": -2,
+    "total": true,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "新增角色数",
+        "eventName": "in_out_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "新增首日付费角色数",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.A101/in_out_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "新增首日付费率",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.A103/in_out_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "新增首日ARPU",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.A103/pay_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "新增首日ARPPU",
+        "checked": 1,
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "DAU",
+        "eventName": "in_out_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "付费角色数",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "payment_yuan",
+        "eventDesc": "",
+        "customEvent": "",
+        "quota": "#vp@payment_yuan",
+        "eventNameDisplay": "付费金额（元）",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.A101/in_out_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "付费率",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.A103/in_out_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "ARPU",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.A103/pay_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "ARPPU",
+        "checked": 1,
+        "eventType": "event,event",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[{\"key\":\"_date\",\"order\":\"desc\",\"index\":1,\"code\":\"_date\"},{\"key\":\"服务器id@@region_id@@1@@\",\"order\":\"desc\",\"name\":\"服务器id\",\"removeSameName\":false,\"code\":\"服务器id@@region_id@@1@@\",\"index\":2},{\"order\":\"desc\",\"name\":\"总体\"}],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"aMpjQcRY\",\"stage\":\"anv\"},{\"eventUuid\":\"SCtcjuC9uD2gJ0kd\",\"stage\":\"anv\"},{\"eventUuid\":\"9KkNbxvw02vN8Kmb\",\"stage\":\"anv\"},{\"eventUuid\":\"ThStTHP8lr7j_1uM\",\"stage\":\"anv\"},{\"eventUuid\":\"sR9a5YcWuwf4-2cW\",\"stage\":\"anv\"},{\"eventUuid\":\"mxsyxPryiAu_MdAF\",\"stage\":\"anv\"},{\"eventUuid\":\"MxOh6nHIr_w3cTqd\",\"stage\":\"anv\"},{\"eventUuid\":\"aGDWt2obplsDU_sv\",\"stage\":\"sum\"},{\"eventUuid\":\"IucZd4J1OdckJayY\",\"stage\":\"anv\"},{\"eventUuid\":\"NGmjYdE6TMrfCOM0\",\"stage\":\"anv\"},{\"eventUuid\":\"l4Xm_4G5ibjWCxwJ\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"新增角色数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"aMpjQcRY\"},{\"name\":\"新增首日付费角色数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"SCtcjuC9uD2gJ0kd\"},{\"name\":\"新增首日付费率\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"9KkNbxvw02vN8Kmb\"},{\"name\":\"新增首日ARPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"ThStTHP8lr7j_1uM\"},{\"name\":\"新增首日ARPPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"sR9a5YcWuwf4-2cW\"},{\"name\":\"DAU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"mxsyxPryiAu_MdAF\"},{\"name\":\"付费角色数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"MxOh6nHIr_w3cTqd\"},{\"name\":\"付费金额（元）\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"aGDWt2obplsDU_sv\"},{\"name\":\"付费率\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"IucZd4J1OdckJayY\"},{\"name\":\"ARPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"NGmjYdE6TMrfCOM0\"},{\"name\":\"ARPPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"l4Xm_4G5ibjWCxwJ\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "新增角色数",
+        "show": false,
+        "eventUuid": "aMpjQcRY",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "新增首日付费角色数",
+        "show": false,
+        "eventUuid": "SCtcjuC9uD2gJ0kd",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "新增首日付费率",
+        "show": false,
+        "eventUuid": "9KkNbxvw02vN8Kmb",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "新增首日ARPU",
+        "show": false,
+        "eventUuid": "ThStTHP8lr7j_1uM",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "新增首日ARPPU",
+        "show": false,
+        "eventUuid": "sR9a5YcWuwf4-2cW",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "DAU",
+        "show": false,
+        "eventUuid": "mxsyxPryiAu_MdAF",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费角色数",
+        "show": false,
+        "eventUuid": "MxOh6nHIr_w3cTqd",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费金额（元）",
+        "show": false,
+        "eventUuid": "aGDWt2obplsDU_sv",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费率",
+        "show": false,
+        "eventUuid": "IucZd4J1OdckJayY",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ARPU",
+        "show": false,
+        "eventUuid": "NGmjYdE6TMrfCOM0",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ARPPU",
+        "show": false,
+        "eventUuid": "l4Xm_4G5ibjWCxwJ",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 3,
+      "type": "most"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "1002,2026-06-02,(null)"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1001,2026-06-01,(null)"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1001,2026-06-01,纯新"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "aMpjQcRY"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "SCtcjuC9uD2gJ0kd"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "9KkNbxvw02vN8Kmb"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "ThStTHP8lr7j_1uM"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "sR9a5YcWuwf4-2cW"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "mxsyxPryiAu_MdAF"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "MxOh6nHIr_w3cTqd"
+      },
+      {
+        "stage": "sum",
+        "eventUuid": "aGDWt2obplsDU_sv"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "IucZd4J1OdckJayY"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "NGmjYdE6TMrfCOM0"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "l4Xm_4G5ibjWCxwJ"
+      }
+    ],
+    "stageFlag": true,
+    "byType": "event",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L1"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数",
+            "columnName": "#vp@active_days",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "新增角色数",
+        "eventUuid": "aMpjQcRY",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "",
+        "quota": "",
+        "eventName": "in_out_log"
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数",
+            "columnName": "#vp@active_days",
+            "timeUnit": ""
+          },
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "greater",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C03",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "payment_yuan",
+            "columnName": "#vp@payment_yuan",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "新增首日付费角色数",
+        "eventUuid": "SCtcjuC9uD2gJ0kd",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "",
+        "quota": "",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数",
+            "columnName": "#vp@active_days",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "9KkNbxvw02vN8Kmb",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          },
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.TRIG_USER_NUM/in_out_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "in_out_log"
+              }
+            }
+          ]
+        },
+        "eventName": "新增首日付费率",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数",
+            "columnName": "#vp@active_days",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "ThStTHP8lr7j_1uM",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.SUM/in_out_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "in_out_log"
+              }
+            }
+          ]
+        },
+        "eventName": "新增首日ARPU",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数",
+            "columnName": "#vp@active_days",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "sR9a5YcWuwf4-2cW",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.SUM/pay_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            }
+          ]
+        },
+        "eventName": "新增首日ARPPU",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "DAU",
+        "eventUuid": "mxsyxPryiAu_MdAF",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "",
+        "quota": "",
+        "eventName": "in_out_log"
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "greater",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C03",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-02-03",
+            "filterType": "SIMPLE",
+            "columnDesc": "payment_yuan",
+            "columnName": "#vp@payment_yuan",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "付费角色数",
+        "eventUuid": "MxOh6nHIr_w3cTqd",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "",
+        "quota": "",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "付费金额（元）",
+        "eventUuid": "aGDWt2obplsDU_sv",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "payment_yuan",
+        "eventDesc": "",
+        "quota": "#vp@payment_yuan",
+        "eventName": "pay_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "IucZd4J1OdckJayY",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          },
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.TRIG_USER_NUM/in_out_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "in_out_log"
+              }
+            }
+          ]
+        },
+        "eventName": "付费率",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "NGmjYdE6TMrfCOM0",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.SUM/in_out_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "in_out_log"
+              }
+            }
+          ]
+        },
+        "eventName": "ARPU",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "l4Xm_4G5ibjWCxwJ",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "pay_log.#vp@payment_yuan.SUM/pay_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总和",
+                "quotaName": "SUM"
+              },
+              "property": {
+                "tableType": "event",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "",
+                "eventName": "pay_log"
+              }
+            }
+          ]
+        },
+        "eventName": "ARPPU",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-02-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "payment_yuan",
+                "columnName": "#vp@payment_yuan",
+                "timeUnit": ""
+              }
+            ],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2026-02-03",
+          "filterType": "SIMPLE",
+          "columnDesc": "",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "tableType": "user",
+          "propertyRange": "",
+          "propertyRangeType": "discrete",
+          "columnDesc": "region_id",
+          "columnName": "region_id"
+        },
+        {
+          "tableType": "user",
+          "timeTypeColumnFormart": "day",
+          "subTableType": "vprop_sql",
+          "propertyRange": "",
+          "columnDesc": "开服时间（时间）",
+          "columnName": "#vp@server_open_time"
+        },
+        {
+          "tableType": "user_cluster",
+          "subTableType": "tag_by_static_sql",
+          "propertyRange": "",
+          "columnDesc": "是否滚服",
+          "columnName": "tag_20260203_1"
+        }
+      ],
+      "timeParticleSize": "total",
+      "relation": "and",
+      "firstDayOfWeek": 1,
+      "recentDay": "0-30",
+      "startTime": "2026-05-04 00:00:00",
+      "endTime": "2026-06-02 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 4725,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "【分是否滚服】服务器生态(1)"
+}

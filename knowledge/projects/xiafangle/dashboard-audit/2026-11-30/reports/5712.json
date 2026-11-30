@@ -1,0 +1,124 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "columnSortType": -2,
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "激活",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "活跃账号（openid）",
+        "eventName": "active_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      }
+    ],
+    "chartSort": "string-asc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"string-asc\",\"stageInfo\":[{\"eventUuid\":\"OJDcl8xO\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"活跃账号（openid）\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"OJDcl8xO\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "活跃账号（openid）",
+        "show": false,
+        "eventUuid": "OJDcl8xO",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "总体"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "OJDcl8xO"
+      }
+    ],
+    "stageFlag": false,
+    "byType": "date",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "活跃账号（openid）",
+        "eventUuid": "OJDcl8xO",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "激活",
+        "quota": "",
+        "eventName": "active_log"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2024-08-07",
+          "filterType": "SIMPLE",
+          "columnDesc": "环境",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "0-30",
+      "startTime": "2026-08-16 00:00:00",
+      "endTime": "2026-09-14 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5712,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "渠道DAU变化（openid）"
+}

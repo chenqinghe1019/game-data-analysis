@@ -1,0 +1,114 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"f_ae4cb375_3\",\"name\":\"礼包名\",\"dataType\":\"string\",\"value\":\"礼包名@~@2\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"f_123351d8_6\",\"name\":\"首日付费层级\",\"dataType\":\"string\",\"value\":\"首日付费层级@~@3\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"f_5c3fee98_5\",\"name\":\"新增账号数\",\"dataType\":\"number\",\"value\":\"新增账号数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_968e6d74_5\",\"name\":\"分组账号数\",\"dataType\":\"number\",\"value\":\"分组账号数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_aa6f955d_7\",\"name\":\"首日破冰账号数\",\"dataType\":\"number\",\"value\":\"首日破冰账号数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_389bd285_5\",\"name\":\"首日破冰率\",\"dataType\":\"number\",\"value\":\"首日破冰率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_41ca31dd_6\",\"name\":\"首日付费金额\",\"dataType\":\"number\",\"value\":\"首日付费金额@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_fbd1cffa_9\",\"name\":\"首日破冰ARPPU\",\"dataType\":\"number\",\"value\":\"首日破冰ARPPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"f_6d16ded7_4\",\"name\":\"新增日期\",\"dataType\":\"datetime\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"f_ae4cb375_3\",\"name\":\"礼包名\",\"dataType\":\"string\",\"value\":\"礼包名@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"f_123351d8_6\",\"name\":\"首日付费层级\",\"dataType\":\"string\",\"value\":\"首日付费层级@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"新增日期@~@1\":{\"orderName\":\"新增日期@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"首日破冰率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"首日付费金额@~@1\":{\"type\":\"format\",\"formatType\":\"float_2\"},\"首日破冰ARPPU@~@1\":{\"type\":\"format\",\"formatType\":\"float_2\"}},\"chartType\":{\"新增账号数@~@1\":\"LINE\",\"分组账号数@~@1\":\"LINE\",\"首日破冰账号数@~@1\":\"LINE\",\"首日破冰率@~@1\":\"LINE\",\"首日付费金额@~@1\":\"LINE\",\"首日破冰ARPPU@~@1\":\"LINE\"},\"opr\":{\"新增账号数@~@1\":\"sum\",\"分组账号数@~@1\":\"sum\",\"首日破冰账号数@~@1\":\"sum\",\"首日破冰率@~@1\":\"sum\",\"首日付费金额@~@1\":\"sum\",\"首日破冰ARPPU@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"新增账号数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"新增账号数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"分组账号数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"分组账号数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"首日破冰账号数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"首日破冰账号数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"首日破冰率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"首日破冰率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"首日付费金额@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"首日付费金额@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"首日破冰ARPPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"首日破冰ARPPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 891,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4813,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_6d16ded7_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_ae4cb375_3\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"礼包名\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_123351d8_6\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"首日付费层级\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_5c3fee98_5\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"新增账号数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_968e6d74_5\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"分组账号数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_aa6f955d_7\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"首日破冰账号数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_389bd285_5\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"首日破冰率\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_41ca31dd_6\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"首日付费金额\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_fbd1cffa_9\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"首日破冰ARPPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "礼包名",
+          "columnName": "礼包名"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "首日付费层级",
+          "columnName": "首日付费层级"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "新增账号数",
+          "columnName": "新增账号数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "分组账号数",
+          "columnName": "分组账号数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "首日破冰账号数",
+          "columnName": "首日破冰账号数"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "首日破冰率",
+          "columnName": "首日破冰率"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "首日付费金额",
+          "columnName": "首日付费金额"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "首日破冰ARPPU",
+          "columnName": "首日破冰ARPPU"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "新增日期",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nWITH new_account AS (\n    SELECT\n        \"#account_id\",\n        create_role_ts,\n        date_format(create_role_ts, '%Y-%m-%d') AS \"新增日期\"\n    FROM (\n        SELECT\n            \"#account_id\",\n            from_unixtime(CAST(\n                CASE\n                    WHEN min(\"create_role_time\") > 10000000000 THEN min(\"create_role_time\") / 1000\n                    ELSE min(\"create_role_time\")\n                END AS bigint\n            )) AS create_role_ts\n        FROM ta.v_user_44\n        WHERE \"#account_id\" IS NOT NULL\n          AND \"create_role_time\" IS NOT NULL\n          AND \"domain\" = 'release'\n        GROUP BY \"#account_id\"\n    ) t\n    WHERE date(create_role_ts) ${Time:time1}\n),\n\npay_event AS (\n    SELECT\n        e.\"#account_id\",\n        e.\"#event_time\",\n        e.\"order_id\",\n        COALESCE(NULLIF(e.\"product_name\", ''), '未知礼包') AS product_name,\n        CAST(e.\"payment\" AS double) / 100.0 AS payment_rmb\n    FROM ta.v_event_44 e\n    JOIN new_account n\n      ON e.\"#account_id\" = n.\"#account_id\"\n     AND CAST(e.\"$part_date\" AS date) = date(n.create_role_ts)\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.\"#account_id\" IS NOT NULL\n      AND CAST(e.\"payment\" AS double) > 0\n),\npay_ranked AS (\n    SELECT\n        *,\n        row_number() OVER (\n            PARTITION BY \"#account_id\"\n            ORDER BY \"#event_time\", order_id\n        ) AS rn\n    FROM pay_event\n),\nday1_pay AS (\n    SELECT\n        \"#account_id\",\n        sum(payment_rmb) AS day1_pay_rmb,\n        max(CASE WHEN rn = 1 THEN product_name END) AS first_product_name\n    FROM pay_ranked\n    GROUP BY \"#account_id\"\n),\naccount_fact AS (\n    SELECT\n        n.\"新增日期\",\n        n.\"#account_id\",\n        p.first_product_name AS \"礼包名\",\n        p.day1_pay_rmb AS day1_pay_rmb,\n        CASE\n            WHEN p.day1_pay_rmb < 6 THEN '01_0-6'\n            WHEN p.day1_pay_rmb < 30 THEN '02_6-30'\n            WHEN p.day1_pay_rmb < 68 THEN '03_30-68'\n            WHEN p.day1_pay_rmb < 128 THEN '04_68-128'\n            WHEN p.day1_pay_rmb < 328 THEN '05_128-328'\n            ELSE '06_328+'\n        END AS \"首日付费层级\",\n        1 AS is_ice_break\n    FROM new_account n\n    JOIN day1_pay p\n      ON n.\"#account_id\" = p.\"#account_id\"\n),\ndate_base AS (\n    SELECT\n        \"新增日期\",\n        count(DISTINCT \"#account_id\") AS new_accounts\n    FROM new_account\n    GROUP BY \"新增日期\"\n)\nSELECT\n    a.\"新增日期\",\n    a.\"礼包名\",\n    a.\"首日付费层级\",\n    b.new_accounts AS \"新增账号数\",\n    count(DISTINCT a.\"#account_id\") AS \"分组账号数\",\n    count(DISTINCT CASE WHEN a.is_ice_break = 1 THEN a.\"#account_id\" END) AS \"首日破冰账号数\",\n    round(\n        count(DISTINCT CASE WHEN a.is_ice_break = 1 THEN a.\"#account_id\" END) * 1.0000\n            / NULLIF(b.new_accounts, 0),\n        4\n    ) AS \"首日破冰率\",\n    round(sum(a.day1_pay_rmb), 2) AS \"首日付费金额\",\n    round(\n        sum(a.day1_pay_rmb)\n            / NULLIF(count(DISTINCT CASE WHEN a.is_ice_break = 1 THEN a.\"#account_id\" END), 0),\n        2\n    ) AS \"首日破冰ARPPU\"\nFROM account_fact a\nJOIN date_base b\n  ON a.\"新增日期\" = b.\"新增日期\"\nGROUP BY\n    a.\"新增日期\",\n    a.\"礼包名\",\n    a.\"首日付费层级\",\n    b.new_accounts\nORDER BY\n    a.\"新增日期\" DESC,\n    a.\"首日付费层级\",\n    \"首日破冰账号数\" DESC,\n    a.\"礼包名\"\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "1-30",
+          "startToNow": -1,
+          "startTime": "2026-05-10 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-06-08 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 4813,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "首日破冰率-按礼包和付费层级"
+}

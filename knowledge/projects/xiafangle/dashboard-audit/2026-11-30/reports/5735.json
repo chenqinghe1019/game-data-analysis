@@ -1,0 +1,141 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": true,
+    "tableSorts": [],
+    "columnSortType": -2,
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "支付金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "流水",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      }
+    ],
+    "chartSort": "string-asc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"string-asc\",\"stageInfo\":[{\"eventUuid\":\"OJDcl8xO\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"流水\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"OJDcl8xO\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":true,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "流水",
+        "show": false,
+        "eventUuid": "OJDcl8xO",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 10,
+      "type": "less"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "(null)"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "bytedance"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "tencent"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "OJDcl8xO"
+      }
+    ],
+    "stageFlag": false,
+    "byType": "date",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "流水",
+        "eventUuid": "OJDcl8xO",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "支付金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2024-08-07",
+          "filterType": "SIMPLE",
+          "columnDesc": "环境",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "tableType": "user",
+          "propertyRange": "",
+          "columnDesc": "媒体平台",
+          "columnName": "ad_platform"
+        }
+      ],
+      "timeParticleSize": "month",
+      "relation": "and",
+      "firstDayOfWeek": 1,
+      "recentDay": "2024/08/01 00:00:00@@0",
+      "startTime": "2024-08-01 00:00:00",
+      "endTime": "2026-09-14 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5735,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "渠道每月流水变化"
+}

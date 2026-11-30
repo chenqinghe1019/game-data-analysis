@@ -1,0 +1,218 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"925eabcd72ce5f19896ecad3a535d06f\",\"name\":\"微端包名称\",\"dataType\":\"string\",\"value\":\"微端包名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"340f38af918bd1f1403d57def5365ca6\",\"name\":\"渠道新增玩家数\",\"dataType\":\"number\",\"value\":\"渠道新增玩家数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"af80df5b3d64969a30ffa910ed7a7ffd\",\"name\":\"渠道新增首日付费玩家数\",\"dataType\":\"number\",\"index\":17,\"value\":\"渠道新增首日付费玩家数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"d7ef4994d686f77b8611dc1eae9b4259\",\"name\":\"渠道新增首日付费率\",\"dataType\":\"number\",\"value\":\"渠道新增首日付费率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"62a60ee97eb356f450700abbc01dae85\",\"name\":\"渠道新增首日充值金额\",\"dataType\":\"number\",\"value\":\"渠道新增首日充值金额@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"ff50e09801248e340ff7faaf8c6ce91d\",\"name\":\"渠道新增后续总付费金额\",\"dataType\":\"number\",\"value\":\"渠道新增后续总付费金额@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"1cfa7fe30d87d2c29099d81e72482deb\",\"name\":\"新增首日ARPU\",\"dataType\":\"number\",\"value\":\"新增首日ARPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"d7ef4994d686f77b8611dc1eae9b4259\",\"name\":\"渠道新增首日付费率\",\"dataType\":\"number\",\"value\":\"渠道新增首日付费率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"index\":2},{\"id\":\"16c0a50da12f59f97e54c354f47905ac\",\"name\":\"IOS内购流水\",\"dataType\":\"number\",\"value\":\"IOS内购流水@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"0b5a0b141223fc62874de3355873f7bf\",\"name\":\"安卓内购流水\",\"dataType\":\"number\",\"value\":\"安卓内购流水@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"6edeb67a3cfba4a7f80512efdc00de9d\",\"name\":\"内购流水\",\"dataType\":\"number\",\"value\":\"内购流水@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"b06fd855bbec7821a4687ccf902ca82a\",\"name\":\"DAU\",\"dataType\":\"number\",\"value\":\"DAU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"9223af5cf01f8517c6f8c0e286c508c3\",\"name\":\"付费人数\",\"dataType\":\"number\",\"value\":\"付费人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"7180c34be4091682c31e9216efff8648\",\"name\":\"付费率\",\"dataType\":\"number\",\"value\":\"付费率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"a3fec1648192b7487a3cd143fcc61940\",\"name\":\"ARPU\",\"dataType\":\"number\",\"value\":\"ARPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"3156fdbcf80b788bc8d1328cd1566540\",\"name\":\"ARPPU\",\"dataType\":\"number\",\"value\":\"ARPPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"name\":\"日期\",\"dataType\":\"datetime\",\"value\":\"日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"ed1fc66205bb7b7d6ad048b86b9c91dc\",\"name\":\"微端包ID\",\"dataType\":\"string\",\"value\":\"微端包ID@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"925eabcd72ce5f19896ecad3a535d06f\",\"name\":\"微端包名称\",\"dataType\":\"string\",\"value\":\"微端包名称@~@2\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"8662dd15090631c52323b20b9963cd81\",\"name\":\"用户来源ID\",\"dataType\":\"string\",\"value\":\"用户来源ID@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"f9cef7e94a32f7f4d052dab5a5ea0d40\",\"name\":\"新增类型\",\"dataType\":\"string\",\"value\":\"新增类型@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"日期@~@1\":{\"orderName\":\"日期@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D1留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D2留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D3留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D4留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D5留存率@~@2\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D6留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D14留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D30留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"D7留存率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"渠道新增首日付费率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"留存率@~@1\":\"LINE\",\"D1留存率@~@1\":\"LINE\",\"D2留存率@~@1\":\"LINE\",\"D3留存率@~@1\":\"LINE\",\"D4留存率@~@1\":\"LINE\",\"D5留存率@~@2\":\"LINE\",\"D6留存率@~@1\":\"LINE\",\"D7留存率@~@1\":\"LINE\",\"D14留存率@~@1\":\"LINE\",\"D30留存率@~@1\":\"LINE\",\"渠道新增玩家数@~@1\":\"LINE\",\"渠道新增首日付费率@~@1\":\"LINE\",\"渠道新增首日付费玩家数@~@1\":\"LINE\",\"新增首日ARPU@~@1\":\"LINE\",\"IOS内购流水@~@1\":\"LINE\",\"渠道新增玩家截至目前渠道累计充值金额@~@1\":\"LINE\",\"内购流水@~@1\":\"LINE\",\"安卓内购流水@~@1\":\"LINE\",\"DAU@~@1\":\"LINE\",\"付费人数@~@1\":\"LINE\",\"付费率@~@1\":\"LINE\",\"ARPU@~@1\":\"LINE\",\"ARPPU@~@1\":\"LINE\",\"渠道新增首日充值金额@~@1\":\"LINE\",\"当前DAU截至目前渠道累计充值金额@~@1\":\"LINE\",\"当前DAU截至统计日期渠道累计充值金额@~@1\":\"LINE\",\"渠道新增后续总付费金额@~@1\":\"LINE\"},\"opr\":{\"留存率@~@1\":\"sum\",\"D1留存率@~@1\":\"sum\",\"D2留存率@~@1\":\"sum\",\"D3留存率@~@1\":\"sum\",\"D4留存率@~@1\":\"sum\",\"D5留存率@~@2\":\"sum\",\"D6留存率@~@1\":\"sum\",\"D7留存率@~@1\":\"sum\",\"D14留存率@~@1\":\"sum\",\"D30留存率@~@1\":\"sum\",\"渠道新增玩家数@~@1\":\"sum\",\"渠道新增首日付费率@~@1\":\"sum\",\"渠道新增首日付费玩家数@~@1\":\"sum\",\"新增首日ARPU@~@1\":\"sum\",\"IOS内购流水@~@1\":\"sum\",\"渠道新增玩家截至目前渠道累计充值金额@~@1\":\"sum\",\"内购流水@~@1\":\"sum\",\"安卓内购流水@~@1\":\"sum\",\"DAU@~@1\":\"sum\",\"付费人数@~@1\":\"sum\",\"付费率@~@1\":\"sum\",\"ARPU@~@1\":\"sum\",\"ARPPU@~@1\":\"sum\",\"渠道新增首日充值金额@~@1\":\"sum\",\"当前DAU截至目前渠道累计充值金额@~@1\":\"sum\",\"当前DAU截至统计日期渠道累计充值金额@~@1\":\"sum\",\"渠道新增后续总付费金额@~@1\":\"sum\"},\"normalFilter\":{\"微端包名称@~@1\":{\"range\":[{\"value\":\"抖音直播投放包\",\"label\":\"抖音直播投放包\"}],\"value\":\"\",\"isAllChecked\":false,\"type\":\"string\"}},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"渠道新增玩家数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"渠道新增玩家数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"渠道新增首日付费玩家数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"渠道新增首日付费玩家数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"渠道新增首日付费率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"渠道新增首日付费率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"渠道新增首日充值金额@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"渠道新增首日充值金额@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"渠道新增后续总付费金额@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"渠道新增后续总付费金额@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"新增首日ARPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"新增首日ARPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"IOS内购流水@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"IOS内购流水@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"安卓内购流水@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"安卓内购流水@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"内购流水@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"内购流水@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"DAU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"DAU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"ARPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"ARPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"ARPPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"ARPPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1022,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5636,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"微端包ID\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"ed1fc66205bb7b7d6ad048b86b9c91dc\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"微端包名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"925eabcd72ce5f19896ecad3a535d06f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"用户来源ID\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"8662dd15090631c52323b20b9963cd81\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增类型\",\"fieldOriginalType\":\"varchar(4)\",\"fieldType\":\"string\",\"id\":\"5296e8be4b274df29257659786334d5e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增玩家数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"340f38af918bd1f1403d57def5365ca6\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增首日付费玩家数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"af80df5b3d64969a30ffa910ed7a7ffd\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增首日付费率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"d7ef4994d686f77b8611dc1eae9b4259\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增首日充值金额\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"62a60ee97eb356f450700abbc01dae85\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增后续总付费金额\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"ff50e09801248e340ff7faaf8c6ce91d\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增首日ARPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"1cfa7fe30d87d2c29099d81e72482deb\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增首日付费率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"d7ef4994d686f77b8611dc1eae9b4259\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"IOS内购流水\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"16c0a50da12f59f97e54c354f47905ac\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"安卓内购流水\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"0b5a0b141223fc62874de3355873f7bf\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"内购流水\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"6edeb67a3cfba4a7f80512efdc00de9d\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"DAU\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"b06fd855bbec7821a4687ccf902ca82a\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"付费人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"9223af5cf01f8517c6f8c0e286c508c3\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"付费率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"7180c34be4091682c31e9216efff8648\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"ARPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"a3fec1648192b7487a3cd143fcc61940\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"ARPPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"3156fdbcf80b788bc8d1328cd1566540\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "日期",
+          "columnName": "日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "微端包ID",
+          "columnName": "微端包ID"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "微端包名称",
+          "columnName": "微端包名称"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "用户来源ID",
+          "columnName": "用户来源ID"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "新增类型",
+          "columnName": "新增类型"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "渠道新增玩家数",
+          "columnName": "渠道新增玩家数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "渠道新增首日付费玩家数",
+          "columnName": "渠道新增首日付费玩家数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "渠道新增首日付费率",
+          "columnName": "渠道新增首日付费率"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "渠道新增首日充值金额",
+          "columnName": "渠道新增首日充值金额"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "渠道新增后续总付费金额",
+          "columnName": "渠道新增后续总付费金额"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "新增首日ARPU",
+          "columnName": "新增首日ARPU"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "渠道新增首日付费率",
+          "columnName": "渠道新增首日付费率"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "IOS内购流水",
+          "columnName": "IOS内购流水"
+        },
+        {
+          "columnType": "number",
+          "index": 8,
+          "analysis": "A103",
+          "columnDesc": "安卓内购流水",
+          "columnName": "安卓内购流水"
+        },
+        {
+          "columnType": "number",
+          "index": 9,
+          "analysis": "A103",
+          "columnDesc": "内购流水",
+          "columnName": "内购流水"
+        },
+        {
+          "columnType": "number",
+          "index": 10,
+          "analysis": "A103",
+          "columnDesc": "DAU",
+          "columnName": "DAU"
+        },
+        {
+          "columnType": "number",
+          "index": 11,
+          "analysis": "A103",
+          "columnDesc": "付费人数",
+          "columnName": "付费人数"
+        },
+        {
+          "columnType": "number",
+          "index": 12,
+          "analysis": "A103",
+          "columnDesc": "付费率",
+          "columnName": "付费率"
+        },
+        {
+          "columnType": "number",
+          "index": 13,
+          "analysis": "A103",
+          "columnDesc": "ARPU",
+          "columnName": "ARPU"
+        },
+        {
+          "columnType": "number",
+          "index": 14,
+          "analysis": "A103",
+          "columnDesc": "ARPPU",
+          "columnName": "ARPPU"
+        }
+      ],
+      "filters": [
+        {
+          "columnType": "string",
+          "calcuSymbol": "C00",
+          "columnOriginalType": "varchar",
+          "ftv": [
+            "抖音直播投放包"
+          ],
+          "columnName": "微端包名称"
+        }
+      ],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "date",
+          "columnName": "日期",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    q.\"日期\",\r\n\r\n    CASE\r\n        WHEN grouping(q.\"用户来源ID\") = 1\r\n        THEN '汇总'\r\n        ELSE q.\"用户来源ID\"\r\n    END AS \"用户来源ID\",\r\n\r\n    q.\"微端包ID\",\r\n\r\n    max(ch.\"微端包名称\") AS \"微端包名称\",\r\n\r\n    CASE\r\n        WHEN grouping(q.\"新增类型\") = 1\r\n        THEN '汇总'\r\n        ELSE q.\"新增类型\"\r\n    END AS \"新增类型\",\r\n\r\n    /* =========================\r\n       新增人数类：不打折\r\n       ========================= */\r\n    sum(\r\n        q.\"渠道新增玩家数\"\r\n    ) AS \"渠道新增玩家数\",\r\n\r\n    sum(\r\n        q.\"渠道新增首日付费玩家数\"\r\n    ) AS \"渠道新增首日付费玩家数\",\r\n\r\n    /* =========================\r\n       新增流水类：\r\n       3056211 3056211 转端 × 0.4；3056214 抖小转端 × 1.0；3056214 抖小转端 × 1.0\r\n       ========================= */\r\n    round(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"渠道新增首日充值金额\" * 0.4\r\n                ELSE q.\"渠道新增首日充值金额\"\r\n            END\r\n        ),\r\n        2\r\n    ) AS \"渠道新增首日充值金额\",\r\n\r\n    round(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"渠道新增后续总付费金额\" * 0.4\r\n                ELSE q.\"渠道新增后续总付费金额\"\r\n            END\r\n        ),\r\n        2\r\n    ) AS \"渠道新增后续总付费金额\",\r\n\r\n    /* =========================\r\n       新增首日付费率\r\n       人数口径，不打折\r\n       ========================= */\r\n    coalesce(\r\n        sum(\r\n            q.\"渠道新增首日付费玩家数\"\r\n        ) * 1.0000\r\n        /\r\n        nullif(\r\n            sum(\r\n                q.\"渠道新增玩家数\"\r\n            ),\r\n            0\r\n        ),\r\n        0\r\n    ) AS \"渠道新增首日付费率\",\r\n\r\n    /* =========================\r\n       新增首日 ARPU\r\n       使用折算后首日充值金额\r\n       ========================= */\r\n    coalesce(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"渠道新增首日充值金额\" * 0.4\r\n                ELSE q.\"渠道新增首日充值金额\"\r\n            END\r\n        )\r\n        /\r\n        nullif(\r\n            sum(\r\n                q.\"渠道新增玩家数\"\r\n            ),\r\n            0\r\n        ),\r\n        0\r\n    ) AS \"新增首日ARPU\",\r\n\r\n    /* =========================\r\n       新增首日 ARPPU\r\n       使用折算后首日充值金额\r\n       ========================= */\r\n    coalesce(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"渠道新增首日充值金额\" * 0.4\r\n                ELSE q.\"渠道新增首日充值金额\"\r\n            END\r\n        )\r\n        /\r\n        nullif(\r\n            sum(\r\n                q.\"渠道新增首日付费玩家数\"\r\n            ),\r\n            0\r\n        ),\r\n        0\r\n    ) AS \"新增首日ARPPU\",\r\n\r\n    /* =========================\r\n       IOS 流水\r\n       3056211 转端 × 0.4；3056214 抖小转端 × 1.0\r\n       ========================= */\r\n    round(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"IOS内购流水\" * 0.4\r\n                ELSE q.\"IOS内购流水\"\r\n            END\r\n        ),\r\n        2\r\n    ) AS \"IOS内购流水\",\r\n\r\n    /* =========================\r\n       安卓流水\r\n       3056211 转端 × 0.4；3056214 抖小转端 × 1.0\r\n       ========================= */\r\n    round(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"安卓内购流水\" * 0.4\r\n                ELSE q.\"安卓内购流水\"\r\n            END\r\n        ),\r\n        2\r\n    ) AS \"安卓内购流水\",\r\n\r\n    /* =========================\r\n       总内购流水\r\n       3056211 转端 × 0.4；3056214 抖小转端 × 1.0\r\n       ========================= */\r\n    round(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"内购流水\" * 0.4\r\n                ELSE q.\"内购流水\"\r\n            END\r\n        ),\r\n        2\r\n    ) AS \"内购流水\",\r\n\r\n    /* =========================\r\n       DAU / 付费人数不打折\r\n       ========================= */\r\n    sum(\r\n        q.\"DAU\"\r\n    ) AS \"DAU\",\r\n\r\n    sum(\r\n        q.\"付费人数\"\r\n    ) AS \"付费人数\",\r\n\r\n    coalesce(\r\n        sum(\r\n            q.\"付费人数\"\r\n        ) * 1.0000\r\n        /\r\n        nullif(\r\n            sum(\r\n                q.\"DAU\"\r\n            ),\r\n            0\r\n        ),\r\n        0\r\n    ) AS \"付费率\",\r\n\r\n    /* =========================\r\n       ARPU\r\n       使用折算后的内购流水\r\n       ========================= */\r\n    coalesce(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"内购流水\" * 0.4\r\n                ELSE q.\"内购流水\"\r\n            END\r\n        )\r\n        /\r\n        nullif(\r\n            sum(\r\n                q.\"DAU\"\r\n            ),\r\n            0\r\n        ),\r\n        0\r\n    ) AS \"ARPU\",\r\n\r\n    /* =========================\r\n       ARPPU\r\n       使用折算后的内购流水\r\n       ========================= */\r\n    coalesce(\r\n        sum(\r\n            CASE\r\n                WHEN q.\"用户来源ID\" = '3056211'\r\n                THEN q.\"内购流水\" * 0.4\r\n                ELSE q.\"内购流水\"\r\n            END\r\n        )\r\n        /\r\n        nullif(\r\n            sum(\r\n                q.\"付费人数\"\r\n            ),\r\n            0\r\n        ),\r\n        0\r\n    ) AS \"ARPPU\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        coalesce(\r\n            d.\"日期\",\r\n            p.\"日期\"\r\n        ) AS \"日期\",\r\n\r\n        coalesce(\r\n            d.\"用户来源ID\",\r\n            p.\"用户来源ID\"\r\n        ) AS \"用户来源ID\",\r\n\r\n        coalesce(\r\n            d.\"微端包ID\",\r\n            p.\"微端包ID\"\r\n        ) AS \"微端包ID\",\r\n\r\n        coalesce(\r\n            d.\"新增类型\",\r\n            p.\"新增类型\"\r\n        ) AS \"新增类型\",\r\n\r\n        coalesce(\r\n            d.\"渠道新增玩家数\",\r\n            0\r\n        ) AS \"渠道新增玩家数\",\r\n\r\n        coalesce(\r\n            d.\"渠道新增首日付费玩家数\",\r\n            0\r\n        ) AS \"渠道新增首日付费玩家数\",\r\n\r\n        coalesce(\r\n            d.\"渠道新增首日充值金额\",\r\n            0\r\n        ) AS \"渠道新增首日充值金额\",\r\n\r\n        coalesce(\r\n            d.\"渠道新增后续总付费金额\",\r\n            0\r\n        ) AS \"渠道新增后续总付费金额\",\r\n\r\n        coalesce(\r\n            p.\"IOS内购流水\",\r\n            0\r\n        ) AS \"IOS内购流水\",\r\n\r\n        coalesce(\r\n            p.\"安卓内购流水\",\r\n            0\r\n        ) AS \"安卓内购流水\",\r\n\r\n        coalesce(\r\n            p.\"内购流水\",\r\n            0\r\n        ) AS \"内购流水\",\r\n\r\n        coalesce(\r\n            d.\"DAU\",\r\n            0\r\n        ) AS \"DAU\",\r\n\r\n        coalesce(\r\n            p.\"付费人数\",\r\n            0\r\n        ) AS \"付费人数\"\r\n\r\n    FROM\r\n    (\r\n        /* ============================================================\r\n           活跃、新增和渠道新增后续付费\r\n           ============================================================ */\r\n        SELECT\r\n            date(\r\n                a.logindate\r\n            ) AS \"日期\",\r\n\r\n            u.active_channel AS \"用户来源ID\",\r\n\r\n            a.event_channel AS \"微端包ID\",\r\n\r\n            CASE\r\n                WHEN u.active_channel IN ('3056211', '3056214')\r\n                THEN '转端用户'\r\n                ELSE '端包用户'\r\n            END AS \"新增类型\",\r\n\r\n            /* 第一次进入当前行为渠道 */\r\n            count_if(\r\n                a.logindate = f.first_logindate_channel\r\n            ) AS \"渠道新增玩家数\",\r\n\r\n            /* 第一次进入行为渠道当天付费 */\r\n            count_if(\r\n                a.logindate = f.first_logindate_channel\r\n                AND coalesce(\r\n                    np.payment,\r\n                    0\r\n                ) > 0\r\n            ) AS \"渠道新增首日付费玩家数\",\r\n\r\n            sum(\r\n                if(\r\n                    a.logindate = f.first_logindate_channel,\r\n                    coalesce(\r\n                        np.payment,\r\n                        0\r\n                    ),\r\n                    0\r\n                )\r\n            ) AS \"渠道新增首日充值金额\",\r\n\r\n            /* 从首次进入该行为渠道开始的后续总付费 */\r\n            sum(\r\n                if(\r\n                    a.logindate = f.first_logindate_channel,\r\n                    coalesce(\r\n                        f.new_player_total_payment,\r\n                        0\r\n                    ),\r\n                    0\r\n                )\r\n            ) AS \"渠道新增后续总付费金额\",\r\n\r\n            count(*) AS \"DAU\"\r\n\r\n        FROM\r\n        (\r\n            /* ========================================================\r\n               统计周期实际行为玩家\r\n               粒度：\r\n               日期 × nb_open_id × 行为渠道\r\n               ======================================================== */\r\n            SELECT\r\n                \"$part_date\" AS logindate,\r\n\r\n                \"nb_open_id\",\r\n\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                ) AS event_channel\r\n\r\n            FROM ta.v_event_41\r\n\r\n            WHERE\r\n                ${PartDate:date}\r\n\r\n                AND \"$part_event\" = 'in_out_log'\r\n\r\n                AND \"domain\" = 'release'\r\n\r\n                AND \"nb_open_id\" IS NOT NULL\r\n\r\n                AND \"channel_id\" IS NOT NULL\r\n\r\n                AND cast(\r\n                    \"channel_id\" AS varchar\r\n                ) IN (\r\n                    SELECT DISTINCT\r\n                        cast(\"channel_id\" AS varchar)\r\n                    FROM ta_ext.channel_id_41\r\n                    WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                )\r\n\r\n            GROUP BY\r\n                \"$part_date\",\r\n                \"nb_open_id\",\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                )\r\n\r\n        ) a\r\n\r\n        INNER JOIN\r\n        (\r\n            /* ============================================================\r\n               玩家首次激活渠道 + 首次媒体\r\n               ============================================================ */\r\n            SELECT\r\n                s.\"nb_open_id\",\r\n\r\n                s.active_channel,\r\n\r\n                s.ad_platform\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"nb_open_id\",\r\n\r\n                    min_by(\r\n                        cast(\r\n                            \"channel_id\" AS varchar\r\n                        ),\r\n                        \"create_role_time\"\r\n                    ) AS active_channel,\r\n\r\n                    min_by(\r\n                        coalesce(\r\n                            nullif(\r\n                                trim(\r\n                                    cast(\r\n                                        \"ad_platform\" AS varchar\r\n                                    )\r\n                                ),\r\n                                ''\r\n                            ),\r\n                            'natural'\r\n                        ),\r\n                        \"create_role_time\"\r\n                    ) AS ad_platform\r\n\r\n                FROM ta.v_user_41\r\n\r\n                WHERE\r\n                    \"domain\" = 'release'\r\n\r\n                    AND \"nb_open_id\" IS NOT NULL\r\n\r\n                    AND \"channel_id\" IS NOT NULL\r\n\r\n                    AND \"create_role_time\" IS NOT NULL\r\n\r\n                GROUP BY\r\n                    \"nb_open_id\"\r\n\r\n            ) s\r\n\r\n            WHERE\r\n                s.ad_platform ${Text:text3}\r\n\r\n                AND\r\n                (\r\n                    s.active_channel IN ('3056211', '3056214')\r\n                    OR s.active_channel IN (\r\n                    SELECT DISTINCT\r\n                        cast(\"channel_id\" AS varchar)\r\n                    FROM ta_ext.channel_id_41\r\n                    WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                )\r\n                )\r\n\r\n        ) u\r\n\r\n            ON a.\"nb_open_id\" = u.\"nb_open_id\"\r\n\r\n        INNER JOIN\r\n        (\r\n            /* ============================================================\r\n               玩家首次进入行为渠道日期\r\n               + 首次进入以后该行为渠道全部付费\r\n               ============================================================ */\r\n            SELECT\r\n                ff.\"nb_open_id\",\r\n\r\n                ff.event_channel,\r\n\r\n                ff.first_logindate_channel,\r\n\r\n                sum(\r\n                    coalesce(\r\n                        hp.payment,\r\n                        0\r\n                    )\r\n                ) AS new_player_total_payment\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"nb_open_id\",\r\n\r\n                    cast(\r\n                        \"channel_id\" AS varchar\r\n                    ) AS event_channel,\r\n\r\n                    min(\r\n                        \"$part_date\"\r\n                    ) AS first_logindate_channel\r\n\r\n                FROM ta.v_event_41\r\n\r\n                WHERE\r\n                    \"$part_date\" >= '2025-10-16'\r\n\r\n                    AND \"$part_date\" <= date_format(\r\n                        current_date,\r\n                        '%Y-%m-%d'\r\n                    )\r\n\r\n                    AND \"$part_event\" = 'in_out_log'\r\n\r\n                    AND \"domain\" = 'release'\r\n\r\n                    AND \"nb_open_id\" IS NOT NULL\r\n\r\n                    AND \"channel_id\" IS NOT NULL\r\n\r\n                    AND cast(\r\n                        \"channel_id\" AS varchar\r\n                    ) IN (\r\n                        SELECT DISTINCT\r\n                            cast(\"channel_id\" AS varchar)\r\n                        FROM ta_ext.channel_id_41\r\n                        WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                    )\r\n\r\n                GROUP BY\r\n                    \"nb_open_id\",\r\n                    cast(\r\n                        \"channel_id\" AS varchar\r\n                    )\r\n\r\n            ) ff\r\n\r\n            LEFT JOIN\r\n            (\r\n                SELECT\r\n                    \"$part_date\" AS paydate,\r\n\r\n                    \"nb_open_id\",\r\n\r\n                    cast(\r\n                        \"channel_id\" AS varchar\r\n                    ) AS event_channel,\r\n\r\n                    sum(\r\n                        \"payment\"\r\n                    ) / 100.0 AS payment\r\n\r\n                FROM ta.v_event_41\r\n\r\n                WHERE\r\n                    \"$part_date\" >= '2025-10-16'\r\n\r\n                    AND \"$part_date\" <= date_format(\r\n                        current_date,\r\n                        '%Y-%m-%d'\r\n                    )\r\n\r\n                    AND \"$part_event\" = 'pay_log'\r\n\r\n                    AND \"domain\" = 'release'\r\n\r\n                    AND \"nb_open_id\" IS NOT NULL\r\n\r\n                    AND \"channel_id\" IS NOT NULL\r\n\r\n                    AND \"payment\" > 0\r\n\r\n                    AND cast(\r\n                        \"channel_id\" AS varchar\r\n                    ) IN (\r\n                        SELECT DISTINCT\r\n                            cast(\"channel_id\" AS varchar)\r\n                        FROM ta_ext.channel_id_41\r\n                        WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                    )\r\n\r\n                GROUP BY\r\n                    \"$part_date\",\r\n                    \"nb_open_id\",\r\n                    cast(\r\n                        \"channel_id\" AS varchar\r\n                    )\r\n\r\n            ) hp\r\n\r\n                ON ff.\"nb_open_id\" = hp.\"nb_open_id\"\r\n\r\n                AND ff.event_channel = hp.event_channel\r\n\r\n                AND hp.paydate >= ff.first_logindate_channel\r\n\r\n            GROUP BY\r\n                ff.\"nb_open_id\",\r\n                ff.event_channel,\r\n                ff.first_logindate_channel\r\n\r\n        ) f\r\n\r\n            ON a.\"nb_open_id\" = f.\"nb_open_id\"\r\n\r\n            AND a.event_channel = f.event_channel\r\n\r\n        LEFT JOIN\r\n        (\r\n            /* ============================================================\r\n               渠道新增首日付费\r\n               ============================================================ */\r\n            SELECT\r\n                \"$part_date\" AS paydate,\r\n\r\n                \"nb_open_id\",\r\n\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                ) AS event_channel,\r\n\r\n                sum(\r\n                    \"payment\"\r\n                ) / 100.0 AS payment\r\n\r\n            FROM ta.v_event_41\r\n\r\n            WHERE\r\n                ${PartDate:date}\r\n\r\n                AND \"$part_event\" = 'pay_log'\r\n\r\n                AND \"domain\" = 'release'\r\n\r\n                AND \"nb_open_id\" IS NOT NULL\r\n\r\n                AND \"channel_id\" IS NOT NULL\r\n\r\n                AND \"payment\" > 0\r\n\r\n                AND cast(\r\n                    \"channel_id\" AS varchar\r\n                ) IN (\r\n                    SELECT DISTINCT\r\n                        cast(\"channel_id\" AS varchar)\r\n                    FROM ta_ext.channel_id_41\r\n                    WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                )\r\n\r\n            GROUP BY\r\n                \"$part_date\",\r\n                \"nb_open_id\",\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                )\r\n\r\n        ) np\r\n\r\n            ON a.logindate = np.paydate\r\n\r\n            AND a.\"nb_open_id\" = np.\"nb_open_id\"\r\n\r\n            AND a.event_channel = np.event_channel\r\n\r\n        GROUP BY\r\n            date(\r\n                a.logindate\r\n            ),\r\n\r\n            u.active_channel,\r\n\r\n            a.event_channel,\r\n\r\n            CASE\r\n                WHEN u.active_channel IN ('3056211', '3056214')\r\n                THEN '转端用户'\r\n                ELSE '端包用户'\r\n            END\r\n\r\n    ) d\r\n\r\n    FULL OUTER JOIN\r\n    (\r\n        /* ============================================================\r\n           当前支付行为渠道完整流水与付费人数\r\n           不要求当天存在 in_out_log\r\n           ============================================================ */\r\n        SELECT\r\n            date(\r\n                pp.paydate\r\n            ) AS \"日期\",\r\n\r\n            pu.active_channel AS \"用户来源ID\",\r\n\r\n            pp.event_channel AS \"微端包ID\",\r\n\r\n            CASE\r\n                WHEN pu.active_channel IN ('3056211', '3056214')\r\n                THEN '转端用户'\r\n                ELSE '端包用户'\r\n            END AS \"新增类型\",\r\n\r\n            sum(\r\n                pp.ios_payment\r\n            ) AS \"IOS内购流水\",\r\n\r\n            sum(\r\n                pp.android_payment\r\n            ) AS \"安卓内购流水\",\r\n\r\n            sum(\r\n                pp.payment\r\n            ) AS \"内购流水\",\r\n\r\n            count_if(\r\n                pp.payment > 0\r\n            ) AS \"付费人数\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                \"$part_date\" AS paydate,\r\n\r\n                \"nb_open_id\",\r\n\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                ) AS event_channel,\r\n\r\n                /* IOS流水 */\r\n                sum(\r\n                    if(\r\n                        \"system\" = 'ios',\r\n                        \"payment\",\r\n                        0\r\n                    )\r\n                ) / 100.0 AS ios_payment,\r\n\r\n                /* 安卓流水 */\r\n                sum(\r\n                    if(\r\n                        \"system\" <> 'ios',\r\n                        \"payment\",\r\n                        0\r\n                    )\r\n                ) / 100.0 AS android_payment,\r\n\r\n                /* 当前支付行为渠道全部内购流水 */\r\n                sum(\r\n                    \"payment\"\r\n                ) / 100.0 AS payment\r\n\r\n            FROM ta.v_event_41\r\n\r\n            WHERE\r\n                ${PartDate:date}\r\n\r\n                AND \"$part_event\" = 'pay_log'\r\n\r\n                AND \"domain\" = 'release'\r\n\r\n                AND \"nb_open_id\" IS NOT NULL\r\n\r\n                AND \"channel_id\" IS NOT NULL\r\n\r\n                AND \"payment\" > 0\r\n\r\n                AND cast(\r\n                    \"channel_id\" AS varchar\r\n                ) IN (\r\n                    SELECT DISTINCT\r\n                        cast(\"channel_id\" AS varchar)\r\n                    FROM ta_ext.channel_id_41\r\n                    WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                )\r\n\r\n            GROUP BY\r\n                \"$part_date\",\r\n                \"nb_open_id\",\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                )\r\n\r\n        ) pp\r\n\r\n        INNER JOIN\r\n        (\r\n            /* ============================================================\r\n               关联首次激活渠道 + 首次媒体\r\n               ============================================================ */\r\n            SELECT\r\n                s.\"nb_open_id\",\r\n\r\n                s.active_channel,\r\n\r\n                s.ad_platform\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"nb_open_id\",\r\n\r\n                    min_by(\r\n                        cast(\r\n                            \"channel_id\" AS varchar\r\n                        ),\r\n                        \"create_role_time\"\r\n                    ) AS active_channel,\r\n\r\n                    min_by(\r\n                        coalesce(\r\n                            nullif(\r\n                                trim(\r\n                                    cast(\r\n                                        \"ad_platform\" AS varchar\r\n                                    )\r\n                                ),\r\n                                ''\r\n                            ),\r\n                            'natural'\r\n                        ),\r\n                        \"create_role_time\"\r\n                    ) AS ad_platform\r\n\r\n                FROM ta.v_user_41\r\n\r\n                WHERE\r\n                    \"domain\" = 'release'\r\n\r\n                    AND \"nb_open_id\" IS NOT NULL\r\n\r\n                    AND \"channel_id\" IS NOT NULL\r\n\r\n                    AND \"create_role_time\" IS NOT NULL\r\n\r\n                GROUP BY\r\n                    \"nb_open_id\"\r\n\r\n            ) s\r\n\r\n            WHERE\r\n                s.ad_platform ${Text:text3}\r\n\r\n                AND\r\n                (\r\n                    s.active_channel IN ('3056211', '3056214')\r\n                    OR s.active_channel IN (\r\n                    SELECT DISTINCT\r\n                        cast(\"channel_id\" AS varchar)\r\n                    FROM ta_ext.channel_id_41\r\n                    WHERE \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n                )\r\n                )\r\n\r\n        ) pu\r\n\r\n            ON pp.\"nb_open_id\" = pu.\"nb_open_id\"\r\n\r\n        GROUP BY\r\n            date(\r\n                pp.paydate\r\n            ),\r\n\r\n            pu.active_channel,\r\n\r\n            pp.event_channel,\r\n\r\n            CASE\r\n                WHEN pu.active_channel IN ('3056211', '3056214')\r\n                THEN '转端用户'\r\n                ELSE '端包用户'\r\n            END\r\n\r\n    ) p\r\n\r\n        ON d.\"日期\" = p.\"日期\"\r\n\r\n        AND d.\"用户来源ID\" = p.\"用户来源ID\"\r\n\r\n        AND d.\"微端包ID\" = p.\"微端包ID\"\r\n\r\n        AND d.\"新增类型\" = p.\"新增类型\"\r\n\r\n) q\r\n\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        cast(\"channel_id\" AS varchar) AS \"微端包ID\",\r\n        max(\"channel_name\") AS \"微端包名称\"\r\n\r\n    FROM ta_ext.channel_id_41\r\n\r\n    WHERE\r\n        \"channel_type\" IN ('官方Android渠道','官方Apple渠道')\r\n\r\n    GROUP BY\r\n        cast(\"channel_id\" AS varchar)\r\n) ch\r\n\r\n    ON q.\"微端包ID\" = ch.\"微端包ID\"\r\n\r\nGROUP BY\r\n    GROUPING SETS\r\n    (\r\n        (\r\n            q.\"日期\",\r\n            q.\"用户来源ID\",\r\n            q.\"微端包ID\",\r\n            q.\"新增类型\"\r\n        ),\r\n        (\r\n            q.\"日期\",\r\n            q.\"微端包ID\"\r\n        )\r\n    )\r\n\r\nORDER BY\r\n    \"日期\",\r\n    \"微端包ID\",\r\n\r\n    CASE\r\n        WHEN \"新增类型\" = '端包用户' THEN 1\r\n        WHEN \"新增类型\" = '转端用户' THEN 2\r\n        WHEN \"新增类型\" = '汇总' THEN 3\r\n        ELSE 4\r\n    END,\r\n\r\n    \"用户来源ID\"\r\n;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-37",
+          "startToNow": -1,
+          "startTime": "2026-09-08",
+          "paramName": "date",
+          "endTime": "2026-10-14",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": [
+            "bytedance"
+          ],
+          "quota": "C00",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 2441,
+  "reportDesc": "",
+  "reportId": 5636,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【转端包-字节】大盘数据（openid）"
+}

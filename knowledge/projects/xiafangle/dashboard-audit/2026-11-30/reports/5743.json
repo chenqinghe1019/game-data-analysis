@@ -1,0 +1,119 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Number",
+          "paramDisplay": "服务器id",
+          "paramRemark": "",
+          "paramName": "number2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "登录时间",
+          "paramRemark": "",
+          "paramName": "time3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "媒体平台",
+          "paramRemark": "",
+          "paramName": "selector1",
+          "selectorItems": [
+            {
+              "selectorName": "巨量",
+              "selectorValue": "and \"ad_platform\"='bytedance'"
+            },
+            {
+              "selectorName": "广点通",
+              "selectorValue": "AND \"ad_platform\"='tencent'"
+            },
+            {
+              "selectorName": "bilibili",
+              "selectorValue": "AND \"ad_platform\"='bilibili'"
+            },
+            {
+              "selectorName": "自然量",
+              "selectorValue": "AND \"ad_platform\" is null"
+            },
+            {
+              "selectorName": "全部",
+              "selectorValue": "    -------------------   "
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "是否滚服",
+          "paramRemark": "",
+          "paramName": "selector2",
+          "selectorItems": [
+            {
+              "selectorName": "滚服",
+              "selectorValue": "and is_roll='滚服'"
+            },
+            {
+              "selectorName": "非滚服",
+              "selectorValue": "and is_roll='非滚服'"
+            },
+            {
+              "selectorName": "全部",
+              "selectorValue": "   -------   "
+            }
+          ],
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \r\n    date(logindate) \"日期\",\r\n    \"region_id\" \"服务器id\",\r\n    is_roll,\r\n\r\n    count(\r\n        DISTINCT if(\r\n            login_days = 1,\r\n            \"open_id\",\r\n            NULL\r\n        )\r\n    ) \"新增玩家数\",\r\n\r\n    count(\r\n        DISTINCT if(\r\n            pay_days = 1\r\n            AND payment > 0,\r\n            \"open_id\",\r\n            NULL\r\n        )\r\n    ) \"新增首日付费玩家数\",\r\n\r\n    round(\r\n        sum(\r\n            if(\r\n                pay_days = 1,\r\n                coalesce(payment, 0),\r\n                0\r\n            )\r\n        ),\r\n        2\r\n    ) \"新增首日充值金额\",\r\n\r\n    cast(\r\n        if(\r\n            count(\r\n                DISTINCT if(\r\n                    login_days = 1,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            ) = 0,\r\n            0,\r\n            count(\r\n                DISTINCT if(\r\n                    pay_days = 1\r\n                    AND payment > 0,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            ) * 1.00 * 100\r\n            /\r\n            count(\r\n                DISTINCT if(\r\n                    login_days = 1,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            )\r\n        ) AS varchar\r\n    ) || '%' \"新增首日付费率\",\r\n\r\n    if(\r\n        count(\r\n            DISTINCT if(\r\n                login_days = 1,\r\n                \"open_id\",\r\n                NULL\r\n            )\r\n        ) = 0,\r\n        0,\r\n        round(\r\n            sum(\r\n                if(\r\n                    pay_days = 1,\r\n                    coalesce(payment, 0),\r\n                    0\r\n                )\r\n            ) * 1.00\r\n            /\r\n            count(\r\n                DISTINCT if(\r\n                    login_days = 1,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            ),\r\n            2\r\n        )\r\n    ) \"新增首日ARPU\",\r\n\r\n    if(\r\n        count(\r\n            DISTINCT if(\r\n                pay_days = 1\r\n                AND payment > 0,\r\n                \"open_id\",\r\n                NULL\r\n            )\r\n        ) = 0,\r\n        0,\r\n        round(\r\n            sum(\r\n                if(\r\n                    pay_days = 1,\r\n                    coalesce(payment, 0),\r\n                    0\r\n                )\r\n            ) * 1.00\r\n            /\r\n            count(\r\n                DISTINCT if(\r\n                    pay_days = 1\r\n                    AND payment > 0,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            ),\r\n            2\r\n        )\r\n    ) \"新增首日ARPPU\",\r\n\r\n    /*----------------------------- 当日活跃 / 付费 --------------------------------------*/\r\n\r\n    round(\r\n        sum(\r\n            coalesce(payment, 0)\r\n        ),\r\n        2\r\n    ) \"内购流水\",\r\n\r\n    count(\r\n        DISTINCT \"open_id\"\r\n    ) \"DAU\",\r\n\r\n    count(\r\n        DISTINCT if(\r\n            payment > 0,\r\n            \"open_id\",\r\n            NULL\r\n        )\r\n    ) \"付费人数\",\r\n\r\n    cast(\r\n        if(\r\n            count(\r\n                DISTINCT \"open_id\"\r\n            ) = 0,\r\n            0,\r\n            count(\r\n                DISTINCT if(\r\n                    payment > 0,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            ) * 1.00 * 100\r\n            /\r\n            count(\r\n                DISTINCT \"open_id\"\r\n            )\r\n        ) AS varchar\r\n    ) || '%' \"付费率\",\r\n\r\n    if(\r\n        count(\r\n            DISTINCT \"open_id\"\r\n        ) = 0,\r\n        0,\r\n        round(\r\n            sum(\r\n                coalesce(payment, 0)\r\n            ) * 1.00\r\n            /\r\n            count(\r\n                DISTINCT \"open_id\"\r\n            ),\r\n            2\r\n        )\r\n    ) \"ARPU\",\r\n\r\n    if(\r\n        count(\r\n            DISTINCT if(\r\n                payment > 0,\r\n                \"open_id\",\r\n                NULL\r\n            )\r\n        ) = 0,\r\n        0,\r\n        round(\r\n            sum(\r\n                coalesce(payment, 0)\r\n            ) * 1.00\r\n            /\r\n            count(\r\n                DISTINCT if(\r\n                    payment > 0,\r\n                    \"open_id\",\r\n                    NULL\r\n                )\r\n            ),\r\n            2\r\n        )\r\n    ) \"ARPPU\"\r\n\r\nFROM \r\n(\r\n    SELECT \r\n        t_3.\"#account_id\",\r\n        t_3.logindate,\r\n        t_3.paydate,\r\n        t_3.payment,\r\n\r\n        t_4.\"ad_platform\",\r\n        t_4.\"open_id\",\r\n        t_4.openid_create_role,\r\n        t_4.openid_region_id,\r\n        t_4.\"region_id\",\r\n        t_4.is_roll,\r\n        t_4.active_channel,\r\n        t_4.reg_channel,\r\n\r\n        date_diff(\r\n            'day',\r\n            date(t_4.openid_create_role),\r\n            date(t_3.logindate)\r\n        ) + 1 login_days,\r\n\r\n        date_diff(\r\n            'day',\r\n            date(t_4.openid_create_role),\r\n            date(t_3.paydate)\r\n        ) + 1 pay_days\r\n\r\n    FROM \r\n    (\r\n        SELECT \r\n            t_1.\"#account_id\",\r\n            t_1.logindate,\r\n            t_2.paydate,\r\n            t_2.payment\r\n\r\n        FROM \r\n        (\r\n            /* 下方了活跃 */\r\n            SELECT \r\n                \"#account_id\",\r\n                \"$part_date\" logindate\r\n\r\n            FROM ta.v_event_41\r\n\r\n            WHERE \r\n                \"$part_event\" = 'in_out_log'\r\n\r\n                AND \"$part_date\" >= '2025-10-16'\r\n\r\n                AND date_format(\r\n                    \"#event_time\",\r\n                    '%Y-%m-%d %T:%M'\r\n                ) >= '2025-10-16 09:45'\r\n\r\n                AND date(\"$part_date\") <= current_date\r\n\r\n                AND \"domain\" = 'release'\r\n\r\n                AND \"#account_id\" IS NOT NULL\r\n\r\n            GROUP BY \r\n                \"#account_id\",\r\n                \"$part_date\"\r\n\r\n        ) t_1\r\n\r\n        LEFT JOIN \r\n        (\r\n            /* 下方了支付：payment 分 -> 元 */\r\n            SELECT \r\n                \"#account_id\",\r\n                \"$part_date\" paydate,\r\n\r\n                sum(\r\n                    \"payment\"\r\n                ) / 100.0 payment\r\n\r\n            FROM ta.v_event_41\r\n\r\n            WHERE \r\n                \"$part_event\" = 'pay_log'\r\n\r\n                AND \"$part_date\" >= '2025-10-16'\r\n\r\n                AND date_format(\r\n                    \"#event_time\",\r\n                    '%Y-%m-%d %T:%M'\r\n                ) >= '2025-10-16 09:45'\r\n\r\n                AND date(\"$part_date\") <= current_date\r\n\r\n                AND \"domain\" = 'release'\r\n\r\n                AND \"#account_id\" IS NOT NULL\r\n\r\n                AND \"payment\" > 0\r\n\r\n            GROUP BY \r\n                \"#account_id\",\r\n                \"$part_date\"\r\n\r\n        ) t_2\r\n\r\n            ON t_1.\"#account_id\" = t_2.\"#account_id\"\r\n\r\n            AND t_1.logindate = t_2.paydate\r\n\r\n    ) t_3\r\n\r\n    INNER JOIN \r\n    (\r\n        SELECT \r\n            r.\"#account_id\",\r\n\r\n            r.\"nb_open_id\" \"open_id\",\r\n\r\n            r.\"region_id\",\r\n\r\n            cast(\r\n                r.\"channel_id\" AS varchar\r\n            ) reg_channel,\r\n\r\n            d.active_channel,\r\n\r\n            d.\"ad_platform\",\r\n\r\n            d.openid_create_role,\r\n\r\n            d.openid_region_id,\r\n\r\n            CASE\r\n                WHEN r.\"create_role_time\" > d.openid_create_role\r\n                THEN '滚服'\r\n                ELSE '非滚服'\r\n            END is_roll\r\n\r\n        FROM ta.v_user_41 r\r\n\r\n        INNER JOIN\r\n        (\r\n            SELECT\r\n                \"nb_open_id\",\r\n\r\n                min(\r\n                    \"create_role_time\"\r\n                ) openid_create_role,\r\n\r\n                min_by(\r\n                    \"region_id\",\r\n                    \"create_role_time\"\r\n                ) openid_region_id,\r\n\r\n                min_by(\r\n                    cast(\r\n                        \"channel_id\" AS varchar\r\n                    ),\r\n                    \"create_role_time\"\r\n                ) active_channel,\r\n\r\n                min_by(\r\n                    coalesce(\r\n                        nullif(\r\n                            trim(\r\n                                cast(\r\n                                    \"ad_platform\" AS varchar\r\n                                )\r\n                            ),\r\n                            ''\r\n                        ),\r\n                        '自然量'\r\n                    ),\r\n                    \"create_role_time\"\r\n                ) \"ad_platform\"\r\n\r\n            FROM ta.v_user_41\r\n\r\n            WHERE\r\n                \"domain\" = 'release'\r\n\r\n                AND \"#reg_time\" IS NOT NULL\r\n\r\n                AND \"nb_open_id\" IS NOT NULL\r\n\r\n                AND trim(\r\n                    cast(\r\n                        \"nb_open_id\" AS varchar\r\n                    )\r\n                ) <> ''\r\n\r\n                AND \"create_role_time\" IS NOT NULL\r\n\r\n            GROUP BY\r\n                \"nb_open_id\"\r\n\r\n        ) d\r\n\r\n            ON r.\"nb_open_id\" = d.\"nb_open_id\"\r\n\r\n        WHERE\r\n            r.\"domain\" = 'release'\r\n\r\n            AND r.\"#reg_time\" IS NOT NULL\r\n\r\n            AND r.\"nb_open_id\" IS NOT NULL\r\n\r\n            AND trim(\r\n                cast(\r\n                    r.\"nb_open_id\" AS varchar\r\n                )\r\n            ) <> ''\r\n\r\n            AND r.\"create_role_time\" IS NOT NULL\r\n\r\n    ) t_4\r\n\r\n        ON t_3.\"#account_id\" = t_4.\"#account_id\"\r\n\r\n)\r\n\r\nWHERE \r\n    try_cast(\"region_id\" AS bigint)${Number:number2}\r\n\r\n    AND date(logindate)${Time:time3}\r\n\r\n    ${Selector:selector1}\r\n\r\n    ${Selector:selector2}\r\n\r\nGROUP BY \r\n    date(logindate),\r\n    \"region_id\",\r\n    is_roll\r\n\r\nORDER BY \r\n    date(logindate) DESC,\r\n    try_cast(\"region_id\" AS bigint) DESC,\r\n    is_roll\r\n;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number2"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-8",
+          "startToNow": -1,
+          "startTime": "2026-09-07 00:00:00",
+          "paramName": "time3",
+          "endTime": "2026-09-14 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "全部",
+          "paramName": "selector1"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "全部",
+          "paramName": "selector2"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1577,
+  "reportDesc": "",
+  "reportId": 5743,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分服】【滚服】大盘数据（nb_openid）"
+}

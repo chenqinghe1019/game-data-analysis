@@ -1,0 +1,78 @@
+[
+  {
+    "href": "#/data/metric/23_r?currentProjectId=41",
+    "name": "pay_rate_all"
+  },
+  {
+    "href": "#/data/metric/25_r?currentProjectId=41",
+    "name": "arpu_all"
+  },
+  {
+    "href": "#/data/metric/26_r?currentProjectId=41",
+    "name": "arppu_all"
+  },
+  {
+    "href": "#/data/metric/27_r?currentProjectId=41",
+    "name": "pay_role_all"
+  },
+  {
+    "href": "#/data/metric/24_r?currentProjectId=41",
+    "name": "payment_all"
+  },
+  {
+    "href": "#/data/metric/33_r?currentProjectId=41",
+    "name": "remain3"
+  },
+  {
+    "href": "#/data/metric/32_r?currentProjectId=41",
+    "name": "ltv3"
+  },
+  {
+    "href": "#/data/metric/31_r?currentProjectId=41",
+    "name": "ltv2"
+  },
+  {
+    "href": "#/data/metric/30_r?currentProjectId=41",
+    "name": "remain2"
+  },
+  {
+    "href": "#/data/metric/29_r?currentProjectId=41",
+    "name": "ltv1"
+  },
+  {
+    "href": "#/data/metric/19_r?currentProjectId=41",
+    "name": "arpu"
+  },
+  {
+    "href": "#/data/metric/18_r?currentProjectId=41",
+    "name": "arppu"
+  },
+  {
+    "href": "#/data/metric/28_r?currentProjectId=41",
+    "name": "pay_rate"
+  },
+  {
+    "href": "#/data/metric/22_r?currentProjectId=41",
+    "name": "create_openid_cnt"
+  },
+  {
+    "href": "#/data/metric/21_r?currentProjectId=41",
+    "name": "create_role_cnt"
+  },
+  {
+    "href": "#/data/metric/20_r?currentProjectId=41",
+    "name": "active_device_cnt"
+  },
+  {
+    "href": "#/data/metric/17_r?currentProjectId=41",
+    "name": "payusers"
+  },
+  {
+    "href": "#/data/metric/16_r?currentProjectId=41",
+    "name": "activeusers"
+  },
+  {
+    "href": "#/data/metric/15_r?currentProjectId=41",
+    "name": "payamount"
+  }
+]

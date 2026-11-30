@@ -1,0 +1,1761 @@
+{
+  "project_id": 51,
+  "project": "别推我的塔",
+  "audit_date": "2026-11-30",
+  "status": "configuration_review_only_not_recomputed",
+  "counts": {
+    "reports": 51,
+    "sql": 33,
+    "models": {
+      "SQL_IDE": 33,
+      "RETENTION": 9,
+      "EVENT": 9
+    },
+    "spaces_and_personal_containers": 7,
+    "boards": 17,
+    "unresolved_board_ids": 0,
+    "source_notes": 0,
+    "ui_observed_urls": 17,
+    "redactions": 0
+  },
+  "spaces": [
+    {
+      "kind": "personal_folder",
+      "name": "reserved_default",
+      "source_path": "$.dashboardFolders[0]",
+      "boards": [
+        {
+          "source_path": "$.dashboardFolders[0].dashboards[0]",
+          "key": "space-1-board-1",
+          "name": "补偿统计11.18",
+          "href": "#/panel/panel/51_2241",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2241_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar unique name for personal container",
+          "report_ids": [
+            "6300",
+            "6301"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "personal_folder",
+      "name": "空间-服务器生态",
+      "source_path": "$.dashboardFolders[1]",
+      "boards": [
+        {
+          "source_path": "$.dashboardFolders[1].dashboards[0]",
+          "key": "space-2-board-1",
+          "name": "【全渠道】服务器生态",
+          "href": "#/panel/panel/51_2233",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2233_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar unique name for personal container",
+          "report_ids": [
+            "6250"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "project_space",
+      "name": "客服空间",
+      "source_path": "$.sharedSpaces[0]",
+      "native_filter": null,
+      "boards": [
+        {
+          "source_path": "$.sharedSpaces[0].children[0].dashboard",
+          "key": "space-3-board-1",
+          "name": "全服玩家信息",
+          "href": "#/panel/panel/51_2223",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2223_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6210"
+          ]
+        }
+      ],
+      "space_dom_id": "space_822"
+    },
+    {
+      "kind": "project_space",
+      "name": "数据播报",
+      "source_path": "$.sharedSpaces[1]",
+      "native_filter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "环境",
+            "columnName": "domain",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [
+              "release"
+            ],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": false,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-11-16",
+            "subTableType": "",
+            "tableType": "0",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": false
+          }
+        ]
+      },
+      "boards": [
+        {
+          "source_path": "$.sharedSpaces[1].children[0].dashboard",
+          "key": "space-4-board-1",
+          "name": "小时报",
+          "href": "#/panel/panel/51_2221",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2221_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6203",
+            "6208"
+          ]
+        }
+      ],
+      "space_dom_id": "space_820"
+    },
+    {
+      "kind": "project_space",
+      "name": "新增分析",
+      "source_path": "$.sharedSpaces[2]",
+      "native_filter": null,
+      "boards": [
+        {
+          "source_path": "$.sharedSpaces[2].children[0].dashboard",
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6189",
+            "6190",
+            "6220",
+            "6221",
+            "6224",
+            "6231",
+            "6232"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[2].children[1].dashboard",
+          "key": "space-5-board-2",
+          "name": "新增分析-7日增长（角色）",
+          "href": "#/panel/panel/51_2227",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2227_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6225",
+            "6226",
+            "6227",
+            "6229"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[2].children[2].dashboard",
+          "key": "space-5-board-3",
+          "name": "新增分析-留存LTV（角色）",
+          "href": "#/panel/panel/51_2225",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2225_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6216",
+            "6217",
+            "6218",
+            "6219",
+            "6228"
+          ]
+        }
+      ],
+      "space_dom_id": "space_818"
+    },
+    {
+      "kind": "project_space",
+      "name": "激活登录",
+      "source_path": "$.sharedSpaces[3]",
+      "native_filter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "环境",
+            "columnName": "domain",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [
+              "release"
+            ],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": false,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-11-17",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "boards": [
+        {
+          "source_path": "$.sharedSpaces[3].children[0].dashboard",
+          "key": "space-6-board-1",
+          "name": "激活登录",
+          "href": "#/panel/panel/51_1972",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_1972_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6252"
+          ]
+        }
+      ],
+      "space_dom_id": "space_803"
+    },
+    {
+      "kind": "project_space",
+      "name": "别推我的塔",
+      "source_path": "$.sharedSpaces[4]",
+      "native_filter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "环境",
+            "columnName": "domain",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [
+              "release"
+            ],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": false,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-11-14",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          },
+          {
+            "calcuSymbol": "C02",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "服务器ID",
+            "columnName": "region_id",
+            "columnType": "double",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [
+              199990
+            ],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": false,
+            "ruleType": 0,
+            "selectType": "number",
+            "specifiedClusterDate": "2026-11-22",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "boards": [
+        {
+          "source_path": "$.sharedSpaces[4].children[0].dashboard",
+          "key": "space-7-board-1",
+          "name": "新增首日体验",
+          "href": "#/panel/panel/51_2083",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2083_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "5852",
+            "6302"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[1].dashboard",
+          "key": "space-7-board-2",
+          "name": "大盘数据",
+          "href": "#/panel/panel/51_2080",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2080_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "5846",
+            "6205"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[2].dashboard",
+          "key": "space-7-board-3",
+          "name": "投放数据",
+          "href": "#/panel/panel/51_2088",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2088_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6198",
+            "6260",
+            "6261",
+            "6262"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[3].dashboard",
+          "key": "space-7-board-4",
+          "name": "留存",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "5847",
+            "5848",
+            "5849",
+            "6200",
+            "6201",
+            "6202",
+            "6294",
+            "6295"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[4].dashboard",
+          "key": "space-7-board-5",
+          "name": "LTV",
+          "href": "#/panel/panel/51_2082",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2082_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "5850",
+            "6199",
+            "6349"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[5].dashboard",
+          "key": "space-7-board-6",
+          "name": "在线时长",
+          "href": "#/panel/panel/51_1984",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_1984_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "5562",
+            "5563"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[6].dashboard",
+          "key": "space-7-board-7",
+          "name": "服务器",
+          "href": "#/panel/panel/51_2234",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2234_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6250",
+            "6317"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[7].dashboard",
+          "key": "space-7-board-8",
+          "name": "付费",
+          "href": "#/panel/panel/51_2235",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2235_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6263",
+            "6264",
+            "6265",
+            "6266"
+          ]
+        },
+        {
+          "source_path": "$.sharedSpaces[4].children[8].dashboard",
+          "key": "space-7-board-9",
+          "name": "投放24h参考",
+          "href": "#/panel/panel/51_2242",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2242_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+          "id_mapping_basis": "observed sidebar exact space and name",
+          "report_ids": [
+            "6308",
+            "6309"
+          ]
+        }
+      ],
+      "space_dom_id": "space_801"
+    }
+  ],
+  "reports": [
+    {
+      "id": 5562,
+      "name": "在线时长",
+      "model": "SQL_IDE",
+      "config": "reports/5562.json",
+      "page": "reports/5562.md",
+      "sql": "sql/5562.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Number:number3}",
+        "${PartDate:date1}",
+        "${Time:time2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-6",
+          "name": "在线时长",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_1984",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_1984_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5562]"
+    },
+    {
+      "id": 5563,
+      "name": "流失玩家不同时长分布",
+      "model": "SQL_IDE",
+      "config": "reports/5563.json",
+      "page": "reports/5563.md",
+      "sql": "sql/5563.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Time:time2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-6",
+          "name": "在线时长",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_1984",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_1984_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5563]"
+    },
+    {
+      "id": 5846,
+      "name": "大盘数据（nb_open_ID）",
+      "model": "SQL_IDE",
+      "config": "reports/5846.json",
+      "page": "reports/5846.md",
+      "sql": "sql/5846.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-2",
+          "name": "大盘数据",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2080",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2080_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5846]"
+    },
+    {
+      "id": 5847,
+      "name": "注册留存（nb_open_ID）",
+      "model": "SQL_IDE",
+      "config": "reports/5847.json",
+      "page": "reports/5847.md",
+      "sql": "sql/5847.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5847]"
+    },
+    {
+      "id": 5848,
+      "name": "付费留存",
+      "model": "SQL_IDE",
+      "config": "reports/5848.json",
+      "page": "reports/5848.md",
+      "sql": "sql/5848.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5848]"
+    },
+    {
+      "id": 5849,
+      "name": "新增首日付费留存（账号维度）",
+      "model": "SQL_IDE",
+      "config": "reports/5849.json",
+      "page": "reports/5849.md",
+      "sql": "sql/5849.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5849]"
+    },
+    {
+      "id": 5850,
+      "name": "LTV",
+      "model": "SQL_IDE",
+      "config": "reports/5850.json",
+      "page": "reports/5850.md",
+      "sql": "sql/5850.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-5",
+          "name": "LTV",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2082",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2082_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5850]"
+    },
+    {
+      "id": 5852,
+      "name": "新增前期主线关卡转化（账号维度）",
+      "model": "SQL_IDE",
+      "config": "reports/5852.json",
+      "page": "reports/5852.md",
+      "sql": "sql/5852.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-1",
+          "name": "新增首日体验",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2083",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2083_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=5852]"
+    },
+    {
+      "id": 6189,
+      "name": "付费项LTV贡献（礼包类型）",
+      "model": "SQL_IDE",
+      "config": "reports/6189.json",
+      "page": "reports/6189.md",
+      "sql": "sql/6189.sql",
+      "table_references": [
+        "ta.v_event_51"
+      ],
+      "sql_macros": [
+        "${Number:number6}",
+        "${PartDate:date}"
+      ],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6189]"
+    },
+    {
+      "id": 6190,
+      "name": "付费项LTV贡献（含未成熟）",
+      "model": "SQL_IDE",
+      "config": "reports/6190.json",
+      "page": "reports/6190.md",
+      "sql": "sql/6190.sql",
+      "table_references": [
+        "ta.v_event_51"
+      ],
+      "sql_macros": [
+        "${Number:number6}",
+        "${PartDate:date}"
+      ],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6190]"
+    },
+    {
+      "id": 6198,
+      "name": "投放数据",
+      "model": "SQL_IDE",
+      "config": "reports/6198.json",
+      "page": "reports/6198.md",
+      "sql": "sql/6198.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Text:text3}",
+        "${Time:time4}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-3",
+          "name": "投放数据",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2088",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2088_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6198]"
+    },
+    {
+      "id": 6199,
+      "name": "【分媒体】LTV",
+      "model": "SQL_IDE",
+      "config": "reports/6199.json",
+      "page": "reports/6199.md",
+      "sql": "sql/6199.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Text:text2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-5",
+          "name": "LTV",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2082",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2082_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6199]"
+    },
+    {
+      "id": 6200,
+      "name": "【分媒体】注册留存（nb_open_ID）",
+      "model": "SQL_IDE",
+      "config": "reports/6200.json",
+      "page": "reports/6200.md",
+      "sql": "sql/6200.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Text:text2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6200]"
+    },
+    {
+      "id": 6201,
+      "name": "【分媒体】付费留存",
+      "model": "SQL_IDE",
+      "config": "reports/6201.json",
+      "page": "reports/6201.md",
+      "sql": "sql/6201.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Text:text2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6201]"
+    },
+    {
+      "id": 6202,
+      "name": "【分媒体】新增首日付费留存（账号维度）",
+      "model": "SQL_IDE",
+      "config": "reports/6202.json",
+      "page": "reports/6202.md",
+      "sql": "sql/6202.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Text:text2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6202]"
+    },
+    {
+      "id": 6203,
+      "name": "每日累计指标",
+      "model": "SQL_IDE",
+      "config": "reports/6203.json",
+      "page": "reports/6203.md",
+      "sql": "sql/6203.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-4-board-1",
+          "name": "小时报",
+          "space": "数据播报",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2221",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2221_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6203]"
+    },
+    {
+      "id": 6205,
+      "name": "【分媒体】大盘数据（nb_open_ID）",
+      "model": "SQL_IDE",
+      "config": "reports/6205.json",
+      "page": "reports/6205.md",
+      "sql": "sql/6205.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-2",
+          "name": "大盘数据",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2080",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2080_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6205]"
+    },
+    {
+      "id": 6208,
+      "name": "【分媒体】每日累计指标",
+      "model": "SQL_IDE",
+      "config": "reports/6208.json",
+      "page": "reports/6208.md",
+      "sql": "sql/6208.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-4-board-1",
+          "name": "小时报",
+          "space": "数据播报",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2221",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2221_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6208]"
+    },
+    {
+      "id": 6210,
+      "name": "全服玩家信息",
+      "model": "SQL_IDE",
+      "config": "reports/6210.json",
+      "page": "reports/6210.md",
+      "sql": "sql/6210.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Number:number2}",
+        "${Number:number3}",
+        "${Number:number8}",
+        "${Number:number9}",
+        "${Text:text10}",
+        "${Text:text1}",
+        "${Text:text5}",
+        "${Text:text6}",
+        "${Text:text7}",
+        "${Time:time4}"
+      ],
+      "uses": [
+        {
+          "key": "space-3-board-1",
+          "name": "全服玩家信息",
+          "space": "客服空间",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2223",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2223_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6210]"
+    },
+    {
+      "id": 6216,
+      "name": "新增LTV（角色）",
+      "model": "RETENTION",
+      "config": "reports/6216.json",
+      "page": "reports/6216.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-3",
+          "name": "新增分析-留存LTV（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2225",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2225_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6216]"
+    },
+    {
+      "id": 6217,
+      "name": "新增留存（角色）",
+      "model": "RETENTION",
+      "config": "reports/6217.json",
+      "page": "reports/6217.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-3",
+          "name": "新增分析-留存LTV（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2225",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2225_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6217]"
+    },
+    {
+      "id": 6218,
+      "name": "付费留存（角色）",
+      "model": "RETENTION",
+      "config": "reports/6218.json",
+      "page": "reports/6218.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-3",
+          "name": "新增分析-留存LTV（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2225",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2225_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6218]"
+    },
+    {
+      "id": 6219,
+      "name": "新增LTV-分时段（角色）",
+      "model": "RETENTION",
+      "config": "reports/6219.json",
+      "page": "reports/6219.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-3",
+          "name": "新增分析-留存LTV（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2225",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2225_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6219]"
+    },
+    {
+      "id": 6220,
+      "name": "礼包购买情况-首日分析",
+      "model": "EVENT",
+      "config": "reports/6220.json",
+      "page": "reports/6220.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6220]"
+    },
+    {
+      "id": 6221,
+      "name": "礼包类型购买情况-首日分析",
+      "model": "EVENT",
+      "config": "reports/6221.json",
+      "page": "reports/6221.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6221]"
+    },
+    {
+      "id": 6224,
+      "name": "单价付费情况-首日分析",
+      "model": "EVENT",
+      "config": "reports/6224.json",
+      "page": "reports/6224.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6224]"
+    },
+    {
+      "id": 6225,
+      "name": "新增后每日ARPPU（角色）-拆分付费分层",
+      "model": "RETENTION",
+      "config": "reports/6225.json",
+      "page": "reports/6225.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-2",
+          "name": "新增分析-7日增长（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2227",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2227_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6225]"
+    },
+    {
+      "id": 6226,
+      "name": "流水增长（角色）-拆分付费分层",
+      "model": "RETENTION",
+      "config": "reports/6226.json",
+      "page": "reports/6226.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-2",
+          "name": "新增分析-7日增长（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2227",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2227_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6226]"
+    },
+    {
+      "id": 6227,
+      "name": "新增后每日活跃付费率（角色）-拆分付费分层",
+      "model": "RETENTION",
+      "config": "reports/6227.json",
+      "page": "reports/6227.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-2",
+          "name": "新增分析-7日增长（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2227",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2227_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6227]"
+    },
+    {
+      "id": 6228,
+      "name": "付费渗透留存（角色）",
+      "model": "RETENTION",
+      "config": "reports/6228.json",
+      "page": "reports/6228.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-3",
+          "name": "新增分析-留存LTV（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2225",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2225_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6228]"
+    },
+    {
+      "id": 6229,
+      "name": "新增后累计付费率（角色）-拆分付费分层",
+      "model": "RETENTION",
+      "config": "reports/6229.json",
+      "page": "reports/6229.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-2",
+          "name": "新增分析-7日增长（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2227",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2227_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6229]"
+    },
+    {
+      "id": 6231,
+      "name": "礼包购买情况（含代金券购买）-首日分析",
+      "model": "EVENT",
+      "config": "reports/6231.json",
+      "page": "reports/6231.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6231]"
+    },
+    {
+      "id": 6232,
+      "name": "礼包类型购买情况（含代金券购买）-首日分析",
+      "model": "EVENT",
+      "config": "reports/6232.json",
+      "page": "reports/6232.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-5-board-1",
+          "name": "新增分析-7日付费（角色）",
+          "space": "新增分析",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2226",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2226_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6232]"
+    },
+    {
+      "id": 6250,
+      "name": "【汇总】服务器生态",
+      "model": "EVENT",
+      "config": "reports/6250.json",
+      "page": "reports/6250.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-2-board-1",
+          "name": "【全渠道】服务器生态",
+          "space": "空间-服务器生态",
+          "space_kind": "personal_folder",
+          "href": "#/panel/panel/51_2233",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2233_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        },
+        {
+          "key": "space-7-board-7",
+          "name": "服务器",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2234",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2234_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6250]"
+    },
+    {
+      "id": 6252,
+      "name": "【首次激活】激活登录（客户端设备维度）",
+      "model": "SQL_IDE",
+      "config": "reports/6252.json",
+      "page": "reports/6252.md",
+      "sql": "sql/6252.sql",
+      "table_references": [
+        "v_event_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-6-board-1",
+          "name": "激活登录",
+          "space": "激活登录",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_1972",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_1972_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6252]"
+    },
+    {
+      "id": 6260,
+      "name": "【分媒体&服务器】投放数据",
+      "model": "SQL_IDE",
+      "config": "reports/6260.json",
+      "page": "reports/6260.md",
+      "sql": "sql/6260.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Text:text2}",
+        "${Text:text3}",
+        "${Time:time4}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-3",
+          "name": "投放数据",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2088",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2088_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6260]"
+    },
+    {
+      "id": 6261,
+      "name": "【汇总】投放数据",
+      "model": "SQL_IDE",
+      "config": "reports/6261.json",
+      "page": "reports/6261.md",
+      "sql": "sql/6261.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Text:text2}",
+        "${Text:text3}",
+        "${Time:time4}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-3",
+          "name": "投放数据",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2088",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2088_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6261]"
+    },
+    {
+      "id": 6262,
+      "name": "广告素材分析表（默认今日）",
+      "model": "SQL_IDE",
+      "config": "reports/6262.json",
+      "page": "reports/6262.md",
+      "sql": "sql/6262.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Text:text3}",
+        "${Text:text4}",
+        "${Time:time1}",
+        "${Time:time2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-3",
+          "name": "投放数据",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2088",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2088_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6262]"
+    },
+    {
+      "id": 6263,
+      "name": "首充对应关卡位置",
+      "model": "SQL_IDE",
+      "config": "reports/6263.json",
+      "page": "reports/6263.md",
+      "sql": "sql/6263.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Time:time1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-8",
+          "name": "付费",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2235",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2235_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6263]"
+    },
+    {
+      "id": 6264,
+      "name": "前7日每日付费路径（每天）",
+      "model": "SQL_IDE",
+      "config": "reports/6264.json",
+      "page": "reports/6264.md",
+      "sql": "sql/6264.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${Number:number5}",
+        "${PartDate:date1}",
+        "${Text:text2}",
+        "${Text:text3}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-8",
+          "name": "付费",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2235",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2235_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6264]"
+    },
+    {
+      "id": 6265,
+      "name": "礼包类型购买情况-每日",
+      "model": "EVENT",
+      "config": "reports/6265.json",
+      "page": "reports/6265.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-7-board-8",
+          "name": "付费",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2235",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2235_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6265]"
+    },
+    {
+      "id": 6266,
+      "name": "礼包购买情况-每日",
+      "model": "EVENT",
+      "config": "reports/6266.json",
+      "page": "reports/6266.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-7-board-8",
+          "name": "付费",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2235",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2235_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6266]"
+    },
+    {
+      "id": 6294,
+      "name": "【分首日付费R】新增首日付费留存",
+      "model": "SQL_IDE",
+      "config": "reports/6294.json",
+      "page": "reports/6294.md",
+      "sql": "sql/6294.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6294]"
+    },
+    {
+      "id": 6295,
+      "name": "【分媒体】【分首日付费R】新增首日付费留存",
+      "model": "SQL_IDE",
+      "config": "reports/6295.json",
+      "page": "reports/6295.md",
+      "sql": "sql/6295.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Text:text2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-4",
+          "name": "留存",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2081",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2081_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6295]"
+    },
+    {
+      "id": 6300,
+      "name": "主线补偿名单",
+      "model": "SQL_IDE",
+      "config": "reports/6300.json",
+      "page": "reports/6300.md",
+      "sql": "sql/6300.sql",
+      "table_references": [
+        "ta.v_event_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-1-board-1",
+          "name": "补偿统计11.18",
+          "space": "reserved_default",
+          "space_kind": "personal_folder",
+          "href": "#/panel/panel/51_2241",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2241_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6300]"
+    },
+    {
+      "id": 6301,
+      "name": "战令领取情况",
+      "model": "SQL_IDE",
+      "config": "reports/6301.json",
+      "page": "reports/6301.md",
+      "sql": "sql/6301.sql",
+      "table_references": [
+        "ta.v_event_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-1-board-1",
+          "name": "补偿统计11.18",
+          "space": "reserved_default",
+          "space_kind": "personal_folder",
+          "href": "#/panel/panel/51_2241",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2241_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6301]"
+    },
+    {
+      "id": 6302,
+      "name": "新增前期主线关卡转化（账号维度）- 增加新人特惠购买率",
+      "model": "SQL_IDE",
+      "config": "reports/6302.json",
+      "page": "reports/6302.md",
+      "sql": "sql/6302.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-1",
+          "name": "新增首日体验",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2083",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2083_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6302]"
+    },
+    {
+      "id": 6308,
+      "name": "投放观察 - 24h ARPPU",
+      "model": "SQL_IDE",
+      "config": "reports/6308.json",
+      "page": "reports/6308.md",
+      "sql": "sql/6308.sql",
+      "table_references": [
+        "ta.v_event_41",
+        "ta.v_event_51",
+        "ta.v_user_41",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-9",
+          "name": "投放24h参考",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2242",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2242_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6308]"
+    },
+    {
+      "id": 6309,
+      "name": "投放24h观察 - 玩家明细",
+      "model": "SQL_IDE",
+      "config": "reports/6309.json",
+      "page": "reports/6309.md",
+      "sql": "sql/6309.sql",
+      "table_references": [
+        "ta.v_event_41",
+        "ta.v_event_51",
+        "ta.v_user_41",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-9",
+          "name": "投放24h参考",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2242",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2242_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6309]"
+    },
+    {
+      "id": 6317,
+      "name": "【滚服】服务器生态",
+      "model": "EVENT",
+      "config": "reports/6317.json",
+      "page": "reports/6317.md",
+      "sql": null,
+      "table_references": [],
+      "sql_macros": [],
+      "uses": [
+        {
+          "key": "space-7-board-7",
+          "name": "服务器",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2234",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2234_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6317]"
+    },
+    {
+      "id": 6349,
+      "name": "【分媒体分首日R】LTV",
+      "model": "SQL_IDE",
+      "config": "reports/6349.json",
+      "page": "reports/6349.md",
+      "sql": "sql/6349.sql",
+      "table_references": [
+        "ta.v_event_51",
+        "ta.v_user_51"
+      ],
+      "sql_macros": [
+        "${PartDate:date1}",
+        "${Text:text2}"
+      ],
+      "uses": [
+        {
+          "key": "space-7-board-5",
+          "name": "LTV",
+          "space": "别推我的塔",
+          "space_kind": "project_space",
+          "href": "#/panel/panel/51_2082",
+          "url": "https://ta-data.feiyu.com/#/panel/panel/51_2082_0",
+          "live_url_basis": "observed URL after UI click; exact sidebar href and name"
+        }
+      ],
+      "source_path": "$.reports[reportId=6349]"
+    }
+  ]
+}

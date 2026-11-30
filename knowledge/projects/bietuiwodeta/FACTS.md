@@ -23,3 +23,8 @@ last_verified: 2026-11-17
 - `#vp@server_open_time_local` 将用户属性 `server_open_time` 的 Unix 秒或毫秒转为北京时间，报表按完整时间分组。`#vp@latest_logout_day_age` 把数值型 `latest_online_time` 转为北京时间后计算自然日差，近三天活跃取日差 0 至 2。
 - 「是否滚服」标签 `server_roll_role` 在指定创角范围内按 `nb_open_id` 找最早创角区服，以角色所在区服是否相同判定。有区服但缺少聚合 ID 的角色记为纯新。「首日现金付费角色」分群 `first_day_cash_pay_roles` 匹配创角自然日内有有效现金订单的角色。
 - 本次上线的固定起点为 **2026-11-16**。服务器生态报表及首日现金付费分群截至今日，滚服标签以该日限制参与比较的创角记录，`rclass_level_role`、`first_cash_pay_time` 和 `total_cash_payment` 以该日限制事件分区。引用首次付费或历史累充标签的报表时，需按此起点解读标签值。
+
+## 2026-11-30 数数空间与报表现状核查
+
+- [完整目录与逐报配置](dashboard-audit/2026-11-30/README.md)；[逻辑及差异](dashboard-audit/2026-11-30/INTERPRETATION.md)；[空间/全局/探索筛选](dashboard-audit/2026-11-30/FILTERS.md)；[指标与依赖](dashboard-audit/2026-11-30/DEPENDENCIES.md)。
+- 这是当前可见配置快照，含个人/共享历史资产；未逐报重算，已发现冲突作为待核项保留，不覆盖用户已确认业务口径。后续使用先定位空间和reportId，核对主体、金额、日期起算与分母。

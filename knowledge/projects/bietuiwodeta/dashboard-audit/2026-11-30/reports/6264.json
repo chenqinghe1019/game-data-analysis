@@ -1,0 +1,129 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"8874c49272356cae29967459d364ed34\",\"name\":\"角色数\",\"dataType\":\"number\",\"value\":\"角色数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"6cd6be2a9551d75d033c4331bbd73aaf\",\"name\":\"product_id\",\"dataType\":\"number\",\"value\":\"product_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"24a6d7295370d4fae4ece27cd595a9ef\",\"name\":\"product_name\",\"dataType\":\"string\",\"value\":\"product_name@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"abc0a106bfe2986cfe3f4f5371427b6b\",\"name\":\"product_type\",\"dataType\":\"string\",\"value\":\"product_type@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"2bef22f90b77cae936bac4a065413ce0\",\"name\":\"days\",\"dataType\":\"number\",\"value\":\"days@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"product_id@~@1\":{\"type\":\"order\",\"orderName\":\"product_id@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"角色数@~@1\":\"LINE\"},\"opr\":{\"角色数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"角色数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1122,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 51,
+    "reportId": 6264,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"product_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"6cd6be2a9551d75d033c4331bbd73aaf\",\"schema\":\"ta\",\"table\":\"v_event_51\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"product_name\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"24a6d7295370d4fae4ece27cd595a9ef\",\"schema\":\"ta\",\"table\":\"v_event_51\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"product_type\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"abc0a106bfe2986cfe3f4f5371427b6b\",\"schema\":\"ta\",\"table\":\"v_event_51\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"days\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"2bef22f90b77cae936bac4a065413ce0\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"角色数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8874c49272356cae29967459d364ed34\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "product_id",
+          "columnName": "product_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "product_name",
+          "columnName": "product_name"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "product_type",
+          "columnName": "product_type"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "days",
+          "columnName": "days"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "角色数",
+          "columnName": "角色数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "product_id",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "账号首次出现渠道id",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "活跃天数",
+          "paramRemark": "",
+          "paramName": "number5",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT date(create_role_time) create_time,\"$part_date\",days,\"product_id\",\"product_name\",\"product_type\"\n,count(DISTINCT \"#account_id\") \"角色数\"\n,count(1) \"次数\"\n,sum(payment) \"付费金额\"\n\n\nFROM \n(\nSELECT a.\"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"nb_open_id\",\"open_id\",\"ad_platform\",openid_create_role,active_channel\n,\"$part_event\",\"$part_date\",\"#event_time\",date_diff('day',date(create_role_time),date(\"$part_date\")) days\n,\"change_reason\",\"product_id\",\"product_name\",\"product_type\",payment,paixu\n\nFROM \n(\nSELECT \"#account_id\",\"$part_event\",\"$part_date\",\"#event_time\",\"change_reason\",\"product_id\",\"product_name\",\"product_type\",payment\n,row_number() over(partition by \"#account_id\" ORDER BY \"#event_time\") paixu\n,row_number() over(partition by \"#account_id\" ORDER BY \"#event_time\" DESC) paixu_desc\n\nFROM ta.v_event_51 WHERE ${PartDate:date1} AND \"$part_date\" >= '2026-11-16' AND domain='release'  \nAND \"$part_event\"  IN ('pay_log') AND payment_method='现金购买' AND payment>0\n) a\nLEFT JOIN \n(\n    SELECT \n    \"#account_id\",\"nick_name\",\"region_id\",\"season\"\n    ,\"nb_open_id\",\"open_id\",\"ad_platform\"\n    ,\"create_role_time\" create_role_time\n    ,min(\"create_role_time\") over(partition by \"nb_open_id\") openid_create_role\n    ,\"channel_id\" reg_channel\n    ,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY \"create_role_time\")  active_channel\n    \n    FROM ta.v_user_51   WHERE \"domain\"='release' AND create_role_time >= timestamp '2026-11-16 00:00:00' \n) b\nON a.\"#account_id\"=b.\"#account_id\"\nWHERE \"ad_platform\"${Text:text2} AND active_channel${Text:text3} \n)\nWHERE days >= 0 AND days < 7 AND days${Number:number5} \nGROUP BY  date(create_role_time),\"$part_date\",days,\"product_id\",\"product_name\",\"product_type\" "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/11/16 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-11-16",
+          "paramName": "date1",
+          "endTime": "2026-11-18",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C02",
+          "paramName": "number5"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 732,
+  "reportDesc": "",
+  "reportId": 6264,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "前7日每日付费路径（每天）"
+}

@@ -1,0 +1,230 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "aggregateData": {
+      "typeList": [
+        "anv"
+      ],
+      "show": true
+    },
+    "rowSpanType": "fold",
+    "compareData": {
+      "show": false,
+      "monthOnMonth": [],
+      "yearOnYear": []
+    },
+    "displayGroupsDefault": {
+      "isUse": true,
+      "limit": 10,
+      "type": "less"
+    },
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "支付金额",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "支付金额",
+        "checked": "1",
+        "eventName": "pay_log",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      }
+    ],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "checked": "1",
+        "groups": [
+          "4422300,放学别跑,2,3056214,抖音小游戏,645,2026-10-04,2026-10-04,ICILWOGCFH9J"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "6962800,烟火,1,3056227,外部主播投放安卓包1,1212,2026-10-21,2026-10-22,UFMLZOUWC9H8"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "5684200,桃花丶岛主,2,3056215,官方Apple渠道,627,2026-10-04,2026-10-04,INFLROGDX9W6"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "5518200,净世天晴,2,3056211,微信小游戏,676,2026-09-18,2026-10-05,IFSLZOGFC9CD"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "6930300,游戏,2,3056211,微信小游戏,655,2026-10-05,2026-10-05,ICVLJOGML94P"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "4738700,雾灾W,2,3056215,官方Apple渠道,708,2026-10-06,2026-10-06,IKJLIOG5CHU7"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "6817200,煌煌烨烨,1,3056211,微信小游戏,1047,2026-10-17,2026-10-17,IAHLXOUGL9JE"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "6285100,天师GLH82,2,3056211,微信小游戏,791,2026-10-09,2026-10-09,IVSLXOZGLH82"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "2129400,疫域木木,1,3056214,抖音小游戏,1259,2026-10-25,2026-10-25,UTYLYOU4X9SX"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "4866800,沉梦乌鸦,2,3056215,官方Apple渠道,723,2026-10-06,2026-10-07,ITPLEOGTX9DZ"
+        ]
+      }
+    ],
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"xyICzOxM\",\"stage\":\"dist\"}],\"visualInfo\":[{\"name\":\"支付金额\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"xyICzOxM\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":\"desc\"}",
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "metricName": "payamount",
+        "filts": [],
+        "eventNameDisplay": "支付金额",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "xyICzOxM",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "支付金额",
+        "metric": {
+          "depAggregates": [
+            "SUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "payamount",
+          "metricDesc": "支付金额",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "queryFeature": {
+        "globalQueryOn": false,
+        "approximateOn": false
+      },
+      "comparedTimeList": [],
+      "filts": [],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "clusterDatePolicy": "LATEST",
+          "tableType": "user",
+          "propertyRange": "",
+          "propertyRangeType": "discrete",
+          "columnDesc": "历史累计充值金额（纯RMB）",
+          "columnName": "total_payment_rmb"
+        },
+        {
+          "tableType": "user",
+          "propertyRange": "",
+          "columnDesc": "角色名称",
+          "columnName": "nick_name"
+        },
+        {
+          "tableType": "event",
+          "propertyRange": "",
+          "propertyRangeType": "def",
+          "columnDesc": "赛季",
+          "columnName": "season"
+        },
+        {
+          "tableType": "user",
+          "propertyRange": "",
+          "columnDesc": "渠道ID",
+          "columnName": "channel_id"
+        },
+        {
+          "tableType": "user",
+          "subTableType": "vprop_dict",
+          "propertyRange": "",
+          "columnDesc": "渠道名称_渠道ID",
+          "columnName": "channel_id@channel_name"
+        },
+        {
+          "clusterDatePolicy": "LATEST",
+          "tableType": "user",
+          "propertyRange": "",
+          "propertyRangeType": "discrete",
+          "columnDesc": "服务器id",
+          "columnName": "region_id"
+        },
+        {
+          "tableType": "user_cluster",
+          "timeTypeColumnFormart": "day",
+          "subTableType": "tag_by_dynamic_sql",
+          "propertyRange": "",
+          "columnDesc": "openId首次创角时间",
+          "columnName": "open_id_create_time"
+        },
+        {
+          "clusterDatePolicy": "LATEST",
+          "tableType": "user",
+          "timeTypeColumnFormart": "day",
+          "propertyRange": "",
+          "columnDesc": "创角时间",
+          "columnName": "create_role_time"
+        },
+        {
+          "tableType": "event",
+          "propertyRange": "",
+          "columnDesc": "账户ID",
+          "columnName": "#account_id"
+        }
+      ],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "1-7",
+      "startTime": "2026-11-02 00:00:00",
+      "endTime": "2026-11-08 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 6120,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "【查询】玩家每天充值金额"
+}

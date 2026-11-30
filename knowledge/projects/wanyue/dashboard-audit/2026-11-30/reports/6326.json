@@ -1,0 +1,128 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[{\"id\":\"d4cd428e56b6e34e2ca4fa324437b347\",\"name\":\"媒体平台\",\"dataType\":\"string\",\"value\":\"媒体平台@~@3\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"916d6c1a255883b9adeeb9125b653f79\",\"name\":\"整体转化率\",\"dataType\":\"number\",\"value\":\"整体转化率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"535d03cf54edb7a43e7810990e5b9062\",\"name\":\"节点人数\",\"dataType\":\"number\",\"value\":\"节点人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"435d46fc6620b107c375b879f4f62b18\",\"name\":\"节点名称\",\"dataType\":\"string\",\"value\":\"节点名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"94bace4871ddee650fe5f83074746245\",\"name\":\"媒体平台\",\"dataType\":\"string\",\"value\":\"媒体平台@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"5caaf2268455a29acfda4c17d6dece6f\",\"name\":\"新增时间\",\"dataType\":\"datetime\",\"value\":\"新增时间@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"节点名称@~@1\":{\"type\":\"order\",\"orderName\":\"整体转化率@~@1\",\"orderType\":\"desc\"}},\"quotaOrder\":{},\"format\":{\"1-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-1结算漏斗%@~@2\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"付费率%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"次留%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"新人首充付费率%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-1结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-1结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"整体转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"新增@~@1\":\"LINE\",\"1-1开始漏斗%@~@1\":\"LINE\",\"1-1结算漏斗%@~@2\":\"LINE\",\"1-3开始漏斗%@~@1\":\"LINE\",\"1-3结算漏斗%@~@1\":\"LINE\",\"付费率%@~@1\":\"LINE\",\"次留%@~@1\":\"LINE\",\"2-1开始漏斗%@~@1\":\"LINE\",\"2-1结算漏斗%@~@1\":\"LINE\",\"2-2开始漏斗%@~@1\":\"LINE\",\"2-2结算漏斗%@~@1\":\"LINE\",\"2-3开始漏斗%@~@1\":\"LINE\",\"2-3结算漏斗%@~@1\":\"LINE\",\"3-1开始漏斗%@~@1\":\"LINE\",\"3-1结算漏斗%@~@1\":\"LINE\",\"3-2开始漏斗%@~@1\":\"LINE\",\"3-2结算漏斗%@~@1\":\"LINE\",\"3-3开始漏斗%@~@1\":\"LINE\",\"3-3结算漏斗%@~@1\":\"LINE\",\"新人首充付费率%@~@1\":\"LINE\",\"1-2开始漏斗%@~@1\":\"LINE\",\"1-2结算漏斗%@~@1\":\"LINE\",\"整体转化率@~@1\":\"LINE\",\"节点人数@~@1\":\"LINE\"},\"opr\":{\"新增@~@1\":\"sum\",\"1-1开始漏斗%@~@1\":\"sum\",\"1-1结算漏斗%@~@2\":\"sum\",\"1-3开始漏斗%@~@1\":\"sum\",\"1-3结算漏斗%@~@1\":\"sum\",\"付费率%@~@1\":\"sum\",\"次留%@~@1\":\"sum\",\"2-1开始漏斗%@~@1\":\"sum\",\"2-1结算漏斗%@~@1\":\"sum\",\"2-2开始漏斗%@~@1\":\"sum\",\"2-2结算漏斗%@~@1\":\"sum\",\"2-3开始漏斗%@~@1\":\"sum\",\"2-3结算漏斗%@~@1\":\"sum\",\"3-1开始漏斗%@~@1\":\"sum\",\"3-1结算漏斗%@~@1\":\"sum\",\"3-2开始漏斗%@~@1\":\"sum\",\"3-2结算漏斗%@~@1\":\"sum\",\"3-3开始漏斗%@~@1\":\"sum\",\"3-3结算漏斗%@~@1\":\"sum\",\"新人首充付费率%@~@1\":\"sum\",\"1-2开始漏斗%@~@1\":\"sum\",\"1-2结算漏斗%@~@1\":\"sum\",\"整体转化率@~@1\":\"sum\",\"节点人数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"整体转化率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"整体转化率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"节点人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"节点人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1133,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 6326,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"节点名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"435d46fc6620b107c375b879f4f62b18\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"媒体平台\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"07540879973d2206d1da1b26e11f7975\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增时间\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"5caaf2268455a29acfda4c17d6dece6f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"整体转化率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"916d6c1a255883b9adeeb9125b653f79\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"节点人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"535d03cf54edb7a43e7810990e5b9062\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "节点名称",
+          "columnName": "节点名称"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "媒体平台",
+          "columnName": "媒体平台"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增时间",
+          "columnName": "新增时间"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "整体转化率",
+          "columnName": "整体转化率"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "节点人数",
+          "columnName": "节点人数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "partitionBy": [
+            {
+              "columnType": "string",
+              "columnOriginalType": "varchar",
+              "columnName": "节点名称"
+            }
+          ],
+          "refIndex": 0,
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "账号首次激活时间",
+          "paramRemark": "",
+          "paramName": "time2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\n    t.reg_date AS \"新增时间\",\n    t.ad_platform AS \"媒体平台\",\n\n    CASE\n        WHEN t.node_id = -2 THEN '新增'\n        WHEN t.node_id = -1 THEN '进入1-1'\n        WHEN t.node_id = -3 THEN '最终通关'\n        ELSE concat(\n            '肉鸽',\n            cast(t.node_id AS varchar),\n            '次'\n        )\n    END AS \"节点名称\",\n\n    t.user_count AS \"节点人数\",\n\n    CASE\n        WHEN t.node_id = -2 THEN NULL\n        WHEN t.node_id = -3 THEN t.start_users\n        ELSE t.prev_users\n    END AS \"上一节点人数\",\n\n    cast(\n        round(\n            t.user_count * 1.0000\n            / nullif(\n                CASE\n                    WHEN t.node_id = -2 THEN NULL\n                    WHEN t.node_id = -3 THEN t.start_users\n                    ELSE t.prev_users\n                END,\n                0\n            ),\n            4\n        ) AS decimal(18, 4)\n    ) AS \"节点转化率\",\n\n    cast(\n        round(\n            t.user_count * 1.0000\n            / nullif(t.new_users, 0),\n            4\n        ) AS decimal(18, 4)\n    ) AS \"整体转化率\",\n\n    t.pass_users AS \"最终通关人数\",\n\n    cast(\n        round(\n            t.pass_users * 1.0000\n            / nullif(\n                CASE\n                    WHEN t.node_id = -3 THEN t.start_users\n                    ELSE t.user_count\n                END,\n                0\n            ),\n            4\n        ) AS decimal(18, 4)\n    ) AS \"最终通关率\"\n\nFROM (\n    SELECT\n        s.*,\n\n        max(\n            CASE\n                WHEN s.node_id = -2\n                THEN s.user_count\n            END\n        ) OVER (\n            PARTITION BY\n                s.reg_date,\n                s.is_total,\n                s.ad_platform\n        ) AS new_users,\n\n        max(\n            CASE\n                WHEN s.node_id = -1\n                THEN s.user_count\n            END\n        ) OVER (\n            PARTITION BY\n                s.reg_date,\n                s.is_total,\n                s.ad_platform\n        ) AS start_users,\n\n        lag(s.user_count) OVER (\n            PARTITION BY\n                s.reg_date,\n                s.is_total,\n                s.ad_platform\n            ORDER BY\n                s.node_sort\n        ) AS prev_users\n\n    FROM (\n        SELECT\n            g.reg_date,\n\n            CASE\n                WHEN grouping(g.ad_platform) = 1\n                THEN '汇总'\n                ELSE g.ad_platform\n            END AS ad_platform,\n\n            grouping(g.ad_platform) AS is_total,\n\n            g.node_id,\n\n            CASE\n                WHEN g.node_id = -3 THEN 999999999\n                ELSE g.node_id\n            END AS node_sort,\n\n            count_if(\n                g.node_hit = 1\n            ) AS user_count,\n\n            count_if(\n                g.node_hit = 1\n                AND g.is_start = 1\n                AND g.is_pass = 1\n            ) AS pass_users\n\n        FROM (\n            -- 1. 生成累计转化节点\n            SELECT\n                p.reg_date,\n                p.ad_platform,\n                p.\"nb_open_id\",\n                p.is_start,\n                p.is_pass,\n                n.node_id,\n\n                CASE\n                    WHEN n.node_id = -2\n                    THEN 1\n\n                    WHEN n.node_id = -1\n                     AND p.is_start = 1\n                    THEN 1\n\n                    WHEN n.node_id = -3\n                     AND p.is_start = 1\n                     AND p.is_pass = 1\n                    THEN 1\n\n                    WHEN n.node_id >= 0\n                     AND p.is_start = 1\n                     AND p.max_rogue_count >= n.node_id\n                    THEN 1\n\n                    ELSE 0\n                END AS node_hit\n\n            FROM (\n                SELECT\n                    a.*,\n\n                    max(\n                        a.max_rogue_count\n                    ) OVER (\n                        PARTITION BY a.reg_date\n                    ) AS max_count\n\n                FROM (\n                    -- 2. 玩家维度聚合\n                    SELECT\n                        u.reg_date,\n                        u.ad_platform,\n                        u.\"nb_open_id\",\n\n                        max(\n                            coalesce(e.is_login, 0)\n                        ) AS is_login,\n\n                        max(\n                            coalesce(e.is_start, 0)\n                        ) AS is_start,\n\n                        max(\n                            coalesce(e.is_pass, 0)\n                        ) AS is_pass,\n\n                        -- 玩家首日单场最大肉鸽次数\n                        coalesce(\n                            max(\n                                CASE\n                                    WHEN e.is_start = 1\n                                     AND e.battle_uid IS NOT NULL\n                                    THEN e.rogue_count\n                                END\n                            ),\n                            0\n                        ) AS max_rogue_count\n\n                    FROM (\n                        -- 3. 首次创角及媒体归属\n                        SELECT DISTINCT\n                            f.\"#account_id\",\n                            f.\"nb_open_id\",\n                            f.reg_date,\n                            f.ad_platform\n\n                        FROM (\n                            SELECT\n                                cast(\n                                    \"#account_id\" AS varchar\n                                ) AS \"#account_id\",\n\n                                cast(\n                                    \"nb_open_id\" AS varchar\n                                ) AS \"nb_open_id\",\n\n                                date(\n                                    min(\n                                        from_unixtime(\n                                            \"create_role_time\"\n                                        )\n                                    ) OVER (\n                                        PARTITION BY \"nb_open_id\"\n                                    )\n                                ) AS reg_date,\n\n                                first_value(\n                                    coalesce(\n                                        nullif(\n                                            trim(\n                                                cast(\n                                                    \"ad_platform\"\n                                                    AS varchar\n                                                )\n                                            ),\n                                            ''\n                                        ),\n                                        '自然量'\n                                    )\n                                ) OVER (\n                                    PARTITION BY \"nb_open_id\"\n                                    ORDER BY\n                                        \"create_role_time\",\n                                        \"#account_id\"\n                                ) AS ad_platform\n\n                            FROM ta.v_user_44\n\n                            WHERE \"domain\" = 'release'\n                              AND \"nb_open_id\" IS NOT NULL\n                              AND \"#account_id\" IS NOT NULL\n                              AND \"create_role_time\" IS NOT NULL\n                        ) f\n\n                        WHERE f.reg_date ${Time:time2}\n\n                          AND cast(\n                                f.ad_platform AS varchar\n                              ) ${Text:text3}\n\n                          AND f.reg_date < current_date\n                    ) u\n\n                    LEFT JOIN (\n                        -- 4. 单场战斗聚合\n                        SELECT\n                            cast(\n                                \"#account_id\" AS varchar\n                            ) AS \"#account_id\",\n\n                            date(\n                                \"$part_date\"\n                            ) AS event_date,\n\n                            nullif(\n                                trim(\n                                    cast(\n                                        \"battle_uid\" AS varchar\n                                    )\n                                ),\n                                ''\n                            ) AS battle_uid,\n\n                            -- 登录行为\n                            max(\n                                CASE\n                                    WHEN \"$part_event\" IN (\n                                        'ta_app_start',\n                                        'ta_app_end',\n                                        'active_log',\n                                        'in_out_log'\n                                    )\n                                    THEN 1\n                                    ELSE 0\n                                END\n                            ) AS is_login,\n\n                            -- 进入1-1\n                            max(\n                                CASE\n                                    WHEN \"$part_event\" = 'battle_start'\n                                     AND try_cast(\n                                            \"map_id\" AS bigint\n                                         ) = 10001\n                                    THEN 1\n                                    ELSE 0\n                                END\n                            ) AS is_start,\n\n                            -- 1-1成功通关\n                            -- 修正：当前实际结果为win\n                            max(\n                                CASE\n                                    WHEN \"$part_event\" = 'battle_result'\n                                     AND try_cast(\n                                            \"map_id\" AS bigint\n                                         ) = 10001\n\n                                     AND lower(\n                                            trim(\n                                                cast(\n                                                    \"battle_result\"\n                                                    AS varchar\n                                                )\n                                            )\n                                         ) = 'win'\n\n                                    THEN 1\n                                    ELSE 0\n                                END\n                            ) AS is_pass,\n\n                            -- 单场肉鸽弹出次数\n                            count(\n                                DISTINCT CASE\n                                    WHEN \"$part_event\" = 'rogue_skill_show'\n                                     AND try_cast(\n                                            \"map_id\" AS bigint\n                                         ) = 10001\n                                    THEN \"#event_time\"\n                                END\n                            ) AS rogue_count\n\n                        FROM ta.v_event_44\n\n                        WHERE \"$part_event\" IN (\n                                'ta_app_start',\n                                'ta_app_end',\n                                'active_log',\n                                'in_out_log',\n                                'battle_start',\n                                'battle_result',\n                                'rogue_skill_show'\n                              )\n\n                          AND \"#account_id\" IS NOT NULL\n\n                          AND date(\n                                \"$part_date\"\n                              ) ${Time:time1}\n\n                          AND (\n                                \"$part_event\" IN (\n                                    'ta_app_start',\n                                    'ta_app_end',\n                                    'active_log',\n                                    'in_out_log'\n                                )\n\n                                OR try_cast(\n                                    \"map_id\" AS bigint\n                                ) = 10001\n                              )\n\n                        GROUP BY 1, 2, 3\n                    ) e\n\n                        ON u.\"#account_id\" = e.\"#account_id\"\n\n                       AND u.reg_date = e.event_date\n\n                    GROUP BY\n                        u.reg_date,\n                        u.ad_platform,\n                        u.\"nb_open_id\"\n                ) a\n\n                WHERE a.is_login = 1\n            ) p\n\n            CROSS JOIN UNNEST(\n                concat(\n                    ARRAY[\n                        cast(-2 AS bigint),\n                        cast(-1 AS bigint)\n                    ],\n\n                    sequence(\n                        cast(0 AS bigint),\n                        p.max_count\n                    ),\n\n                    ARRAY[\n                        cast(-3 AS bigint)\n                    ]\n                )\n            ) AS n(node_id)\n        ) g\n\n        -- 5. 媒体明细及媒体汇总\n        GROUP BY GROUPING SETS (\n            (\n                g.reg_date,\n                g.ad_platform,\n                g.node_id\n            ),\n            (\n                g.reg_date,\n                g.node_id\n            )\n        )\n    ) s\n) t\n\nORDER BY\n    t.reg_date DESC,\n    t.is_total DESC,\n    t.ad_platform,\n    t.node_sort"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-3",
+          "startToNow": -1,
+          "startTime": "2026-11-23 00:00:00",
+          "paramName": "time2",
+          "endTime": "2026-11-25 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2025/12/01 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-01 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-11-25 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 696,
+  "reportDesc": "",
+  "reportId": 6326,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "1-1关键转化"
+}

@@ -1,0 +1,81 @@
+- link "AE Agent":
+  - /url: /agent?projectId=44
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=44"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 弯
+- generic: 弯月勇者
+- main:
+  - generic: 数据
+  - button:
+  - generic: 数据管理
+  - generic "事件"
+  - generic "事件属性"
+  - generic "用户属性"
+  - generic "数据表"
+  - generic "指标"
+  - generic "汇率换算"
+  - generic: 埋点管理
+  - generic "埋点方案"
+  - generic "数据验收"
+  - generic "上报管理"
+  - generic "实时数据"
+  - generic "Debug 模式"
+  - generic: 数据接入
+  - generic "接入指南"
+  - generic "三方集成"
+  - generic: 灵活使用指标管理
+  - generic: 你可以将常用的分析口径固化为指标，保证项目内逻辑一致，同时也可以将各个模型的指标放在一张报表内查看
+  - button "查看使用手册":
+    - generic: 查看使用手册
+  - button:
+  - generic: 指标
+  - textbox "搜索指标名/显示名"
+  - button "创建指标":
+    - text: 创建指标
+  - table:
+    - rowgroup:
+      - row "指标名 显示名 备注 责任人 创建方式 最后更新人 最后更新时间 操作":
+        - columnheader "指标名":
+          - text: 指标名
+        - columnheader "显示名":
+          - text: 显示名
+        - columnheader "备注": 备注
+        - columnheader "责任人":
+          - text: 责任人
+          - button:
+        - columnheader "创建方式":
+          - generic: 创建方式
+          - button:
+        - columnheader "最后更新人":
+          - text: 最后更新人
+          - button:
+        - columnheader "最后更新时间":
+          - text: 最后更新时间
+        - columnheader "操作": 操作
+  - table:
+    - rowgroup:
+      - row "empty image 暂无数据":
+        - cell "empty image 暂无数据":
+          - img "empty image"
+          - generic: 暂无数据
+  - table:
+    - rowgroup

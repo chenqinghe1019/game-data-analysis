@@ -1,0 +1,138 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"369b4ed1af2200ab688d9e8608042623\",\"name\":\"最高战力\",\"dataType\":\"number\",\"value\":\"最高战力@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"d667357c672c6bcffd410d934ac01cef\",\"name\":\"P99战力\",\"dataType\":\"number\",\"value\":\"P99战力@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"2802df374987498e0488a6b643d5579e\",\"name\":\"P99倍数\",\"dataType\":\"number\",\"value\":\"P99倍数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"1b43197e13552b59082cc966af566389\",\"name\":\"异常类型\",\"dataType\":\"string\",\"value\":\"异常类型@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"2cbf86ca3319d14658fae301bf11e3b6\",\"name\":\"新增天数\",\"dataType\":\"number\",\"value\":\"新增天数@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"d6f5ba1eaa75fcdf8061a33b42672b7f\",\"name\":\"历史VIP\",\"dataType\":\"number\",\"value\":\"历史VIP@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"d87f248ff1e487be8c7319bd5022aadb\",\"name\":\"角色名\",\"dataType\":\"string\",\"value\":\"角色名@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"897f4c97a2a570b68242a23e8f420ebe\",\"name\":\"账号ID\",\"dataType\":\"string\",\"value\":\"账号ID@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"3d81cf35fd0f900d1f473617e5b898fe\",\"name\":\"服务器ID\",\"dataType\":\"number\",\"value\":\"服务器ID@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"c05c689adbbd75f082db9c82a1b7bd42\",\"name\":\"异常阈值\",\"dataType\":\"number\",\"value\":\"异常阈值@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"最高战力@~@1\":\"LINE\",\"P99战力@~@1\":\"LINE\",\"P99倍数@~@1\":\"LINE\"},\"opr\":{\"最高战力@~@1\":\"sum\",\"P99战力@~@1\":\"sum\",\"P99倍数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"最高战力@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最高战力@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"P99战力@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"P99战力@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"P99倍数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"P99倍数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1056,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5804,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"异常类型\",\"fieldOriginalType\":\"varchar(6)\",\"fieldType\":\"string\",\"id\":\"1b43197e13552b59082cc966af566389\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增天数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"2cbf86ca3319d14658fae301bf11e3b6\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"历史VIP\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"d6f5ba1eaa75fcdf8061a33b42672b7f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"角色名\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"d87f248ff1e487be8c7319bd5022aadb\",\"schema\":\"ta\",\"table\":\"v_user_41\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"账号ID\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"897f4c97a2a570b68242a23e8f420ebe\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"服务器ID\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"3d81cf35fd0f900d1f473617e5b898fe\",\"schema\":\"ta\",\"table\":\"v_user_41\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"异常阈值\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"c05c689adbbd75f082db9c82a1b7bd42\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最高战力\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"369b4ed1af2200ab688d9e8608042623\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"P99战力\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"d667357c672c6bcffd410d934ac01cef\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"P99倍数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"2802df374987498e0488a6b643d5579e\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "异常类型",
+          "columnName": "异常类型"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "新增天数",
+          "columnName": "新增天数"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "历史VIP",
+          "columnName": "历史VIP"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "角色名",
+          "columnName": "角色名"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "账号ID",
+          "columnName": "账号ID"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "服务器ID",
+          "columnName": "服务器ID"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "异常阈值",
+          "columnName": "异常阈值"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "最高战力",
+          "columnName": "最高战力"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "P99战力",
+          "columnName": "P99战力"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "P99倍数",
+          "columnName": "P99倍数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Variable",
+          "variableType": "Normal",
+          "paramDisplay": "战力异常倍率",
+          "paramRemark": "",
+          "paramName": "Variable",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "新增天数",
+          "paramRemark": "",
+          "paramName": "number6",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    '战力过高异常' \"异常类型\",\r\n    r.\"新增天数\",\r\n    r.\"历史VIP\",\r\n    r.\"账号ID\",\r\n    r.\"角色名\",\r\n    r.\"服务器ID\",\r\n    round(r.\"新增N天最高战力\", 2) AS \"最高战力\",\r\n    round(r.\"P99战力\", 2) AS \"P99战力\",\r\n    round(r.\"P99战力\" * ${Variable} , 2) AS \"异常阈值\",\r\n    round(\r\n        r.\"新增N天最高战力\" / nullif(r.\"P99战力\", 0),\r\n        2\r\n    ) AS \"P99倍数\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        t.*,\r\n\r\n        approx_percentile(\r\n            t.\"新增N天最高战力\",\r\n            0.99\r\n        ) OVER (\r\n            PARTITION BY\r\n                t.\"历史VIP\",\r\n                t.\"新增天数\"\r\n        ) AS \"P99战力\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            d.create_date AS \"新增日期\",\r\n            cast(e.\"$part_date\" AS date) AS \"新增第N天日期\",\r\n\r\n            date_diff(\r\n                'day',\r\n                d.create_date,\r\n                cast(e.\"$part_date\" AS date)\r\n            ) + 1 AS \"新增天数\",\r\n\r\n            cast(coalesce(v.vip_level, 0) AS bigint) AS \"历史VIP\",\r\n            d.account_id AS \"账号ID\",\r\n            d.nick_name AS \"角色名\",\r\n            d.region_id AS \"服务器ID\",\r\n\r\n            max(\r\n                try_cast(e.after AS double)\r\n            ) AS \"新增N天最高战力\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                u.\"#user_id\" AS user_id,\r\n                cast(u.\"#account_id\" AS varchar) AS account_id,\r\n                u.nick_name,\r\n                u.region_id,\r\n                date(u.create_role_time) AS create_date\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"#user_id\",\r\n                    \"#account_id\",\r\n                    nick_name,\r\n                    region_id,\r\n                    create_role_time,\r\n                    cast(date(create_role_time) AS varchar) AS \"$part_date\"\r\n\r\n                FROM ta.v_user_41\r\n\r\n                WHERE create_role_time IS NOT NULL\r\n            ) u\r\n\r\n            WHERE u.${PartDate:date}\r\n        ) d\r\n\r\n        INNER JOIN ta.v_event_41 e\r\n\r\n            ON cast(e.\"#account_id\" AS varchar) = d.account_id\r\n\r\n           AND cast(e.\"$part_date\" AS date) >= d.create_date\r\n\r\n           AND cast(e.\"$part_date\" AS date)\r\n               <= date_add(\r\n                    'day',\r\n                    -1,\r\n                    current_date\r\n                  )\r\n\r\n        INNER JOIN ta.v_event_41 b\r\n\r\n            ON cast(b.\"#account_id\" AS varchar) = d.account_id\r\n\r\n           AND b.\"$part_event\" IN (\r\n                'battle_star',\r\n                'battle_result'\r\n           )\r\n\r\n           AND try_cast(b.battle_type AS bigint) = 1\r\n\r\n           AND cast(b.\"$part_date\" AS date) >= d.create_date\r\n\r\n           AND cast(b.\"$part_date\" AS date)\r\n               <= cast(e.\"$part_date\" AS date)\r\n\r\n        LEFT JOIN\r\n        (\r\n            SELECT\r\n                \"#long_id\",\r\n                \"$tag_date\",\r\n\r\n                max(\r\n                    coalesce(\r\n                        tag_value_num,\r\n                        0\r\n                    )\r\n                ) AS vip_level\r\n\r\n            FROM ta.history_tag_41\r\n\r\n            WHERE cluster_name = 'vip_level_today'\r\n\r\n            GROUP BY\r\n                \"#long_id\",\r\n                \"$tag_date\"\r\n        ) v\r\n\r\n            ON d.user_id = v.\"#long_id\"\r\n\r\n           AND v.\"$tag_date\" = cast(\r\n                date_format(\r\n                    cast(e.\"$part_date\" AS date),\r\n                    '%Y%m%d'\r\n                ) AS integer\r\n           )\r\n\r\n        WHERE e.\"$part_event\" = 'change_power_log'\r\n\r\n          AND e.after IS NOT NULL\r\n\r\n          AND (\r\n                date_diff(\r\n                    'day',\r\n                    d.create_date,\r\n                    cast(e.\"$part_date\" AS date)\r\n                ) + 1\r\n              ) ${Number:number6}\r\n\r\n        GROUP BY\r\n            d.create_date,\r\n            cast(e.\"$part_date\" AS date),\r\n\r\n            date_diff(\r\n                'day',\r\n                d.create_date,\r\n                cast(e.\"$part_date\" AS date)\r\n            ) + 1,\r\n\r\n            cast(coalesce(v.vip_level, 0) AS bigint),\r\n            d.account_id,\r\n            d.nick_name,\r\n            d.region_id\r\n\r\n        HAVING max(\r\n            try_cast(b.map_id AS bigint)\r\n        ) > 3\r\n    ) t\r\n\r\n    WHERE t.\"新增N天最高战力\" > 0\r\n) r\r\n\r\nWHERE r.\"新增N天最高战力\" > r.\"P99战力\" * ${Variable} \r\n\r\nORDER BY\r\n    r.\"历史VIP\",\r\n    r.\"新增天数\",\r\n    r.\"新增N天最高战力\" DESC"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Variable",
+          "paramExpress": "2.5",
+          "paramName": "Variable"
+        },
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startToNow": -1,
+          "startTime": "2026-09-15",
+          "paramName": "date",
+          "endTime": "2026-09-21",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C020",
+          "paramName": "number6"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 10716,
+  "reportDesc": "",
+  "reportId": 5804,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "战力异常监测（需要再人工确认一下）"
+}

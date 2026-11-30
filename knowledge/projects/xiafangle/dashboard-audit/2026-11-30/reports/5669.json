@@ -1,0 +1,66 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {},
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Number",
+          "paramDisplay": "距今未登录天数",
+          "paramRemark": "按源看板口径筛选流失天数。",
+          "paramName": "number3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "历史累充金额",
+          "paramRemark": "单位：元。",
+          "paramName": "number2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "最后登出时间",
+          "paramRemark": "默认最近14天。",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nSELECT\r\n    x.\"#account_id\",\r\n    x.nick_name,\r\n    x.\"认证时间\",\r\n    x.R,\r\n    x.total_payment,\r\n    x.season,\r\n    x.region_id,\r\n    x.channel_id,\r\n    x.create_role_time,\r\n    x.last_online_time,\r\n    x.lost_days\r\nFROM\r\n(\r\n    SELECT\r\n        c.\"#account_id\",\r\n        c.nick_name,\r\n        c.season,\r\n        c.channel_id,\r\n        c.region_id,\r\n        c.create_role_time,\r\n        c.last_online_time,\r\n        c.total_payment,\r\n        c.R,\r\n        d.\"认证时间\",\r\n        date_diff(\r\n            'day',\r\n            date(c.last_online_time),\r\n            date(now())\r\n        ) + 1 AS lost_days\r\n    FROM\r\n    (\r\n        SELECT\r\n            a.\"#account_id\",\r\n            b.nick_name,\r\n            b.season,\r\n            b.channel_id,\r\n            b.region_id,\r\n            b.create_role_time,\r\n            a.last_online_time,\r\n            a.total_payment,\r\n            CASE\r\n                WHEN a.total_payment = 0\r\n                  OR a.total_payment IS NULL\r\n                    THEN 'a_free'\r\n                WHEN a.total_payment >= 1\r\n                 AND a.total_payment < 500\r\n                    THEN 'b_[1, 500)'\r\n                WHEN a.total_payment >= 500\r\n                 AND a.total_payment < 2000\r\n                    THEN 'c_[500, 2k)'\r\n                WHEN a.total_payment >= 2000\r\n                 AND a.total_payment < 5000\r\n                    THEN 'd_[2k, 5k)'\r\n                WHEN a.total_payment >= 5000\r\n                 AND a.total_payment < 10000\r\n                    THEN 'e_[5k, 1w)'\r\n                WHEN a.total_payment >= 10000\r\n                 AND a.total_payment < 30000\r\n                    THEN 'f_[1w, 3w)'\r\n                WHEN a.total_payment >= 30000\r\n                 AND a.total_payment < 50000\r\n                    THEN 'g_[3w, 5w)'\r\n                WHEN a.total_payment >= 50000\r\n                 AND a.total_payment < 100000\r\n                    THEN 'h_[5w, 10w)'\r\n                WHEN a.total_payment >= 100000\r\n                 AND a.total_payment < 200000\r\n                    THEN 'i_[10w, 20w)'\r\n                WHEN a.total_payment >= 200000\r\n                 AND a.total_payment < 300000\r\n                    THEN 'j_[20w, 30w)'\r\n                WHEN a.total_payment >= 300000\r\n                 AND a.total_payment < 400000\r\n                    THEN 'k_[30w, 40w)'\r\n                WHEN a.total_payment >= 400000\r\n                 AND a.total_payment < 500000\r\n                    THEN 'l_[40w, 50w)'\r\n                WHEN a.total_payment >= 500000\r\n                 AND a.total_payment < 600000\r\n                    THEN 'm_[50w, 60w)'\r\n                WHEN a.total_payment >= 600000\r\n                 AND a.total_payment < 700000\r\n                    THEN 'n_[60w, 70w)'\r\n                WHEN a.total_payment >= 700000\r\n                 AND a.total_payment < 800000\r\n                    THEN 'o_[70w, 80w)'\r\n                WHEN a.total_payment >= 800000\r\n                 AND a.total_payment < 900000\r\n                    THEN 'p_[80w, 90w)'\r\n                WHEN a.total_payment >= 900000\r\n                 AND a.total_payment < 1000000\r\n                    THEN 'q_[90w, 100w)'\r\n                WHEN a.total_payment >= 1000000\r\n                    THEN 'r_[100w, +)'\r\n            END AS R\r\n        FROM\r\n        (\r\n            SELECT\r\n                \"#account_id\",\r\n                MAX(\"#event_time\") AS last_online_time,\r\n                MAX(total_payment) / 100.0 AS total_payment\r\n            FROM v_event_41\r\n            WHERE \"$part_event\" = 'in_out_log'\r\n              AND domain = 'release'\r\n              AND \"$part_date\" >= '2024-08-01'\r\n            GROUP BY \"#account_id\"\r\n        ) a\r\n        LEFT JOIN\r\n        (\r\n            SELECT\r\n                \"#account_id\",\r\n                nick_name,\r\n                nb_open_id,\r\n                open_id,\r\n                season,\r\n                channel_id,\r\n                region_id,\r\n                create_role_time\r\n            FROM ta.v_user_41\r\n            WHERE domain = 'release'\r\n        ) b\r\n            ON a.\"#account_id\" = b.\"#account_id\"\r\n    ) c\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            CAST(account_id AS VARCHAR) AS account_id,\r\n            MIN(authentication_time) AS \"认证时间\"\r\n        FROM ta_ext.vip_authentication_41\r\n        WHERE account_id IS NOT NULL\r\n        GROUP BY CAST(account_id AS VARCHAR)\r\n    ) d\r\n        ON CAST(c.\"#account_id\" AS VARCHAR) = d.account_id\r\n) x\r\nWHERE x.lost_days ${Number:number3}\r\n  AND x.total_payment ${Number:number2}\r\n  AND DATE(x.last_online_time) ${Time:time1}\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Number",
+          "paramExpress": "3",
+          "quota": "C03",
+          "paramName": "number3"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "2000",
+          "quota": "C030",
+          "paramName": "number2"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-14",
+          "startToNow": -1,
+          "startTime": "2026-10-14 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-10-27 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1448,
+  "reportDesc": "VIP已流失明细名单；默认流失>3天、历史累充≥2000元。",
+  "reportId": 5669,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【VIP】流失名单（累充2000+）"
+}

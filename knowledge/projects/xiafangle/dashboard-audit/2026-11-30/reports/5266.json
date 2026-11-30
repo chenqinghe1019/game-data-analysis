@@ -1,0 +1,90 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"07540879973d2206d1da1b26e11f7975\",\"name\":\"媒体平台\",\"dataType\":\"string\",\"value\":\"媒体平台@~@2\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"9223af5cf01f8517c6f8c0e286c508c3\",\"name\":\"付费人数\",\"dataType\":\"number\",\"value\":\"付费人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"2d015459e368520c6390fcb254a6dc8d\",\"name\":\"均次付费金额\",\"dataType\":\"number\",\"value\":\"均次付费金额@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"6dbdafe6ed03fc147006747543411696\",\"name\":\"人均付费次数\",\"dataType\":\"number\",\"value\":\"人均付费次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"e1645383da026d1965f48078d727b602\",\"name\":\"新增日期\",\"dataType\":\"datetime\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"07540879973d2206d1da1b26e11f7975\",\"name\":\"媒体平台\",\"dataType\":\"string\",\"value\":\"媒体平台@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"name\":\"首日付费分层\",\"dataType\":\"string\",\"value\":\"首日付费分层@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"人均付费次数@~@1\":\"LINE\",\"均次付费金额@~@1\":\"LINE\",\"付费人数@~@1\":\"LINE\"},\"opr\":{\"人均付费次数@~@1\":\"sum\",\"均次付费金额@~@1\":\"sum\",\"付费人数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{},\"dragFieldNameBak\":{\"付费人数@~@1\":\"玩家人数\"}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"付费人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"均次付费金额@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"均次付费金额@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"人均付费次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"人均付费次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 978,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5266,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"e1645383da026d1965f48078d727b602\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"媒体平台\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"07540879973d2206d1da1b26e11f7975\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"首日付费分层\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"付费人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"9223af5cf01f8517c6f8c0e286c508c3\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"均次付费金额\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"2d015459e368520c6390fcb254a6dc8d\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"人均付费次数\",\"fieldOriginalType\":\"decimal(23,2)\",\"fieldType\":\"number\",\"id\":\"6dbdafe6ed03fc147006747543411696\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "媒体平台",
+          "columnName": "媒体平台"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "首日付费分层",
+          "columnName": "首日付费分层"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "玩家人数",
+          "columnName": "付费人数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "均次付费金额",
+          "columnName": "均次付费金额"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "人均付费次数",
+          "columnName": "人均付费次数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    q.\"新增日期\",\r\n    q.\"媒体平台\",\r\n    q.\"首日付费分层\",\r\n    count(DISTINCT q.\"nb_open_id\") \"付费人数\",\r\n    round(\r\n        sum(q.\"首日付费次数\") * 1.00\r\n        / nullif(\r\n            count(DISTINCT q.\"nb_open_id\"),\r\n            0\r\n        ),\r\n        2\r\n    ) AS \"人均付费次数\",\r\n\r\n    round(\r\n        sum(q.\"首日付费金额\") * 1.00\r\n        / nullif(\r\n            sum(q.\"首日付费次数\"),\r\n            0\r\n        ),\r\n        2\r\n    ) AS \"均次付费金额\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        t.\"nb_open_id\",\r\n        t.\"新增日期\",\r\n        t.\"媒体平台\",\r\n        t.\"首日付费次数\",\r\n        t.\"首日付费金额\",\r\n\r\n        CASE\r\n            WHEN t.\"首日付费金额\" = 0 THEN 'a_R0_免费'\r\n            WHEN t.\"首日付费金额\" <= 6 THEN 'b_(0,6]'\r\n            WHEN t.\"首日付费金额\" <= 30 THEN 'c_(6,30]'\r\n            WHEN t.\"首日付费金额\" <= 100 THEN 'd_(30,100]'\r\n            WHEN t.\"首日付费金额\" <= 300 THEN 'e_(100,300]'\r\n            WHEN t.\"首日付费金额\" <= 500 THEN 'f_(300,500]'\r\n            WHEN t.\"首日付费金额\" <= 1000 THEN 'g_(500,1000]'\r\n            ELSE 'h_1000+'\r\n        END AS \"首日付费分层\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            u.\"nb_open_id\",\r\n            u.\"新增日期\",\r\n            u.\"媒体平台\",\r\n\r\n            count(p.\"#event_time\") AS \"首日付费次数\",\r\n\r\n            sum(\r\n                coalesce(\r\n                    try_cast(p.payment AS double),\r\n                    0\r\n                )\r\n            ) / 100.0 AS \"首日付费金额\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                x.\"nb_open_id\",\r\n                x.\"新增日期\",\r\n                x.\"媒体平台\"\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    a.\"nb_open_id\",\r\n                    date(a.\"账号首次创角时间\") AS \"新增日期\",\r\n                    a.\"媒体平台\",\r\n\r\n                    cast(\r\n                        date(a.\"账号首次创角时间\")\r\n                        AS varchar\r\n                    ) AS \"$part_date\"\r\n\r\n                FROM\r\n                (\r\n                    SELECT\r\n                        vu.nb_open_id AS \"nb_open_id\",\r\n\r\n                        min(\r\n                            vu.create_role_time\r\n                        ) AS \"账号首次创角时间\",\r\n\r\n                        min_by(\r\n                            coalesce(\r\n                                nullif(\r\n                                    trim(\r\n                                        cast(\r\n                                            vu.ad_platform AS varchar\r\n                                        )\r\n                                    ),\r\n                                    ''\r\n                                ),\r\n                                '自然量'\r\n                            ),\r\n                            vu.create_role_time\r\n                        ) AS \"媒体平台\"\r\n\r\n                    FROM ta.v_user_41 vu\r\n\r\n                    WHERE vu.domain = 'release'\r\n                      AND vu.nb_open_id IS NOT NULL\r\n                      AND trim(\r\n                            cast(vu.nb_open_id AS varchar)\r\n                          ) <> ''\r\n                      AND vu.create_role_time IS NOT NULL\r\n\r\n                    GROUP BY\r\n                        vu.nb_open_id\r\n                ) a\r\n            ) x\r\n\r\n            WHERE ${PartDate:date}\r\n        ) u\r\n\r\n        LEFT JOIN ta.v_event_41 p\r\n          ON p.nb_open_id = u.\"nb_open_id\"\r\n         AND p.domain = 'release'\r\n         AND p.\"$part_event\" = 'pay_log'\r\n         AND p.\"$part_date\" = cast(\r\n                u.\"新增日期\" AS varchar\r\n             )\r\n         AND coalesce(\r\n                try_cast(p.payment AS double),\r\n                0\r\n             ) > 0\r\n\r\n        GROUP BY\r\n            u.\"nb_open_id\",\r\n            u.\"新增日期\",\r\n            u.\"媒体平台\"\r\n    ) t\r\n) q\r\n\r\nGROUP BY\r\n    q.\"新增日期\",\r\n    q.\"媒体平台\",\r\n    q.\"首日付费分层\"\r\n\r\nORDER BY\r\n    q.\"新增日期\",\r\n    q.\"媒体平台\",\r\n    q.\"首日付费分层\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-07-30",
+          "paramName": "date",
+          "endTime": "2026-08-05"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 785,
+  "reportDesc": "",
+  "reportId": 5266,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "媒体付费频次观察"
+}

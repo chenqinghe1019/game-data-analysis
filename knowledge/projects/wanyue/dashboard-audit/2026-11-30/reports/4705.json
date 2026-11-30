@@ -1,0 +1,71 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "激活渠道ID",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ndate(logindate) \"日期\",\n\"ad_platform\" \"媒体平台\",\n-- \"region_id\" \"服务器ID\",\ncount(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) \"新增玩家数\",\ncount(DISTINCT if(pay_days=1 ,\"nb_open_id\",NULL)) \"新增首日付费玩家数\",\nround(sum(if(pay_days=1,payment,0)),0) \"新增首日充值金额\",\ncast(if(count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0,0,\ncount(DISTINCT if(pay_days=1 ,\"nb_open_id\",NULL))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))) AS varchar)||'%' \"新增首日付费率\",\nif(count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0,0,\nround(sum(if(pay_days=1,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2)) \"新增首日ARPU\",\nif(count(DISTINCT if(pay_days=1,\"nb_open_id\",NULL))=0,0,\nround(sum(if(pay_days=1,payment,0))*1.00/count(DISTINCT if(pay_days=1,\"nb_open_id\",NULL)),2)) \"新增首日ARPPU\",\n----------------------------- 新增 --------------------------------------\nround(sum(if(\"system\"='ios',payment,0)),2) \"IOS内购流水\",\nround(sum(if(\"system\"<>'ios',payment,0)),2) \"安卓内购流水\",\nround(sum(payment),2) \"内购流水\",\ncount(DISTINCT \"nb_open_id\") \"DAU\",\n\ncount(DISTINCT if(payment>0 ,\"nb_open_id\",NULL)) \"付费人数\",\ncast(if(count(DISTINCT \"nb_open_id\")=0,0,\ncount(DISTINCT if(payment>0 ,\"nb_open_id\",NULL))*1.00*100/count(DISTINCT \"nb_open_id\")) AS varchar)||'%' \"付费率\",\nif(count(DISTINCT \"nb_open_id\")=0,0,\nround(sum(payment)*1.00/count(DISTINCT  \"nb_open_id\"),2)) \"ARPU\",\nif(count(DISTINCT if(payment>0 ,\"nb_open_id\",NULL))=0,0,\nround(sum(payment)*1.00/count(DISTINCT if(payment>0 ,\"nb_open_id\",NULL)),2)) \"ARPPU\"\n\n\nFROM \n(\n\nSELECT t_3.\"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",active_channel,openid_create_role,\"ad_platform\",\n\"system\",logindate,paydate,payment,\ndate_diff('day',date(openid_create_role),date(logindate))+1 login_days,\ndate_diff('day',date(openid_create_role),date(paydate))+1 pay_days\n\nFROM \n(\nSELECT t_1.\"#account_id\",logindate,paydate,\"system\",payment\nFROM \n(\nSELECT \"#account_id\",\"$part_date\" logindate,count(1) logintimes\nFROM ta.v_event_44 WHERE \"$part_event\" in ('ta_mg_show','active_log','in_out_log') AND ${PartDate:date1} \nGROUP BY \"#account_id\",\"$part_date\"\n) t_1\nLEFT JOIN \n(\nSELECT \"system\",\"#account_id\",\"$part_event\",\"$part_date\" paydate,(\"payment\"/100) payment\nFROM ta.v_event_44 WHERE \"$part_event\" in ('pay_log') AND ${PartDate:date1}  AND \"payment\">0 \n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\" AND t_1.logindate=t_2.paydate\n) t_3\nLEFT JOIN \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",\nfrom_unixtime(\"create_role_time\") create_time,\nmin(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role,\n\"channel_id\" reg_channel,\nFIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel,\n\"latest_online_time\",\nif(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\",\"domain\"\nFROM ta.v_user_44  WHERE  \"domain\"='release'\n) t_4\nON t_3.\"#account_id\"=t_4.\"#account_id\"\nWHERE \"domain\"='release' \n)\nWHERE date_format(openid_create_role, '%Y-%m-%d %T:%M')>='2025-12-19 11:53'  ----- 限制事件时间\nAND active_channel${Number:number4} \nAND \"ad_platform\"${Text:text3} \n\nGROUP BY date(logindate) ,\"ad_platform\" -- ,\"region_id\"\nORDER BY date(logindate) DESC ,\"ad_platform\"  --- ,\"region_id\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/10 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-10",
+          "paramName": "date1",
+          "endTime": "2026-06-01",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number4"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 733,
+  "reportDesc": "",
+  "reportId": 4705,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分媒体】大盘数据（nb_open_ID）"
+}

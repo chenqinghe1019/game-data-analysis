@@ -1,0 +1,98 @@
+未在事件属性检索命中；不代表用户属性、维度表字段不存在。
+- link "AE Agent":
+  - /url: /agent?projectId=44
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=44"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 弯
+- generic: 弯月勇者
+- main:
+  - generic: 数据
+  - button:
+  - generic: 数据管理
+  - generic "事件"
+  - generic "事件属性"
+  - generic "用户属性"
+  - generic "数据表"
+  - generic "指标"
+  - generic "汇率换算"
+  - generic: 埋点管理
+  - generic "埋点方案"
+  - generic "数据验收"
+  - generic "上报管理"
+  - generic "实时数据"
+  - generic "Debug 模式"
+  - generic: 数据接入
+  - generic "接入指南"
+  - generic "三方集成"
+  - generic: 事件属性
+  - button "管理":
+    - generic: 管理
+  - button "虚拟事件属性":
+    - generic: 虚拟事件属性
+  - text: 显示状态
+  - generic: 全部
+  - textbox "请输入搜索" [active]: server_open_time
+  - table:
+    - rowgroup:
+      - row "事件属性名 事件属性显示名 备注 属性类型 数据类型 实时可用状态 连接状态 数据状态 操作":
+        - columnheader "事件属性名": 事件属性名
+        - columnheader "事件属性显示名": 事件属性显示名
+        - columnheader "备注": 备注
+        - columnheader "属性类型":
+          - generic: 属性类型
+          - button:
+        - columnheader "数据类型":
+          - generic: 数据类型
+          - button:
+        - columnheader "实时可用状态":
+          - text: 实时可用状态
+          - button:
+        - columnheader "连接状态":
+          - text: 连接状态
+          - button:
+        - columnheader "数据状态":
+          - text: 数据状态
+          - button:
+        - columnheader "操作":
+          - generic: 操作
+          - button:
+  - table:
+    - rowgroup:
+      - row "server_open_time - - 事件属性 数值 • 可用 • 已连接 正常":
+        - cell "server_open_time":
+          - generic: server_open_time
+        - cell "-":
+          - generic: "-"
+        - cell "-":
+          - generic: "-"
+        - cell "事件属性"
+        - cell "数值"
+        - cell "• 可用":
+          - generic: • 可用
+        - cell "• 已连接":
+          - generic: • 已连接
+        - cell "正常":
+          - generic: 正常
+        - cell:
+          - button:
+  - table:
+    - rowgroup

@@ -1,0 +1,139 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"347c7ac7d11f40e959d994376a0f88b2\",\"name\":\"合服前8-14日LTV贡献\",\"dataType\":\"number\",\"value\":\"合服前8-14日LTV贡献@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"78e66ee3df8ba7550616e07b46b2c4c4\",\"name\":\"合服前7日LTV贡献\",\"dataType\":\"number\",\"value\":\"合服前7日LTV贡献@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"12f5a4812645aab595b3f378ddcbf125\",\"name\":\"合服后7日LTV贡献\",\"dataType\":\"number\",\"value\":\"合服后7日LTV贡献@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"2aa9217dbe768ef0b4d9ac09b5f41f49\",\"name\":\"合服后8-14日LTV贡献\",\"dataType\":\"number\",\"value\":\"合服后8-14日LTV贡献@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"cc59898e429ff7b7e413b95583cb0f57\",\"name\":\"合服前7日日均DAU\",\"dataType\":\"number\",\"value\":\"合服前7日日均DAU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"4d180fe9326a0acd629fa15c02b57d09\",\"name\":\"合服后7日日均DAU\",\"dataType\":\"number\",\"value\":\"合服后7日日均DAU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"d1aad40dffbce37ade62d41fca9317d7\",\"name\":\"合服前7日ARPU\",\"dataType\":\"number\",\"value\":\"合服前7日ARPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"ffa42ee1ad54d9d076af265406fec938\",\"name\":\"合服后7日ARPU\",\"dataType\":\"number\",\"value\":\"合服后7日ARPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"0f47d4483d7bea2bec5adf808162b4a2\",\"name\":\"合服前7日付费率\",\"dataType\":\"number\",\"value\":\"合服前7日付费率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f61cfa79a0ff5a48abcf11a5ca77302b\",\"name\":\"合服后7日付费率\",\"dataType\":\"number\",\"value\":\"合服后7日付费率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"82e11c88485dcc214aab5b68538fd24f\",\"name\":\"合服前7日ARPPU\",\"dataType\":\"number\",\"value\":\"合服前7日ARPPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"65feef712de9fb8704597c13e2a7ef76\",\"name\":\"合服后7日ARPPU\",\"dataType\":\"number\",\"value\":\"合服后7日ARPPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"b7f8eafb0e9dd77912b3e74655191029\",\"name\":\"合服日期\",\"dataType\":\"datetime\",\"value\":\"合服日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"ff97b4efb4288ab6e6afe1619bdcfe20\",\"name\":\"赛季\",\"dataType\":\"string\",\"value\":\"赛季@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"赛季@~@1\":{\"orderName\":\"赛季@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"付费率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"合服前7日付费率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"合服后7日付费率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"合服前7日日均DAU@~@1\":{\"type\":\"format\",\"formatType\":\"integet_0\"},\"合服后7日日均DAU@~@1\":{\"type\":\"format\",\"formatType\":\"integet_0\"}},\"chartType\":{\"活跃人数@~@1\":\"LINE\",\"付费人数@~@1\":\"LINE\",\"LTV贡献@~@1\":\"LINE\",\"ARPU@~@1\":\"LINE\",\"ARPPU@~@1\":\"LINE\",\"付费率@~@1\":\"LINE\",\"合服前7日活跃人数@~@1\":\"LINE\",\"合服后7日活跃人数@~@1\":\"LINE\",\"合服前7日LTV贡献@~@1\":\"LINE\",\"合服后7日LTV贡献@~@1\":\"LINE\",\"合服前7日ARPU@~@1\":\"LINE\",\"合服后7日ARPU@~@1\":\"LINE\",\"合服前7日付费率@~@1\":\"LINE\",\"合服后7日付费率@~@1\":\"LINE\",\"合服前7日ARPPU@~@1\":\"LINE\",\"合服后7日ARPPU@~@1\":\"LINE\",\"合服前8-14日LTV贡献@~@1\":\"LINE\",\"合服后8-14日LTV贡献@~@1\":\"LINE\",\"合服前7日日均DAU@~@1\":\"LINE\",\"合服后7日日均DAU@~@1\":\"LINE\"},\"opr\":{\"活跃人数@~@1\":\"sum\",\"付费人数@~@1\":\"sum\",\"LTV贡献@~@1\":\"sum\",\"ARPU@~@1\":\"sum\",\"ARPPU@~@1\":\"sum\",\"付费率@~@1\":\"sum\",\"合服后7日活跃人数@~@1\":\"sum\",\"合服前7日活跃人数@~@1\":\"sum\",\"合服前7日LTV贡献@~@1\":\"sum\",\"合服后7日LTV贡献@~@1\":\"sum\",\"合服前7日ARPU@~@1\":\"sum\",\"合服后7日ARPU@~@1\":\"sum\",\"合服前7日付费率@~@1\":\"sum\",\"合服后7日付费率@~@1\":\"sum\",\"合服前7日ARPPU@~@1\":\"sum\",\"合服后7日ARPPU@~@1\":\"sum\",\"合服前8-14日LTV贡献@~@1\":\"sum\",\"合服后8-14日LTV贡献@~@1\":\"sum\",\"合服前7日日均DAU@~@1\":\"sum\",\"合服后7日日均DAU@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"合服前8-14日LTV贡献@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服前8-14日LTV贡献@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服前7日LTV贡献@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服前7日LTV贡献@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服后7日LTV贡献@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服后7日LTV贡献@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服后8-14日LTV贡献@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服后8-14日LTV贡献@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服前7日日均DAU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服前7日日均DAU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服后7日日均DAU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服后7日日均DAU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服前7日ARPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服前7日ARPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服后7日ARPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服后7日ARPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服前7日付费率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服前7日付费率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服后7日付费率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服后7日付费率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服前7日ARPPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服前7日ARPPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"合服后7日ARPPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"合服后7日ARPPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1053,
+    "graphType": "TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5753,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"b7f8eafb0e9dd77912b3e74655191029\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"赛季\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"ff97b4efb4288ab6e6afe1619bdcfe20\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服前8-14日LTV贡献\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"347c7ac7d11f40e959d994376a0f88b2\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服前7日LTV贡献\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"78e66ee3df8ba7550616e07b46b2c4c4\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服后7日LTV贡献\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"12f5a4812645aab595b3f378ddcbf125\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服后8-14日LTV贡献\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"2aa9217dbe768ef0b4d9ac09b5f41f49\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服前7日日均DAU\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"cc59898e429ff7b7e413b95583cb0f57\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服后7日日均DAU\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"4d180fe9326a0acd629fa15c02b57d09\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服前7日ARPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"d1aad40dffbce37ade62d41fca9317d7\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服后7日ARPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"ffa42ee1ad54d9d076af265406fec938\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服前7日付费率\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"67beeab950da3c37acbb271191a82a02\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服后7日付费率\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"00d54cddce19bd4f5301e4b9e7f98a24\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服前7日ARPPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"82e11c88485dcc214aab5b68538fd24f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"合服后7日ARPPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"65feef712de9fb8704597c13e2a7ef76\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "合服日期",
+          "columnName": "合服日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "赛季",
+          "columnName": "赛季"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "合服前8-14日LTV贡献",
+          "columnName": "合服前8-14日LTV贡献"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "合服前7日LTV贡献",
+          "columnName": "合服前7日LTV贡献"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "合服后7日LTV贡献",
+          "columnName": "合服后7日LTV贡献"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "合服后8-14日LTV贡献",
+          "columnName": "合服后8-14日LTV贡献"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "合服前7日日均DAU",
+          "columnName": "合服前7日日均DAU"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "合服后7日日均DAU",
+          "columnName": "合服后7日日均DAU"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "合服前7日ARPU",
+          "columnName": "合服前7日ARPU"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "合服后7日ARPU",
+          "columnName": "合服后7日ARPU"
+        },
+        {
+          "columnType": "number",
+          "index": 8,
+          "analysis": "A103",
+          "columnDesc": "合服前7日付费率",
+          "columnName": "合服前7日付费率"
+        },
+        {
+          "columnType": "number",
+          "index": 9,
+          "analysis": "A103",
+          "columnDesc": "合服后7日付费率",
+          "columnName": "合服后7日付费率"
+        },
+        {
+          "columnType": "number",
+          "index": 10,
+          "analysis": "A103",
+          "columnDesc": "合服前7日ARPPU",
+          "columnName": "合服前7日ARPPU"
+        },
+        {
+          "columnType": "number",
+          "index": 11,
+          "analysis": "A103",
+          "columnDesc": "合服后7日ARPPU",
+          "columnName": "合服后7日ARPPU"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "赛季",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [],
+      "sql": "WITH\n-- 1. 分赛季识别合服事件\nzone_daily AS (\n    SELECT\n        TRY_CAST(e.season AS BIGINT) AS season,\n        TRY_CAST(e.zone_id AS BIGINT) AS zone_id,\n        CAST(e.\"$part_date\" AS DATE) AS stat_date,\n        MAX(\n            TRY_CAST(e.region_id AS BIGINT)\n        ) AS max_region_id\n\n    FROM ta.v_event_41 e\n\n    WHERE e.\"$part_date\" >= '2026-09-07'\n      AND e.\"$part_date\" <= CAST(CURRENT_DATE AS VARCHAR)\n      AND e.\"$part_event\" = 'in_out_log'\n      AND TRY_CAST(e.season AS BIGINT) IN (2, 3)\n      AND TRY_CAST(e.zone_id AS BIGINT) > 0\n\n    GROUP BY 1, 2, 3\n),\n\n-- 2. 分赛季获取首次合服日期\nzone_daily_marked AS (\n    SELECT\n        season,\n        zone_id,\n        stat_date,\n        max_region_id,\n\n        MIN(stat_date) OVER (\n            PARTITION BY season, zone_id\n        ) AS merge_date\n\n    FROM zone_daily\n),\n\n-- 3. 合服日期及合服后7日最大原始区服\nzone_merge AS (\n    SELECT\n        season,\n        zone_id,\n        merge_date,\n\n        MAX(\n            CASE\n                WHEN stat_date <= DATE_ADD(\n                    'day', 6, merge_date\n                )\n                THEN max_region_id\n            END\n        ) AS max_region_id\n\n    FROM zone_daily_marked\n    GROUP BY 1, 2, 3\n),\n\n-- 4. 各赛季独立获取下一个zone_id\nzone_merge_ordered AS (\n    SELECT\n        season,\n        zone_id,\n        merge_date,\n        max_region_id,\n\n        LEAD(zone_id) OVER (\n            PARTITION BY season\n            ORDER BY zone_id\n        ) AS next_zone_id\n\n    FROM zone_merge\n),\n\n-- 5. 分赛季确定合服区服范围\nzone_ranges AS (\n    SELECT\n        season,\n        zone_id,\n        merge_date,\n        zone_id AS region_start,\n\n        CASE\n            WHEN next_zone_id IS NOT NULL\n                THEN next_zone_id - 1\n            ELSE GREATEST(\n                zone_id,\n                COALESCE(max_region_id, zone_id)\n            )\n        END AS region_end\n\n    FROM zone_merge_ordered\n),\n\n-- 6. 展开区服映射，使用等值JOIN\nregion_map AS (\n    SELECT\n        z.season,\n        z.merge_date,\n        r.region_id,\n\n        CAST(\n            DATE_ADD('day', -14, z.merge_date)\n            AS VARCHAR\n        ) AS start_date,\n\n        CAST(\n            DATE_ADD('day', 13, z.merge_date)\n            AS VARCHAR\n        ) AS end_date\n\n    FROM zone_ranges z\n\n    CROSS JOIN UNNEST(\n        SEQUENCE(z.region_start, z.region_end)\n    ) AS r(region_id)\n),\n\n-- 7. 原始区服每日新增\nuser_create_daily AS (\n    SELECT\n        TRY_CAST(u.region_id AS BIGINT) AS region_id,\n        CAST(u.create_role_time AS DATE) AS create_date,\n\n        COUNT(\n            DISTINCT u.\"#user_id\"\n        ) AS new_user_num\n\n    FROM ta.v_user_41 u\n\n    WHERE u.create_role_time IS NOT NULL\n      AND TRY_CAST(u.region_id AS BIGINT) IS NOT NULL\n\n    GROUP BY 1, 2\n),\n\n-- 8. 原始区服首日新增人数\nregion_first_new AS (\n    SELECT\n        region_id,\n\n        MIN_BY(\n            new_user_num,\n            create_date\n        ) AS new_user_num\n\n    FROM user_create_daily\n    GROUP BY 1\n),\n\n-- 9. 各赛季合服区间对应新增人数\nzone_new AS (\n    SELECT\n        z.season,\n        z.merge_date,\n        z.region_start,\n        z.region_end,\n\n        COALESCE(\n            SUM(r.new_user_num), 0\n        ) AS first_day_new_num\n\n    FROM zone_ranges z\n\n    LEFT JOIN region_first_new r\n      ON r.region_id BETWEEN\n         z.region_start AND z.region_end\n\n    GROUP BY 1, 2, 3, 4\n),\n\n-- 10. 赛季及合服日期基础信息\nmerge_base AS (\n    SELECT\n        season,\n        merge_date,\n\n        ARRAY_JOIN(\n            ARRAY_AGG(\n                CONCAT(\n                    CAST(region_start AS VARCHAR),\n                    '-',\n                    CAST(region_end AS VARCHAR)\n                )\n                ORDER BY region_start\n            ),\n            '、'\n        ) AS merge_region_range,\n\n        SUM(first_day_new_num) AS first_day_new_num,\n\n        7 AS before_days,\n\n        LEAST(\n            7,\n            GREATEST(\n                0,\n                DATE_DIFF(\n                    'day',\n                    merge_date,\n                    CURRENT_DATE\n                ) + 1\n            )\n        ) AS after_days,\n\n        LEAST(\n            7,\n            GREATEST(\n                0,\n                DATE_DIFF(\n                    'day',\n                    merge_date,\n                    CURRENT_DATE\n                ) - 6\n            )\n        ) AS after_814_days\n\n    FROM zone_new\n    GROUP BY 1, 2\n),\n\n-- 11. 筛选有效区服及统计日期\n-- 注意：此处不限制事件本身的season\n-- S3合服前的数据可能属于S2\nevent_filtered AS (\n    SELECT\n        r.season,\n        r.merge_date,\n        r.region_id,\n        e.\"#user_id\",\n\n        DATE_DIFF(\n            'day',\n            r.merge_date,\n            CAST(e.\"$part_date\" AS DATE)\n        ) AS day_offset,\n\n        e.\"$part_event\",\n        e.payment\n\n    FROM ta.v_event_41 e\n\n    INNER JOIN region_map r\n      ON TRY_CAST(e.region_id AS BIGINT) = r.region_id\n     AND e.\"$part_date\" BETWEEN\n         r.start_date AND r.end_date\n\n    WHERE e.\"$part_date\" >= '2026-08-24'\n      AND e.\"$part_date\" <= CAST(CURRENT_DATE AS VARCHAR)\n      AND e.\"$part_event\" IN (\n          'in_out_log',\n          'pay_log'\n      )\n),\n\n-- 12. 玩家每日数据聚合\nevent_region_daily AS (\n    SELECT\n        season,\n        merge_date,\n        region_id,\n        \"#user_id\",\n        day_offset,\n\n        MAX(\n            IF(\n                \"$part_event\" = 'in_out_log',\n                1, 0\n            )\n        ) AS is_active,\n\n        SUM(\n            IF(\n                \"$part_event\" = 'pay_log',\n                COALESCE(\n                    TRY_CAST(payment AS DOUBLE), 0\n                ) / 100.0,\n                0\n            )\n        ) AS payment_amount\n\n    FROM event_filtered\n\n    -- 前后8-14日只计算LTV贡献\n    -- 无需处理这两个阶段的活跃事件\n    WHERE \"$part_event\" = 'pay_log'\n       OR day_offset BETWEEN -7 AND 6\n\n    GROUP BY 1, 2, 3, 4, 5\n),\n\n-- 13. 划分统计周期\nevent_period AS (\n    SELECT\n        season,\n        merge_date,\n        \"#user_id\",\n        day_offset,\n        is_active,\n        payment_amount,\n\n        CASE\n            WHEN day_offset BETWEEN -14 AND -8 THEN 1\n            WHEN day_offset BETWEEN -7 AND -1 THEN 2\n            WHEN day_offset BETWEEN 0 AND 6 THEN 3\n            WHEN day_offset BETWEEN 7 AND 13 THEN 4\n        END AS period_id\n\n    FROM event_region_daily\n),\n\n-- 14. 赛季、合服日期、周期、玩家聚合\nperiod_user AS (\n    SELECT\n        season,\n        merge_date,\n        period_id,\n        \"#user_id\",\n\n        COUNT(\n            DISTINCT IF(\n                is_active = 1,\n                day_offset,\n                NULL\n            )\n        ) AS active_days,\n\n        MAX(\n            IF(payment_amount > 0, 1, 0)\n        ) AS is_paying,\n\n        SUM(payment_amount) AS payment_amount\n\n    FROM event_period\n    GROUP BY 1, 2, 3, 4\n),\n\n-- 15. 按赛季及合服日期横向汇总\npivot_metrics AS (\n    SELECT\n        season,\n        merge_date,\n\n        -- 合服前7日\n        COUNT_IF(\n            period_id = 2\n            AND \"#user_id\" IS NOT NULL\n            AND active_days > 0\n        ) AS before_active_users,\n\n        SUM(\n            IF(\n                period_id = 2\n                AND \"#user_id\" IS NOT NULL,\n                active_days, 0\n            )\n        ) AS before_active_user_days,\n\n        COUNT_IF(\n            period_id = 2\n            AND \"#user_id\" IS NOT NULL\n            AND is_paying = 1\n        ) AS before_paying_users,\n\n        SUM(\n            IF(period_id = 2, payment_amount, 0)\n        ) AS before_payment_amount,\n\n        -- 合服后7日\n        COUNT_IF(\n            period_id = 3\n            AND \"#user_id\" IS NOT NULL\n            AND active_days > 0\n        ) AS after_active_users,\n\n        SUM(\n            IF(\n                period_id = 3\n                AND \"#user_id\" IS NOT NULL,\n                active_days, 0\n            )\n        ) AS after_active_user_days,\n\n        COUNT_IF(\n            period_id = 3\n            AND \"#user_id\" IS NOT NULL\n            AND is_paying = 1\n        ) AS after_paying_users,\n\n        SUM(\n            IF(period_id = 3, payment_amount, 0)\n        ) AS after_payment_amount,\n\n        -- 合服前8-14日\n        SUM(\n            IF(period_id = 1, payment_amount, 0)\n        ) AS before_814_payment,\n\n        -- 合服后8-14日\n        SUM(\n            IF(period_id = 4, payment_amount, 0)\n        ) AS after_814_payment\n\n    FROM period_user\n    GROUP BY 1, 2\n),\n\n-- 16. 补全没有活跃或付费的合服批次\nresult_base AS (\n    SELECT\n        b.season,\n        b.merge_date,\n        b.merge_region_range,\n        b.first_day_new_num,\n        b.before_days,\n        b.after_days,\n        b.after_814_days,\n\n        COALESCE(\n            p.before_active_users, 0\n        ) AS before_active_users,\n\n        COALESCE(\n            p.before_active_user_days, 0\n        ) AS before_active_user_days,\n\n        COALESCE(\n            p.before_paying_users, 0\n        ) AS before_paying_users,\n\n        COALESCE(\n            p.before_payment_amount, 0\n        ) AS before_payment_amount,\n\n        COALESCE(\n            p.after_active_users, 0\n        ) AS after_active_users,\n\n        COALESCE(\n            p.after_active_user_days, 0\n        ) AS after_active_user_days,\n\n        COALESCE(\n            p.after_paying_users, 0\n        ) AS after_paying_users,\n\n        COALESCE(\n            p.after_payment_amount, 0\n        ) AS after_payment_amount,\n\n        COALESCE(\n            p.before_814_payment, 0\n        ) AS before_814_payment,\n\n        COALESCE(\n            p.after_814_payment, 0\n        ) AS after_814_payment\n\n    FROM merge_base b\n\n    LEFT JOIN pivot_metrics p\n      ON b.season = p.season\n     AND b.merge_date = p.merge_date\n)\n\n-- 17. 最终结果\nSELECT\n    ROW_NUMBER() OVER (\n        ORDER BY season, merge_date\n    ) AS \"序号\",\n\n    CONCAT(\n        'S', CAST(season AS VARCHAR)\n    ) AS \"赛季\",\n\n    merge_date AS \"合服日期\",\n\n    merge_region_range AS \"合服区服范围\",\n\n    -- 合服前7日\n    before_days AS \"合服前7日实际统计天数\",\n\n    first_day_new_num AS \"合服前7日对应新增人数\",\n\n    ROUND(\n        before_active_user_days * 1.0000\n        / NULLIF(before_days, 0),\n        2\n    ) AS \"合服前7日日均DAU\",\n\n    before_paying_users AS \"合服前7日付费人数\",\n\n    COALESCE(\n        ROUND(\n            before_paying_users * 1.0000\n            / NULLIF(before_active_users, 0),\n            4\n        ), 0\n    ) AS \"合服前7日付费率\",\n\n    ROUND(\n        before_payment_amount, 2\n    ) AS \"合服前7日付费金额\",\n\n    ROUND(\n        COALESCE(\n            before_payment_amount\n            / NULLIF(before_active_users, 0),\n            0\n        ),\n        2\n    ) AS \"合服前7日ARPU\",\n\n    ROUND(\n        COALESCE(\n            before_payment_amount\n            / NULLIF(before_paying_users, 0),\n            0\n        ),\n        2\n    ) AS \"合服前7日ARPPU\",\n\n    ROUND(\n        COALESCE(\n            before_payment_amount\n            / NULLIF(first_day_new_num, 0),\n            0\n        ),\n        2\n    ) AS \"合服前7日LTV贡献\",\n\n    -- 合服后7日\n    after_days AS \"合服后7日实际统计天数\",\n\n    first_day_new_num AS \"合服后7日对应新增人数\",\n\n    ROUND(\n        after_active_user_days * 1.0000\n        / NULLIF(after_days, 0),\n        2\n    ) AS \"合服后7日日均DAU\",\n\n    after_paying_users AS \"合服后7日付费人数\",\n\n    COALESCE(\n        ROUND(\n            after_paying_users * 1.0000\n            / NULLIF(after_active_users, 0),\n            4\n        ), 0\n    ) AS \"合服后7日付费率\",\n\n    ROUND(\n        after_payment_amount, 2\n    ) AS \"合服后7日付费金额\",\n\n    ROUND(\n        COALESCE(\n            after_payment_amount\n            / NULLIF(after_active_users, 0),\n            0\n        ),\n        2\n    ) AS \"合服后7日ARPU\",\n\n    ROUND(\n        COALESCE(\n            after_payment_amount\n            / NULLIF(after_paying_users, 0),\n            0\n        ),\n        2\n    ) AS \"合服后7日ARPPU\",\n\n    ROUND(\n        COALESCE(\n            after_payment_amount\n            / NULLIF(first_day_new_num, 0),\n            0\n        ),\n        2\n    ) AS \"合服后7日LTV贡献\",\n\n    -- 合服前8-14日\n    ROUND(\n        COALESCE(\n            before_814_payment\n            / NULLIF(first_day_new_num, 0),\n            0\n        ),\n        2\n    ) AS \"合服前8-14日LTV贡献\",\n\n    -- 合服后8-14日\n    CASE\n        WHEN after_814_days = 0 THEN NULL\n        ELSE ROUND(\n            COALESCE(\n                after_814_payment\n                / NULLIF(first_day_new_num, 0),\n                0\n            ),\n            2\n        )\n    END AS \"合服后8-14日LTV贡献\"\n\nFROM result_base\nORDER BY season, merge_date"
+    },
+    "eventView": {
+      "sqlViewParams": [],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 4014,
+  "reportDesc": "",
+  "reportId": 5753,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "合服前后数据对比"
+}

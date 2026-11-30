@@ -1,0 +1,66 @@
+[
+  {
+    "boards": [],
+    "expanded": true,
+    "name": "空间-微小-下方了"
+  },
+  {
+    "boards": [],
+    "expanded": true,
+    "name": "共享给我的"
+  },
+  {
+    "boards": [
+      {
+        "href": "#/panel/panel/44_1985",
+        "name": "新增分析-首日体验"
+      },
+      {
+        "href": "#/panel/panel/44_1986",
+        "name": "新增分析-基础数据"
+      },
+      {
+        "href": "#/panel/panel/44_1988",
+        "name": "新增分析-前7日推进（角色）"
+      },
+      {
+        "href": "#/panel/panel/44_1989",
+        "name": "新增分析-7日游戏进度（角色）"
+      },
+      {
+        "href": "#/panel/panel/44_1792",
+        "name": "畅玩月卡购买前广告分析"
+      },
+      {
+        "href": "#/panel/panel/44_1786",
+        "name": "首日主线节点"
+      },
+      {
+        "href": "#/panel/panel/44_1784",
+        "name": "前7日付费"
+      },
+      {
+        "href": "#/panel/panel/44_1783",
+        "name": "首日付费分析"
+      },
+      {
+        "href": "#/panel/panel/44_1772",
+        "name": "叶峻嵘（进游转化观察）"
+      },
+      {
+        "href": "#/panel/panel/44_1763",
+        "name": "欣华需求（进游转化）"
+      },
+      {
+        "href": "#/panel/panel/44_1765",
+        "name": "静安需求（进游转化）"
+      },
+      {
+        "href": "#/panel/panel/44_1960",
+        "name": "新增分析-留存LTV（openid）"
+      }
+    ],
+    "expanded": true,
+    "name": "未分组"
+  }
+]

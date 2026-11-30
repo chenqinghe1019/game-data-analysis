@@ -1,0 +1,89 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "账号首次出现时间",
+          "paramRemark": "",
+          "paramName": "time2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "广告ID",
+          "paramRemark": "",
+          "paramName": "text4",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    date(openid_create_role) AS \"新增时间\",\r\n    \"ad_platform\" AS \"媒体平台\",\r\n    \"广告主ID\",\r\n    \"广告计划ID\",\r\n    \"广告计划名称\",\r\n    \"广告ID\",\r\n    \"广告名称\",\r\n    \"优化师\",\r\n    \"推广活动ID\",\r\n    \"推广活动名称\",\r\n    \"广告创意ID\",\r\n    \"广告创意名称\",\r\n    \"巨量引擎视频素材ID\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"登录次数\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"新增\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"1-1战斗开始\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"1-1战斗开始\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"1-1战斗结算\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"1-1战斗结算\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"1-2战斗开始\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"1-2战斗开始\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"1-2战斗结算\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"1-2战斗结算\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"1-3战斗开始\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"1-3战斗开始\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"1-3战斗结算\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"1-3战斗结算\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 0\r\n             AND \"付费次数\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"首日付费\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 1\r\n             AND \"登录次数\" > 0\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"次留\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN day = 1\r\n             AND \"登录次数\" > 0\r\n             AND \"是否首日付费\" = 1\r\n            THEN \"nb_open_id\"\r\n        END\r\n    ) AS \"付费次留\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        t_1.\"#account_id\",\r\n        t_1.\"nb_open_id\",\r\n        t_1.\"open_id\",\r\n        t_1.openid_create_role,\r\n        t_1.active_channel,\r\n        t_1.\"ad_platform\",\r\n        t_1.\"广告主ID\",\r\n        t_1.\"广告计划ID\",\r\n        t_1.\"广告计划名称\",\r\n        t_1.\"广告ID\",\r\n        t_1.\"广告名称\",\r\n        t_1.\"优化师\",\r\n        t_1.\"推广活动ID\",\r\n        t_1.\"推广活动名称\",\r\n        t_1.\"广告创意ID\",\r\n        t_1.\"广告创意名称\",\r\n        t_1.\"巨量引擎视频素材ID\",\r\n\r\n        date_diff(\r\n            'day',\r\n            date(t_1.openid_create_role),\r\n            date(t_2.\"$part_date\")\r\n        ) AS day,\r\n\r\n        t_2.\"登录次数\",\r\n        t_2.\"1-1战斗开始\",\r\n        t_2.\"1-1战斗结算\",\r\n        t_2.\"1-2战斗开始\",\r\n        t_2.\"1-2战斗结算\",\r\n        t_2.\"1-3战斗开始\",\r\n        t_2.\"1-3战斗结算\",\r\n        t_2.\"付费次数\",\r\n        t_2.\"付费金额\",\r\n\r\n        max(\r\n            CASE\r\n                WHEN date_diff(\r\n                    'day',\r\n                    date(t_1.openid_create_role),\r\n                    date(t_2.\"$part_date\")\r\n                ) = 0\r\n                 AND coalesce(t_2.\"付费次数\", 0) > 0\r\n                THEN 1\r\n                ELSE 0\r\n            END\r\n        ) OVER (\r\n            PARTITION BY t_1.\"nb_open_id\"\r\n        ) AS \"是否首日付费\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            \"nb_open_id\",\r\n            \"open_id\",\r\n\r\n            date(\r\n                min(\"create_role_time\") OVER (\r\n                    PARTITION BY \"nb_open_id\"\r\n                )\r\n            ) AS openid_create_role,\r\n\r\n            first_value(\"channel_id\") OVER (\r\n                PARTITION BY \"nb_open_id\"\r\n                ORDER BY \"create_role_time\"\r\n            ) AS active_channel,\r\n\r\n            \"ad_platform\",\r\n\r\n            \"advertiser_id\" AS \"广告主ID\",\r\n            \"campaign_id\" AS \"广告计划ID\",\r\n            \"campaign_name\" AS \"广告计划名称\",\r\n            \"creative_id\" AS \"广告创意ID\",\r\n            \"creative_name\" AS \"广告创意名称\",\r\n            \"ad_id\" AS \"广告ID\",\r\n            \"mid3\" AS \"巨量引擎视频素材ID\",\r\n            \"ad_name\" AS \"广告名称\",\r\n            CAST(NULL AS varchar) AS \"优化师\",\r\n            \"promotion_id\" AS \"推广活动ID\",\r\n            CAST(NULL AS varchar) AS \"推广活动名称\"\r\n\r\n        FROM ta.v_user_51\r\n        WHERE \"domain\" = 'release' AND create_role_time >= timestamp '2026-11-16 00:00:00'\r\n    ) t_1\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            \"$part_date\",\r\n\r\n            count(DISTINCT logintime) AS \"登录次数\",\r\n            count(DISTINCT battle_star_time_101) AS \"1-1战斗开始\",\r\n            count(DISTINCT battle_end_time_101) AS \"1-1战斗结算\",\r\n            count(DISTINCT battle_star_time_102) AS \"1-2战斗开始\",\r\n            count(DISTINCT battle_end_time_102) AS \"1-2战斗结算\",\r\n            count(DISTINCT battle_star_time_103) AS \"1-3战斗开始\",\r\n            count(DISTINCT battle_end_time_103) AS \"1-3战斗结算\",\r\n            count(DISTINCT paytime) AS \"付费次数\",\r\n            sum(payment) AS \"付费金额\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                \"#account_id\",\r\n                \"$part_date\",\r\n                \"#event_time\",\r\n                \"$part_event\",\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" IN (\r\n                        'ta_app_start',\r\n                        'ta_app_end',\r\n                        'active_log',\r\n                        'in_out_log'\r\n                    )\r\n                    THEN \"#event_time\"\r\n                END AS logintime,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'battle_start'\r\n                     AND \"map_id\" = 10001\r\n                    THEN \"#event_time\"\r\n                END AS battle_star_time_101,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'battle_result'\r\n                     AND \"map_id\" = 10001\r\n                    THEN \"#event_time\"\r\n                END AS battle_end_time_101,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'battle_start'\r\n                     AND \"map_id\" = 10002\r\n                    THEN \"#event_time\"\r\n                END AS battle_star_time_102,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'battle_result'\r\n                     AND \"map_id\" = 10002\r\n                    THEN \"#event_time\"\r\n                END AS battle_end_time_102,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'battle_start'\r\n                     AND \"map_id\" = 10003\r\n                    THEN \"#event_time\"\r\n                END AS battle_star_time_103,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'battle_result'\r\n                     AND \"map_id\" = 10003\r\n                    THEN \"#event_time\"\r\n                END AS battle_end_time_103,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'pay_log' AND \"payment_method\" = '现金购买' AND \"payment\" > 0\r\n                    THEN \"#event_time\"\r\n                END AS paytime,\r\n\r\n                CASE\r\n                    WHEN \"$part_event\" = 'pay_log' AND \"payment_method\" = '现金购买' AND \"payment\" > 0\r\n                     AND \"payment\" > 0\r\n                    THEN \"payment\"\r\n                END AS payment\r\n\r\n            FROM ta.v_event_51\r\n\r\n            WHERE \"$part_event\" IN (\r\n                'ta_app_start',\r\n                'ta_app_end',\r\n                'active_log',\r\n                'in_out_log',\r\n                'pay_log',\r\n                'battle_start',\r\n                'battle_result'\r\n            )\r\n              AND \"$part_date\" >= '2026-11-16' AND domain = 'release' AND date(\"$part_date\")${Time:time1}\r\n              AND (\r\n                    CASE\r\n                        WHEN \"$part_event\" IN (\r\n                            'battle_start',\r\n                            'battle_result'\r\n                        )\r\n                        THEN \"map_id\" IN (10001, 10002, 10003)\r\n                        ELSE TRUE\r\n                    END\r\n              )\r\n        )\r\n\r\n        GROUP BY\r\n            \"#account_id\",\r\n            \"$part_date\"\r\n    ) t_2\r\n        ON t_1.\"#account_id\" = t_2.\"#account_id\"\r\n\r\n    WHERE date(t_1.openid_create_role)${Time:time2}\r\n      AND t_1.\"ad_platform\"${Text:text3}\r\n)\r\n\r\nWHERE \"广告ID\"${Text:text4}\r\n\r\nGROUP BY\r\n    date(openid_create_role),\r\n    \"ad_platform\",\r\n    \"广告主ID\",\r\n    \"广告计划ID\",\r\n    \"广告计划名称\",\r\n    \"广告ID\",\r\n    \"广告名称\",\r\n    \"优化师\",\r\n    \"推广活动ID\",\r\n    \"推广活动名称\",\r\n    \"广告创意ID\",\r\n    \"广告创意名称\",\r\n    \"巨量引擎视频素材ID\"\r\n\r\nORDER BY\r\n    date(openid_create_role) DESC,\r\n    \"ad_platform\",\r\n    \"广告主ID\",\r\n    \"广告计划ID\",\r\n    \"广告计划名称\",\r\n    \"广告ID\",\r\n    \"广告名称\",\r\n    \"优化师\",\r\n    \"推广活动ID\",\r\n    \"推广活动名称\",\r\n    \"广告创意ID\",\r\n    \"广告创意名称\",\r\n    \"巨量引擎视频素材ID\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-1",
+          "startToNow": -1,
+          "startTime": "2026-11-18 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-11-18 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-1",
+          "startToNow": -1,
+          "startTime": "2026-11-18 00:00:00",
+          "paramName": "time2",
+          "endTime": "2026-11-18 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text4"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 436,
+  "reportDesc": "现金口径；前三关10001-10003；优化师、推广活动名称未上报，留空。",
+  "reportId": 6262,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "广告素材分析表（默认今日）"
+}

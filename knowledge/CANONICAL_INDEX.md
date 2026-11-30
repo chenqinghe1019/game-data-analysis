@@ -20,6 +20,10 @@ last_verified: 2026-10-08
 7. sql/ 中最新已验证 SQL
 8. 历史 knowledge/、weekly_notes/、analysis 资料
 
+## 当前配置核查入口
+
+- [三项目空间与报表现状（2026-11-30）](global/ta_project_dashboard_catalog.md)：下方了41、别推我的塔51、弯月勇者44；空间—看板—报表、完整SQL/原生配置、筛选、依赖与待核差异。现状快照不覆盖业务已确认规则。
+
 ## 全局 Canonical
 - global/metric_definitions.md：统一指标字典
 - global/sql_rules.md：SQL 编写/参数/输出规范

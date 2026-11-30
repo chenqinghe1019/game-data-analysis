@@ -1,0 +1,128 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"LINE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true},\"2\":{\"isShowName\":false,\"isAdaption\":false,\"isShowTickName\":true,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"人均最高战力@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50,\"subXgroupsMax\":500}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"d344f13952774741b6df7cd446fcc685\",\"name\":\"人均最高战力\",\"dataType\":\"number\",\"value\":\"人均最高战力@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"2cbf86ca3319d14658fae301bf11e3b6\",\"name\":\"新增天数\",\"dataType\":\"number\",\"value\":\"新增天数@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"name\":\"首日付费分层\",\"dataType\":\"string\",\"value\":\"首日付费分层@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"人均最高战力@~@1\":\"LINE\"},\"opr\":{\"power@~@1\":\"avg\",\"均值最高战力@~@1\":\"avg\",\"人均最高战力@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"人均最高战力@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"人均最高战力@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1018,
+    "graphType": "LINE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 5576,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增天数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"2cbf86ca3319d14658fae301bf11e3b6\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"首日付费分层\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"人均最高战力\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"d344f13952774741b6df7cd446fcc685\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "新增天数",
+          "columnName": "新增天数"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "首日付费分层",
+          "columnName": "首日付费分层"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "人均最高战力",
+          "columnName": "人均最高战力"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "服务器id",
+          "paramRemark": "",
+          "paramName": "number8",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "活跃天数",
+          "paramRemark": "",
+          "paramName": "number6",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    q.first_day_payment_R AS \"首日付费分层\",\r\n    q.active_days + 1 AS \"新增天数\",\r\n\r\n    count(DISTINCT q.\"#account_id\") AS \"新增玩家数\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN q.is_active = 1 THEN q.\"#account_id\"\r\n        END\r\n    ) AS \"活跃玩家数\",\r\n\r\n    round(\r\n        count(\r\n            DISTINCT CASE\r\n                WHEN q.is_active = 1 THEN q.\"#account_id\"\r\n            END\r\n        ) * 1.0000 / NULLIF(count(DISTINCT q.\"#account_id\"), 0),\r\n        4\r\n    ) AS \"留存率\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN q.daily_payment > 0 THEN q.\"#account_id\"\r\n        END\r\n    ) AS \"付费人数\",\r\n\r\n    round(\r\n        count(\r\n            DISTINCT CASE\r\n                WHEN q.daily_payment > 0 THEN q.\"#account_id\"\r\n            END\r\n        ) * 1.0000\r\n        / NULLIF(\r\n            count(\r\n                DISTINCT CASE\r\n                    WHEN q.is_active = 1 THEN q.\"#account_id\"\r\n                END\r\n            ),\r\n            0\r\n        ),\r\n        4\r\n    ) AS \"活跃付费率\",\r\n\r\n    round(sum(COALESCE(q.daily_payment, 0)), 2) AS \"付费总额\",\r\n\r\n    round(\r\n        sum(COALESCE(q.daily_payment, 0))\r\n        / NULLIF(\r\n            count(\r\n                DISTINCT CASE\r\n                    WHEN q.is_active = 1 THEN q.\"#account_id\"\r\n                END\r\n            ),\r\n            0\r\n        ),\r\n        2\r\n    ) AS \"ARPU\",\r\n\r\n    round(\r\n        sum(COALESCE(q.daily_payment, 0))\r\n        / NULLIF(\r\n            count(\r\n                DISTINCT CASE\r\n                    WHEN q.daily_payment > 0 THEN q.\"#account_id\"\r\n                END\r\n            ),\r\n            0\r\n        ),\r\n        2\r\n    ) AS \"ARPPU\",\r\n\r\n    count(\r\n        DISTINCT CASE\r\n            WHEN q.account_day_max_power IS NOT NULL THEN q.\"#account_id\"\r\n        END\r\n    ) AS \"有战力玩家数\",\r\n\r\n    round(avg(q.account_day_max_power), 2) AS \"人均最高战力\"\r\nFROM\r\n(\r\n    SELECT\r\n        p.\"#account_id\",\r\n        p.create_role_time,\r\n        p.create_role_date,\r\n        p.first_day_payment_R,\r\n        d.active_days,\r\n        IF(COALESCE(a.active_event_count, 0) > 0, 1, 0) AS is_active,\r\n        COALESCE(a.daily_payment, 0) AS daily_payment,\r\n        b.account_day_max_power\r\n    FROM\r\n    (\r\n        SELECT\r\n            u.\"#account_id\",\r\n            u.create_role_time,\r\n            u.create_role_date,\r\n            CASE\r\n                WHEN COALESCE(fp.first_day_payment, 0) = 0 THEN 'a_free'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 0 AND COALESCE(fp.first_day_payment, 0) <= 6 THEN 'b_(0,6]'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 6 AND COALESCE(fp.first_day_payment, 0) <= 30 THEN 'c_(6,30]'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 30 AND COALESCE(fp.first_day_payment, 0) <= 100 THEN 'd_(30,100]'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 100 AND COALESCE(fp.first_day_payment, 0) <= 300 THEN 'e_(100,300]'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 300 AND COALESCE(fp.first_day_payment, 0) <= 500 THEN 'f_(300,500]'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 500 AND COALESCE(fp.first_day_payment, 0) <= 1000 THEN 'g_(500,1000]'\r\n                WHEN COALESCE(fp.first_day_payment, 0) > 1000 THEN 'h_(1000,+)'\r\n            END AS first_day_payment_R\r\n        FROM\r\n        (\r\n            SELECT\r\n                u_raw.\"#account_id\",\r\n                u_raw.create_role_time,\r\n                u_raw.create_role_date,\r\n                u_raw.region_id,\r\n                u_raw.ad_platform\r\n            FROM\r\n            (\r\n                SELECT\r\n                    CAST(v.\"#account_id\" AS varchar) AS \"#account_id\",\r\n                    v.\"create_role_time\" AS create_role_time,\r\n                    date(v.\"create_role_time\") AS create_role_date,\r\n                    TRY_CAST(v.\"region_id\" AS integer) AS region_id,\r\n                    date_format(v.\"create_role_time\", '%Y-%m-%d') AS \"$part_date\",\r\n                    COALESCE(CAST(v.\"ad_platform\" AS varchar), '自然量') AS ad_platform\r\n                FROM ta.v_user_41 v\r\n                WHERE v.\"domain\" = 'release'\r\n                  AND v.\"#account_id\" IS NOT NULL\r\n                  AND v.\"create_role_time\" IS NOT NULL\r\n            ) u_raw\r\n            WHERE u_raw.${PartDate:date2}\r\n              AND u_raw.ad_platform${Text:text2}\r\n              AND u_raw.region_id${Number:number8}\r\n        ) u\r\n        LEFT JOIN\r\n        (\r\n            SELECT\r\n                CAST(e.\"#account_id\" AS varchar) AS \"#account_id\",\r\n                CAST(e.\"$part_date\" AS date) AS pay_date,\r\n                sum(COALESCE(TRY_CAST(e.\"payment\" AS double), 0)) / 100.0 AS first_day_payment\r\n            FROM ta.v_event_41 e\r\n            WHERE e.\"$part_event\" = 'pay_log'\r\n              AND e.${PartDate:date1}\r\n              AND e.\"domain\" = 'release'\r\n            GROUP BY\r\n                CAST(e.\"#account_id\" AS varchar),\r\n                CAST(e.\"$part_date\" AS date)\r\n        ) fp\r\n        ON u.\"#account_id\" = fp.\"#account_id\"\r\n        AND u.create_role_date = fp.pay_date\r\n    ) p\r\n    CROSS JOIN UNNEST(sequence(0, 13)) AS d(active_days)\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            CAST(e.\"#account_id\" AS varchar) AS \"#account_id\",\r\n            CAST(e.\"$part_date\" AS date) AS active_date,\r\n            count(DISTINCT e.\"#event_time\") AS active_event_count,\r\n            sum(\r\n                CASE\r\n                    WHEN e.\"$part_event\" = 'pay_log'\r\n                        THEN COALESCE(TRY_CAST(e.\"payment\" AS double), 0) / 100.0\r\n                    ELSE 0\r\n                END\r\n            ) AS daily_payment\r\n        FROM ta.v_event_41 e\r\n        WHERE e.\"$part_event\" IN ('ta_app_start', 'ta_app_end', 'active_log', 'in_out_log', 'pay_log')\r\n          AND e.${PartDate:date1}\r\n          AND e.\"domain\" = 'release'\r\n        GROUP BY\r\n            CAST(e.\"#account_id\" AS varchar),\r\n            CAST(e.\"$part_date\" AS date)\r\n    ) a\r\n    ON p.\"#account_id\" = a.\"#account_id\"\r\n    AND a.active_date = date_add('day', d.active_days, p.create_role_date)\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            CAST(e.\"#account_id\" AS varchar) AS \"#account_id\",\r\n            CAST(e.\"$part_date\" AS date) AS battle_date,\r\n            max(TRY_CAST(e.\"power\" AS double)) AS account_day_max_power\r\n        FROM ta.v_event_41 e\r\n        WHERE e.\"$part_event\" IN ('battle_star', 'battle_result','change_power_log')\r\n          AND e.${PartDate:date1}\r\n          AND e.\"domain\" = 'release'\r\n        GROUP BY\r\n            CAST(e.\"#account_id\" AS varchar),\r\n            CAST(e.\"$part_date\" AS date)\r\n    ) b\r\n    ON p.\"#account_id\" = b.\"#account_id\"\r\n    AND b.battle_date = date_add('day', d.active_days, p.create_role_date)\r\n    WHERE d.active_days${Number:number6}\r\n) q\r\nGROUP BY\r\n    q.first_day_payment_R,\r\n    q.active_days\r\nORDER BY\r\n    q.first_day_payment_R,\r\n    q.active_days"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-07-08",
+          "paramName": "date2",
+          "endTime": "2026-07-08",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number8"
+        },
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/19 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2026-07-16",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C02",
+          "paramName": "number6"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 2375,
+  "reportDesc": "",
+  "reportId": 5576,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【前7日体验】每天战力增长情况（首日付费R）"
+}

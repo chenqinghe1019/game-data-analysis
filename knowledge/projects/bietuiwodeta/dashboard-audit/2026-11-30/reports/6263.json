@@ -1,0 +1,86 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"STACK_BAR\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50}},\"filterFieds\":[{\"id\":\"7b8293df16124cf05efceebd0a7c8106\",\"name\":\"create_time\",\"dataType\":\"datetime\",\"value\":\"create_time@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"9e57bafef375584b91cacddc030ec919\",\"name\":\"#account_id\",\"dataType\":\"string\",\"value\":\"#account_id@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"name\":\"map_id\",\"dataType\":\"number\",\"value\":\"map_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],[{\"id\":\"24a6d7295370d4fae4ece27cd595a9ef\",\"name\":\"product_name\",\"dataType\":\"string\",\"value\":\"product_name@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"map_id@~@1\":{\"type\":\"order\",\"orderName\":\"map_id@~@1\",\"orderType\":\"asc\"},\"product_name@~@1\":{\"type\":\"order\",\"orderName\":\"product_name@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"#account_id@~@1\":\"BAR\"},\"opr\":{\"#account_id@~@1\":\"count\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"#account_id@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1121,
+    "graphType": "STACK_BAR",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 51,
+    "reportId": 6263,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"map_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"schema\":\"ta\",\"table\":\"v_event_51\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"product_name\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"24a6d7295370d4fae4ece27cd595a9ef\",\"schema\":\"ta\",\"table\":\"v_event_51\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"#account_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"9e57bafef375584b91cacddc030ec919\",\"schema\":\"ta\",\"table\":\"v_event_51\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "map_id",
+          "columnName": "map_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "product_name",
+          "columnName": "product_name"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "string",
+          "index": 0,
+          "analysis": "A100",
+          "columnDesc": "#account_id",
+          "columnName": "#account_id"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "map_id",
+          "order": "asc"
+        },
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "product_name",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "角色创角时间",
+          "paramRemark": "",
+          "paramName": "time1"
+        }
+      ],
+      "sql": "SELECT\n    a.role_id AS \"#account_id\",\n    u.ad_platform,\n    u.region_id,\n    date(u.create_role_time) AS create_time,\n    a.end_time,\n    a.battle_type,\n    a.map_id,\n    a.battle_result,\n    date(a.paytime) AS paydate,\n    a.paytime,\n    a.product_id,\n    a.product_name,\n    a.product_type,\n    a.payment,\n    date_diff('second', a.end_time, a.paytime) AS longtime,\n    1 AS first_pay\nFROM\n(\n    SELECT\n        p.role_id,\n        p.paytime,\n        p.product_id,\n        p.product_name,\n        p.product_type,\n        p.payment,\n        b.\"#event_time\" AS end_time,\n        coalesce(cast(b.battle_type AS varchar), b.battle_type_name) AS battle_type,\n        b.map_id,\n        b.battle_result,\n        row_number() OVER\n        (\n            PARTITION BY p.role_id\n            ORDER BY b.\"#event_time\" DESC, b.battle_uid DESC\n        ) AS battle_rank\n    FROM\n    (\n        SELECT\n            role_id,\n            paytime,\n            product_id,\n            product_name,\n            product_type,\n            payment\n        FROM\n        (\n            SELECT\n                \"#account_id\" AS role_id,\n                \"#event_time\" AS paytime,\n                product_id,\n                product_name,\n                product_type,\n                payment,\n                row_number() OVER\n                (\n                    PARTITION BY \"#account_id\"\n                    ORDER BY \"#event_time\", order_id, product_id\n                ) AS pay_rank\n            FROM ta.v_event_51\n            WHERE \"$part_date\" >= '2026-11-16'\n              AND \"$part_event\" = 'pay_log'\n              AND domain = 'release'\n              AND payment_method = '现金购买'\n              AND payment > 0\n              AND \"#account_id\" IS NOT NULL\n        ) payments\n        WHERE pay_rank = 1\n    ) p\n    LEFT JOIN ta.v_event_51 b\n        ON p.role_id = b.\"#account_id\"\n       AND b.\"$part_date\" >= '2026-11-16'\n       AND b.\"$part_event\" = 'battle_result'\n       AND b.domain = 'release'\n       AND b.\"#event_time\" <= p.paytime\n) a\nINNER JOIN\n(\n    SELECT\n        \"#account_id\",\n        region_id,\n        create_role_time,\n        coalesce(nullif(trim(ad_platform), ''), '自然量') AS ad_platform\n    FROM ta.v_user_51\n    WHERE domain = 'release'\n      AND create_role_time >= timestamp '2026-11-16 00:00:00'\n) u\n    ON a.role_id = u.\"#account_id\"\nWHERE a.battle_rank = 1\n  AND date(u.create_role_time)${Time:time1}\nORDER BY create_time DESC, a.paytime DESC, a.role_id\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2026/11/16 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-11-16 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-11-18 23:59:59",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 506,
+  "reportDesc": "现金首充对应最近一条战斗结算；自2026-11-16起，未有先行战斗的角色保留空关卡。",
+  "reportId": 6263,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "首充对应关卡位置"
+}

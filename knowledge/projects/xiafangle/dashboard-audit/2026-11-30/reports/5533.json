@@ -1,0 +1,124 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"c504caf04fe66fbbad3b10bcd3d36fa7\",\"name\":\"tag\",\"dataType\":\"string\",\"value\":\"tag@~@2\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"58a17160bb641bddc2143e5e5b55915a\",\"name\":\"行为渠道\",\"dataType\":\"string\",\"value\":\"行为渠道@~@2\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"340f38af918bd1f1403d57def5365ca6\",\"name\":\"渠道新增玩家数\",\"dataType\":\"number\",\"value\":\"渠道新增玩家数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"b06fd855bbec7821a4687ccf902ca82a\",\"name\":\"DAU\",\"dataType\":\"number\",\"value\":\"DAU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"6edeb67a3cfba4a7f80512efdc00de9d\",\"name\":\"内购流水\",\"dataType\":\"number\",\"value\":\"内购流水@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"3944dc1d5de6b51fc38878895df55c06\",\"name\":\"微信安卓内购收入\",\"dataType\":\"number\",\"value\":\"微信安卓内购收入@~@3\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"3d5de270a039bf332e54745c3cc22296\",\"name\":\"占安卓内购\",\"dataType\":\"number\",\"value\":\"占安卓内购@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"ffaafe47babe7964f2f25570501cc7d7\",\"name\":\"微信内购收入\",\"dataType\":\"number\",\"value\":\"微信内购收入@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"30c5f70542fee6caf06833b5be77c114\",\"name\":\"占总内购\",\"dataType\":\"number\",\"value\":\"占总内购@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"name\":\"日期\",\"dataType\":\"datetime\",\"value\":\"日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"c504caf04fe66fbbad3b10bcd3d36fa7\",\"name\":\"tag\",\"dataType\":\"string\",\"value\":\"tag@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"58a17160bb641bddc2143e5e5b55915a\",\"name\":\"行为渠道\",\"dataType\":\"string\",\"value\":\"行为渠道@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"d065e3002b42dfe99c8c7dcd1bf1e177\",\"name\":\"行为渠道名称\",\"dataType\":\"string\",\"value\":\"行为渠道名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"日期@~@1\":{\"orderName\":\"日期@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"占总内购@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"占安卓内购@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"DAU@~@1\":\"LINE\",\"内购流水@~@1\":\"LINE\",\"占安卓内购@~@1\":\"LINE\",\"占总内购@~@1\":\"LINE\",\"微信内购收入@~@1\":\"LINE\",\"渠道新增玩家数@~@1\":\"LINE\",\"微信安卓内购收入@~@3\":\"LINE\"},\"opr\":{\"DAU@~@1\":\"sum\",\"内购流水@~@1\":\"sum\",\"占安卓内购@~@1\":\"sum\",\"占总内购@~@1\":\"sum\",\"微信内购收入@~@1\":\"sum\",\"渠道新增玩家数@~@1\":\"sum\",\"微信安卓内购收入@~@3\":\"sum\"},\"normalFilter\":{\"行为渠道@~@2\":{\"range\":[{\"value\":\"3056219\",\"label\":\"3056219\"}],\"value\":\"\",\"isAllChecked\":false,\"type\":\"string\"}},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"渠道新增玩家数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"渠道新增玩家数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"DAU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"DAU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"内购流水@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"内购流水@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"微信安卓内购收入@~@3\":{\"isShowLabel\":false,\"selectedQuota\":\"微信安卓内购收入@~@3\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"占安卓内购@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"占安卓内购@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"微信内购收入@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"微信内购收入@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"占总内购@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"占总内购@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1001,
+    "graphType": "TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5533,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"tag\",\"fieldOriginalType\":\"varchar(4)\",\"fieldType\":\"string\",\"id\":\"c504caf04fe66fbbad3b10bcd3d36fa7\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"行为渠道\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"58a17160bb641bddc2143e5e5b55915a\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"行为渠道名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"d065e3002b42dfe99c8c7dcd1bf1e177\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"渠道新增玩家数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"340f38af918bd1f1403d57def5365ca6\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"DAU\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"b06fd855bbec7821a4687ccf902ca82a\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"内购流水\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"6edeb67a3cfba4a7f80512efdc00de9d\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"微信安卓内购收入\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"3944dc1d5de6b51fc38878895df55c06\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"占安卓内购\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"3d5de270a039bf332e54745c3cc22296\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"微信内购收入\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"ffaafe47babe7964f2f25570501cc7d7\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"占总内购\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"30c5f70542fee6caf06833b5be77c114\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "日期",
+          "columnName": "日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "tag",
+          "columnName": "tag"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "行为渠道",
+          "columnName": "行为渠道"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "行为渠道名称",
+          "columnName": "行为渠道名称"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "渠道新增玩家数",
+          "columnName": "渠道新增玩家数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "DAU",
+          "columnName": "DAU"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "内购流水",
+          "columnName": "内购流水"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "微信安卓内购收入",
+          "columnName": "微信安卓内购收入"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "占安卓内购",
+          "columnName": "占安卓内购"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "微信内购收入",
+          "columnName": "微信内购收入"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "占总内购",
+          "columnName": "占总内购"
+        }
+      ],
+      "filters": [
+        {
+          "columnType": "string",
+          "calcuSymbol": "C00",
+          "columnOriginalType": "varchar",
+          "ftv": [
+            "3056219"
+          ],
+          "columnName": "行为渠道"
+        }
+      ],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "date",
+          "columnName": "日期",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [],
+      "sql": "SELECT \r\n    t_5.\"日期\",\r\n    t_5.\"行为渠道\",\r\n    ch.\"行为渠道名称\",\r\n    t_5.tag,\r\n    t_5.\"渠道新增玩家数\",\r\n    t_5.\"DAU\",\r\n\r\n    round(\r\n        t_5.\"内购流水\",\r\n        2\r\n    ) \"内购流水\",\r\n\r\n    round(\r\n        coalesce(t_6.az_daily_payment, 0),\r\n        2\r\n    ) \"微信安卓内购收入\",\r\n\r\n    coalesce(\r\n        t_5.\"内购流水\"\r\n        / nullif(t_6.az_daily_payment, 0),\r\n        0\r\n    ) \"占安卓内购\",\r\n\r\n    round(\r\n        coalesce(t_6.daily_payment, 0),\r\n        2\r\n    ) \"微信内购收入\",\r\n\r\n    coalesce(\r\n        t_5.\"内购流水\"\r\n        / nullif(t_6.daily_payment, 0),\r\n        0\r\n    ) \"占总内购\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        date(a.logindate) \"日期\",\r\n\r\n        a.event_channel \"行为渠道\",\r\n\r\n        CASE\r\n            /* 微信小游戏来源，后续进入端包 */\r\n            WHEN u.active_channel IN\r\n            (\r\n                SELECT DISTINCT\r\n                    cast(\"channel_id\" AS varchar)\r\n                FROM ta_ext.channel_id_41\r\n                WHERE \"channel_type\" = '微信小游戏'\r\n            )\r\n            THEN '转端用户'\r\n\r\n            /* 原始来源本身就在端包 */\r\n            ELSE '端包用户'\r\n        END tag,\r\n\r\n        /* 第一次进入当前实际行为渠道 */\r\n        count_if(\r\n            a.logindate = a.first_logindate_channel\r\n        ) \"渠道新增玩家数\",\r\n\r\n        /* 日期 × nb_open_id × 行为渠道 已提前压缩 */\r\n        count(*) \"DAU\",\r\n\r\n        /* 当天在当前实际行为渠道产生的全部内购 */\r\n        sum(\r\n            coalesce(p.payment, 0)\r\n        ) \"内购流水\"\r\n\r\n    FROM\r\n    (\r\n        /* =========================================================\r\n           活跃数据\r\n\r\n           粒度：\r\n           日期 × nb_open_id × 实际行为渠道\r\n\r\n           这里只扫描官方 Android / 官方 Apple 端包。\r\n\r\n           first_logindate_channel：\r\n           同一玩家第一次进入该实际行为渠道的日期\r\n           ========================================================= */\r\n        SELECT\r\n            b.logindate,\r\n            b.\"nb_open_id\",\r\n            b.event_channel,\r\n\r\n            min(b.logindate) OVER\r\n            (\r\n                PARTITION BY\r\n                    b.\"nb_open_id\",\r\n                    b.event_channel\r\n            ) first_logindate_channel\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                \"$part_date\" logindate,\r\n\r\n                \"nb_open_id\",\r\n\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                ) event_channel\r\n\r\n            FROM ta.v_event_41\r\n\r\n            WHERE\r\n                \"$part_event\" = 'in_out_log'\r\n\r\n                AND \"$part_date\" >= '2025-10-16'\r\n\r\n                AND \"domain\" = 'release'\r\n\r\n                AND \"nb_open_id\" IS NOT NULL\r\n\r\n                AND cast(\r\n                    \"channel_id\" AS varchar\r\n                ) IN\r\n                (\r\n                    SELECT DISTINCT\r\n                        cast(\"channel_id\" AS varchar)\r\n                    FROM ta_ext.channel_id_41\r\n                    WHERE\r\n                        \"channel_type\" IN\r\n                        (\r\n                            '官方Android渠道',\r\n                            '官方Apple渠道'\r\n                        )\r\n                )\r\n\r\n            GROUP BY\r\n                \"$part_date\",\r\n                \"nb_open_id\",\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                )\r\n\r\n        ) b\r\n\r\n    ) a\r\n\r\n\r\n    /* =============================================================\r\n       玩家原始来源渠道\r\n\r\n       同一个 nb_open_id：\r\n       最早 create_role_time 对应的 channel_id\r\n       = active_channel\r\n       ============================================================= */\r\n    INNER JOIN\r\n    (\r\n        SELECT\r\n            \"nb_open_id\",\r\n\r\n            min_by(\r\n                cast(\r\n                    \"channel_id\" AS varchar\r\n                ),\r\n                \"create_role_time\"\r\n            ) active_channel\r\n\r\n        FROM ta.v_user_41\r\n\r\n        WHERE\r\n            \"domain\" = 'release'\r\n\r\n            AND \"nb_open_id\" IS NOT NULL\r\n\r\n            AND \"channel_id\" IS NOT NULL\r\n\r\n            AND \"create_role_time\" IS NOT NULL\r\n\r\n        GROUP BY\r\n            \"nb_open_id\"\r\n\r\n    ) u\r\n\r\n        ON a.\"nb_open_id\" = u.\"nb_open_id\"\r\n\r\n\r\n    /* =============================================================\r\n       玩家每日实际行为渠道付费\r\n\r\n       只统计官方 Android / 官方 Apple 端包支付。\r\n\r\n       下方了口径：\r\n       不限制 change_reason\r\n       不限制 pay_result\r\n       payment > 0\r\n       payment / 100 转元\r\n       ============================================================= */\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            \"$part_date\" paydate,\r\n\r\n            \"nb_open_id\",\r\n\r\n            cast(\r\n                \"channel_id\" AS varchar\r\n            ) event_channel,\r\n\r\n            sum(\r\n                \"payment\"\r\n            ) / 100.0 payment\r\n\r\n        FROM ta.v_event_41\r\n\r\n        WHERE\r\n            \"$part_event\" = 'pay_log'\r\n\r\n            AND \"$part_date\" >= '2025-10-16'\r\n\r\n            AND \"domain\" = 'release'\r\n\r\n            AND \"nb_open_id\" IS NOT NULL\r\n\r\n            AND \"payment\" > 0\r\n\r\n            AND cast(\r\n                \"channel_id\" AS varchar\r\n            ) IN\r\n            (\r\n                SELECT DISTINCT\r\n                    cast(\"channel_id\" AS varchar)\r\n                FROM ta_ext.channel_id_41\r\n                WHERE\r\n                    \"channel_type\" IN\r\n                    (\r\n                        '官方Android渠道',\r\n                        '官方Apple渠道'\r\n                    )\r\n            )\r\n\r\n        GROUP BY\r\n            \"$part_date\",\r\n            \"nb_open_id\",\r\n            cast(\r\n                \"channel_id\" AS varchar\r\n            )\r\n\r\n    ) p\r\n\r\n        ON a.logindate = p.paydate\r\n\r\n        AND a.\"nb_open_id\" = p.\"nb_open_id\"\r\n\r\n        AND a.event_channel = p.event_channel\r\n\r\n\r\n    WHERE\r\n        /* 微信小游戏来源 */\r\n        u.active_channel IN\r\n        (\r\n            SELECT DISTINCT\r\n                cast(\"channel_id\" AS varchar)\r\n            FROM ta_ext.channel_id_41\r\n            WHERE\r\n                \"channel_type\" = '微信小游戏'\r\n        )\r\n\r\n        OR\r\n\r\n        /* 首次来源本身就是官方端包 */\r\n        u.active_channel IN\r\n        (\r\n            SELECT DISTINCT\r\n                cast(\"channel_id\" AS varchar)\r\n            FROM ta_ext.channel_id_41\r\n            WHERE\r\n                \"channel_type\" IN\r\n                (\r\n                    '官方Android渠道',\r\n                    '官方Apple渠道'\r\n                )\r\n        )\r\n\r\n\r\n    GROUP BY\r\n        date(a.logindate),\r\n\r\n        a.event_channel,\r\n\r\n        CASE\r\n            WHEN u.active_channel IN\r\n            (\r\n                SELECT DISTINCT\r\n                    cast(\"channel_id\" AS varchar)\r\n                FROM ta_ext.channel_id_41\r\n                WHERE\r\n                    \"channel_type\" = '微信小游戏'\r\n            )\r\n            THEN '转端用户'\r\n\r\n            ELSE '端包用户'\r\n        END\r\n\r\n) t_5\r\n\r\n\r\n/* =================================================================\r\n   微信体系整体收入\r\n\r\n   动态渠道池：\r\n   1. 微信小游戏\r\n   2. 官方 Android 渠道\r\n   3. 官方 Apple 渠道\r\n\r\n   后续增加同 channel_type 的包时自动进入，无需修改 SQL。\r\n\r\n   下方了支付口径：\r\n   不限制 change_reason\r\n   不限制 pay_result\r\n   仅 payment > 0\r\n   ================================================================= */\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        date(\"$part_date\") paydate,\r\n\r\n        /* 微信体系安卓内购 */\r\n        sum(\r\n            if(\r\n                \"system\" <> 'ios',\r\n                \"payment\",\r\n                0\r\n            )\r\n        ) / 100.0 az_daily_payment,\r\n\r\n        /* 微信体系全部内购 */\r\n        sum(\r\n            \"payment\"\r\n        ) / 100.0 daily_payment\r\n\r\n    FROM ta.v_event_41\r\n\r\n    WHERE\r\n        \"$part_event\" = 'pay_log'\r\n\r\n        AND \"$part_date\" >= '2025-10-16'\r\n\r\n        AND \"domain\" = 'release'\r\n\r\n        AND \"payment\" > 0\r\n\r\n        AND cast(\r\n            \"channel_id\" AS varchar\r\n        ) IN\r\n        (\r\n            SELECT DISTINCT\r\n                cast(\"channel_id\" AS varchar)\r\n            FROM ta_ext.channel_id_41\r\n            WHERE\r\n                \"channel_type\" IN\r\n                (\r\n                    '微信小游戏',\r\n                    '官方Android渠道',\r\n                    '官方Apple渠道'\r\n                )\r\n        )\r\n\r\n    GROUP BY\r\n        date(\"$part_date\")\r\n\r\n) t_6\r\n\r\n    ON t_5.\"日期\" = t_6.paydate\r\n\r\n\r\n/* =============================================================\r\n   行为渠道名称\r\n\r\n   先按 channel_id 压成唯一一行，避免维表重复导致结果膨胀\r\n   ============================================================= */\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        cast(\r\n            \"channel_id\" AS varchar\r\n        ) \"行为渠道\",\r\n\r\n        max(\r\n            coalesce(\r\n                nullif(\r\n                    trim(cast(\"channel_name\" AS varchar)),\r\n                    ''\r\n                ),\r\n                '未获取'\r\n            )\r\n        ) \"行为渠道名称\"\r\n\r\n    FROM ta_ext.channel_id_41\r\n\r\n    WHERE\r\n        \"channel_type\" IN\r\n        (\r\n            '官方Android渠道',\r\n            '官方Apple渠道'\r\n        )\r\n\r\n    GROUP BY\r\n        cast(\r\n            \"channel_id\" AS varchar\r\n        )\r\n\r\n) ch\r\n\r\n    ON t_5.\"行为渠道\" = ch.\"行为渠道\"\r\n\r\n\r\nORDER BY\r\n    t_5.\"日期\",\r\n    t_5.\"行为渠道\",\r\n    t_5.tag\r\n;"
+    },
+    "eventView": {
+      "sqlViewParams": [],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1754,
+  "reportDesc": "",
+  "reportId": 5533,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【微信—直播app】大盘数据"
+}

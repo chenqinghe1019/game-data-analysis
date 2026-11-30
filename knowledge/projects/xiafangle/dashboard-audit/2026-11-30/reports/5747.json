@@ -1,0 +1,98 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":false,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[{\"id\":\"c31dccb9b46b6d4ec1d7bded5819b38c\",\"name\":\"$part_date\",\"dataType\":\"datetime\",\"value\":\"$part_date@~@3\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"f5f48a5cf3fd4cfa8bfafa84286ad545\",\"name\":\"channel_id\",\"dataType\":\"string\",\"value\":\"channel_id@~@3\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"a9af31db6aa4e1ba7cc1ee896d3743aa\",\"name\":\"node_id\",\"dataType\":\"number\",\"value\":\"node_id@~@3\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"992a4986c028469c6ec95657865774cd\",\"name\":\"设备数\",\"dataType\":\"number\",\"value\":\"设备数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"1b3d198a0667dd3193f23a284ce7ea20\",\"name\":\"转化率\",\"dataType\":\"number\",\"value\":\"转化率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"groupFieds\":[[{\"id\":\"a9af31db6aa4e1ba7cc1ee896d3743aa\",\"name\":\"node_id\",\"dataType\":\"number\",\"value\":\"node_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"5b944e0cd469f117083e100d44ff98ca\",\"name\":\"node_name\",\"dataType\":\"string\",\"value\":\"node_name@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"c31dccb9b46b6d4ec1d7bded5819b38c\",\"name\":\"$part_date\",\"dataType\":\"datetime\",\"value\":\"$part_date@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"node_id@~@1\":{\"type\":\"order\",\"orderName\":\"node_id@~@1\",\"orderType\":\"asc\"},\"$part_date@~@1\":{\"type\":\"order\",\"orderName\":\"$part_date@~@1\",\"orderType\":\"desc\"}},\"quotaOrder\":{},\"format\":{\"转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"设备数@~@1\":\"LINE\",\"转化率@~@1\":\"LINE\"},\"opr\":{\"设备数@~@1\":\"sum\",\"转化率@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"设备数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"设备数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"转化率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"转化率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1049,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5747,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"node_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"a9af31db6aa4e1ba7cc1ee896d3743aa\",\"schema\":\"ta\",\"table\":\"v_event_22\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"node_name\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"5b944e0cd469f117083e100d44ff98ca\",\"schema\":\"ta\",\"table\":\"v_event_22\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"$part_date\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"c31dccb9b46b6d4ec1d7bded5819b38c\",\"schema\":\"ta\",\"table\":\"v_event_22\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"设备数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"992a4986c028469c6ec95657865774cd\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"转化率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"1b3d198a0667dd3193f23a284ce7ea20\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "node_id",
+          "columnName": "node_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "node_name",
+          "columnName": "node_name"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "$part_date",
+          "columnName": "$part_date"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "设备数",
+          "columnName": "设备数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "转化率",
+          "columnName": "转化率"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "node_id",
+          "order": "asc"
+        },
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "varchar",
+          "columnName": "$part_date",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT a.\"channel_id\",a.\"$part_date\",a.\"node_id\",a.\"node_name\",\"设备数\",(\"设备数\"*1.0000/\"总数\" )  \"转化率\" \n\nFROM \n(\nSELECT \"channel_id\",\"$part_date\",\"node_id\",\"node_name\"\n,count(DISTINCT \"#distinct_id\") \"设备数\"\nFROM \n(\nSELECT \"channel_id\",\"$part_date\",\"#event_time\",\"node_id\",\"node_name\",\"#distinct_id\",\"#account_id\"\nFROM v_event_22 WHERE \"$part_event\"='active_log' AND ${PartDate:date1} \nORDER BY \"$part_date\",\"#event_time\",\"node_id\"\n)\nWHERE \"node_id\">=30\nGROUP BY \"channel_id\",\"$part_date\",\"node_id\",\"node_name\"\n) a\nLEFT JOIN \n(\nSELECT \"channel_id\",\"$part_date\",\"node_id\",\"node_name\"\n,count(DISTINCT \"#distinct_id\") \"总数\"\nFROM \n(\nSELECT \"channel_id\",\"$part_date\",\"#event_time\",\"node_id\",\"node_name\",\"#distinct_id\",\"#account_id\"\nFROM v_event_22 WHERE \"$part_event\"='active_log' AND ${PartDate:date1} \nORDER BY \"$part_date\",\"#event_time\",\"node_id\"\n)\nWHERE \"node_id\"=30\nGROUP BY \"channel_id\",\"$part_date\",\"node_id\",\"node_name\"\n) b\nON a.\"channel_id\"=b.\"channel_id\" AND a.\"$part_date\"=b.\"$part_date\"\nORDER BY a. \"channel_id\",a.\"$part_date\" ,a.\"node_id\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2025-10-31",
+          "paramName": "date1",
+          "endTime": "2025-11-06",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 9136,
+  "reportDesc": "排除老设备",
+  "reportId": 5747,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "激活登录(1)"
+}

@@ -1,0 +1,154 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "columnSortType": -2,
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "支付金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "流水",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      }
+    ],
+    "chartSort": "string-asc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"string-asc\",\"stageInfo\":[{\"eventUuid\":\"OJDcl8xO\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"流水\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"OJDcl8xO\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "流水",
+        "show": false,
+        "eventUuid": "OJDcl8xO",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 10,
+      "type": "less"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "3056210,TapTap"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "3056211,微信小游戏"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "3056219,抖音直播投放包"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "3056221,好游快爆"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "OJDcl8xO"
+      }
+    ],
+    "stageFlag": false,
+    "byType": "date",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "流水",
+        "eventUuid": "OJDcl8xO",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "支付金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2024-08-07",
+          "filterType": "SIMPLE",
+          "columnDesc": "环境",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "tableType": "event",
+          "subTableType": "",
+          "propertyRange": "",
+          "columnDesc": "渠道ID",
+          "columnName": "channel_id"
+        },
+        {
+          "tableType": "event",
+          "subTableType": "vprop_dict",
+          "propertyRange": "",
+          "columnDesc": "渠道名称_渠道ID",
+          "columnName": "channel_id@channel_name"
+        }
+      ],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "0-30",
+      "startTime": "2026-08-16 00:00:00",
+      "endTime": "2026-09-14 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5713,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "分渠道流水变化"
+}

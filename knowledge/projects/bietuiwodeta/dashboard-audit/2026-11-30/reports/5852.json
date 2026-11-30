@@ -1,0 +1,113 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":false,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"},\"2\":{\"isShowName\":false,\"isAdaption\":false,\"isShowTickName\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"f4645201e725384d273eab25b3d41e78\",\"name\":\"漏斗百分比\",\"dataType\":\"number\",\"value\":\"漏斗百分比@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"5caaf2268455a29acfda4c17d6dece6f\",\"name\":\"新增时间\",\"dataType\":\"datetime\",\"value\":\"新增时间@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"67d5edf9cd4559f8a6cfe3249f409f22\",\"name\":\"版本\",\"dataType\":\"string\",\"value\":\"版本@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"07540879973d2206d1da1b26e11f7975\",\"name\":\"媒体平台\",\"dataType\":\"string\",\"value\":\"媒体平台@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"75622f6e95aa11e9cea153c6d20ee66d\",\"name\":\"node_id\",\"dataType\":\"number\",\"value\":\"node_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"ae9ff6322d1b677c73ee89dbd45d310c\",\"name\":\"node_name\",\"dataType\":\"string\",\"value\":\"node_name@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"媒体平台@~@1\":{\"type\":\"order\",\"orderName\":\"媒体平台@~@1\",\"orderType\":\"desc\"},\"新增时间@~@1\":{\"type\":\"order\",\"orderName\":\"新增时间@~@1\",\"orderType\":\"desc\"},\"node_id@~@1\":{\"type\":\"order\",\"orderName\":\"node_id@~@1\",\"orderType\":\"asc\"},\"版本@~@1\":{\"type\":\"order\",\"orderName\":\"版本@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{\"1-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-1结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-1结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-3开始漏斗%@~@2\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"付费率%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"次留%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"漏斗百分比@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"漏斗百分比@~@1\":\"LINE\"},\"opr\":{\"1-1开始漏斗%@~@1\":\"sum\",\"1-1结算漏斗%@~@1\":\"sum\",\"1-2开始漏斗%@~@1\":\"sum\",\"1-2结算漏斗%@~@1\":\"sum\",\"1-3开始漏斗%@~@1\":\"sum\",\"1-3结算漏斗%@~@1\":\"sum\",\"2-1开始漏斗%@~@1\":\"sum\",\"2-1结算漏斗%@~@1\":\"sum\",\"2-2开始漏斗%@~@1\":\"sum\",\"2-2结算漏斗%@~@1\":\"sum\",\"2-3开始漏斗%@~@2\":\"sum\",\"2-3结算漏斗%@~@1\":\"sum\",\"付费率%@~@1\":\"sum\",\"次留%@~@1\":\"sum\",\"新增@~@1\":\"sum\",\"漏斗百分比@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"漏斗百分比@~@1\":{\"isShowLabel\":true,\"selectedQuota\":\"漏斗百分比@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1057,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 51,
+    "reportId": 5852,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增时间\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"5caaf2268455a29acfda4c17d6dece6f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"版本\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"4e89e0977fd9b59c065be59339decdfb\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"媒体平台\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"07540879973d2206d1da1b26e11f7975\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"node_id\",\"fieldOriginalType\":\"integer\",\"fieldType\":\"number\",\"id\":\"75622f6e95aa11e9cea153c6d20ee66d\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"node_name\",\"fieldOriginalType\":\"varchar(7)\",\"fieldType\":\"string\",\"id\":\"ae9ff6322d1b677c73ee89dbd45d310c\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"漏斗百分比\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"f4645201e725384d273eab25b3d41e78\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增时间",
+          "columnName": "新增时间"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "版本",
+          "columnName": "版本"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "媒体平台",
+          "columnName": "媒体平台"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "node_id",
+          "columnName": "node_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "node_name",
+          "columnName": "node_name"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "漏斗百分比",
+          "columnName": "漏斗百分比"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "date",
+          "columnName": "新增时间",
+          "order": "desc"
+        },
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(12)",
+          "columnName": "版本",
+          "order": "asc"
+        },
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "媒体平台",
+          "order": "desc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "integer",
+          "columnName": "node_id",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \"新增时间\",\"版本\",\"激活渠道\",\"媒体平台\",\"node_id\",\"node_name\",\"账号数\"\n,ROUND(\"账号数\"*1.0000/NULLIF(MAX(IF(\"node_id\"=1,\"账号数\",NULL)) OVER(PARTITION BY \"新增时间\",\"版本\",\"激活渠道\",\"媒体平台\"),0),4) \"漏斗百分比\"\nFROM\n(\nSELECT DATE(openid_create_role) \"新增时间\"\n,        CASE             when openid_create_role >TIMESTAMP '2026-11-19 19:37:20' then '进游流程v3（回退v1）'             WHEN openid_create_role >                  TIMESTAMP '2026-11-19 13:18:00'             THEN '进游流程v2'             ELSE '进游流程v1'         END \"版本\"\n,active_channel \"激活渠道\"\n,\"ad_platform\" \"媒体平台\"\n,\"node_id\"\n,\"node_name\"\n,COUNT(DISTINCT \"nb_open_id\") \"账号数\"\nFROM\n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"nb_open_id\",\"open_id\",\"domain\"\n,\"channel_id\" reg_channel,\"total_pay_amount\",\"create_role_time\"\n,MIN(\"create_role_time\") OVER(PARTITION BY \"nb_open_id\") openid_create_role\n,FROM_UNIXTIME(\"latest_online_time\") latest_online_time\n,\"channel_id\"\n,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY \"create_role_time\") active_channel\n,IF(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\"\nFROM ta.v_user_51\n) t_1\nLEFT JOIN\n(\nSELECT \"#account_id\",\"$part_date\",\"#event_time\",\"$part_event\"\n,CASE\nWHEN \"$part_event\" IN ('ta_app_start','ta_app_end','active_log','create_role','Login','in_out_log') THEN 1\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10001 THEN 2\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10001 THEN 3\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10002 THEN 4\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10002 THEN 5\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10003 THEN 6\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10003 THEN 7\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10004 THEN 8\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10004 THEN 9\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10005 THEN 10\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10005 THEN 11\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10006 THEN 12\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10006 THEN 13\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10007 THEN 14\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10007 THEN 15\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10008 THEN 16\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10008 THEN 17\nWHEN \"$part_event\"='battle_start'  AND \"map_id\"=10009 THEN 18\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10009 THEN 19\nWHEN \"$part_event\"='pay_log' AND \"payment_method\"='现金购买' THEN 20\nEND \"node_id\"\n,CASE\nWHEN \"$part_event\" IN ('ta_app_start','ta_app_end','active_log','create_role','Login','in_out_log') THEN '新增'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10001 THEN '1-1战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10001 THEN '1-1战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10002 THEN '1-2战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10002 THEN '1-2战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10003 THEN '1-3战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10003 THEN '1-3战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10004 THEN '2-1战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10004 THEN '2-1战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10005 THEN '2-2战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10005 THEN '2-2战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10006 THEN '2-3战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10006 THEN '2-3战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10007 THEN '3-1战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10007 THEN '3-1战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10008 THEN '3-2战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10008 THEN '3-2战斗结算'\nWHEN \"$part_event\"='battle_start' AND \"map_id\"=10009 THEN '3-3战斗开始'\nWHEN \"$part_event\"='battle_result' AND \"map_id\"=10009 THEN '3-3战斗结算'\nWHEN \"$part_event\"='pay_log' AND \"payment\">0 THEN '首日付费'\nEND \"node_name\"\nFROM ta.v_event_51\nWHERE \"$part_event\" IN ('ta_app_start','ta_app_end','active_log','create_role','Login','in_out_log','pay_log','battle_start','battle_result')\nAND ${PartDate:date1}\nAND CASE WHEN \"$part_event\" IN ('battle_start','battle_result') THEN \"map_id\" IN (10001,10002,10003,10004,10005,10006,10007,10008,10009) ELSE \"map_id\" IS NULL END\n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\"\nWHERE DATE(openid_create_role)=DATE(\"$part_date\")\nAND active_channel NOT IN ('0','10000')\n\nGROUP BY DATE(openid_create_role),        CASE             when openid_create_role >TIMESTAMP '2026-11-19 19:37:20' then '进游流程v3（回退v1）'             WHEN openid_create_role >                  TIMESTAMP '2026-11-19 13:18:00'             THEN '进游流程v2'             ELSE '进游流程v1'         END,active_channel,\"ad_platform\",\"node_id\",\"node_name\"\n) result\nORDER BY \"新增时间\" DESC,\"版本\",\"激活渠道\",\"媒体平台\",\"node_id\",\"node_name\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-1",
+          "startToNow": -1,
+          "startTime": "2026-11-19",
+          "paramName": "date1",
+          "endTime": "2026-11-19",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 413,
+  "reportDesc": "",
+  "reportId": 5852,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "新增前期主线关卡转化（账号维度）"
+}

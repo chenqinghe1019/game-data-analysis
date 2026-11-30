@@ -1,0 +1,113 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"907c82069c357f9162427f6faae139af\",\"name\":\"触发设备数\",\"dataType\":\"number\",\"value\":\"触发设备数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"94aad50a3e15cfbe2bd1f77463abe582\",\"name\":\"最终停留设备数\",\"dataType\":\"number\",\"value\":\"最终停留设备数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"55cf3538731aaeb2cec033fbcd1396be\",\"name\":\"最终停留且触发跳过剧情设备数\",\"dataType\":\"number\",\"value\":\"最终停留且触发跳过剧情设备数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"be6fccb78373347748c1518d1ff3f36a\",\"name\":\"最终停留且触发战斗设备数\",\"dataType\":\"number\",\"value\":\"最终停留且触发战斗设备数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"988e5c66a302d5da6407ceea835cd5b8\",\"name\":\"停留设备跳过剧情占比\",\"dataType\":\"number\",\"value\":\"停留设备跳过剧情占比@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"49a40a9af598edcd674bc11affa42831\",\"name\":\"停留设备触发战斗占比\",\"dataType\":\"number\",\"value\":\"停留设备触发战斗占比@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}]],\"groupFieds\":[[{\"id\":\"8cca009e4e9fc90bf69f3c5529f0719b\",\"name\":\"序号\",\"dataType\":\"number\",\"value\":\"序号@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"358b893fe607ba2de9961982b7754f11\",\"name\":\"node_id\",\"dataType\":\"string\",\"value\":\"node_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"e1645383da026d1965f48078d727b602\",\"name\":\"新增日期\",\"dataType\":\"datetime\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{\"转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"停留设备跳过剧情占比@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"停留设备触发战斗占比@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"设备数@~@1\":\"LINE\",\"转化率@~@1\":\"LINE\",\"触发设备数@~@1\":\"LINE\",\"最终停留设备数@~@1\":\"LINE\",\"最终停留且触发跳过剧情设备数@~@1\":\"LINE\",\"最终停留且触发战斗设备数@~@1\":\"LINE\",\"停留设备跳过剧情占比@~@1\":\"LINE\",\"停留设备触发战斗占比@~@1\":\"LINE\"},\"opr\":{\"设备数@~@1\":\"sum\",\"转化率@~@1\":\"sum\",\"触发设备数@~@1\":\"sum\",\"最终停留设备数@~@1\":\"sum\",\"最终停留且触发跳过剧情设备数@~@1\":\"sum\",\"最终停留且触发战斗设备数@~@1\":\"sum\",\"停留设备跳过剧情占比@~@1\":\"sum\",\"停留设备触发战斗占比@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{},\"dragFieldNameBak\":{\"停留设备跳过剧情占比@~@1\":\"停留跳过率\",\"停留设备触发战斗占比@~@1\":\"停留中进入战斗比例\"}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"触发设备数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"触发设备数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最终停留设备数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最终停留设备数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最终停留且触发跳过剧情设备数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最终停留且触发跳过剧情设备数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最终停留且触发战斗设备数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最终停留且触发战斗设备数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"停留设备跳过剧情占比@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"停留设备跳过剧情占比@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"停留设备触发战斗占比@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"停留设备触发战斗占比@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 854,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4754,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"序号\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8cca009e4e9fc90bf69f3c5529f0719b\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"node_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"358b893fe607ba2de9961982b7754f11\",\"schema\":\"ta\",\"table\":\"v_event_44\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"e1645383da026d1965f48078d727b602\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"触发设备数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"907c82069c357f9162427f6faae139af\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最终停留设备数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"94aad50a3e15cfbe2bd1f77463abe582\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最终停留且触发跳过剧情设备数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"55cf3538731aaeb2cec033fbcd1396be\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最终停留且触发战斗设备数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"be6fccb78373347748c1518d1ff3f36a\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"停留设备跳过剧情占比\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"988e5c66a302d5da6407ceea835cd5b8\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"停留设备触发战斗占比\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"49a40a9af598edcd674bc11affa42831\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "序号",
+          "columnName": "序号"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "node_id",
+          "columnName": "node_id"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "触发设备数",
+          "columnName": "触发设备数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "最终停留设备数",
+          "columnName": "最终停留设备数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "最终停留且触发跳过剧情设备数",
+          "columnName": "最终停留且触发跳过剧情设备数"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "最终停留且触发战斗设备数",
+          "columnName": "最终停留且触发战斗设备数"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "停留跳过率",
+          "columnName": "停留设备跳过剧情占比"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "停留中进入战斗比例",
+          "columnName": "停留设备触发战斗占比"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    dense_rank() OVER (\r\n        ORDER BY q.node_num_sort, q.\"node_id\"\r\n    ) AS \"序号\",\r\n    q.\"新增日期\",\r\n    q.\"node_id\",\r\n    q.\"触发设备数\",\r\n    q.\"最终停留设备数\",\r\n    q.\"最终停留且触发跳过剧情设备数\",\r\n    q.\"最终停留且触发战斗设备数\",\r\n    q.\"最终停留且触发跳过剧情设备数\" * 1.0000 / NULLIF(q.\"最终停留设备数\", 0) AS \"停留设备跳过剧情占比\",\r\n    q.\"最终停留且触发战斗设备数\" * 1.0000 / NULLIF(q.\"最终停留设备数\", 0) AS \"停留设备触发战斗占比\"\r\nFROM\r\n(\r\n    SELECT\r\n        t.\"新增日期\",\r\n        t.\"node_id\",\r\n        t.play_node_num AS node_num_sort,\r\n\r\n        count(DISTINCT t.\"#distinct_id\") AS \"触发设备数\",\r\n\r\n        count(\r\n            DISTINCT CASE\r\n                WHEN t.play_node_num = t.final_node_num\r\n                THEN t.\"#distinct_id\"\r\n            END\r\n        ) AS \"最终停留设备数\",\r\n\r\n        count(\r\n            DISTINCT CASE\r\n                WHEN t.play_node_num = t.final_node_num\r\n                 AND t.has_skip = 1\r\n                THEN t.\"#distinct_id\"\r\n            END\r\n        ) AS \"最终停留且触发跳过剧情设备数\",\r\n\r\n        count(\r\n            DISTINCT CASE\r\n                WHEN t.play_node_num = t.final_node_num\r\n                 AND t.has_war_start_first = 1\r\n                THEN t.\"#distinct_id\"\r\n            END\r\n        ) AS \"最终停留且触发战斗设备数\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            r.\"#distinct_id\",\r\n            r.\"新增日期\",\r\n            r.\"node_id\",\r\n            r.play_node_num,\r\n\r\n            max(r.play_node_num) OVER (\r\n                PARTITION BY r.\"#distinct_id\", r.\"新增日期\"\r\n            ) AS final_node_num,\r\n\r\n            max(\r\n                CASE\r\n                    WHEN r.\"node_id\" = 'Create_role_play_skip' THEN 1\r\n                    ELSE 0\r\n                END\r\n            ) OVER (\r\n                PARTITION BY r.\"#distinct_id\", r.\"新增日期\"\r\n            ) AS has_skip,\r\n\r\n            max(\r\n                CASE\r\n                    WHEN r.\"node_id\" = 'war_start_first' THEN 1\r\n                    ELSE 0\r\n                END\r\n            ) OVER (\r\n                PARTITION BY r.\"#distinct_id\", r.\"新增日期\"\r\n            ) AS has_war_start_first\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                f.\"#distinct_id\",\r\n                f.\"新增日期\",\r\n                e.\"node_id\",\r\n                try_cast(\r\n                    regexp_extract(e.\"node_id\", '^Create_role_play_([0-9]+)$', 1)\r\n                    AS integer\r\n                ) AS play_node_num\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"#distinct_id\",\r\n                    date(min(\"#event_time\")) AS \"新增日期\"\r\n                FROM v_event_44\r\n                WHERE \"$part_event\" = 'active_log'\r\n                  AND ${PartDate:date1}\r\n                  AND \"#event_time\" >= TIMESTAMP '2026-06-01 00:00:00'\r\n                  AND \"node_id\" = 'launch_scene_start'\r\n                GROUP BY \"#distinct_id\"\r\n            ) f\r\n            JOIN v_event_44 e\r\n                ON f.\"#distinct_id\" = e.\"#distinct_id\"\r\n               AND e.\"$part_event\" = 'active_log'\r\n               AND date(e.\"$part_date\") BETWEEN f.\"新增日期\"\r\n                                          AND date_add('day', 1, f.\"新增日期\")\r\n               AND (\r\n                    regexp_like(e.\"node_id\", '^Create_role_play_[0-9]+$')\r\n                    OR e.\"node_id\" = 'Create_role_play_skip'\r\n                    OR e.\"node_id\" = 'war_start_first'\r\n               )\r\n        ) r\r\n    ) t\r\n    WHERE t.play_node_num IS NOT NULL\r\n    GROUP BY\r\n        t.\"新增日期\",\r\n        t.\"node_id\",\r\n        t.play_node_num\r\n) q\r\nORDER BY\r\n    q.\"新增日期\",\r\n    \"序号\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/06/01 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-06-01",
+          "paramName": "date1",
+          "endTime": "2026-06-02",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 3610,
+  "reportDesc": "",
+  "reportId": 4754,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "停留/跳过/进入战斗情况（进游剧情）"
+}

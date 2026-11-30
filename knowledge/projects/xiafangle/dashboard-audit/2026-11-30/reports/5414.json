@@ -1,0 +1,143 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件日期",
+          "paramRemark": "",
+          "paramName": "date2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "活跃限制（用于统计活跃和分层）",
+          "paramRemark": "",
+          "paramName": "selector2",
+          "selectorItems": [
+            {
+              "selectorName": "抓小诡",
+              "selectorValue": "between 6 and 11"
+            },
+            {
+              "selectorName": "古墓摸金",
+              "selectorValue": "between 12 and 17"
+            },
+            {
+              "selectorName": "诡市寻宝",
+              "selectorValue": "between 18 and 23"
+            },
+            {
+              "selectorName": "诡橱秘宝",
+              "selectorValue": "between 24 and 29"
+            },
+            {
+              "selectorName": "水果活动",
+              "selectorValue": "between 30 and 34"
+            },
+            {
+              "selectorName": "孟婆煮汤",
+              "selectorValue": "between 35 and 40"
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "商店限制",
+          "paramRemark": "",
+          "paramName": "selector4",
+          "selectorItems": [
+            {
+              "selectorName": "古墓摸金",
+              "selectorValue": "=102"
+            },
+            {
+              "selectorName": "诡市寻宝",
+              "selectorValue": "=104"
+            },
+            {
+              "selectorName": "诡橱秘宝",
+              "selectorValue": "=105"
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "礼包筛选",
+          "paramRemark": "",
+          "paramName": "selector1",
+          "selectorItems": [
+            {
+              "selectorName": "抓小诡",
+              "selectorValue": "抓小诡"
+            },
+            {
+              "selectorName": "古墓摸金",
+              "selectorValue": "遗迹探秘"
+            },
+            {
+              "selectorName": "诡市寻宝",
+              "selectorValue": "诡市寻宝"
+            },
+            {
+              "selectorName": "诡橱秘宝",
+              "selectorValue": "诡橱秘宝"
+            },
+            {
+              "selectorName": "孟婆煮汤",
+              "selectorValue": "孟婆煮汤"
+            }
+          ],
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    row_number() OVER (\r\n        ORDER BY\r\n            q.\"分层排序\",\r\n            q.\"商店ID\",\r\n            q.\"商品ID\",\r\n            q.\"商品名称\",\r\n            q.\"消耗资源ID\"\r\n    ) AS \"序号\",\r\n\r\n    q.\"活动付费分层\",\r\n    q.\"商店ID\",\r\n    q.\"商品ID\",\r\n    q.\"商品名称\",\r\n    q.\"消耗资源ID\",\r\n    q.\"购买数量\",\r\n    q.\"购买人数\",\r\n\r\n    round(\r\n        q.\"购买人数\" * 1.0000\r\n        / nullif(q.\"分层总人数\", 0),\r\n        4\r\n    ) AS \"购买人数占比（分层内）\",\r\n\r\n    round(\r\n        q.\"购买数量\" * 1.0000\r\n        / nullif(q.\"购买人数\", 0),\r\n        2\r\n    ) AS \"人均购买次数\",\r\n\r\n    round(\r\n        q.\"消耗资源数量\",\r\n        2\r\n    ) AS \"消耗资源数量\",\r\n\r\n    round(\r\n        q.\"消耗资源数量\" * 1.0000\r\n        / nullif(\r\n            sum(q.\"消耗资源数量\") OVER (\r\n                PARTITION BY\r\n                    q.\"商店ID\",\r\n                    q.\"商品ID\",\r\n                    q.\"消耗资源ID\"\r\n            ),\r\n            0\r\n        ),\r\n        4\r\n    ) AS \"消耗资源占比\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        r.\"活动付费分层\",\r\n        r.\"分层排序\",\r\n        r.\"商店ID\",\r\n        r.\"商品ID\",\r\n        r.\"商品名称\",\r\n        r.\"消耗资源ID\",\r\n\r\n        max(r.\"分层总人数\") AS \"分层总人数\",\r\n        sum(r.\"购买数量\") AS \"购买数量\",\r\n        count(*) AS \"购买人数\",\r\n        sum(r.\"消耗资源数量\") AS \"消耗资源数量\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            s.\"活动付费分层\",\r\n            s.\"分层排序\",\r\n            s.\"分层总人数\",\r\n            s.\"#account_id\",\r\n\r\n            cast(\r\n                s.\"shop_id\"\r\n                AS varchar\r\n            ) AS \"商店ID\",\r\n\r\n            cast(\r\n                s.\"goods_id\"\r\n                AS varchar\r\n            ) AS \"商品ID\",\r\n\r\n            coalesce(\r\n                nullif(\r\n                    array_join(\r\n                        array_distinct(\r\n                            transform(\r\n                                s.\"items\",\r\n                                x -> cast(x.\"name\" AS varchar)\r\n                            )\r\n                        ),\r\n                        '、'\r\n                    ),\r\n                    ''\r\n                ),\r\n                '未知商品'\r\n            ) AS \"商品名称\",\r\n\r\n            cast(\r\n                s.\"res_id\"\r\n                AS varchar\r\n            ) AS \"消耗资源ID\",\r\n\r\n            sum(\r\n                coalesce(\r\n                    try_cast(\r\n                        s.\"num\"\r\n                        AS bigint\r\n                    ),\r\n                    0\r\n                )\r\n            ) AS \"购买数量\",\r\n\r\n            sum(\r\n                coalesce(\r\n                    try_cast(\r\n                        s.\"res_num\"\r\n                        AS double\r\n                    ),\r\n                    0\r\n                )\r\n            ) AS \"消耗资源数量\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                t.*,\r\n\r\n                sum(\r\n                    CASE\r\n                        WHEN t.\"玩家序号\" = 1 THEN 1\r\n                        ELSE 0\r\n                    END\r\n                ) OVER (\r\n                    PARTITION BY\r\n                        t.\"活动付费分层\"\r\n                ) AS \"分层总人数\"\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    z.*,\r\n\r\n                    CASE\r\n                        WHEN z.\"活动付费金额\" <= 12\r\n                            THEN 'a.(0,12]'\r\n                        WHEN z.\"活动付费金额\" <= 30\r\n                            THEN 'b.(12,30]'\r\n                        WHEN z.\"活动付费金额\" <= 68\r\n                            THEN 'c.(30,68]'\r\n                        WHEN z.\"活动付费金额\" <= 196\r\n                            THEN 'd.(68,196]'\r\n                        WHEN z.\"活动付费金额\" <= 328\r\n                            THEN 'e.(196,328]'\r\n                        WHEN z.\"活动付费金额\" <= 648\r\n                            THEN 'f.(328,648]'\r\n                        WHEN z.\"活动付费金额\" <= 1000\r\n                            THEN 'g.(648,1000]'\r\n                        WHEN z.\"活动付费金额\" <= 3000\r\n                            THEN 'h.(1000,3000]'\r\n                        WHEN z.\"活动付费金额\" <= 10000\r\n                            THEN 'i.(3000,10000]'\r\n                        ELSE 'j.(10000,+)'\r\n                    END AS \"活动付费分层\",\r\n\r\n                    CASE\r\n                        WHEN z.\"活动付费金额\" <= 12 THEN 1\r\n                        WHEN z.\"活动付费金额\" <= 30 THEN 2\r\n                        WHEN z.\"活动付费金额\" <= 68 THEN 3\r\n                        WHEN z.\"活动付费金额\" <= 196 THEN 4\r\n                        WHEN z.\"活动付费金额\" <= 328 THEN 5\r\n                        WHEN z.\"活动付费金额\" <= 648 THEN 6\r\n                        WHEN z.\"活动付费金额\" <= 1000 THEN 7\r\n                        WHEN z.\"活动付费金额\" <= 3000 THEN 8\r\n                        WHEN z.\"活动付费金额\" <= 10000 THEN 9\r\n                        ELSE 10\r\n                    END AS \"分层排序\",\r\n\r\n                    row_number() OVER (\r\n                        PARTITION BY z.\"#account_id\"\r\n                        ORDER BY\r\n                            z.\"#event_time\",\r\n                            z.\"$part_event\"\r\n                    ) AS \"玩家序号\"\r\n\r\n                FROM\r\n                (\r\n                    SELECT\r\n                        b.*,\r\n\r\n                        sum(\r\n                            b.\"单笔活动付费金额\"\r\n                        ) OVER (\r\n                            PARTITION BY\r\n                                b.\"#account_id\"\r\n                        ) AS \"活动付费金额\"\r\n\r\n                    FROM\r\n                    (\r\n                        SELECT\r\n                            active_user.\"#account_id\",\r\n                            e.\"$part_event\",\r\n                            e.\"#event_time\",\r\n                            e.\"shop_id\",\r\n                            e.\"goods_id\",\r\n                            e.\"items\",\r\n                            e.\"num\",\r\n                            e.\"res_id\",\r\n                            e.\"res_num\",\r\n\r\n                            CASE\r\n                                WHEN e.\"$part_event\" = 'pay_log'\r\n                                 AND product_cfg.\"product_id\" IS NOT NULL\r\n                                    THEN\r\n                                    (\r\n                                        coalesce(\r\n                                            try_cast(\r\n                                                e.\"payment\"\r\n                                                AS double\r\n                                            ),\r\n                                            0\r\n                                        )\r\n                                        +\r\n                                        coalesce(\r\n                                            try_cast(\r\n                                                e.\"token_payment\"\r\n                                                AS double\r\n                                            ),\r\n                                            0\r\n                                        )\r\n                                    ) / 100.0000\r\n                                ELSE 0\r\n                            END AS \"单笔活动付费金额\"\r\n\r\n                        FROM\r\n                        (\r\n                            SELECT DISTINCT\r\n                                cast(\r\n                                    a.\"#account_id\"\r\n                                    AS varchar\r\n                                ) AS \"#account_id\",\r\n\r\n                                cast(\r\n                                    date_add(\r\n                                        'day',\r\n                                        activity_param.\"活动开始天数\" - 1,\r\n                                        date(u.\"server_open_time\")\r\n                                    ) AS timestamp\r\n                                ) AS \"活动开始时间\",\r\n\r\n                                cast(\r\n                                    date_add(\r\n                                        'day',\r\n                                        activity_param.\"活动结束天数\",\r\n                                        date(u.\"server_open_time\")\r\n                                    ) AS timestamp\r\n                                ) AS \"活动结束时间\"\r\n\r\n                            FROM\r\n                            (\r\n                                SELECT\r\n                                    \"#account_id\",\r\n                                    \"#event_time\"\r\n\r\n                                FROM ta.v_event_41\r\n\r\n                                WHERE ${PartDate:date2}\r\n                                  AND \"domain\" = 'release'\r\n                                  AND \"$part_event\" = 'in_out_log'\r\n                                  AND \"#account_id\" IS NOT NULL\r\n                            ) a\r\n\r\n                            INNER JOIN ta.v_user_41 u\r\n                                ON cast(a.\"#account_id\" AS varchar)\r\n                                    = cast(u.\"#account_id\" AS varchar)\r\n\r\n                            CROSS JOIN\r\n                            (\r\n                                SELECT\r\n                                    try_cast(\r\n                                        regexp_extract(\r\n                                            '${Selector:selector2}',\r\n                                            '(?i)between *([0-9]+) *and *([0-9]+)',\r\n                                            1\r\n                                        ) AS bigint\r\n                                    ) AS \"活动开始天数\",\r\n\r\n                                    try_cast(\r\n                                        regexp_extract(\r\n                                            '${Selector:selector2}',\r\n                                            '(?i)between *([0-9]+) *and *([0-9]+)',\r\n                                            2\r\n                                        ) AS bigint\r\n                                    ) AS \"活动结束天数\"\r\n                            ) activity_param\r\n\r\n                            CROSS JOIN\r\n                            (\r\n                                SELECT\r\n                                    min(\r\n                                        cast(\r\n                                            d.\"$part_date\"\r\n                                            AS date\r\n                                        )\r\n                                    ) AS \"统计开始日期\",\r\n\r\n                                    max(\r\n                                        cast(\r\n                                            d.\"$part_date\"\r\n                                            AS date\r\n                                        )\r\n                                    ) AS \"统计结束日期\"\r\n\r\n                                FROM\r\n                                (\r\n                                    SELECT\r\n                                        \"$part_date\"\r\n\r\n                                    FROM ta.v_event_41\r\n\r\n                                    WHERE ${PartDate:date2}\r\n                                ) d\r\n                            ) stats_period\r\n\r\n                            WHERE u.\"domain\" = 'release'\r\n                              AND u.\"server_open_time\" IS NOT NULL\r\n\r\n                              /* 完整活动周期 */\r\n                              AND date_add(\r\n                                    'day',\r\n                                    activity_param.\"活动开始天数\" - 1,\r\n                                    date(u.\"server_open_time\")\r\n                                  ) >= stats_period.\"统计开始日期\"\r\n\r\n                              AND date_add(\r\n                                    'day',\r\n                                    activity_param.\"活动结束天数\" - 1,\r\n                                    date(u.\"server_open_time\")\r\n                                  ) <= stats_period.\"统计结束日期\"\r\n\r\n                              /* 活动期内有活跃 */\r\n                              AND (\r\n                                    date_diff(\r\n                                        'day',\r\n                                        date(u.\"server_open_time\"),\r\n                                        date(a.\"#event_time\")\r\n                                    ) + 1\r\n                                  ) ${Selector:selector2}\r\n                        ) active_user\r\n\r\n                        INNER JOIN\r\n                        (\r\n                            SELECT\r\n                                cast(\r\n                                    e0.\"#account_id\"\r\n                                    AS varchar\r\n                                ) AS \"#account_id\",\r\n\r\n                                e0.\"$part_event\",\r\n                                e0.\"#event_time\",\r\n                                e0.\"product_id\",\r\n                                e0.\"product_name\",\r\n                                e0.\"payment\",\r\n                                e0.\"token_payment\",\r\n                                e0.\"shop_id\",\r\n                                e0.\"goods_id\",\r\n                                e0.\"items\",\r\n                                e0.\"num\",\r\n                                e0.\"res_id\",\r\n                                e0.\"res_num\"\r\n\r\n                            FROM ta.v_event_41 e0\r\n\r\n                            WHERE ${PartDate:date2}\r\n                              AND e0.\"domain\" = 'release'\r\n                              AND e0.\"#account_id\" IS NOT NULL\r\n\r\n                              AND\r\n                              (\r\n                                  (\r\n                                      e0.\"$part_event\" = 'pay_log'\r\n\r\n                                      AND\r\n                                      (\r\n                                          coalesce(\r\n                                              try_cast(\r\n                                                  e0.\"payment\"\r\n                                                  AS double\r\n                                              ),\r\n                                              0\r\n                                          ) > 0\r\n\r\n                                          OR\r\n\r\n                                          coalesce(\r\n                                              try_cast(\r\n                                                  e0.\"token_payment\"\r\n                                                  AS double\r\n                                              ),\r\n                                              0\r\n                                          ) > 0\r\n                                      )\r\n                                  )\r\n\r\n                                  OR\r\n\r\n                                  (\r\n                                      e0.\"$part_event\" = 'shop_buy_log'\r\n\r\n                                      AND try_cast(\r\n                                          e0.\"shop_id\"\r\n                                          AS bigint\r\n                                      ) ${Selector:selector4}\r\n                                  )\r\n                              )\r\n                        ) e\r\n                            ON e.\"#account_id\"\r\n                                = active_user.\"#account_id\"\r\n\r\n                           AND e.\"#event_time\"\r\n                                >= active_user.\"活动开始时间\"\r\n\r\n                           AND e.\"#event_time\"\r\n                                < active_user.\"活动结束时间\"\r\n\r\n                        LEFT JOIN\r\n                        (\r\n                            SELECT\r\n                                try_cast(\r\n                                    \"product_id\"\r\n                                    AS bigint\r\n                                ) AS \"product_id\",\r\n\r\n                                cast(\r\n                                    \"product_name\"\r\n                                    AS varchar\r\n                                ) AS \"product_name\"\r\n\r\n                            FROM ta_ext.product_id_name_41\r\n\r\n                            WHERE \"product_id\" IS NOT NULL\r\n                              AND \"product_name\" IS NOT NULL\r\n\r\n                            GROUP BY\r\n                                1,\r\n                                2\r\n\r\n                            HAVING regexp_like(\r\n                                coalesce(\r\n                                    max(\r\n                                        cast(\r\n                                            \"product_type_two\"\r\n                                            AS varchar\r\n                                        )\r\n                                    ),\r\n                                    ''\r\n                                ),\r\n                                '${Selector:selector1}'\r\n                            )\r\n                        ) product_cfg\r\n                            ON e.\"$part_event\" = 'pay_log'\r\n\r\n                           AND try_cast(\r\n                               e.\"product_id\"\r\n                               AS bigint\r\n                           ) = product_cfg.\"product_id\"\r\n\r\n                           AND cast(\r\n                               e.\"product_name\"\r\n                               AS varchar\r\n                           ) = product_cfg.\"product_name\"\r\n\r\n                        WHERE e.\"$part_event\" = 'shop_buy_log'\r\n                           OR product_cfg.\"product_id\" IS NOT NULL\r\n                    ) b\r\n                ) z\r\n\r\n                WHERE z.\"活动付费金额\" > 0\r\n            ) t\r\n        ) s\r\n\r\n        WHERE s.\"$part_event\" = 'shop_buy_log'\r\n          AND s.\"res_id\" IS NOT NULL\r\n\r\n        GROUP BY\r\n            1,\r\n            2,\r\n            3,\r\n            4,\r\n            5,\r\n            6,\r\n            7,\r\n            8\r\n    ) r\r\n\r\n    GROUP BY\r\n        1,\r\n        2,\r\n        3,\r\n        4,\r\n        5,\r\n        6\r\n) q\r\n\r\nORDER BY\r\n    q.\"分层排序\",\r\n    q.\"商店ID\",\r\n    q.\"商品ID\",\r\n    q.\"商品名称\",\r\n    q.\"消耗资源ID\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/07/22 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2026-07-22",
+          "paramName": "date2",
+          "endTime": "2026-09-14",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "古墓摸金",
+          "paramName": "selector2"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "古墓摸金",
+          "paramName": "selector4"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "古墓摸金",
+          "paramName": "selector1"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 11427,
+  "reportDesc": "",
+  "reportId": 5414,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "活动兑换商店购买"
+}

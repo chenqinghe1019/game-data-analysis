@@ -1,0 +1,53 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {},
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "角色ID",
+          "paramRemark": "",
+          "paramName": "text",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\n    role_id AS \"角色ID\",\n    server_id AS \"服务器ID\",\n    abnormal_time AS \"异常时间\",\n    array_join(filter(ARRAY[\n        CASE WHEN refresh_card > 2 THEN '对局内刷卡次数修改' END,\n        CASE WHEN battle_type = 20 AND duration < 100 THEN '通关时间异常' END\n    ], x -> x IS NOT NULL), '、') AS \"异常情况\",\n    refresh_card AS \"修改刷卡次数\",\n    report_hp_max AS \"客户端城墙血量\",\n    svr_hp_max AS \"服务端城墙血量\",\n    round(duration, 2) AS \"实际通关时间（秒）\",\n    100.0 AS \"通关时间异常阈值（秒）\",\n    battle_uid AS \"异常battle_uid\",\n    battle_type AS \"battle_type\",\n    map_id AS \"map_id\"\nFROM (\n    SELECT cast(\"#account_id\" AS varchar) AS role_id,\n           try_cast(region_id AS bigint) AS server_id,\n           cast(\"#event_time\" AS timestamp) AS abnormal_time,\n           nullif(trim(cast(battle_uid AS varchar)), '') AS battle_uid,\n           try_cast(battle_type AS integer) AS battle_type,\n           try_cast(map_id AS integer) AS map_id,\n           try_cast(duration AS double) AS duration,\n           try_cast(\"refreshCard\" AS double) AS refresh_card,\n           try_cast(\"reportHpMax\" AS double) AS report_hp_max,\n           try_cast(\"svrHpMax\" AS double) AS svr_hp_max\n    FROM ta.v_event_44\n    WHERE \"$part_event\" = 'battle_check'\n      AND ${PartDate:date}\n      AND domain = 'release'\n      AND \"#account_id\" ${Text:text}\n      AND try_cast(map_id AS integer) > 10\n) t\nWHERE refresh_card > 2\n   OR (battle_type = 20 AND duration < 100)\nORDER BY abnormal_time DESC, role_id, battle_uid"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-2",
+          "startToNow": -1,
+          "startTime": "2026-10-26",
+          "paramName": "date",
+          "endTime": "2026-10-27",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "uiCommonConfig": {}
+    }
+  },
+  "queryDurationMs": 1314,
+  "reportDesc": "弯月勇者：刷卡>2、主线battle_type=20且关卡ID>10、通关时间<100秒。去掉目标不支持的城墙受击扣血/回血、赛季、源VIP与战力监测；累充金额单位未核实时不展示。",
+  "reportId": 6339,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "外挂治理"
+}

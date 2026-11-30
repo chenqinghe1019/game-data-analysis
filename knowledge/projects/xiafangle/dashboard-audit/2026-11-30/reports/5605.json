@@ -1,0 +1,58 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "区服ID",
+          "paramRemark": "",
+          "paramName": "number",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nselect      row_number() over(\r\n                order by d.\"$part_date\" desc,\r\n                         try_cast(d.\"region_id\" as bigint) desc,\r\n                         d.\"region_id\" desc\r\n            ) \"序号\",\r\n            d.\"$part_date\",\r\n            cast(cast(d.\"region_id\" as double) as bigint) \"区服ID\",\r\n            date(e.\"server_open_time\") \"开服时间\",\r\n            d.\"DAU\",\r\n            d.\"完成每日任务6个+\",\r\n            d.\"完成每日任务8个+\",\r\n            d.\"历史累充超过3k\",\r\n            d.\"历史累充超过5k\",\r\n            d.\"历史累充超过1W\",\r\n            d.\"历史累充超过2W\",\r\n            d.\"历史累充超过3W\",\r\n            d.\"1.1之后累充超过3k\",\r\n            d.\"1.1之后累充超过5k\",\r\n            d.\"1.1之后累充超过1W\"\r\nfrom\r\n(\r\n    select      c.\"$part_date\",\r\n                c.\"region_id\",\r\n                count(distinct c.\"#account_id\") \"DAU\",\r\n                count(distinct\r\n                    if(\r\n                        coalesce(c.\"完成每日任务数量\",0) between 1 and 5,\r\n                        c.\"#account_id\",\r\n                        null\r\n                    )\r\n                ) \"完成每日任务1~5个\",\r\n                count(distinct\r\n                    if(\r\n                        coalesce(c.\"完成每日任务数量\",0) >= 6,\r\n                        c.\"#account_id\",\r\n                        null\r\n                    )\r\n                ) \"完成每日任务6个+\",\r\n                count(distinct\r\n                    if(\r\n                        coalesce(c.\"完成每日任务数量\",0) >= 8,\r\n                        c.\"#account_id\",\r\n                        null\r\n                    )\r\n                ) \"完成每日任务8个+\",\r\n                count(distinct if(coalesce(p.total_payment,0) >= 3000,c.\"#account_id\",null)) \"历史累充超过3k\",\r\n                count(distinct if(coalesce(p.total_payment,0) >= 5000,c.\"#account_id\",null)) \"历史累充超过5k\",\r\n                count(distinct if(coalesce(p.total_payment,0) >= 10000,c.\"#account_id\",null)) \"历史累充超过1W\",\r\n                count(distinct if(coalesce(p.total_payment,0) >= 20000,c.\"#account_id\",null)) \"历史累充超过2W\",\r\n                count(distinct if(coalesce(p.total_payment,0) >= 30000,c.\"#account_id\",null)) \"历史累充超过3W\",\r\n                count(distinct if(coalesce(p.total_payment_1_1,0) >= 3000,c.\"#account_id\",null)) \"1.1之后累充超过3k\",\r\n                count(distinct if(coalesce(p.total_payment_1_1,0) >= 5000,c.\"#account_id\",null)) \"1.1之后累充超过5k\",\r\n                count(distinct if(coalesce(p.total_payment_1_1,0) >= 10000,c.\"#account_id\",null)) \"1.1之后累充超过1W\"\r\n    from\r\n    (\r\n        select      a.\"$part_date\",\r\n                    a.\"region_id\",\r\n                    a.\"#account_id\",\r\n                    b.\"完成每日任务数量\"\r\n        from\r\n        (\r\n            select      \"$part_date\",\r\n                        cast(\"region_id\" as varchar) \"region_id\",\r\n                        cast(\"#account_id\" as varchar) \"#account_id\"\r\n            from        ta.v_event_41\r\n            where       \"$part_event\" = 'in_out_log'\r\n                        and \"domain\" = 'release'\r\n                        and ${PartDate:date1}\r\n                        and \"#account_id\" is not null\r\n                        -- 区服筛选：必须加在DAU主表\r\n                        and try_cast(\"region_id\" as double) ${Number:number}\r\n            group by    1,2,3\r\n        )a\r\n        left join\r\n        (\r\n            select      \"$part_date\",\r\n                        cast(\"#account_id\" as varchar) \"#account_id\",\r\n                        count(distinct \"task_id\") \"完成每日任务数量\"\r\n            from        ta.v_event_41\r\n            where       \"$part_event\" = 'mission_finish_log'\r\n                        and \"domain\" = 'release'\r\n                        and ${PartDate:date1}\r\n                        and try_cast(\"task_type\" as integer) = 1\r\n                        and \"#account_id\" is not null\r\n            group by    1,2\r\n        )b\r\n            on a.\"$part_date\" = b.\"$part_date\"\r\n            and a.\"#account_id\" = b.\"#account_id\"\r\n    )c\r\n    left join\r\n    (\r\n        select      cast(\"#account_id\" as varchar) \"#account_id\",\r\n                    sum(try_cast(\"payment\" as double) / 100.0000) total_payment,\r\n                    sum(\r\n                        if(\r\n                            \"$part_date\" >= '2026-01-01',\r\n                            try_cast(\"payment\" as double) / 100.0000,\r\n                            0\r\n                        )\r\n                    ) total_payment_1_1\r\n        from        ta.v_event_41\r\n        where       \"$part_event\" = 'pay_log'\r\n                    and \"domain\" = 'release'\r\n                    and \"$part_date\" <= cast(date(now()) as varchar)\r\n                    and try_cast(\"payment\" as double) > 0\r\n                    and coalesce(try_cast(\"pay_result\" as double),1) = 1\r\n                    and \"#account_id\" is not null\r\n        group by    1\r\n    )p\r\n        on c.\"#account_id\" = p.\"#account_id\"\r\n    group by    1,2\r\n)d\r\nleft join\r\n(\r\n    select      s.\"region_id\",\r\n                s.\"server_open_time\"\r\n    from\r\n    (\r\n        select      cast(\"region_id\" as varchar) \"region_id\",\r\n                    \"server_open_time\",\r\n                    count(1) players,\r\n                    row_number() over(\r\n                        partition by cast(\"region_id\" as varchar)\r\n                        order by count(1) desc,\"server_open_time\"\r\n                    ) paixu\r\n        from        ta.v_user_41\r\n        where       \"domain\" = 'release'\r\n                    and \"region_id\" is not null\r\n                    and try_cast(\"region_id\" as double) ${Number:number}\r\n                    and \"server_open_time\" is not null\r\n        group by    1,2\r\n    )s\r\n    where       s.paixu = 1\r\n)e\r\n    on d.\"region_id\" = e.\"region_id\"\r\norder by    \"序号\"\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-1",
+          "startToNow": -1,
+          "startTime": "2026-10-19",
+          "paramName": "date1",
+          "endTime": "2026-10-19",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 928,
+  "reportDesc": "",
+  "reportId": 5605,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【合服】区服活跃情况"
+}

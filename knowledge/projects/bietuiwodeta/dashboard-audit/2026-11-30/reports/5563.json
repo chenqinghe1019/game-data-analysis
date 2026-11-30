@@ -1,0 +1,125 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"eaae2a0b3b7e40a7047f3d9face87539\",\"name\":\"Dn登录状态\",\"dataType\":\"string\",\"value\":\"Dn登录状态@~@2\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"8874c49272356cae29967459d364ed34\",\"name\":\"角色数\",\"dataType\":\"number\",\"value\":\"角色数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"a2407c3641b79d143d9ef2deca20cc35\",\"name\":\"Dn-1平均在线时长（分钟）\",\"dataType\":\"number\",\"value\":\"Dn-1平均在线时长（分钟）@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"3606a448ed9a22ead7e37f7bb3326b91\",\"name\":\"channel_id\",\"dataType\":\"string\",\"value\":\"channel_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"4afc6fc18f1a577da70e9b0f7b819baa\",\"name\":\"区间排序\",\"dataType\":\"number\",\"value\":\"区间排序@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"de30a234774f4bbef5cc7150e99269bd\",\"name\":\"Dn-1在线时长区间\",\"dataType\":\"string\",\"value\":\"Dn-1在线时长区间@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"44a2276abf715c6baa4d4c85b14dbd3e\",\"name\":\"Dn日期\",\"dataType\":\"datetime\",\"value\":\"Dn日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"eaae2a0b3b7e40a7047f3d9face87539\",\"name\":\"Dn登录状态\",\"dataType\":\"string\",\"value\":\"Dn登录状态@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"区间排序@~@1\":{\"type\":\"order\",\"orderName\":\"区间排序@~@1\",\"orderType\":\"asc\"},\"Dn日期@~@1\":{\"type\":\"order\",\"orderName\":\"Dn日期@~@1\",\"orderType\":\"desc\"},\"channel_id@~@1\":{\"type\":\"order\",\"orderName\":\"channel_id@~@1\",\"orderType\":\"desc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"角色数@~@1\":\"LINE\",\"Dn-1平均在线时长（分钟）@~@1\":\"LINE\"},\"opr\":{\"角色数@~@1\":\"sum\",\"Dn-1平均在线时长（分钟）@~@1\":\"sum\"},\"normalFilter\":{\"Dn登录状态@~@2\":{\"range\":[],\"value\":\"\",\"isAllChecked\":true,\"type\":\"string\"}},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"角色数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"Dn-1平均在线时长（分钟）@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"Dn-1平均在线时长（分钟）@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1010,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 51,
+    "reportId": 5563,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"channel_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"3606a448ed9a22ead7e37f7bb3326b91\",\"schema\":\"ta\",\"table\":\"v_user_51\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"区间排序\",\"fieldOriginalType\":\"integer\",\"fieldType\":\"number\",\"id\":\"4afc6fc18f1a577da70e9b0f7b819baa\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Dn-1在线时长区间\",\"fieldOriginalType\":\"varchar(7)\",\"fieldType\":\"string\",\"id\":\"de30a234774f4bbef5cc7150e99269bd\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Dn日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"44a2276abf715c6baa4d4c85b14dbd3e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Dn登录状态\",\"fieldOriginalType\":\"varchar(3)\",\"fieldType\":\"string\",\"id\":\"eaae2a0b3b7e40a7047f3d9face87539\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"角色数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8874c49272356cae29967459d364ed34\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Dn-1平均在线时长（分钟）\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"a2407c3641b79d143d9ef2deca20cc35\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "channel_id",
+          "columnName": "channel_id"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "区间排序",
+          "columnName": "区间排序"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "Dn-1在线时长区间",
+          "columnName": "Dn-1在线时长区间"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "Dn日期",
+          "columnName": "Dn日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "Dn登录状态",
+          "columnName": "Dn登录状态"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "角色数",
+          "columnName": "角色数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "Dn-1平均在线时长（分钟）",
+          "columnName": "Dn-1平均在线时长（分钟）"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "channel_id",
+          "order": "desc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "integer",
+          "columnName": "区间排序",
+          "order": "asc"
+        },
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "date",
+          "columnName": "Dn日期",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角时间",
+          "paramRemark": "",
+          "paramName": "time2"
+        }
+      ],
+      "sql": "SELECT \"channel_id\",\"Dn日期\",\"Dn登录状态\"\r\n,COALESCE(\"区间排序\",0) \"区间排序\"\r\n,COALESCE(\"Dn-1在线时长区间\",'汇总') \"Dn-1在线时长区间\"\r\n,COUNT(DISTINCT \"#account_id\") \"角色数\"\r\n,ROUND(AVG(\"Dn-1在线时长（分钟）\"),2) \"Dn-1平均在线时长（分钟）\"\r\nFROM\r\n(\r\nSELECT \"#account_id\",\"channel_id\",\"Dn日期\",\"Dn登录状态\",\"Dn-1在线时长（分钟）\"\r\n,CASE WHEN \"Dn-1在线时长（分钟）\"=0 THEN '0分钟'\r\n      WHEN \"Dn-1在线时长（分钟）\"<=10 THEN '0-10分钟'\r\n      WHEN \"Dn-1在线时长（分钟）\"<=30 THEN '10-30分钟'\r\n      WHEN \"Dn-1在线时长（分钟）\"<=60 THEN '30-60分钟'\r\n      WHEN \"Dn-1在线时长（分钟）\"<=120 THEN '1-2小时'\r\n      WHEN \"Dn-1在线时长（分钟）\"<=180 THEN '2-3小时'\r\n      WHEN \"Dn-1在线时长（分钟）\"<=300 THEN '3-5小时'\r\n      ELSE '5小时以上' END \"Dn-1在线时长区间\"\r\n,CASE WHEN \"Dn-1在线时长（分钟）\"=0 THEN 0\r\n      WHEN \"Dn-1在线时长（分钟）\"<=10 THEN 1\r\n      WHEN \"Dn-1在线时长（分钟）\"<=30 THEN 2\r\n      WHEN \"Dn-1在线时长（分钟）\"<=60 THEN 3\r\n      WHEN \"Dn-1在线时长（分钟）\"<=120 THEN 4\r\n      WHEN \"Dn-1在线时长（分钟）\"<=180 THEN 5\r\n      WHEN \"Dn-1在线时长（分钟）\"<=300 THEN 6\r\n      ELSE 7 END \"区间排序\"\r\nFROM\r\n(\r\nSELECT a.\"#account_id\",a.\"channel_id\"\r\n,date_add('day',1,date(b.\"$part_date\")) \"Dn日期\"\r\n,ROUND(b.online_seconds/60,2) \"Dn-1在线时长（分钟）\"\r\n,CASE WHEN date_add('day',1,date(b.\"$part_date\"))=date(from_unixtime(COALESCE(GREATEST(a.\"latest_login_time\",a.\"latest_online_time\"),a.\"latest_login_time\",a.\"latest_online_time\")/1000)) THEN '登录' ELSE '未登录' END \"Dn登录状态\"\r\nFROM\r\n(\r\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"nb_open_id\",\"open_id\",\"domain\",\"total_pay_amount\"\r\n,\"create_role_time\",MIN(\"create_role_time\") OVER(PARTITION BY \"nb_open_id\") openid_create_role\r\n,\"latest_login_time\",\"latest_online_time\"\r\n,\"channel_id\",FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY \"create_role_time\") active_channel\r\nFROM ta.v_user_51\r\n) a\r\nJOIN\r\n(\r\nSELECT \"#account_id\",\"$part_date\"\r\n,SUM(COALESCE(CAST(\"online_time\" AS DOUBLE),0)) online_seconds\r\nFROM ta.v_event_51\r\nWHERE \"$part_event\"='in_out_log' AND ${PartDate:date1}\r\nGROUP BY \"#account_id\",\"$part_date\"\r\n) b\r\nON a.\"#account_id\"=b.\"#account_id\"\r\nWHERE date(a.\"create_role_time\")${Time:time2}\r\n)\r\n)\r\nGROUP BY GROUPING SETS\r\n(\r\n(\"channel_id\",\"Dn日期\",\"Dn登录状态\",\"区间排序\",\"Dn-1在线时长区间\")\r\n,(\"channel_id\",\"Dn日期\",\"Dn登录状态\")\r\n)\r\nORDER BY \"Dn日期\",\"channel_id\",\"Dn登录状态\",\"区间排序\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2026-08-28",
+          "paramName": "date1",
+          "endTime": "2026-09-03",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Time",
+          "quota": "C04",
+          "paramName": "time2"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 627,
+  "reportDesc": "",
+  "reportId": 5563,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "流失玩家不同时长分布"
+}

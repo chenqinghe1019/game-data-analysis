@@ -1,0 +1,58 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    q.\"新增日期\",\r\n    q.\"nb_open_id\",\r\n    q.\"媒体平台\",\r\n\r\n    CASE\r\n        WHEN q.\"首日付费金额\" = 0 THEN 'a_R0_免费'\r\n        WHEN q.\"首日付费金额\" <= 6 THEN 'b_(0,6]'\r\n        WHEN q.\"首日付费金额\" <= 30 THEN 'c_(6,30]'\r\n        WHEN q.\"首日付费金额\" <= 100 THEN 'd_(30,100]'\r\n        WHEN q.\"首日付费金额\" <= 300 THEN 'e_(100,300]'\r\n        WHEN q.\"首日付费金额\" <= 500 THEN 'f_(300,500]'\r\n        WHEN q.\"首日付费金额\" <= 1000 THEN 'g_(500,1000]'\r\n        ELSE 'h_1000+'\r\n    END AS \"首日付费分层\",\r\n\r\n    q.\"付费次数\",\r\n    q.\"付费项目序列\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        t.\"nb_open_id\",\r\n        t.\"新增日期\",\r\n        t.\"媒体平台\",\r\n\r\n        count(t.\"付费序号\") AS \"付费次数\",\r\n\r\n        round(\r\n            sum(\r\n                coalesce(t.\"付费金额_分\", 0)\r\n            ) / 100.0,\r\n            2\r\n        ) AS \"首日付费金额\",\r\n\r\n        coalesce(\r\n            array_join(\r\n                array_agg(\r\n                    concat(\r\n                        '第',\r\n                        cast(t.\"付费序号\" AS varchar),\r\n                        '次：',\r\n                        coalesce(\r\n                            nullif(\r\n                                trim(\r\n                                    cast(t.\"付费项目\" AS varchar)\r\n                                ),\r\n                                ''\r\n                            ),\r\n                            '未知商品'\r\n                        ),\r\n                        '（',\r\n                        format(\r\n                            '%.2f',\r\n                            coalesce(t.\"付费金额_分\", 0) / 100.0\r\n                        ),\r\n                        '元）'\r\n                    )\r\n                    ORDER BY t.\"付费序号\"\r\n                ) FILTER (\r\n                    WHERE t.\"付费序号\" IS NOT NULL\r\n                ),\r\n                '；'\r\n            ),\r\n            '无付费'\r\n        ) AS \"付费项目序列\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            u.\"nb_open_id\",\r\n            u.\"新增日期\",\r\n            u.\"媒体平台\",\r\n\r\n            p.product_name AS \"付费项目\",\r\n            try_cast(p.payment AS double) AS \"付费金额_分\",\r\n\r\n            CASE\r\n                WHEN p.\"#account_id\" IS NOT NULL\r\n                THEN row_number() OVER (\r\n                    PARTITION BY\r\n                        u.\"nb_open_id\",\r\n                        u.\"新增日期\"\r\n                    ORDER BY\r\n                        p.\"#event_time\",\r\n                        coalesce(\r\n                            cast(p.\"#account_id\" AS varchar),\r\n                            ''\r\n                        ),\r\n                        coalesce(\r\n                            cast(p.order_id AS varchar),\r\n                            ''\r\n                        ),\r\n                        coalesce(\r\n                            cast(p.product_id AS varchar),\r\n                            ''\r\n                        ),\r\n                        coalesce(\r\n                            cast(p.product_name AS varchar),\r\n                            ''\r\n                        ),\r\n                        coalesce(\r\n                            try_cast(p.payment AS double),\r\n                            0\r\n                        )\r\n                )\r\n            END AS \"付费序号\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                x.\"nb_open_id\",\r\n                x.\"新增日期\",\r\n                x.\"媒体平台\"\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    a.\"nb_open_id\",\r\n                    date(a.\"首次创角时间\") AS \"新增日期\",\r\n                    a.\"媒体平台\",\r\n\r\n                    cast(\r\n                        date(a.\"首次创角时间\")\r\n                        AS varchar\r\n                    ) AS \"$part_date\"\r\n\r\n                FROM\r\n                (\r\n                    SELECT\r\n                        vu.nb_open_id AS \"nb_open_id\",\r\n\r\n                        min(\r\n                            vu.create_role_time\r\n                        ) AS \"首次创角时间\",\r\n\r\n                        min_by(\r\n                            coalesce(\r\n                                nullif(\r\n                                    trim(\r\n                                        cast(\r\n                                            vu.ad_platform AS varchar\r\n                                        )\r\n                                    ),\r\n                                    ''\r\n                                ),\r\n                                '自然量'\r\n                            ),\r\n                            vu.create_role_time\r\n                        ) AS \"媒体平台\"\r\n\r\n                    FROM ta.v_user_41 vu\r\n\r\n                    WHERE vu.domain = 'release'\r\n                      AND vu.nb_open_id IS NOT NULL\r\n                      AND trim(\r\n                            cast(vu.nb_open_id AS varchar)\r\n                          ) <> ''\r\n                      AND vu.create_role_time IS NOT NULL\r\n\r\n                    GROUP BY\r\n                        vu.nb_open_id\r\n                ) a\r\n            ) x\r\n\r\n            WHERE ${PartDate:date}\r\n        ) u\r\n\r\n        LEFT JOIN\r\n        (\r\n            SELECT DISTINCT\r\n                vu.nb_open_id,\r\n                vu.\"#account_id\"\r\n\r\n            FROM ta.v_user_41 vu\r\n\r\n            WHERE vu.domain = 'release'\r\n              AND vu.nb_open_id IS NOT NULL\r\n              AND trim(\r\n                    cast(vu.nb_open_id AS varchar)\r\n                  ) <> ''\r\n              AND vu.\"#account_id\" IS NOT NULL\r\n        ) r\r\n          ON r.nb_open_id = u.\"nb_open_id\"\r\n\r\n        LEFT JOIN ta.v_event_41 p\r\n          ON p.\"#account_id\" = r.\"#account_id\"\r\n         AND p.domain = 'release'\r\n         AND p.\"$part_event\" = 'pay_log'\r\n         AND p.\"$part_date\" = cast(\r\n                u.\"新增日期\" AS varchar\r\n             )\r\n         AND coalesce(\r\n                try_cast(p.payment AS double),\r\n                0\r\n             ) > 0\r\n    ) t\r\n\r\n    GROUP BY\r\n        t.\"nb_open_id\",\r\n        t.\"新增日期\",\r\n        t.\"媒体平台\"\r\n) q\r\n\r\nWHERE q.\"媒体平台\" ${Text:text1}\r\n\r\nORDER BY\r\n    q.\"新增日期\",\r\n    q.\"首日付费金额\" DESC,\r\n    q.\"nb_open_id\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-07-30",
+          "paramName": "date",
+          "endTime": "2026-08-05"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": [
+            "bytedance"
+          ],
+          "quota": "C00",
+          "paramName": "text1"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 3389,
+  "reportDesc": "",
+  "reportId": 5269,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "媒体玩家付费序列观察"
+}

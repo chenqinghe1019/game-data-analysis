@@ -1,0 +1,1568 @@
+[
+  {
+    "href": "#/panel/panel/41_2041",
+    "name": "服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2041_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "服务器生态",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2042",
+    "name": "新增（激活—>登录—>关键行为",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2042_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "新增（激活—>登录—>关键行为",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1461",
+    "name": "【微小】每日数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1461_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】每日数据",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "heading only; absence unverified"
+  },
+  {
+    "href": "#/panel/panel/41_1474",
+    "name": "在线时长",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1474_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "在线时长",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1481",
+    "name": "战斗",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1481_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "战斗",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1727",
+    "name": "首日后承接问题",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1727_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "首日后承接问题",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2261",
+    "name": "夏日海滩（支付宝）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2261_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n渠道名称_渠道ID等于支付宝小游戏\n清空\n取消默认",
+    "heading": "夏日海滩（支付宝）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2000",
+    "name": "林仕杰需求",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2000_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "林仕杰需求",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1932",
+    "name": "投放付费调控观察",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1932_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "投放付费调控观察",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1850",
+    "name": "新增分析-首日体验",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1850_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "新增分析-首日体验",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1902",
+    "name": "新增分析-基础数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1902_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n且\n内充用户v2不属于分群媒体平台等于bytedance\n清空\n取消默认",
+    "heading": "新增分析-基础数据",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1903",
+    "name": "新增分析-流失定位（角色）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1903_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n且\n内充用户v2不属于分群媒体平台等于bytedance\n清空\n取消默认",
+    "heading": "新增分析-流失定位（角色）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1877",
+    "name": "新增分析-前7日推进（角色）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1877_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "新增分析-前7日推进（角色）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n渠道名称_渠道ID\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1781",
+    "name": "新增分析-留存LTV（openid）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1781_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "新增分析-留存LTV（openid）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "渠道名称_渠道ID\n不限\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1841",
+    "name": "新增分析-7日游戏进度（角色）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1841_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n且\n内充用户v2不属于分群媒体平台等于bytedance\n清空\n取消默认",
+    "heading": "新增分析-7日游戏进度（角色）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1773",
+    "name": "下方了（进游转化观察）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1773_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "下方了（进游转化观察）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2178",
+    "name": "考试数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2178_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "考试数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1838",
+    "name": "新增分析-留存LTV（角色）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1838_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "新增分析-留存LTV（角色）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "渠道名称_渠道ID\n不限\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1853",
+    "name": "新增分析-7日付费（角色）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1853_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "新增分析-7日付费（角色）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n创角时间\n不限\n玩家首次激活渠道名称\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1854",
+    "name": "新增分析-7日增长（角色）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1854_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "新增分析-7日增长（角色）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2025",
+    "name": "VIP流失预警",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2025_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "VIP流失预警",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2027",
+    "name": "VIP已流失",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2027_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "VIP已流失",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2187",
+    "name": "全服玩家充值信息",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2187_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "全服玩家充值信息",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2264",
+    "name": "S3进入增长",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2264_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "S3进入增长",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "heading only; absence unverified"
+  },
+  {
+    "href": "#/panel/panel/41_2232",
+    "name": "SLG活跃付费",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2232_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "SLG活跃付费",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1894",
+    "name": "活动看板（模板）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1894_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "活动看板（模板）",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "渠道名称_渠道ID\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1958",
+    "name": "卡池看板（模板）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1958_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "卡池看板（模板）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2186",
+    "name": "万圣节活动",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2186_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "万圣节活动",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2084",
+    "name": "夏日海滩",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2084_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "夏日海滩",
+    "inputs": [
+      {
+        "placeholder": "输入数值",
+        "value": "46"
+      }
+    ],
+    "pageFilters": "服务器id\n大于等于\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1959",
+    "name": "闹诡金矿",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1959_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "闹诡金矿",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2076",
+    "name": "押镖",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2076_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "押镖",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "heading only; absence unverified"
+  },
+  {
+    "href": "#/panel/panel/41_2164",
+    "name": "双战令",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2164_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "双战令",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1942",
+    "name": "引力ROI报表",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1942_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "引力ROI报表",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1931",
+    "name": "数据监控+roi",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1931_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "数据监控+roi",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1916",
+    "name": "外挂治理V1",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1916_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "外挂治理V1",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "账户ID\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1842",
+    "name": "微小IOS流水占比监控",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1842_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "微小IOS流水占比监控",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1534",
+    "name": "全服玩家信息",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1534_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "全服玩家信息",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1929",
+    "name": "大R流失风险监控（测试）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1929_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "大R流失风险监控（测试）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1968",
+    "name": "资源监控",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1968_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "资源监控",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1917",
+    "name": "关卡调整监控",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1917_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "关卡调整监控",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1533",
+    "name": "前7日游戏体验",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1533_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "前7日游戏体验",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1589",
+    "name": "英雄&阵容",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1589_0",
+    "dateInputs": [],
+    "globalDefault": "全局默认筛选\n内充用户v2不属于分群\n清空\n取消默认",
+    "heading": "英雄&阵容",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1475",
+    "name": "流失",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1475_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "流失",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1473",
+    "name": "付费",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1473_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "付费",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "首日付费分层（创角）\n不限\n渠道名称_渠道ID\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1471",
+    "name": "激励广告",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1471_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "激励广告",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1470",
+    "name": "在线人数",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1470_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "在线人数",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2037",
+    "name": "每日数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2037_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "每日数据",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2038",
+    "name": "大盘数据（按天统计）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2038_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "大盘数据（按天统计）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2039",
+    "name": "大盘数据（按周/月统计）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2039_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "大盘数据（按周/月统计）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2040",
+    "name": "大盘数据（服务器）",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2040_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "大盘数据（服务器）",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2079",
+    "name": "【全渠道】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2079_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【全渠道】投放数据",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1464",
+    "name": "【全渠道】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1464_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【全渠道】激活登录",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2098",
+    "name": "【全渠道】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2098_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【全渠道】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2097",
+    "name": "【全渠道】合服生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2097_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【全渠道】合服生态",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2181",
+    "name": "【全渠道】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2181_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【全渠道】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "媒体平台\n不限\n激活系统\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2182",
+    "name": "【全渠道】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2182_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【全渠道】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "激活系统\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1462",
+    "name": "【微小】大盘数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1462_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】大盘数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1463",
+    "name": "【微小】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1463_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】投放数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1465",
+    "name": "【微小】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1465_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n激活系统\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1466",
+    "name": "【微小】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1466_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n媒体平台\n不限\n激活系统\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2043",
+    "name": "【微小】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2043_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】激活登录",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n媒体平台\nbytedance\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1540",
+    "name": "【微小】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1540_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1982",
+    "name": "【微小】合服生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1982_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【微小】合服生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_1978",
+    "name": "微信小游戏一直播包",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_1978_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "微信小游戏一直播包",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n微信小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2028",
+    "name": "【App】大盘数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2028_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【App】大盘数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n官方Android渠道\n官方Apple渠道\n空间\n渠道名称_渠道ID\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2029",
+    "name": "【App】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2029_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【App】投放数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n官方Android渠道\n官方Apple渠道\n空间\n渠道名称_渠道ID\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2030",
+    "name": "【App】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2030_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【App】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n官方Android渠道\n官方Apple渠道\n空间\n渠道名称_渠道ID\n不限\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2031",
+    "name": "【App】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2031_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【App】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n官方Android渠道\n官方Apple渠道\n空间\n渠道名称_渠道ID\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2032",
+    "name": "【App】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2032_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【App】激活登录",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n官方Android渠道\n官方Apple渠道\n空间\n渠道名称_渠道ID\n不限\n媒体平台\nbytedance\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2033",
+    "name": "【App】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2033_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【App】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n官方Android渠道\n官方Apple渠道\n空间\n渠道名称_渠道ID\n不限\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2150",
+    "name": "【支付宝】大盘数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2150_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】大盘数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2151",
+    "name": "【支付宝】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2151_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】投放数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2152",
+    "name": "【支付宝】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2152_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n激活系统\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2153",
+    "name": "【支付宝】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2153_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n媒体平台\n不限\n激活系统\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2154",
+    "name": "【支付宝】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2154_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】激活登录",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2155",
+    "name": "【支付宝】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2155_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2156",
+    "name": "【支付宝】合服生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2156_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【支付宝】合服生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n支付宝小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2053",
+    "name": "【投放包】大盘数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2053_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【投放包】大盘数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n信息流投流安卓包3\n信息流投流安卓包1\n信息流投流安卓包2\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2054",
+    "name": "【投放包】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2054_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【投放包】投放数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n信息流投流安卓包3\n信息流投流安卓包1\n信息流投流安卓包2\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2055",
+    "name": "【投放包】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2055_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【投放包】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n信息流投流安卓包3\n信息流投流安卓包1\n信息流投流安卓包2\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2056",
+    "name": "【投放包】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2056_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【投放包】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n信息流投流安卓包3\n信息流投流安卓包1\n信息流投流安卓包2\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2057",
+    "name": "【投放包】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2057_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【投放包】激活登录",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n信息流投流安卓包3\n信息流投流安卓包1\n信息流投流安卓包2\n媒体平台\nbytedance\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2058",
+    "name": "【投放包】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2058_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【投放包】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n信息流投流安卓包3\n信息流投流安卓包1\n信息流投流安卓包2\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2063",
+    "name": "【抖小】大盘数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2063_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【抖小】大盘数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n抖音小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2064",
+    "name": "【抖小】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2064_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【抖小】投放数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n抖音小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2065",
+    "name": "【抖小】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2065_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【抖小】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n抖音小游戏\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2066",
+    "name": "【抖小】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2066_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【抖小】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n抖音小游戏\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2067",
+    "name": "【抖小】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2067_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【抖小】激活登录",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n抖音小游戏\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2062",
+    "name": "【抖小】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2062_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【抖小】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道分类_渠道ID\n抖音小游戏\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2050",
+    "name": "【直播】大盘数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2050_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【直播】大盘数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n抖音直播投放包\n主播直播体验包\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2052",
+    "name": "【直播】投放数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2052_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【直播】投放数据",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n抖音直播投放包\n主播直播体验包\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2049",
+    "name": "【直播】LTV",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2049_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【直播】LTV",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n抖音直播投放包\n主播直播体验包\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2051",
+    "name": "【直播】留存",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2051_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【直播】留存",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n抖音直播投放包\n主播直播体验包\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2048",
+    "name": "【直播】激活登录",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2048_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【直播】激活登录",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n抖音直播投放包\n主播直播体验包\n媒体平台\nbytedance\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2047",
+    "name": "【直播】服务器生态",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2047_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "【直播】服务器生态",
+    "inputs": [
+      {
+        "placeholder": "",
+        "value": ""
+      },
+      {
+        "placeholder": "",
+        "value": ""
+      }
+    ],
+    "pageFilters": "空间\n渠道名称_渠道ID\n抖音直播投放包\n主播直播体验包\n媒体平台\n不限\n查询",
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2104",
+    "name": "汇总数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2104_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "汇总数据",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  },
+  {
+    "href": "#/panel/panel/41_2045",
+    "name": "转端数据",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/41_2045_0",
+    "dateInputs": [],
+    "globalDefault": null,
+    "heading": "转端数据",
+    "inputs": [],
+    "pageFilters": null,
+    "visibleConfigurationErrors": [],
+    "readiness": "an expected report link loaded; fresh DOM snapshot before filter read"
+  }
+]

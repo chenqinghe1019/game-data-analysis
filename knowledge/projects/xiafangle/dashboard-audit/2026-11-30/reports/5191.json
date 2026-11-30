@@ -1,0 +1,276 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "aggregateData": {
+      "typeList": [],
+      "show": false
+    },
+    "rowSpanType": "fold",
+    "compareData": {
+      "show": false,
+      "monthOnMonth": [],
+      "yearOnYear": []
+    },
+    "displayGroupsDefault": {
+      "isUse": true,
+      "limit": 5,
+      "type": "less"
+    },
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "任务完成",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "挑战玩家数",
+        "checked": "1",
+        "eventName": "mission_finish_log",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "mission_finish_log.A101/mission_finish_log.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "checked": "1",
+        "eventName": "达到率",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      }
+    ],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "checked": "1",
+        "groups": [
+          "a_free,1,40001,高级许愿10次"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "a_free,1,40002,升级1名英雄至1阶"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "a_free,1,40003,通关1-2"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "a_free,1,40004,领取1-2奖励"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "a_free,1,40005,升1名英雄至15级"
+        ]
+      }
+    ],
+    "uiCommonConfig": "{\"tableSorts\":[{\"key\":\"_date\",\"order\":\"desc\",\"index\":1,\"code\":\"_date\"},{\"key\":\"task_type@@task_type@@0@@\",\"order\":\"asc\",\"name\":\"task_type\",\"removeSameName\":false,\"code\":\"task_type@@task_type@@0@@\",\"index\":2},{\"order\":\"asc\",\"name\":\"总体\"}],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"e2_VxjhD\",\"stage\":\"sum\"},{\"eventUuid\":\"4hyz-KwmCjquylNC\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"挑战玩家数\",\"type\":\"line\",\"show\":false,\"isSplit\":true,\"eventUuid\":\"e2_VxjhD\"},{\"name\":\"达到率\",\"type\":\"line\",\"show\":false,\"isSplit\":true,\"eventUuid\":\"4hyz-KwmCjquylNC\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2}",
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "eventSplitIndexes": [
+          0
+        ],
+        "filts": [],
+        "eventNameDisplay": "挑战玩家数",
+        "eventUuid": "e2_VxjhD",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "任务完成",
+        "quota": "",
+        "eventName": "mission_finish_log"
+      },
+      {
+        "eventSplitIndexes": [
+          0
+        ],
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "4hyz-KwmCjquylNC",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          },
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "mission_finish_log.TRIG_USER_NUM/mission_finish_log.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "任务完成",
+                "eventName": "mission_finish_log"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "任务完成",
+                "eventName": "mission_finish_log"
+              }
+            }
+          ]
+        },
+        "eventName": "达到率",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [],
+            "index": 0
+          },
+          {
+            "filts": [],
+            "index": 1
+          }
+        ]
+      }
+    ],
+    "eventView": {
+      "eventSplit": {
+        "splitPropsLast": true,
+        "eventList": [
+          {
+            "eventDesc": "任务完成",
+            "eventName": "mission_finish_log"
+          }
+        ],
+        "groupByPropList": [
+          {
+            "tableType": "event",
+            "propertyRange": "",
+            "propertyRangeType": "discrete",
+            "columnDesc": "task_id",
+            "columnName": "task_id"
+          },
+          {
+            "tableType": "event",
+            "propertyRange": "",
+            "columnDesc": "task_name",
+            "columnName": "task_name"
+          }
+        ]
+      },
+      "queryFeature": {
+        "globalQueryOn": false,
+        "approximateOn": false
+      },
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "0"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "subTableType": "vprop_sql",
+          "calcuSymbol": "C00",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-07-02",
+          "filterType": "SIMPLE",
+          "columnDesc": "活跃天数（事件-创角）",
+          "columnName": "#vp@active_days_create",
+          "timeUnit": ""
+        },
+        {
+          "ftv": [
+            "4"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-07-23",
+          "filterType": "SIMPLE",
+          "columnDesc": "",
+          "columnName": "task_type",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "clusterDatePolicy": "AUTO",
+          "tableType": "user_cluster",
+          "subTableType": "tag_by_dynamic_condition",
+          "propertyRange": "",
+          "columnDesc": "首日付费分层（创角）",
+          "columnName": "rclass_level_role"
+        },
+        {
+          "tableType": "event",
+          "subTableType": "vprop_sql",
+          "propertyRange": "",
+          "propertyRangeType": "discrete",
+          "columnDesc": "创角天数（+1）",
+          "columnName": "#vp@create_role_days"
+        }
+      ],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "1-7",
+      "startTime": "2026-07-16 00:00:00",
+      "endTime": "2026-07-22 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5191,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "前7日任务进度（创角）"
+}

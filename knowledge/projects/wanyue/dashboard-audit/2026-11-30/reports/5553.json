@@ -1,0 +1,81 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"STACK_BAR\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50}},\"filterFieds\":[{\"id\":\"7b8293df16124cf05efceebd0a7c8106\",\"name\":\"create_time\",\"dataType\":\"datetime\",\"value\":\"create_time@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"9e57bafef375584b91cacddc030ec919\",\"name\":\"#account_id\",\"dataType\":\"string\",\"value\":\"#account_id@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"name\":\"map_id\",\"dataType\":\"number\",\"value\":\"map_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],[{\"id\":\"bf2bd846dbcb927bf59b6802b38cef91\",\"name\":\"product_id\",\"dataType\":\"number\",\"value\":\"product_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"map_id@~@1\":{\"type\":\"order\",\"orderName\":\"map_id@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"#account_id@~@1\":\"BAR\"},\"opr\":{\"#account_id@~@1\":\"count\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"#account_id@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"#account_id@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1004,
+    "graphType": "STACK_BAR",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 5553,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"map_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"abf9de94befd43f04170fc19549a8128\",\"schema\":\"ta\",\"table\":\"v_event_44\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"product_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"bf2bd846dbcb927bf59b6802b38cef91\",\"schema\":\"ta\",\"table\":\"v_event_44\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"#account_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"0fca0427722b66e411f00df71329ce07\",\"schema\":\"ta\",\"table\":\"v_event_44\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "map_id",
+          "columnName": "map_id"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "product_id",
+          "columnName": "product_id"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "string",
+          "index": 0,
+          "analysis": "A100",
+          "columnDesc": "#account_id",
+          "columnName": "#account_id"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "map_id",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \r\n    c.\"#account_id\",\r\n    d.\"ad_platform\",\r\n    d.\"region_id\",\r\n    date(d.create_time) create_time,\r\n\r\n    round(\r\n        coalesce(e.first_day_pay, 0),\r\n        2\r\n    ) \"首日付费\",\r\n\r\n    CASE\r\n        WHEN coalesce(e.first_day_pay, 0) = 0 THEN 'a_free'\r\n        WHEN e.first_day_pay > 0 AND e.first_day_pay <= 6 THEN 'b_(0,6]'\r\n        WHEN e.first_day_pay > 6 AND e.first_day_pay <= 30 THEN 'c_(6,30]'\r\n        WHEN e.first_day_pay > 30 AND e.first_day_pay <= 100 THEN 'd_(30,100]'\r\n        WHEN e.first_day_pay > 100 AND e.first_day_pay <= 300 THEN 'e_(100,300]'\r\n        WHEN e.first_day_pay > 300 AND e.first_day_pay <= 500 THEN 'f_(300,500]'\r\n        WHEN e.first_day_pay > 500 AND e.first_day_pay <= 1000 THEN 'g_(500,1000]'\r\n        WHEN e.first_day_pay > 1000 THEN 'h_(1000,+∞)'\r\n    END \"首日付费分层\",\r\n\r\n    c.end_time,\r\n    c.\"battle_type\",\r\n    c.\"map_id\",\r\n    c.\"battle_result\",\r\n    c.paydate,\r\n    c.paytime,\r\n    c.\"product_id\",\r\n    c.\"product_name\",\r\n    c.\"product_type\",\r\n    c.payment,\r\n    c.longtime,\r\n    c.first_pay\r\n\r\nFROM \r\n(\r\n    SELECT \r\n        \"#account_id\",\r\n        end_time,\r\n        \"battle_type\",\r\n        \"map_id\",\r\n        \"battle_result\",\r\n        paydate,\r\n        paytime,\r\n        \"product_id\",\r\n        \"product_name\",\r\n        \"product_type\",\r\n        payment,\r\n        longtime,\r\n        first_pay\r\n\r\n    FROM \r\n    (\r\n        SELECT  \r\n            a.\"#account_id\",\r\n            a.\"#event_time\" end_time,\r\n            \"power\",\r\n            \"battle_uid\",\r\n            \"battle_type\",\r\n            \"map_id\",\r\n            \"battle_result\",\r\n\r\n            paydate,\r\n            b.\"#event_time\" paytime,\r\n            \"product_id\",\r\n            \"product_name\",\r\n            \"product_type\",\r\n            payment,\r\n            first_pay,\r\n\r\n            date_diff(\r\n                'second',\r\n                a.\"#event_time\",\r\n                b.\"#event_time\"\r\n            ) longtime,\r\n\r\n            rank() over(\r\n                partition by a.\"#account_id\" \r\n                ORDER BY date_diff(\r\n                    'second',\r\n                    a.\"#event_time\",\r\n                    b.\"#event_time\"\r\n                )\r\n            ) paixu\r\n\r\n        FROM \r\n        (\r\n            SELECT \r\n                \"#account_id\",\r\n                \"#event_time\",\r\n                \"$part_date\",\r\n                \"power\",\r\n                \"battle_uid\",\r\n                \"battle_type\",\r\n                \"map_id\",\r\n                \"battle_array\",\r\n                \"battle_result\" battle_result\r\n\r\n            FROM v_event_44 \r\n\r\n            WHERE \"$part_event\" = 'battle_result'\r\n\r\n            AND \"$part_date\" >= '2025-12-19'\r\n\r\n            AND date_format(\r\n                    \"#event_time\",\r\n                    '%Y-%m-%d %T:%M'\r\n                ) >= '2025-12-19 11:53'\r\n\r\n            AND date(\"$part_date\")${Time:time1}\r\n\r\n        ) a\r\n\r\n        LEFT JOIN \r\n        (\r\n            SELECT \r\n                \"#account_id\",\r\n                \"$part_date\" paydate,\r\n                \"#event_time\",\r\n                \"product_id\",\r\n                \"product_name\",\r\n                \"product_type\",\r\n                (\"payment\" / 100) payment,\r\n\r\n                min(\"#event_time\") over(\r\n                    partition by \"#account_id\"\r\n                ) first_paytime,\r\n\r\n                if(\r\n                    min(\"#event_time\") over(\r\n                        partition by \"#account_id\"\r\n                    ) = \"#event_time\",\r\n                    1,\r\n                    0\r\n                ) first_pay\r\n\r\n            FROM v_event_44 \r\n\r\n            WHERE \"$part_event\" IN ('pay_log')\r\n\r\n            AND \"$part_date\" >= '2025-12-19'\r\n\r\n            AND date_format(\r\n                    \"#event_time\",\r\n                    '%Y-%m-%d %T:%M'\r\n                ) >= '2025-12-19 11:53'\r\n\r\n            AND date(\"$part_date\")${Time:time1}\r\n\r\n            AND \"payment\" > 0\r\n\r\n        ) b\r\n\r\n        ON a.\"#account_id\" = b.\"#account_id\"\r\n        AND a.\"#event_time\" <= b.\"#event_time\"\r\n\r\n    )\r\n\r\n    WHERE paixu = 1\r\n    AND first_pay = 1\r\n\r\n) c\r\n\r\nLEFT JOIN \r\n(\r\n    SELECT \r\n        \"#account_id\",\r\n        \"nick_name\",\r\n        \"region_id\",\r\n        \"open_id\",\r\n        \"nb_open_id\",\r\n\r\n        from_unixtime(\"create_role_time\") create_time,\r\n\r\n        min(\r\n            from_unixtime(\"create_role_time\")\r\n        ) over(\r\n            partition by \"nb_open_id\"\r\n        ) openid_create_role,\r\n\r\n        \"channel_id\" reg_channel,\r\n\r\n        FIRST_VALUE(\"channel_id\") OVER(\r\n            PARTITION BY \"nb_open_id\" \r\n            ORDER BY from_unixtime(\"create_role_time\")\r\n        ) active_channel,\r\n\r\n        \"latest_online_time\",\r\n\r\n        if(\r\n            \"ad_platform\" IS NULL,\r\n            '自然量',\r\n            \"ad_platform\"\r\n        ) \"ad_platform\",\r\n\r\n        \"domain\"\r\n\r\n    FROM ta.v_user_44\r\n\r\n    WHERE \"domain\" = 'release'\r\n\r\n) d\r\n\r\nON c.\"#account_id\" = d.\"#account_id\"\r\n\r\n\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        p.\"#account_id\",\r\n\r\n        sum(\r\n            p.\"payment\" / 100\r\n        ) first_day_pay\r\n\r\n    FROM v_event_44 p\r\n\r\n    INNER JOIN\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            date(\r\n                from_unixtime(\"create_role_time\")\r\n            ) create_date\r\n\r\n        FROM ta.v_user_44\r\n\r\n        WHERE \"domain\" = 'release'\r\n\r\n    ) u\r\n\r\n    ON p.\"#account_id\" = u.\"#account_id\"\r\n    AND date(p.\"#event_time\") = u.create_date\r\n\r\n    WHERE p.\"$part_event\" = 'pay_log'\r\n\r\n    AND p.\"payment\" > 0\r\n\r\n    AND p.\"$part_date\" >= '2025-12-19'\r\n\r\n    AND date(p.\"$part_date\")${Time:time1}\r\n\r\n    GROUP BY\r\n        p.\"#account_id\"\r\n\r\n) e\r\n\r\nON c.\"#account_id\" = e.\"#account_id\"\r\n\r\nWHERE date(d.create_time)${Time:time1}"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2026-08-27 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-09-02 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1176,
+  "reportDesc": "",
+  "reportId": 5553,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【首日付费分层】首充对应关卡位置"
+}

@@ -1,0 +1,408 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "aggregateData": {
+      "typeList": [],
+      "show": false
+    },
+    "rowSpanType": "fold",
+    "compareData": {
+      "show": false,
+      "monthOnMonth": [
+        "DEF"
+      ],
+      "yearOnYear": [
+        "W"
+      ]
+    },
+    "displayGroupsDefault": {
+      "isUse": true,
+      "limit": 3,
+      "type": "less"
+    },
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "战斗汇总",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "挑战玩家数",
+        "checked": "1",
+        "eventName": "ta@battle_all",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "battle_result.A101/battle_result.A101",
+        "quota": "",
+        "eventNameDisplay": "",
+        "checked": "1",
+        "eventName": "人数通过率",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "战斗结算",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "挑战次数",
+        "checked": "1",
+        "eventName": "battle_result",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "",
+        "customEvent": "battle_result.A100/battle_result.A100",
+        "quota": "",
+        "eventNameDisplay": "",
+        "checked": "1",
+        "eventName": "次数通过率",
+        "analysis": "",
+        "type": 1,
+        "analysisDesc": ""
+      }
+    ],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "checked": "1",
+        "groups": [
+          "21,关卡6-4"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "19,关卡6-2"
+        ]
+      },
+      {
+        "checked": "1",
+        "groups": [
+          "20,关卡6-3"
+        ]
+      }
+    ],
+    "uiCommonConfig": "{\"tableSorts\":[{\"key\":\"_date\",\"order\":\"desc\",\"index\":1,\"code\":\"_date\"},{\"key\":\"关卡id@@map_id@@0@@undefined\",\"order\":\"asc\",\"name\":\"关卡id\",\"removeSameName\":false,\"code\":\"关卡id@@map_id@@0@@undefined\",\"index\":2},{\"order\":\"asc\",\"name\":\"总体\"}],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"e2_VxjhD\",\"stage\":\"sum\"},{\"eventUuid\":\"6ggr4mpAJRqkK6F7\",\"stage\":\"anv\"},{\"eventUuid\":\"lizKyDlmxjhujXRg\",\"stage\":\"sum\"},{\"eventUuid\":\"8uKJPvCMHkoEeIWn\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"挑战玩家数\",\"type\":\"line\",\"show\":false,\"isSplit\":true,\"eventUuid\":\"e2_VxjhD\"},{\"name\":\"人数通过率\",\"type\":\"line\",\"show\":false,\"isSplit\":true,\"eventUuid\":\"6ggr4mpAJRqkK6F7\"},{\"name\":\"挑战次数\",\"type\":\"line\",\"show\":false,\"isSplit\":true,\"eventUuid\":\"lizKyDlmxjhujXRg\"},{\"name\":\"次数通过率\",\"type\":\"line\",\"show\":false,\"isSplit\":true,\"eventUuid\":\"8uKJPvCMHkoEeIWn\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1,\"intervalDateValue\":\"合计\",\"intervalGroupValue\":\"合计\",\"intervalHistogramType\":\"user\",\"retentionTableShowType\":\"date\",\"funnelType\":\"conversion\"}",
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "eventSplitIndexes": [
+          0
+        ],
+        "filts": [],
+        "eventNameDisplay": "挑战玩家数",
+        "eventUuid": "e2_VxjhD",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "战斗汇总",
+        "quota": "",
+        "eventName": "ta@battle_all"
+      },
+      {
+        "eventSplitIndexes": [
+          0,
+          1
+        ],
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "6ggr4mpAJRqkK6F7",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          },
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 1
+          }
+        ],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "battle_result.TRIG_USER_NUM/battle_result.TRIG_USER_NUM",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "战斗结算",
+                "eventName": "battle_result"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "触发用户数",
+                "quotaName": "TRIG_USER_NUM"
+              },
+              "event": {
+                "eventDesc": "战斗结算",
+                "eventName": "battle_result"
+              }
+            }
+          ]
+        },
+        "eventName": "人数通过率",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "1",
+                  "2"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "calcuSymbol": "C00",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-07-02",
+                "filterType": "SIMPLE",
+                "columnDesc": "",
+                "columnName": "battle_result",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "eventSplitIndexes": [
+          0
+        ],
+        "filts": [],
+        "eventNameDisplay": "挑战次数",
+        "eventUuid": "lizKyDlmxjhujXRg",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "战斗结算",
+        "quota": "",
+        "eventName": "battle_result"
+      },
+      {
+        "eventSplitIndexes": [
+          0,
+          1
+        ],
+        "filts": [],
+        "eventNameDisplay": "",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "8uKJPvCMHkoEeIWn",
+        "quotaEntities": [],
+        "type": "customized",
+        "analysisDesc": "",
+        "relation": "and",
+        "eventDesc": "",
+        "customEvent": "battle_result.TOTAL_TIMES/battle_result.TOTAL_TIMES",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "总次数",
+                "quotaName": "TOTAL_TIMES"
+              },
+              "event": {
+                "eventDesc": "战斗结算",
+                "eventName": "battle_result"
+              }
+            },
+            {
+              "quota": {
+                "quotaDesc": "总次数",
+                "quotaName": "TOTAL_TIMES"
+              },
+              "event": {
+                "eventDesc": "战斗结算",
+                "eventName": "battle_result"
+              }
+            }
+          ]
+        },
+        "eventName": "次数通过率",
+        "quotaTimeRanges": [],
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "1",
+                  "2"
+                ],
+                "comparator": "equal",
+                "tableType": "event",
+                "calcuSymbol": "C00",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-07-02",
+                "filterType": "SIMPLE",
+                "columnDesc": "",
+                "columnName": "battle_result",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          },
+          {
+            "filts": [],
+            "index": 1,
+            "relation": "and"
+          }
+        ]
+      }
+    ],
+    "eventView": {
+      "eventSplit": {
+        "splitPropsLast": true,
+        "eventList": [
+          {
+            "eventDesc": "战斗汇总",
+            "eventName": "ta@battle_all"
+          },
+          {
+            "eventDesc": "战斗结算",
+            "eventName": "battle_result"
+          }
+        ],
+        "groupByPropList": [
+          {
+            "clusterDatePolicy": "LATEST",
+            "tableType": "event",
+            "propertyRange": "",
+            "propertyRangeType": "discrete",
+            "columnDesc": "关卡id",
+            "columnName": "map_id"
+          },
+          {
+            "tableType": "event",
+            "subTableType": "vprop_dict",
+            "propertyRange": "",
+            "columnDesc": "关卡名称_关卡id",
+            "columnName": "map_id@map_name"
+          }
+        ]
+      },
+      "queryFeature": {
+        "globalQueryOn": false,
+        "approximateOn": false
+      },
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "1"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-07-02",
+          "filterType": "SIMPLE",
+          "columnDesc": "战斗类型",
+          "columnName": "battle_type",
+          "timeUnit": ""
+        },
+        {
+          "filts": [
+            {
+              "ftv": [
+                "19",
+                "23"
+              ],
+              "comparator": "range",
+              "tableType": "event",
+              "calcuSymbol": "C06",
+              "selectType": "number",
+              "specifiedClusterDate": "2026-07-31",
+              "filterType": "SIMPLE",
+              "columnDesc": "关卡id",
+              "columnName": "map_id",
+              "timeUnit": ""
+            },
+            {
+              "ftv": [
+                "33"
+              ],
+              "comparator": "greaterEqual",
+              "tableType": "event",
+              "calcuSymbol": "C030",
+              "selectType": "number",
+              "specifiedClusterDate": "2026-07-31",
+              "filterType": "SIMPLE",
+              "columnDesc": "关卡id",
+              "columnName": "map_id",
+              "timeUnit": ""
+            }
+          ],
+          "filterType": "COMPOUND",
+          "relation": "or"
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "2026/07/30 00:00:00@@0",
+      "startTime": "2026-07-30 00:00:00",
+      "endTime": "2026-07-31 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5244,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "关卡调整监控"
+}

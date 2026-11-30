@@ -1,0 +1,32 @@
+[
+  {
+    "boards": [],
+    "expanded": true,
+    "name": "空间-付费分析"
+  },
+  {
+    "boards": [
+      {
+        "href": "#/panel/panel/51_2233",
+        "name": "【全渠道】服务器生态"
+      }
+    ],
+    "expanded": true,
+    "name": "空间-服务器生态"
+  },
+  {
+    "boards": [],
+    "expanded": true,
+    "name": "共享给我的"
+  },
+  {
+    "boards": [
+      {
+        "href": "#/panel/panel/51_2241",
+        "name": "补偿统计11.18"
+      }
+    ],
+    "expanded": true,
+    "name": "未分组"
+  }
+]

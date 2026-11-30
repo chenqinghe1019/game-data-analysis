@@ -1,0 +1,355 @@
+{
+  "allVisibleBoards": [
+    {
+      "href": "#/panel/panel/44_1985",
+      "name": "新增分析-首日体验"
+    },
+    {
+      "href": "#/panel/panel/44_1986",
+      "name": "新增分析-基础数据"
+    },
+    {
+      "href": "#/panel/panel/44_1988",
+      "name": "新增分析-前7日推进（角色）"
+    },
+    {
+      "href": "#/panel/panel/44_1989",
+      "name": "新增分析-7日游戏进度（角色）"
+    },
+    {
+      "href": "#/panel/panel/44_1792",
+      "name": "畅玩月卡购买前广告分析"
+    },
+    {
+      "href": "#/panel/panel/44_1786",
+      "name": "首日主线节点"
+    },
+    {
+      "href": "#/panel/panel/44_1784",
+      "name": "前7日付费"
+    },
+    {
+      "href": "#/panel/panel/44_1783",
+      "name": "首日付费分析"
+    },
+    {
+      "href": "#/panel/panel/44_1772",
+      "name": "叶峻嵘（进游转化观察）"
+    },
+    {
+      "href": "#/panel/panel/44_1763",
+      "name": "欣华需求（进游转化）"
+    },
+    {
+      "href": "#/panel/panel/44_1765",
+      "name": "静安需求（进游转化）"
+    },
+    {
+      "href": "#/panel/panel/44_1960",
+      "name": "新增分析-留存LTV（openid）"
+    },
+    {
+      "href": "#/panel/panel/44_1979",
+      "name": "新增分析-7日付费（角色）"
+    },
+    {
+      "href": "#/panel/panel/44_1991",
+      "name": "新增分析-7日增长（角色）"
+    },
+    {
+      "href": "#/panel/panel/44_1990",
+      "name": "新增分析-留存LTV（角色）"
+    },
+    {
+      "href": "#/panel/panel/44_1987",
+      "name": "新增分析-流失定位（角色）"
+    },
+    {
+      "href": "#/panel/panel/44_1844",
+      "name": "微小IOS流水占比监控"
+    },
+    {
+      "href": "#/panel/panel/44_1760",
+      "name": "全服玩家信息"
+    },
+    {
+      "href": "#/panel/panel/44_1754",
+      "name": "前7日游戏体验"
+    },
+    {
+      "href": "#/panel/panel/44_1755",
+      "name": "英雄&阵容"
+    },
+    {
+      "href": "#/panel/panel/44_1756",
+      "name": "流失"
+    },
+    {
+      "href": "#/panel/panel/44_1757",
+      "name": "付费"
+    },
+    {
+      "href": "#/panel/panel/44_1758",
+      "name": "激励广告"
+    },
+    {
+      "href": "#/panel/panel/44_1759",
+      "name": "在线人数"
+    },
+    {
+      "href": "#/panel/panel/44_1748",
+      "name": "【微小】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/44_1749",
+      "name": "【微小】投放数据"
+    },
+    {
+      "href": "#/panel/panel/44_1750",
+      "name": "【微小】留存"
+    },
+    {
+      "href": "#/panel/panel/44_1752",
+      "name": "【微小】激活登录"
+    },
+    {
+      "href": "#/panel/panel/44_1751",
+      "name": "【微小】LTV"
+    },
+    {
+      "href": "#/panel/panel/44_1753",
+      "name": "【微小】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/44_2133",
+      "name": "【app】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/44_2134",
+      "name": "【app】投放数据"
+    },
+    {
+      "href": "#/panel/panel/44_2135",
+      "name": "【app】留存"
+    },
+    {
+      "href": "#/panel/panel/44_2136",
+      "name": "【app】激活登录"
+    },
+    {
+      "href": "#/panel/panel/44_2137",
+      "name": "【app】LTV"
+    },
+    {
+      "href": "#/panel/panel/44_2138",
+      "name": "【app】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/44_2211",
+      "name": "【抖小】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/44_2212",
+      "name": "【抖小】投放数据"
+    },
+    {
+      "href": "#/panel/panel/44_2213",
+      "name": "【抖小】留存"
+    },
+    {
+      "href": "#/panel/panel/44_2214",
+      "name": "【抖小】激活登录"
+    },
+    {
+      "href": "#/panel/panel/44_2215",
+      "name": "【抖小】LTV"
+    },
+    {
+      "href": "#/panel/panel/44_2216",
+      "name": "【抖小】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/44_2259",
+      "name": "外挂治理V1"
+    }
+  ],
+  "projectSpaces": [
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_1979",
+          "name": "新增分析-7日付费（角色）"
+        },
+        {
+          "href": "#/panel/panel/44_1991",
+          "name": "新增分析-7日增长（角色）"
+        },
+        {
+          "href": "#/panel/panel/44_1990",
+          "name": "新增分析-留存LTV（角色）"
+        },
+        {
+          "href": "#/panel/panel/44_1987",
+          "name": "新增分析-流失定位（角色）"
+        }
+      ],
+      "name": "新增分析",
+      "spaceDomId": "space_790"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_1844",
+          "name": "微小IOS流水占比监控"
+        }
+      ],
+      "name": "平台政策指标监控",
+      "spaceDomId": "space_768"
+    },
+    {
+      "boards": [],
+      "name": "数据监控",
+      "spaceDomId": "space_752"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_1760",
+          "name": "全服玩家信息"
+        }
+      ],
+      "name": "客服空间",
+      "spaceDomId": "space_749"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_1754",
+          "name": "前7日游戏体验"
+        },
+        {
+          "href": "#/panel/panel/44_1755",
+          "name": "英雄&阵容"
+        },
+        {
+          "href": "#/panel/panel/44_1756",
+          "name": "流失"
+        },
+        {
+          "href": "#/panel/panel/44_1757",
+          "name": "付费"
+        },
+        {
+          "href": "#/panel/panel/44_1758",
+          "name": "激励广告"
+        },
+        {
+          "href": "#/panel/panel/44_1759",
+          "name": "在线人数"
+        }
+      ],
+      "name": "游戏行为",
+      "spaceDomId": "space_748"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_1748",
+          "name": "【微小】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/44_1749",
+          "name": "【微小】投放数据"
+        },
+        {
+          "href": "#/panel/panel/44_1750",
+          "name": "【微小】留存"
+        },
+        {
+          "href": "#/panel/panel/44_1752",
+          "name": "【微小】激活登录"
+        },
+        {
+          "href": "#/panel/panel/44_1751",
+          "name": "【微小】LTV"
+        },
+        {
+          "href": "#/panel/panel/44_1753",
+          "name": "【微小】服务器生态"
+        }
+      ],
+      "name": "微小-弯月勇者",
+      "spaceDomId": "space_747"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_2133",
+          "name": "【app】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/44_2134",
+          "name": "【app】投放数据"
+        },
+        {
+          "href": "#/panel/panel/44_2135",
+          "name": "【app】留存"
+        },
+        {
+          "href": "#/panel/panel/44_2136",
+          "name": "【app】激活登录"
+        },
+        {
+          "href": "#/panel/panel/44_2137",
+          "name": "【app】LTV"
+        },
+        {
+          "href": "#/panel/panel/44_2138",
+          "name": "【app】服务器生态"
+        }
+      ],
+      "name": "app-弯月勇者",
+      "spaceDomId": "space_809"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_2211",
+          "name": "【抖小】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/44_2212",
+          "name": "【抖小】投放数据"
+        },
+        {
+          "href": "#/panel/panel/44_2213",
+          "name": "【抖小】留存"
+        },
+        {
+          "href": "#/panel/panel/44_2214",
+          "name": "【抖小】激活登录"
+        },
+        {
+          "href": "#/panel/panel/44_2215",
+          "name": "【抖小】LTV"
+        },
+        {
+          "href": "#/panel/panel/44_2216",
+          "name": "【抖小】服务器生态"
+        }
+      ],
+      "name": "抖小-弯月勇者",
+      "spaceDomId": "space_817"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/44_2259",
+          "name": "外挂治理V1"
+        }
+      ],
+      "name": "外挂治理",
+      "spaceDomId": "space_830"
+    }
+  ]
+}

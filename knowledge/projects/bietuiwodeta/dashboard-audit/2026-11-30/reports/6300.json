@@ -1,0 +1,45 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nwith\n-- 1. 千抽奖励节点配置：101档\nreward_nodes as (\n    select      t.map_id,\n                t.node_no\n    from        unnest(\n                    concat(\n                        array[\n                            10001,10003,10008,10013,\n                            10018,10023,10030\n                        ],\n                        sequence(10040,10970,10)\n                    )\n                ) with ordinality as t(map_id,node_no)\n),\n\n-- 2. 玩家最大通关关卡\npass_max as (\n    select      cast(e.\"#account_id\" as varchar) role_id,\n                max(try_cast(e.map_id as bigint)) max_map_id\n\n    from        ta.v_event_51 e\n\n    where       e.\"$part_event\" = 'battle_result'\n                and e.domain = 'release'\n                and try_cast(e.region_id as bigint) < 1000\n                and e.battle_result = '胜利'\n                and e.battle_type_name in (\n                    '引导关卡','主线关卡'\n                )\n                and try_cast(e.map_id as bigint)\n                    between 10001 and 11000\n                and e.\"#account_id\" is not null\n                and ${PartDate:date1}\n\n    group by    1\n),\n\n-- 3. 按最大通关进度计算可领取奖励\nreward_progress as (\n    select      p.role_id,\n                p.max_map_id,\n\n                count(n.node_no) available_nodes,\n\n                max(n.node_no) max_reward_no,\n\n                max_by(\n                    n.map_id,\n                    n.node_no\n                ) max_reward_map_id\n\n    from        pass_max p\n\n    left join   reward_nodes n\n        on n.map_id <= p.max_map_id\n\n    group by    1,2\n),\n\n-- 4. 读取实际千抽奖励领取记录\nclaim_detail as (\n    select distinct\n                cast(e.\"#account_id\" as varchar) role_id,\n                e.\"$part_date\",\n                e.\"#event_time\" event_time,\n                try_cast(e.item_num as double) item_num\n\n    from        ta.v_event_51 e\n\n    where       e.\"$part_event\" in (\n                    'item_log','money_log'\n                )\n                and e.domain = 'release'\n                and try_cast(e.region_id as bigint) < 1000\n                and e.change_reason = '千抽奖励领取'\n                and try_cast(e.item_id as bigint) = 102\n                and try_cast(e.item_num as double) > 0\n                and e.\"#account_id\" is not null\n                and ${PartDate:date1}\n),\n\n-- 5. 玩家实际领取总数量\nclaim_total as (\n    select      role_id,\n                sum(item_num) claimed_num,\n                count(*) claim_times\n\n    from        claim_detail\n\n    group by    1\n),\n\n-- 6. 合并通关和领取玩家\nrole_summary as (\n    select      coalesce(p.role_id,c.role_id) role_id,\n\n                p.max_map_id,\n\n                coalesce(p.available_nodes,0) available_nodes,\n\n                p.max_reward_no,\n\n                p.max_reward_map_id,\n\n                coalesce(c.claimed_num,0) claimed_num,\n\n                coalesce(c.claim_times,0) claim_times\n\n    from        reward_progress p\n\n    full join   claim_total c\n        on p.role_id = c.role_id\n)\n\n-- 7. 最终角色明细\nselect      r.role_id \"角色ID\",\n\n            -- 最大通关关卡\n            case\n                when r.max_map_id is null then '无通关记录'\n                when r.max_map_id <= 10003 then\n                    concat(\n                        '1-',\n                        cast(r.max_map_id-10000 as varchar)\n                    )\n                when r.max_map_id <= 10008 then\n                    concat(\n                        '2-',\n                        cast(r.max_map_id-10003 as varchar)\n                    )\n                when r.max_map_id <= 10013 then\n                    concat(\n                        '3-',\n                        cast(r.max_map_id-10008 as varchar)\n                    )\n                when r.max_map_id <= 10018 then\n                    concat(\n                        '4-',\n                        cast(r.max_map_id-10013 as varchar)\n                    )\n                when r.max_map_id <= 10023 then\n                    concat(\n                        '5-',\n                        cast(r.max_map_id-10018 as varchar)\n                    )\n                when r.max_map_id <= 10030 then\n                    concat(\n                        '6-',\n                        cast(r.max_map_id-10023 as varchar)\n                    )\n                else\n                    concat(\n                        cast(\n                            7+(r.max_map_id-10031)/10\n                            as varchar\n                        ),\n                        '-',\n                        cast(\n                            1+mod(r.max_map_id-10031,10)\n                            as varchar\n                        )\n                    )\n            end \"最大通关关卡名称\",\n\n            r.max_map_id \"最大通关关卡ID\",\n\n            -- 理论奖励\n            102 \"奖励道具ID\",\n\n            r.available_nodes \"理论可领取档位数\",\n\n            cast(\n                r.available_nodes*10 as bigint\n            ) \"理论可领取数量\",\n\n            -- 实际领取\n            cast(\n                r.claimed_num as bigint\n            ) \"已经领取数量\",\n\n            r.claim_times \"领取记录次数\",\n\n            cast(\n                greatest(\n                    r.available_nodes*10-r.claimed_num,\n                    0\n                ) as bigint\n            ) \"理论剩余可领取数量\",\n\n            -- 最高奖励档位\n            coalesce(\n                r.max_reward_no,0\n            ) \"最高达成奖励档位\",\n\n            r.max_reward_map_id \"最高奖励节点关卡ID\",\n\n            case\n                when r.max_reward_map_id is null\n                    then '未达成奖励节点'\n                when r.max_reward_map_id = 10001\n                    then '通关1-1'\n                when r.max_reward_map_id = 10003\n                    then '通关1-3'\n                when r.max_reward_map_id = 10008\n                    then '通关第2章'\n                when r.max_reward_map_id = 10013\n                    then '通关第3章'\n                when r.max_reward_map_id = 10018\n                    then '通关第4章'\n                when r.max_reward_map_id = 10023\n                    then '通关第5章'\n                when r.max_reward_map_id = 10030\n                    then '通关第6章'\n                else\n                    concat(\n                        '通关第',\n                        cast(\n                            7+(r.max_reward_map_id-10040)/10\n                            as varchar\n                        ),\n                        '章'\n                    )\n            end \"最高奖励档位名称\",\n\n            -- 根据领取数量推定最高档位领取状态\n            case\n                when r.max_reward_no is null\n                    then '未达成'\n                when r.claimed_num >= r.max_reward_no*10\n                    then '已领取'\n                else '未领取'\n            end \"最高档位是否已领取（推定）\",\n\n            case\n                when r.available_nodes = 0 then null\n                else round(\n                    r.claimed_num * 1.0000\n                    / nullif(r.available_nodes*10,0),\n                    4\n                )\n            end \"奖励领取完成率\"\n\nfrom        role_summary r\n\norder by    r.max_map_id desc nulls last,\n            r.role_id\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-11-16",
+          "paramName": "date1",
+          "endTime": "2026-11-19",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1256,
+  "reportDesc": "",
+  "reportId": 6300,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "主线补偿名单"
+}

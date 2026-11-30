@@ -1,0 +1,140 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "columnSortType": -2,
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "新增首日付费角色数",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"OJDcl8xO\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"新增首日付费角色数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"OJDcl8xO\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "新增首日付费角色数",
+        "show": false,
+        "eventUuid": "OJDcl8xO",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "总体"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "OJDcl8xO"
+      }
+    ],
+    "stageFlag": false,
+    "byType": "date",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2024-11-05",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数（事件-创角）",
+            "columnName": "#vp@active_days_create",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "新增首日付费角色数",
+        "eventUuid": "OJDcl8xO",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "付费",
+        "quota": "",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2024-08-07",
+          "filterType": "SIMPLE",
+          "columnDesc": "环境",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "0-1",
+      "startTime": "2026-10-08 00:00:00",
+      "endTime": "2026-10-08 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5719,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "每日新增首日付费角色"
+}

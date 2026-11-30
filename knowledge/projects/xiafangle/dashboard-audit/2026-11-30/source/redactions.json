@@ -1,0 +1,5 @@
+{
+  "removed_or_redacted": [],
+  "count": 0,
+  "policy": "Credential-like keys and text scanned recursively, including notes and embedded JSON. Values are never recorded in this log."
+}

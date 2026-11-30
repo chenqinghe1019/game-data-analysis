@@ -1,0 +1,72 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "新增区间",
+          "paramRemark": "",
+          "paramName": "time3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "新增天数",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nWITH\r\n-- 1. 弯月玩家基础信息\r\nuser_info AS (\r\n    SELECT\r\n        CAST(\"#account_id\" AS varchar) AS account_id,\r\n\r\n        MIN(\r\n            FROM_UNIXTIME(\r\n                TRY_CAST(\"create_role_time\" AS double)\r\n            )\r\n        ) AS create_role_time,\r\n\r\n        COALESCE(\r\n            MAX(\r\n                NULLIF(\r\n                    TRIM(CAST(\"ad_platform\" AS varchar)),\r\n                    ''\r\n                )\r\n            ),\r\n            '自然量'\r\n        ) AS ad_platform\r\n\r\n    FROM ta.v_user_44\r\n\r\n    WHERE \"domain\" = 'release'\r\n      AND \"#account_id\" IS NOT NULL\r\n      AND \"create_role_time\" IS NOT NULL\r\n\r\n    GROUP BY 1\r\n),\r\n\r\n-- 2. 新增日期及媒体筛选\r\nfiltered_users AS (\r\n    SELECT\r\n        account_id,\r\n        create_role_time,\r\n        DATE(create_role_time) AS create_date\r\n\r\n    FROM user_info\r\n\r\n    WHERE DATE(create_role_time) ${Time:time3}\r\n      AND ad_platform ${Text:text2}\r\n),\r\n\r\n-- 3. 新增前7日累计付费\r\npayment_d7 AS (\r\n    SELECT\r\n        u.account_id,\r\n\r\n        COALESCE(\r\n            SUM(\r\n                TRY_CAST(p.\"payment\" AS double) / 100.0\r\n            ),\r\n            0\r\n        ) AS d7_payment\r\n\r\n    FROM filtered_users u\r\n\r\n    LEFT JOIN ta.v_event_44 p\r\n        ON CAST(p.\"#account_id\" AS varchar) = u.account_id\r\n       AND p.\"$part_event\" = 'pay_log'\r\n\r\n       AND DATE(p.\"$part_date\")\r\n           BETWEEN u.create_date\r\n               AND DATE_ADD('day', 6, u.create_date)\r\n\r\n       AND p.\"#event_time\" >= u.create_role_time\r\n\r\n    GROUP BY 1\r\n),\r\n\r\n-- 4. D7累计付费分层\r\nuser_tag AS (\r\n    SELECT\r\n        u.account_id,\r\n        u.create_role_time,\r\n        u.create_date,\r\n\r\n        CASE\r\n            WHEN COALESCE(p.d7_payment, 0) <= 0\r\n                THEN 'a_free'\r\n            WHEN p.d7_payment <= 6\r\n                THEN 'b_(0,6]'\r\n            WHEN p.d7_payment <= 30\r\n                THEN 'c_(6,30]'\r\n            WHEN p.d7_payment <= 100\r\n                THEN 'd_(30,100]'\r\n            WHEN p.d7_payment <= 300\r\n                THEN 'e_(100,300]'\r\n            WHEN p.d7_payment <= 500\r\n                THEN 'f_(300,500]'\r\n            WHEN p.d7_payment <= 1000\r\n                THEN 'g_(500,1000]'\r\n            ELSE 'h_(1000,+)'\r\n        END AS payment_group\r\n\r\n    FROM filtered_users u\r\n\r\n    LEFT JOIN payment_d7 p\r\n        ON u.account_id = p.account_id\r\n),\r\n\r\n-- 5. 主线战斗\r\n-- battle_type = 20\r\n-- 排除10003及之前关卡\r\n-- 新增天数从D1开始\r\nmain_battle AS (\r\n    SELECT\r\n        u.account_id,\r\n        u.payment_group,\r\n\r\n        a.\"#event_time\",\r\n\r\n        CAST(a.\"battle_uid\" AS varchar) AS battle_uid,\r\n\r\n        a.\"battle_array\",\r\n\r\n        DATE_DIFF(\r\n            'day',\r\n            u.create_date,\r\n            DATE(a.\"$part_date\")\r\n        ) + 1 AS days\r\n\r\n    FROM ta.v_event_44 a\r\n\r\n    INNER JOIN user_tag u\r\n        ON CAST(a.\"#account_id\" AS varchar)\r\n            = u.account_id\r\n\r\n    WHERE a.\"$part_event\" = 'battle_start'\r\n\r\n      AND TRY_CAST(a.\"battle_type\" AS bigint) = 20\r\n\r\n      AND TRY_CAST(a.\"map_id\" AS bigint) > 10003\r\n\r\n      AND a.\"battle_uid\" IS NOT NULL\r\n\r\n      AND a.\"battle_array\" IS NOT NULL\r\n\r\n      AND DATE(a.\"$part_date\") >= DATE '2025-12-19'\r\n\r\n      AND a.\"#event_time\"\r\n          >= TIMESTAMP '2025-12-19 11:53:00'\r\n\r\n      AND a.\"#event_time\" >= u.create_role_time\r\n\r\n      AND DATE_DIFF(\r\n          'day',\r\n          u.create_date,\r\n          DATE(a.\"$part_date\")\r\n      ) + 1 >= 1\r\n\r\n      AND DATE_DIFF(\r\n          'day',\r\n          u.create_date,\r\n          DATE(a.\"$part_date\")\r\n      ) + 1 ${Number:number4}\r\n),\r\n\r\n-- 6. 每位玩家每天最后一次符合条件的主线战斗\r\nlast_main_battle AS (\r\n    SELECT\r\n        account_id,\r\n        payment_group,\r\n        days,\r\n        battle_array\r\n\r\n    FROM (\r\n        SELECT\r\n            *,\r\n\r\n            ROW_NUMBER() OVER (\r\n                PARTITION BY account_id, days\r\n                ORDER BY\r\n                    \"#event_time\" DESC,\r\n                    battle_uid DESC\r\n            ) AS rn\r\n\r\n        FROM main_battle\r\n    ) t\r\n\r\n    WHERE rn = 1\r\n),\r\n\r\n-- 7. 拆分每天最终阵容英雄\r\n-- 同一玩家、同一天、同一英雄只统计一次\r\nlast_hero AS (\r\n    SELECT DISTINCT\r\n        b.account_id,\r\n        b.payment_group,\r\n        b.days,\r\n\r\n        TRY_CAST(t.roleid AS bigint) AS roleid\r\n\r\n    FROM last_main_battle b\r\n\r\n    CROSS JOIN UNNEST(\r\n        b.\"battle_array\"\r\n    ) AS t(roleid)\r\n\r\n    WHERE TRY_CAST(t.roleid AS bigint) IS NOT NULL\r\n),\r\n\r\n-- 8. 每个付费层级、每天的有效阵容玩家数\r\ngroup_users AS (\r\n    SELECT\r\n        payment_group,\r\n        days,\r\n\r\n        COUNT(DISTINCT account_id) AS total_users\r\n\r\n    FROM last_hero\r\n\r\n    GROUP BY 1, 2\r\n),\r\n\r\n-- 9. 每个英雄的最终上阵玩家数\r\nhero_stats AS (\r\n    SELECT\r\n        payment_group,\r\n        days,\r\n        roleid,\r\n\r\n        COUNT(DISTINCT account_id) AS hero_users\r\n\r\n    FROM last_hero\r\n\r\n    GROUP BY 1, 2, 3\r\n),\r\n\r\n-- 10. 弯月英雄名称映射\r\nhero_info AS (\r\n    SELECT\r\n        TRY_CAST(\"hero_id\" AS bigint) AS hero_id,\r\n\r\n        MAX(\r\n            CAST(\"hero_name\" AS varchar)\r\n        ) AS hero_name\r\n\r\n    FROM ta_ext.hero_44\r\n\r\n    WHERE \"hero_id\" IS NOT NULL\r\n\r\n    GROUP BY 1\r\n)\r\n\r\n-- 11. 最终结果\r\nSELECT\r\n    h.payment_group AS \"D7累计付费分层\",\r\n\r\n    h.days AS \"新增天数\",\r\n\r\n    h.roleid AS \"英雄ID\",\r\n\r\n    COALESCE(\r\n        hero.hero_name,\r\n        CAST(h.roleid AS varchar)\r\n    ) AS \"英雄名称\",\r\n\r\n    h.hero_users AS \"最终上阵人数\",\r\n\r\n    g.total_users AS \"分层总人数\",\r\n\r\n    h.hero_users * 1.0000\r\n        / NULLIF(g.total_users, 0) AS \"最终上阵率\"\r\n\r\nFROM hero_stats h\r\n\r\nLEFT JOIN group_users g\r\n    ON h.payment_group = g.payment_group\r\n   AND h.days = g.days\r\n\r\nLEFT JOIN hero_info hero\r\n    ON h.roleid = hero.hero_id\r\n\r\nORDER BY\r\n    h.payment_group,\r\n    h.days,\r\n    \"最终上阵率\" DESC,\r\n    h.roleid\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "57-61",
+          "startToNow": -1,
+          "startTime": "2026-08-29 00:00:00",
+          "paramName": "time3",
+          "endTime": "2026-09-02 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C020",
+          "paramName": "number4"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 3413,
+  "reportDesc": "",
+  "reportId": 4733,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【英雄&阵容】英雄上阵率"
+}

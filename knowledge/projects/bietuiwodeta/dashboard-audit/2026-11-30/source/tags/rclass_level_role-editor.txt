@@ -1,0 +1,112 @@
+- link "AE Agent":
+  - /url: /agent?projectId=51
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=51"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 别
+- generic: 别推我的塔
+- main
+- button:
+- text: 编辑 SQL 标签
+- button "取消":
+  - generic: 取消
+- button "创建副本":
+  - generic: 创建副本
+- button "保存":
+  - generic: 保存
+- text: ●
+- link "标签规则":
+  - /url: "#AssignDefinition"
+- text: ●
+- link "更新设置":
+  - /url: "#AssignUpdate"
+- text: ●
+- link "基本信息":
+  - /url: "#AssignRemark"
+- generic: 标签规则
+- generic: 分析主体
+- generic: 角色ID
+- generic: 创建 SQL 规则
+- paragraph: 分析主体的标签值将基于 SQL 规则生成，查询结果需要两列，第一列为不重复的分析主体 ID，第二列为对应的标签值
+- textbox [active]: SELECT role_id, CASE WHEN amount > 1000 THEN 'h_(1000+)' WHEN amount > 500 THEN 'g_(500,1000]' WHEN amount > 300 THEN 'f_(300,500]' WHEN amount > 100 THEN 'e_(100,300]' WHEN amount > 30 THEN 'd_(30,100]' WHEN amount > 6 THEN 'c_(6,30]' WHEN amount > 0 THEN 'b_(0,6]' ELSE 'a_free' END AS tag_value
+- generic: "1"
+- generic: "2"
+- generic: SELECT role_id, CASE WHEN amount > 1000 THEN 'h_(1000+)'
+- generic: WHEN amount > 500 THEN 'g_(500,1000]' WHEN amount > 300
+- generic: THEN 'f_(300,500]' WHEN amount > 100 THEN 'e_(100,300]'
+- generic: WHEN amount > 30 THEN 'd_(30,100]' WHEN amount > 6 THEN
+- generic: "'c_(6,30]' WHEN amount > 0 THEN 'b_(0,6]' ELSE 'a_free'"
+- generic: END AS tag_value
+- generic: FROM (SELECT "#account_id" AS role_id, sum(CASE WHEN
+- text: "\"$part_event\"='pay_log' AND payment_method='"
+- generic: 现
+- generic: 金
+- generic: 购
+- generic: 买
+- text: "'"
+- generic: AND payment > 0 THEN payment ELSE 0 END) AS amount FROM
+- generic: ta.v_event_51 WHERE "$part_date" >= '2026-11-16' AND
+- generic: "\"$part_event\" IN ('Register','pay_log') AND domain"
+- generic: ='release' AND "#account_id" IS NOT NULL AND date
+- generic: ("#event_time")=date(create_role_time) GROUP BY 1 HAVING
+- generic: count_if("$part_event"='Register') > 0) roles
+- text: 添加时间参数
+- button:
+- button:
+- button:
+- generic: 更新设置
+- text: 自动更新
+- switch
+- generic: 基本信息
+- generic: 显示名
+- textbox "请输入": 首日付费分层（创角）
+- generic: 标签名
+- textbox "请输入" [disabled]: rclass_level_role
+- generic: 备注(选填)
+- textbox "请输入"
+- text: 0 / 200
+- tablist:
+  - tab "表字段" [selected]
+  - tab "事件属性"
+- tabpanel "表字段":
+  - textbox "搜索表"
+  - generic: 基础表
+  - tree:
+    - textbox "for screen reader"
+    - img "caret-down":
+    - generic: v_event_51
+    - generic: 事件表
+    - img "caret-down":
+    - generic: v_user_51
+    - generic: 用户表
+    - img "caret-down":
+    - generic: user_result_cluster_51
+    - generic: 标签分群表
+    - img "caret-down":
+    - generic: history_tag_51
+    - generic: 历史标签表
+  - generic: 维度表
+  - tree:
+    - textbox "for screen reader"
+    - img "caret-down":
+    - generic: dim_51_0_22252
+    - generic: 事件属性:关卡id:维度
+- button:

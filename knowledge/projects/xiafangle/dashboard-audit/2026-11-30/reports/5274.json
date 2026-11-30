@@ -1,0 +1,96 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "新增时间",
+          "paramRemark": "",
+          "paramName": "time2"
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text6"
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "用户来源渠道id",
+          "paramRemark": "",
+          "paramName": "text5"
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "系统",
+          "paramRemark": "",
+          "paramName": "selector4",
+          "selectorItems": [
+            {
+              "selectorName": "全部",
+              "selectorValue": "    ------------------"
+            }
+          ]
+        }
+      ],
+      "sql": "SELECT\r\n    date(openid_create_role) AS \"新增日期\",\r\n    active_channel,\r\n    count(DISTINCT if(login_days = 1, player_identity, NULL)) AS \"新增\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 2, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"2留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 3, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"3留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 4, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"4留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 5, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"5留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 6, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"6留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 7, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"7留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 8, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"8留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 9, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"9留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 10, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"10留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 11, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"11留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 12, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"12留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 13, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"13留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 14, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"14留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 21, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"21留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 30, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"30留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 45, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"45留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 60, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"60留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 75, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"75留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 90, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"90留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 105, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"105留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 120, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"120留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 135, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"135留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 150, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"150留\",\r\n    cast(\r\n        round(\r\n            count(DISTINCT if(login_days = 180, player_identity, NULL)) * 100.00\r\n            / nullif(count(DISTINCT if(login_days = 1, player_identity, NULL)), 0),\r\n            2\r\n        ) AS varchar\r\n    ) || '%' AS \"180留\"\r\nFROM\r\n(\r\n    SELECT\r\n        u.active_channel,\r\n        u.ad_platform,\r\n        u.player_identity,\r\n        u.openid_create_role,\r\n        date_diff('day', date(u.openid_create_role), a.login_date) + 1 AS login_days\r\n    FROM\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            max(player_identity) AS player_identity,\r\n            max(active_channel) AS active_channel,\r\n            max(ad_platform) AS ad_platform,\r\n            max(openid_create_role) AS openid_create_role\r\n        FROM\r\n        (\r\n            SELECT\r\n                \"#account_id\",\r\n                player_identity,\r\n                first_value(channel_value) OVER (\r\n                    PARTITION BY player_identity\r\n                    ORDER BY create_role_time, \"#account_id\"\r\n                ) AS active_channel,\r\n                first_value(ad_platform_value) OVER (\r\n                    PARTITION BY player_identity\r\n                    ORDER BY create_role_time, \"#account_id\"\r\n                ) AS ad_platform,\r\n                min(create_role_time) OVER (\r\n                    PARTITION BY player_identity\r\n                ) AS openid_create_role\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"#account_id\",\r\n                    create_role_time,\r\n                    coalesce(\r\n                        nullif(trim(cast(nb_open_id AS varchar)), ''),\r\n                        nullif(trim(cast(open_id AS varchar)), ''),\r\n                        cast(\"#account_id\" AS varchar)\r\n                    ) AS player_identity,\r\n                    coalesce(\r\n                        nullif(trim(cast(channel_id AS varchar)), ''),\r\n                        '未知渠道'\r\n                    ) AS channel_value,\r\n                    coalesce(\r\n                        nullif(trim(cast(ad_platform AS varchar)), ''),\r\n                        'natural'\r\n                    ) AS ad_platform_value\r\n                FROM ta.v_user_41\r\n                WHERE \"domain\" = 'release'\r\n                  AND \"#reg_time\" IS NOT NULL\r\n                  AND create_role_time IS NOT NULL\r\n                  AND \"#account_id\" IS NOT NULL\r\n            ) u0\r\n        ) u1\r\n        GROUP BY \"#account_id\"\r\n    ) u\r\n    INNER JOIN\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            date(\"$part_date\") AS login_date\r\n        FROM ta.v_event_41\r\n        WHERE \"$part_event\" = 'in_out_log'\r\n          AND \"domain\" = 'release'\r\n          AND \"$part_date\" >= '2025-03-13'\r\n          AND date(\"$part_date\") <= date_add('day', -1, date(now()))\r\n          AND \"#account_id\" IS NOT NULL\r\n        GROUP BY\r\n            \"#account_id\",\r\n            date(\"$part_date\")\r\n    ) a\r\n        ON u.\"#account_id\" = a.\"#account_id\"\r\n    WHERE a.login_date >= date(u.openid_create_role)\r\n)\r\nWHERE date(openid_create_role)${Time:time2}\r\n  AND ad_platform${Text:text6}\r\n  AND active_channel${Text:text5}\r\n  ${Selector:selector4}\r\nGROUP BY\r\n    date(openid_create_role),\r\n    active_channel\r\nORDER BY\r\n    date(openid_create_role),\r\n    active_channel"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2025/11/01 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2025-11-01 00:00:00",
+          "paramName": "time2",
+          "endTime": "2026-08-04 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text6"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text5"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "全部",
+          "paramName": "selector4"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "uiCommonConfig": {
+        "tableSorts": [
+          {
+            "columnType": "datetime",
+            "sortMethod": "DESC",
+            "columnOriginalType": "date",
+            "sortFieldId": "日期_[¥¥]_3"
+          }
+        ]
+      }
+    }
+  },
+  "queryDurationMs": 1507,
+  "reportDesc": "",
+  "reportId": 5274,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【注册留存】分包体"
+}

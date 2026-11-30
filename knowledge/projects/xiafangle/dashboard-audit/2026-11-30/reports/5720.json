@@ -1,0 +1,91 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"b06fd855bbec7821a4687ccf902ca82a\",\"name\":\"DAU\",\"dataType\":\"number\",\"value\":\"DAU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"4f9ac5bab08f12cc59b99b02450b0ad9\",\"name\":\"payment\",\"dataType\":\"number\",\"value\":\"payment@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"c31dccb9b46b6d4ec1d7bded5819b38c\",\"name\":\"$part_date\",\"dataType\":\"datetime\",\"value\":\"$part_date@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"6d021606518eb52b539034e2d5db64df\",\"name\":\"activedays_lv\",\"dataType\":\"string\",\"value\":\"activedays_lv@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{\"c31dccb9b46b6d4ec1d7bded5819b38c\":\"活跃日期\",\"09f241b3e6b15d387b302f273efea095\":\"玩家活跃分类\",\"4f9ac5bab08f12cc59b99b02450b0ad9\":\"充值金额\"},\"order\":{\"$part_date@~@1\":{\"type\":\"order\",\"orderName\":\"$part_date@~@1\",\"orderType\":\"asc\"},\"activedays_lv@~@1\":{\"type\":\"order\",\"orderName\":\"activedays_lv@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"DAU@~@1\":\"LINE\",\"payment@~@1\":\"LINE\"},\"opr\":{\"DAU@~@1\":\"sum\",\"payment@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"DAU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"DAU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"payment@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"payment@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1046,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5720,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"$part_date\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"b5155fb16d5ec63f4c0fa243196cc2f4\",\"schema\":\"ta\",\"table\":\"v_event_41\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"activedays_lv\",\"fieldOriginalType\":\"varchar(14)\",\"fieldType\":\"string\",\"id\":\"09f241b3e6b15d387b302f273efea095\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"DAU\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"b06fd855bbec7821a4687ccf902ca82a\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"payment\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"4f9ac5bab08f12cc59b99b02450b0ad9\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "活跃日期",
+          "columnName": "$part_date"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "activedays_lv",
+          "columnName": "activedays_lv"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "DAU",
+          "columnName": "DAU"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "充值金额",
+          "columnName": "payment"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "varchar",
+          "columnName": "$part_date",
+          "order": "asc"
+        },
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(14)",
+          "columnName": "activedays_lv",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    \"$part_date\",\r\n    activedays_lv,\r\n    count(DISTINCT \"#account_id\") DAU,\r\n    round(\r\n        sum(\r\n            coalesce(payment, 0)\r\n        ),\r\n        2\r\n    ) payment\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        a.\"#account_id\",\r\n        a.\"$part_date\",\r\n\r\n        coalesce(\r\n            p.payment,\r\n            0\r\n        ) payment,\r\n\r\n        date_diff(\r\n            'day',\r\n            date(b.openid_create_role),\r\n            date(a.\"$part_date\")\r\n        ) + 1 login_days,\r\n\r\n        CASE\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 = 1\r\n                THEN 'a_新增玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 2 AND 7\r\n                THEN 'b_活跃2~7天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 8 AND 14\r\n                THEN 'c_活跃8~14天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 15 AND 21\r\n                THEN 'd_活跃15~21天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 22 AND 30\r\n                THEN 'e_活跃22~30天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 31 AND 45\r\n                THEN 'f_活跃31~45天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 46 AND 60\r\n                THEN 'g_活跃46~60天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 61 AND 90\r\n                THEN 'h_活跃61~90天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 91 AND 120\r\n                THEN 'i_活跃91~120天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 121 AND 150\r\n                THEN 'j_活跃121~150天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 151 AND 180\r\n                THEN 'k_活跃151~180天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 181 AND 210\r\n                THEN 'l_活跃181~210天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 211 AND 240\r\n                THEN 'm_活跃211~240天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 241 AND 270\r\n                THEN 'n_活跃241~270天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 271 AND 300\r\n                THEN 'o_活跃271~300天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 301 AND 330\r\n                THEN 'p_活跃301~330天玩家'\r\n\r\n            WHEN date_diff(\r\n                'day',\r\n                date(b.openid_create_role),\r\n                date(a.\"$part_date\")\r\n            ) + 1 BETWEEN 331 AND 360\r\n                THEN 'q_活跃331~360天玩家'\r\n        END activedays_lv\r\n\r\n    FROM\r\n    (\r\n        /* =========================================================\r\n           下方了活跃\r\n\r\n           DAU严格以 in_out_log 判断\r\n           ========================================================= */\r\n        SELECT\r\n            \"#account_id\",\r\n            \"$part_date\"\r\n\r\n        FROM ta.v_event_41\r\n\r\n        WHERE\r\n            \"$part_event\" = 'in_out_log'\r\n\r\n            AND ${PartDate:date1}\r\n\r\n            AND date(\"$part_date\") <= current_date\r\n\r\n            AND \"domain\" = 'release'\r\n\r\n            AND \"#account_id\" IS NOT NULL\r\n\r\n        GROUP BY\r\n            \"#account_id\",\r\n            \"$part_date\"\r\n\r\n    ) a\r\n\r\n    /* =============================================================\r\n       当天付费\r\n\r\n       下方了：\r\n       payment单位为分\r\n       /100转元\r\n\r\n       不套用步步的：\r\n       change_reason = 1\r\n       pay_result = 1\r\n       ============================================================= */\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            \"$part_date\",\r\n\r\n            sum(\r\n                \"payment\"\r\n            ) / 100.0 payment\r\n\r\n        FROM ta.v_event_41\r\n\r\n        WHERE\r\n            \"$part_event\" = 'pay_log'\r\n\r\n            AND ${PartDate:date1}\r\n\r\n            AND date(\"$part_date\") <= current_date\r\n\r\n            AND \"domain\" = 'release'\r\n\r\n            AND \"#account_id\" IS NOT NULL\r\n\r\n            AND \"payment\" > 0\r\n\r\n        GROUP BY\r\n            \"#account_id\",\r\n            \"$part_date\"\r\n\r\n    ) p\r\n\r\n        ON a.\"#account_id\" = p.\"#account_id\"\r\n\r\n        AND a.\"$part_date\" = p.\"$part_date\"\r\n\r\n\r\n    /* =============================================================\r\n       玩家生命周期起点\r\n\r\n       下方了 create_role_time 已经是 timestamp\r\n       不使用 from_unixtime\r\n\r\n       生命周期沿用原步步逻辑：\r\n       按同一 nb_open_id 最早创角时间作为生命周期起点\r\n       ============================================================= */\r\n    INNER JOIN\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n\r\n            min(\r\n                \"create_role_time\"\r\n            ) OVER\r\n            (\r\n                PARTITION BY \"nb_open_id\"\r\n            ) openid_create_role\r\n\r\n        FROM ta.v_user_41\r\n\r\n        WHERE\r\n            \"#reg_time\" IS NOT NULL\r\n\r\n            AND \"domain\" = 'release'\r\n\r\n            AND \"nb_open_id\" IS NOT NULL\r\n\r\n            AND \"create_role_time\" IS NOT NULL\r\n\r\n    ) b\r\n\r\n        ON a.\"#account_id\" = b.\"#account_id\"\r\n\r\n)\r\n\r\nWHERE\r\n    activedays_lv IS NOT NULL\r\n\r\nGROUP BY\r\n    \"$part_date\",\r\n    activedays_lv\r\n\r\nORDER BY\r\n    \"$part_date\",\r\n    activedays_lv\r\n;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-09-07",
+          "paramName": "date1",
+          "endTime": "2026-09-13"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 863,
+  "reportDesc": "",
+  "reportId": 5720,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "每日用户贡献"
+}

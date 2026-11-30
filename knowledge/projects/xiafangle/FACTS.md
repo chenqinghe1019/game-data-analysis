@@ -99,3 +99,8 @@ active_channel 本身在端包池且行为渠道在端包池 → 端包用户。
 ## 关联
 - 当前分群：ta.user_result_cluster_41，#account_id 转 varchar 关联 #varchar_id。
 - 历史标签：ta.history_tag_41，用户标签 #user_id -> #long_id。
+
+## 2026-11-30 数数空间与报表现状核查
+
+- [完整目录与逐报配置](dashboard-audit/2026-11-30/README.md)；[逻辑及差异](dashboard-audit/2026-11-30/INTERPRETATION.md)；[空间/全局/探索筛选](dashboard-audit/2026-11-30/FILTERS.md)；[指标与依赖](dashboard-audit/2026-11-30/DEPENDENCIES.md)。
+- 这是当前可见配置快照，含个人/共享历史资产；未逐报重算，已发现冲突作为待核项保留，不覆盖用户已确认业务口径。后续使用先定位空间和reportId，核对主体、金额、日期起算与分母。

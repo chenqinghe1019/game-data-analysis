@@ -1,0 +1,152 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":false,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[{\"id\":\"dd959479c95f86f72e7b11ebaad1c5e4\",\"name\":\"#bundle_id\",\"dataType\":\"string\",\"value\":\"#bundle_id@~@2\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"611ab77cea1a24e9588c77a246d995d1\",\"name\":\"Launch%\",\"dataType\":\"number\",\"value\":\"Launch%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"477400a92f2f9761c28732f92b7ab37c\",\"name\":\"BeginLoading%\",\"dataType\":\"number\",\"value\":\"BeginLoading%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"c59a274b327e07ede4d8a99998a56393\",\"name\":\"EndLoading%\",\"dataType\":\"number\",\"value\":\"EndLoading%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"a86eee32175337a55001cba094fc807f\",\"name\":\"ShowPrivate%\",\"dataType\":\"number\",\"value\":\"ShowPrivate%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"0c956062779925649449efc7323594ee\",\"name\":\"Register%\",\"dataType\":\"number\",\"value\":\"Register%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"1e12fc8b883d65c2a29ff6bd478b3d51\",\"name\":\"Login%\",\"dataType\":\"number\",\"value\":\"Login%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"374ca7afa2a224b39a2d5ec28380b2ed\",\"name\":\"BeginGuideMap%\",\"dataType\":\"number\",\"value\":\"BeginGuideMap%@~@2\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"9abd3a859592ce1634ba8ed836263d41\",\"name\":\"EndGuideMap%\",\"dataType\":\"number\",\"value\":\"EndGuideMap%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"efe67331307c50ca08c42eadb7ad5039\",\"name\":\"EnterHome%\",\"dataType\":\"number\",\"value\":\"EnterHome%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"groupFieds\":[[{\"id\":\"dd959479c95f86f72e7b11ebaad1c5e4\",\"name\":\"#bundle_id\",\"dataType\":\"string\",\"value\":\"#bundle_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"574bbea43b56cc794531b5e4983de678\",\"name\":\"$part_date\",\"dataType\":\"datetime\",\"value\":\"$part_date@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"499374cd528117d05eb0720fea422c1f\",\"name\":\"进游流程版本\",\"dataType\":\"string\",\"value\":\"进游流程版本@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"addbc926a3f24e68dc0243db20080964\",\"name\":\"Launch\",\"dataType\":\"number\",\"value\":\"Launch@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"$part_date@~@1\":{\"type\":\"order\",\"orderName\":\"$part_date@~@1\",\"orderType\":\"desc\"},\"#bundle_id@~@1\":{\"type\":\"order\",\"orderName\":\"#bundle_id@~@1\",\"orderType\":\"desc\"}},\"quotaOrder\":{},\"format\":{\"Launch%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"BeginLoading%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"EndLoading%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"ShowPrivate%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"Register%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"Login%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"BeginGuideMap%@~@2\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"EnterHome%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"EndGuideMap%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"BeginLoading%@~@1\":\"LINE\",\"ShowPrivate%@~@1\":\"LINE\",\"Launch%@~@1\":\"LINE\",\"EndLoading%@~@1\":\"LINE\",\"Register%@~@1\":\"LINE\",\"Login%@~@1\":\"LINE\",\"BeginGuideMap%@~@2\":\"LINE\",\"BeginGuideMap%@~@1\":\"LINE\",\"EndGuideMap%@~@1\":\"LINE\",\"EnterHome%@~@1\":\"LINE\"},\"opr\":{\"BeginLoading%@~@1\":\"sum\",\"ShowPrivate%@~@1\":\"sum\",\"Launch%@~@1\":\"sum\",\"EndLoading%@~@1\":\"sum\",\"Register%@~@1\":\"sum\",\"Login%@~@1\":\"sum\",\"BeginGuideMap%@~@2\":\"sum\",\"BeginGuideMap%@~@1\":\"sum\",\"EndGuideMap%@~@1\":\"sum\",\"EnterHome%@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"Launch%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"Launch%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"BeginLoading%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"BeginLoading%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"EndLoading%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"EndLoading%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"ShowPrivate%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"ShowPrivate%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"Register%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"Register%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"Login%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"Login%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"BeginGuideMap%@~@2\":{\"isShowLabel\":false,\"selectedQuota\":\"BeginGuideMap%@~@2\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"EndGuideMap%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"EndGuideMap%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"EnterHome%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"EnterHome%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1119,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 51,
+    "reportId": 6252,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"#bundle_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"2ede5650bc37ee88bfc20189e5d34c6c\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"$part_date\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"de011eda435a2033696db8c9d4937350\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"进游流程版本\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"c83613363cc6cdfde35485d0d47af500\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Launch\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"addbc926a3f24e68dc0243db20080964\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Launch%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"dec5b5f299f7cc46549d37aaa2d7c849\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"BeginLoading%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"40d6fe19d86d84631569a2594a876484\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"EndLoading%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"b091cd88a5e24118a2d123f914d8fcc8\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"ShowPrivate%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"cc7132a843dfab2ce1560db3c27bf5e2\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Register%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"ee2e422f356d47f6be2e9dd145097662\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"Login%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"a7098fb188b55fdce833ef01048ba6f9\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"BeginGuideMap%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"9388b6a35090e54f78834f15602297af\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"EndGuideMap%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"0998341e6c73217ff978c0255b905cce\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"EnterHome%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"3d2da528399ee802618b63a2672315f8\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "#bundle_id",
+          "columnName": "#bundle_id"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "$part_date",
+          "columnName": "$part_date"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "进游流程版本",
+          "columnName": "进游流程版本"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "Launch",
+          "columnName": "Launch"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "Launch%",
+          "columnName": "Launch%"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "BeginLoading%",
+          "columnName": "BeginLoading%"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "EndLoading%",
+          "columnName": "EndLoading%"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "ShowPrivate%",
+          "columnName": "ShowPrivate%"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "Register%",
+          "columnName": "Register%"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "Login%",
+          "columnName": "Login%"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "BeginGuideMap%",
+          "columnName": "BeginGuideMap%"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "EndGuideMap%",
+          "columnName": "EndGuideMap%"
+        },
+        {
+          "columnType": "number",
+          "index": 8,
+          "analysis": "A103",
+          "columnDesc": "EnterHome%",
+          "columnName": "EnterHome%"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "#bundle_id",
+          "order": "desc"
+        },
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "varchar",
+          "columnName": "$part_date",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nWITH\n-- 1. 全历史正式服首次激活\nfirst_launch AS (\n    SELECT\n        CAST(\"#distinct_id\" AS varchar) AS did,\n        MIN(DATE(\"$part_date\")) AS first_day,\n        MIN(\"#event_time\") AS first_launch_time,\n        MIN_BY(\n            CAST(\"#bundle_id\" AS varchar),\n            \"#event_time\"\n        ) AS bundle_id\n    FROM v_event_51\n    WHERE \"$part_event\" = 'Launch'\n      AND domain = 'release'\n      AND \"#distinct_id\" IS NOT NULL\n    GROUP BY 1\n),\n\n-- 2. 首次激活设备群体 + 进游流程版本划分\ncohort AS (\n    SELECT\n        did,\n        first_day,\n        COALESCE(bundle_id, '未知包体') AS bundle_id,\n        CASE\n            when first_launch_time >TIMESTAMP '2026-11-19 19:37:20' then '进游流程v3（回退v1）'\n            WHEN first_launch_time >\n                 TIMESTAMP '2026-11-19 13:18:00'\n            THEN '进游流程v2'\n            ELSE '进游流程v1'\n        END AS flow_version\n    FROM (\n        SELECT\n            did,\n            first_day,\n            first_launch_time,\n            bundle_id,\n            CAST(first_day AS varchar) AS \"$part_date\"\n        FROM first_launch\n    ) t\n    WHERE ${PartDate:date1}\n),\n\n-- 3. 关联首次激活当天的漏斗事件\nday_events AS (\n    SELECT\n        c.did,\n        c.first_day,\n        c.bundle_id,\n        c.flow_version,\n        e.\"$part_event\" AS event_name\n    FROM cohort c\n    INNER JOIN v_event_51 e\n        ON CAST(e.\"#distinct_id\" AS varchar) = c.did\n       AND DATE(e.\"$part_date\") = c.first_day\n    WHERE e.domain = 'release'\n      AND e.\"$part_event\" IN (\n          'Launch',\n          'BeginLoading',\n          'EndLoading',\n          'ShowPrivate',\n          'Register',\n          'Login',\n          'BeginGuideMap',\n          'EndGuideMap',\n          'EnterHome'\n      )\n),\n\n-- 4. 按日期、版本、包体汇总设备数\nnode_stats AS (\n    SELECT\n        first_day,\n        flow_version,\n        bundle_id,\n\n        COUNT(DISTINCT IF(\n            event_name = 'Launch', did, NULL\n        )) AS launch_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'BeginLoading', did, NULL\n        )) AS begin_loading_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'EndLoading', did, NULL\n        )) AS end_loading_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'ShowPrivate', did, NULL\n        )) AS show_private_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'Register', did, NULL\n        )) AS register_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'Login', did, NULL\n        )) AS login_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'BeginGuideMap', did, NULL\n        )) AS begin_guide_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'EndGuideMap', did, NULL\n        )) AS end_guide_cnt,\n\n        COUNT(DISTINCT IF(\n            event_name = 'EnterHome', did, NULL\n        )) AS enter_home_cnt\n\n    FROM day_events\n    GROUP BY 1, 2, 3\n)\n\n-- 5. 最终漏斗结果\nSELECT\n    1 AS \"is_new\",\n    flow_version AS \"进游流程版本\",\n    bundle_id AS \"#bundle_id\",\n    CAST(first_day AS varchar) AS \"$part_date\",\n\n    -- 各节点设备数\n    launch_cnt AS \"Launch\",\n    begin_loading_cnt AS \"BeginLoading\",\n    end_loading_cnt AS \"EndLoading\",\n    show_private_cnt AS \"ShowPrivate\",\n    register_cnt AS \"Register\",\n    login_cnt AS \"Login\",\n    begin_guide_cnt AS \"BeginGuideMap\",\n    end_guide_cnt AS \"EndGuideMap\",\n    enter_home_cnt AS \"EnterHome\",\n\n    -- 各节点相对首次激活的转化率\n    ROUND(\n        launch_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"Launch%\",\n\n    ROUND(\n        begin_loading_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"BeginLoading%\",\n\n    ROUND(\n        end_loading_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"EndLoading%\",\n\n    ROUND(\n        show_private_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"ShowPrivate%\",\n\n    ROUND(\n        register_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"Register%\",\n\n    ROUND(\n        login_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"Login%\",\n\n    ROUND(\n        begin_guide_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"BeginGuideMap%\",\n\n    ROUND(\n        end_guide_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"EndGuideMap%\",\n\n    ROUND(\n        enter_home_cnt * 1.0000 /\n        NULLIF(launch_cnt, 0), 4\n    ) AS \"EnterHome%\"\n\nFROM node_stats\nORDER BY\n    first_day DESC,\n    flow_version,\n    bundle_id\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2026-11-24",
+          "paramName": "date1",
+          "endTime": "2026-11-30",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 855,
+  "reportDesc": "",
+  "reportId": 6252,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【首次激活】激活登录（客户端设备维度）"
+}

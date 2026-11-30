@@ -1,0 +1,132 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"f_cf3bc3cf_8\",\"name\":\"畅玩月卡购买人数\",\"dataType\":\"number\",\"value\":\"畅玩月卡购买人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_e60cddb0_10\",\"name\":\"没看广告直接购买人数\",\"dataType\":\"number\",\"value\":\"没看广告直接购买人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_ea6830dd_10\",\"name\":\"看过该广告位购买人数\",\"dataType\":\"number\",\"value\":\"看过该广告位购买人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_3ec67eae_8\",\"name\":\"购买前广告总次数\",\"dataType\":\"number\",\"value\":\"购买前广告总次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_9270fe16_9\",\"name\":\"人均购买前广告次数\",\"dataType\":\"number\",\"value\":\"人均购买前广告次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_d067368c_4\",\"name\":\"点击次数\",\"dataType\":\"number\",\"value\":\"点击次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_e5903550_4\",\"name\":\"完成次数\",\"dataType\":\"number\",\"value\":\"完成次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_7650b052_4\",\"name\":\"取消次数\",\"dataType\":\"number\",\"value\":\"取消次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_a8b764c7_6\",\"name\":\"没有广告次数\",\"dataType\":\"number\",\"value\":\"没有广告次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_ff2e4f52_3\",\"name\":\"完成率\",\"dataType\":\"number\",\"value\":\"完成率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_1f8290dc_3\",\"name\":\"取消率\",\"dataType\":\"number\",\"value\":\"取消率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_1437ac7b_5\",\"name\":\"没有广告率\",\"dataType\":\"number\",\"value\":\"没有广告率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"f_6d16ded7_4\",\"name\":\"新增日期\",\"dataType\":\"datetime\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"f_f84f1dd0_8\",\"name\":\"local_id\",\"dataType\":\"string\",\"value\":\"local_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"新增日期@~@1\":{\"orderName\":\"新增日期@~@1\",\"orderType\":\"asc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false},\"local_id@~@1\":{\"orderName\":\"local_id@~@1\",\"orderType\":\"asc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"人均购买前广告次数@~@1\":{\"type\":\"format\",\"formatType\":\"float_2\"},\"完成率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"取消率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"没有广告率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"畅玩月卡购买人数@~@1\":\"LINE\",\"没看广告直接购买人数@~@1\":\"LINE\",\"看过该广告位购买人数@~@1\":\"LINE\",\"购买前广告总次数@~@1\":\"LINE\",\"人均购买前广告次数@~@1\":\"LINE\",\"点击次数@~@1\":\"LINE\",\"完成次数@~@1\":\"LINE\",\"取消次数@~@1\":\"LINE\",\"没有广告次数@~@1\":\"LINE\",\"完成率@~@1\":\"LINE\",\"取消率@~@1\":\"LINE\",\"没有广告率@~@1\":\"LINE\"},\"opr\":{\"畅玩月卡购买人数@~@1\":\"sum\",\"没看广告直接购买人数@~@1\":\"sum\",\"看过该广告位购买人数@~@1\":\"sum\",\"购买前广告总次数@~@1\":\"sum\",\"人均购买前广告次数@~@1\":\"sum\",\"点击次数@~@1\":\"sum\",\"完成次数@~@1\":\"sum\",\"取消次数@~@1\":\"sum\",\"没有广告次数@~@1\":\"sum\",\"完成率@~@1\":\"sum\",\"取消率@~@1\":\"sum\",\"没有广告率@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"畅玩月卡购买人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"畅玩月卡购买人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"没看广告直接购买人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"没看广告直接购买人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"看过该广告位购买人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"看过该广告位购买人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"购买前广告总次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"购买前广告总次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"人均购买前广告次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"人均购买前广告次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"点击次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"点击次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"完成次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"完成次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"取消次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"取消次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"没有广告次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"没有广告次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"完成率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"完成率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"取消率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"取消率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"没有广告率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"没有广告率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 893,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4828,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_6d16ded7_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_f84f1dd0_8\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"local_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_cf3bc3cf_8\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"畅玩月卡购买人数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_e60cddb0_10\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"没看广告直接购买人数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_ea6830dd_10\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"看过该广告位购买人数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_3ec67eae_8\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"购买前广告总次数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_9270fe16_9\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"人均购买前广告次数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_d067368c_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"点击次数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_e5903550_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"完成次数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_7650b052_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"取消次数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_a8b764c7_6\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"没有广告次数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_ff2e4f52_3\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"完成率\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_1f8290dc_3\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"取消率\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_1437ac7b_5\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"没有广告率\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "local_id",
+          "columnName": "local_id"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "畅玩月卡购买人数",
+          "columnName": "畅玩月卡购买人数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "没看广告直接购买人数",
+          "columnName": "没看广告直接购买人数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "看过该广告位购买人数",
+          "columnName": "看过该广告位购买人数"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "购买前广告总次数",
+          "columnName": "购买前广告总次数"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "人均购买前广告次数",
+          "columnName": "人均购买前广告次数"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "点击次数",
+          "columnName": "点击次数"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "完成次数",
+          "columnName": "完成次数"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "取消次数",
+          "columnName": "取消次数"
+        },
+        {
+          "columnType": "number",
+          "index": 8,
+          "analysis": "A103",
+          "columnDesc": "没有广告次数",
+          "columnName": "没有广告次数"
+        },
+        {
+          "columnType": "number",
+          "index": 9,
+          "analysis": "A103",
+          "columnDesc": "完成率",
+          "columnName": "完成率"
+        },
+        {
+          "columnType": "number",
+          "index": 10,
+          "analysis": "A103",
+          "columnDesc": "取消率",
+          "columnName": "取消率"
+        },
+        {
+          "columnType": "number",
+          "index": 11,
+          "analysis": "A103",
+          "columnDesc": "没有广告率",
+          "columnName": "没有广告率"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [],
+      "sql": "\nWITH new_account AS (\n    SELECT\n        \"#account_id\",\n        create_role_ts,\n        date_format(create_role_ts, '%Y-%m-%d') AS \"新增日期\"\n    FROM (\n        SELECT\n            \"#account_id\",\n            from_unixtime(CAST(\n                CASE\n                    WHEN min(\"create_role_time\") > 10000000000 THEN min(\"create_role_time\") / 1000\n                    ELSE min(\"create_role_time\")\n                END AS bigint\n            )) AS create_role_ts\n        FROM ta.v_user_44\n        WHERE \"#account_id\" IS NOT NULL\n          AND \"create_role_time\" IS NOT NULL\n          AND \"domain\" = 'release'\n        GROUP BY \"#account_id\"\n    ) t\n    WHERE date(create_role_ts) BETWEEN date '2026-06-01' AND date '2026-06-03'\n),\nmonth_card_product AS (\n    SELECT DISTINCT CAST(\"product_id@product_id\" AS double) AS product_id\n    FROM ta_dim.dim_44_0_21188\n    WHERE \"product_id@name\" = '畅玩月卡'\n),\nmonth_card_pay AS (\n    SELECT\n        e.\"#account_id\",\n        e.\"#event_time\",\n        e.\"order_id\",\n        row_number() OVER (\n            PARTITION BY e.\"#account_id\"\n            ORDER BY e.\"#event_time\", e.\"order_id\"\n        ) AS rn\n    FROM ta.v_event_44 e\n    JOIN new_account n\n      ON e.\"#account_id\" = n.\"#account_id\"\n    JOIN month_card_product p\n      ON CAST(e.\"product_id\" AS double) = p.product_id\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.\"#account_id\" IS NOT NULL\n      AND e.\"product_id\" IS NOT NULL\n      AND CAST(e.\"$part_date\" AS date) >= date '2026-06-01'\n      AND CAST(e.\"payment\" AS double) > 0\n),\nfirst_month_card_pay AS (\n    SELECT\n        n.\"新增日期\",\n        p.\"#account_id\",\n        p.\"#event_time\" AS first_pay_time\n    FROM month_card_pay p\n    JOIN new_account n\n      ON p.\"#account_id\" = n.\"#account_id\"\n    WHERE p.rn = 1\n),\nbuyer_rollup AS (\n    SELECT\n        CASE WHEN grouping(\"新增日期\") = 1 THEN '汇总' ELSE \"新增日期\" END AS \"新增日期\",\n        grouping(\"新增日期\") AS date_grouping,\n        count(DISTINCT \"#account_id\") AS buyer_count\n    FROM first_month_card_pay\n    GROUP BY GROUPING SETS ((\"新增日期\"), ())\n),\ndirect_buyers AS (\n    SELECT\n        p.\"新增日期\",\n        p.\"#account_id\"\n    FROM first_month_card_pay p\n    LEFT JOIN ta.v_event_44 a\n      ON a.\"#account_id\" = p.\"#account_id\"\n     AND a.\"$part_event\" = 'ad_log'\n     AND a.\"#event_time\" < p.first_pay_time\n     AND CAST(a.\"$part_date\" AS date) BETWEEN date '2026-06-01' AND date(p.first_pay_time)\n    GROUP BY\n        p.\"新增日期\",\n        p.\"#account_id\"\n    HAVING count(a.\"#event_time\") = 0\n),\ndirect_rollup AS (\n    SELECT\n        CASE WHEN grouping(\"新增日期\") = 1 THEN '汇总' ELSE \"新增日期\" END AS \"新增日期\",\n        grouping(\"新增日期\") AS date_grouping,\n        count(DISTINCT \"#account_id\") AS direct_buy_count\n    FROM direct_buyers\n    GROUP BY GROUPING SETS ((\"新增日期\"), ())\n),\nad_events AS (\n    SELECT\n        p.\"新增日期\",\n        coalesce(CAST(a.\"location_id\" AS varchar), '未知广告位') AS \"local_id\",\n        p.\"#account_id\",\n        a.\"change_reason\"\n    FROM first_month_card_pay p\n    JOIN ta.v_event_44 a\n      ON a.\"#account_id\" = p.\"#account_id\"\n     AND a.\"$part_event\" = 'ad_log'\n     AND a.\"#event_time\" < p.first_pay_time\n     AND CAST(a.\"$part_date\" AS date) BETWEEN date '2026-06-01' AND date(p.first_pay_time)\n),\nad_rollup AS (\n    SELECT\n        CASE WHEN grouping(\"新增日期\") = 1 THEN '汇总' ELSE \"新增日期\" END AS \"新增日期\",\n        CASE WHEN grouping(\"local_id\") = 1 THEN '汇总' ELSE \"local_id\" END AS \"local_id\",\n        grouping(\"新增日期\") AS date_grouping,\n        grouping(\"local_id\") AS local_grouping,\n        count(DISTINCT \"#account_id\") AS ad_buyer_count,\n        count(CASE WHEN \"change_reason\" = '点击' THEN 1 END) AS click_count,\n        count(CASE WHEN \"change_reason\" = '完成' THEN 1 END) AS complete_count,\n        count(CASE WHEN \"change_reason\" = '取消' THEN 1 END) AS cancel_count,\n        count(CASE WHEN \"change_reason\" = '没有广告' THEN 1 END) AS no_ad_count\n    FROM ad_events\n    GROUP BY GROUPING SETS (\n        (\"新增日期\", \"local_id\"),\n        (\"新增日期\"),\n        (\"local_id\"),\n        ()\n    )\n),\nresult_rows AS (\n    SELECT\n        a.\"新增日期\",\n        a.\"local_id\",\n        b.buyer_count AS \"畅玩月卡购买人数\",\n        coalesce(d.direct_buy_count, 0) AS \"没看广告直接购买人数\",\n        a.ad_buyer_count AS \"看过该广告位购买人数\",\n        a.click_count AS \"购买前广告总次数\",\n        round(a.click_count * 1.0000 / NULLIF(b.buyer_count, 0), 2) AS \"人均购买前广告次数\",\n        a.click_count AS \"点击次数\",\n        a.complete_count AS \"完成次数\",\n        a.cancel_count AS \"取消次数\",\n        a.no_ad_count AS \"没有广告次数\",\n        round(a.complete_count * 1.0000 / NULLIF(a.click_count, 0), 4) AS \"完成率\",\n        round(a.cancel_count * 1.0000 / NULLIF(a.click_count, 0), 4) AS \"取消率\",\n        round(a.no_ad_count * 1.0000 / NULLIF(a.click_count, 0), 4) AS \"没有广告率\",\n        a.date_grouping,\n        a.local_grouping\n    FROM ad_rollup a\n    JOIN buyer_rollup b\n      ON a.date_grouping = b.date_grouping\n     AND a.\"新增日期\" = b.\"新增日期\"\n    LEFT JOIN direct_rollup d\n      ON a.date_grouping = d.date_grouping\n     AND a.\"新增日期\" = d.\"新增日期\"\n)\nSELECT\n    \"新增日期\",\n    \"local_id\",\n    \"畅玩月卡购买人数\",\n    \"没看广告直接购买人数\",\n    \"看过该广告位购买人数\",\n    \"购买前广告总次数\",\n    \"人均购买前广告次数\",\n    \"点击次数\",\n    \"完成次数\",\n    \"取消次数\",\n    \"没有广告次数\",\n    \"完成率\",\n    \"取消率\",\n    \"没有广告率\"\nFROM result_rows\nORDER BY\n    date_grouping,\n    \"新增日期\",\n    local_grouping,\n    \"local_id\";\n"
+    },
+    "eventView": {
+      "sqlViewParams": [],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 692,
+  "reportDesc": "2026-06-01 至 2026-06-03 新增玩家，首次购买畅玩月卡前的 ad_log change_reason 统计。",
+  "reportId": 4828,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "6.1-6.3新增-畅玩月卡购买前广告"
+}

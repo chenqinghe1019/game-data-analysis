@@ -1,0 +1,3368 @@
+[
+  {
+    "key": "space-1-board-1",
+    "name": "新增分析-首日体验",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1985",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1985_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1985",
+        "name": "新增分析-首日体验"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[0]",
+    "report_ids": [
+      "5565",
+      "5566",
+      "6028"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-首日体验",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 4,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5565,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 5566,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 6028,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"5565\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"5566\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"6028\",\"x\":0,\"y\":0,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-2",
+    "name": "新增分析-基础数据",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1986",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1986_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1986",
+        "name": "新增分析-基础数据"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[1]",
+    "report_ids": [
+      "5567"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-基础数据",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 5,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5567,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5567\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-3",
+    "name": "新增分析-前7日推进（角色）",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1988",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1988_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1988",
+        "name": "新增分析-前7日推进（角色）"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[2]",
+    "report_ids": [
+      "5571",
+      "5572",
+      "5573",
+      "5574",
+      "5575",
+      "5591"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "",
+            "columnName": "ad_platform",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-07-14",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-前7日推进（角色）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 7,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 5571,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 5572,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 5573,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 5574,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "",
+          "report_id": 5575,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 5,
+          "report_graph_shape": "",
+          "report_id": 5591,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"5573\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"5572\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"5571\",\"x\":0,\"y\":40,\"w\":20,\"h\":10},{\"i\":\"5574\",\"x\":0,\"y\":50,\"w\":20,\"h\":10},{\"i\":\"5575\",\"x\":0,\"y\":30,\"w\":20,\"h\":10},{\"i\":\"5591\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-4",
+    "name": "新增分析-7日游戏进度（角色）",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1989",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1989_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1989",
+        "name": "新增分析-7日游戏进度（角色）"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[3]",
+    "report_ids": [
+      "5575",
+      "5576",
+      "5577",
+      "5578"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-7日游戏进度（角色）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 9,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 5575,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 5576,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5577,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 5578,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5576\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5577\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5575\",\"y\":30},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5578\",\"y\":20}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-5",
+    "name": "叶峻嵘（进游转化观察）",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1772",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1772_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1772",
+        "name": "叶峻嵘（进游转化观察）"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[4]",
+    "report_ids": [
+      "4773",
+      "4777"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "叶峻嵘（进游转化观察）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 10,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4773,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 4777,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4773\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"4777\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-6",
+    "name": "首日付费分析",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1783",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1783_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1783",
+        "name": "首日付费分析"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[5]",
+    "report_ids": [
+      "4813",
+      "4814"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "首日付费分析",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 10,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4813,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 4814,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-7",
+    "name": "前7日付费",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1784",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1784_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1784",
+        "name": "前7日付费"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[6]",
+    "report_ids": [
+      "4815",
+      "4816",
+      "4817",
+      "4818"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "前7日付费",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 10,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4815,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4816,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4817,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4818,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4815\",\"x\":0,\"y\":30,\"w\":20,\"h\":10},{\"i\":\"4816\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"4817\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"4818\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-8",
+    "name": "首日主线节点",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1786",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1786_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1786",
+        "name": "首日主线节点"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[7]",
+    "report_ids": [],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "首日主线节点",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 10,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [],
+      "tags": [],
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-9",
+    "name": "畅玩月卡购买前广告分析",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1792",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1792_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1792",
+        "name": "畅玩月卡购买前广告分析"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[8]",
+    "report_ids": [
+      "4828"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "畅玩月卡购买前广告分析",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 10,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4828,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-10",
+    "name": "欣华需求（进游转化）",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1763",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1763_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1763",
+        "name": "欣华需求（进游转化）"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[9]",
+    "report_ids": [
+      "4754",
+      "4756",
+      "4758"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "欣华需求（进游转化）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 14,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 4754,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 4756,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4758,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4758\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"4756\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"4754\",\"x\":0,\"y\":0,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-11",
+    "name": "静安需求（进游转化）",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1765",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1765_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1765",
+        "name": "静安需求（进游转化）"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[10]",
+    "report_ids": [
+      "4723",
+      "4724"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "静安需求（进游转化）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 15,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 4723,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4724,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4724\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"4723\",\"x\":0,\"y\":0,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-1-board-12",
+    "name": "新增分析-留存LTV（openid）",
+    "space": "reserved_default",
+    "space_kind": "personal_folder",
+    "href": "#/panel/panel/44_1960",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1960_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar unique name for personal container",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1960",
+        "name": "新增分析-留存LTV（openid）"
+      }
+    ],
+    "source_path": "$.dashboardFolders[0].dashboards[11]",
+    "report_ids": [
+      "5433",
+      "5434",
+      "5435",
+      "5436"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "渠道ID",
+            "columnName": "channel_id",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          },
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "媒体平台",
+            "columnName": "ad_platform",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-09",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-留存LTV（openid）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 16,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 5433,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5434,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5435,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 5436,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5433\",\"y\":20},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5434\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5435\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5436\",\"y\":30}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-2-board-1",
+    "name": "新增分析-7日付费（角色）",
+    "space": "新增分析",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1979",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1979_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1979",
+        "name": "新增分析-7日付费（角色）"
+      }
+    ],
+    "source_path": "$.sharedSpaces[0].children[0].dashboard",
+    "report_ids": [
+      "5536",
+      "5537",
+      "6046",
+      "6322"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "",
+            "columnName": "ad_platform",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-07-13",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          },
+          {
+            "calcuSymbol": "C06",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "创角时间（时间）",
+            "columnName": "#vp@create_date",
+            "columnType": "timestamp",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "datetime",
+            "specifiedClusterDate": "2026-09-02",
+            "subTableType": "vprop_sql",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-7日付费（角色）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 0,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5536,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5537,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 6046,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 6322,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"5537\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"5536\",\"x\":0,\"y\":30,\"w\":20,\"h\":10},{\"i\":\"6046\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"6322\",\"x\":0,\"y\":0,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-2-board-2",
+    "name": "新增分析-7日增长（角色）",
+    "space": "新增分析",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1991",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1991_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1991",
+        "name": "新增分析-7日增长（角色）"
+      }
+    ],
+    "source_path": "$.sharedSpaces[0].children[1].dashboard",
+    "report_ids": [
+      "5571",
+      "5584",
+      "5585",
+      "5586",
+      "5587"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "",
+            "columnName": "ad_platform",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-07-07",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-7日增长（角色）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 1,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "",
+          "report_id": 5571,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5584,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5585,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 5586,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 5587,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"5584\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"5585\",\"x\":0,\"y\":30,\"w\":20,\"h\":10},{\"i\":\"5586\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"5587\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"5571\",\"x\":0,\"y\":40,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-2-board-3",
+    "name": "新增分析-留存LTV（角色）",
+    "space": "新增分析",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1990",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1990_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1990",
+        "name": "新增分析-留存LTV（角色）"
+      }
+    ],
+    "source_path": "$.sharedSpaces[0].children[2].dashboard",
+    "report_ids": [
+      "5579",
+      "5580",
+      "5581",
+      "5582",
+      "5583",
+      "6328"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "渠道ID",
+            "columnName": "channel_id",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          },
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "媒体平台",
+            "columnName": "ad_platform",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-06-30",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-留存LTV（角色）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5579,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5580,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 5581,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 5582,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "L4",
+          "report_id": 5583,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 5,
+          "report_graph_shape": "",
+          "report_id": 6328,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"5580\",\"x\":0,\"y\":40,\"w\":20,\"h\":10},{\"i\":\"5579\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"5581\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"5582\",\"x\":0,\"y\":50,\"w\":20,\"h\":10},{\"i\":\"5583\",\"x\":0,\"y\":30,\"w\":20,\"h\":10},{\"i\":\"6328\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-2-board-4",
+    "name": "新增分析-流失定位（角色）",
+    "space": "新增分析",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1987",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1987_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1987",
+        "name": "新增分析-流失定位（角色）"
+      }
+    ],
+    "source_path": "$.sharedSpaces[0].children[3].dashboard",
+    "report_ids": [
+      "5568",
+      "6028",
+      "6095"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "channel_id",
+            "columnName": "channel_id",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-11-03",
+            "subTableType": "",
+            "tableType": "0",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": false
+          },
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "ad_platform",
+            "columnName": "ad_platform",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": false,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-11-23",
+            "subTableType": "",
+            "tableType": "1",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": true
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "新增分析-流失定位（角色）",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 3,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 5568,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 6028,
+          "report_width": 1,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 6095,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"5568\",\"x\":0,\"y\":20,\"w\":20,\"h\":10},{\"i\":\"6028\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"6095\",\"x\":0,\"y\":0,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-3-board-1",
+    "name": "微小IOS流水占比监控",
+    "space": "平台政策指标监控",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1844",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1844_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1844",
+        "name": "微小IOS流水占比监控"
+      }
+    ],
+    "source_path": "$.sharedSpaces[1].children[0].dashboard",
+    "report_ids": [
+      "5018",
+      "5019"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "微小IOS流水占比监控",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 0,
+      "noteMappings": [
+        795
+      ],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 5018,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5019,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5018\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5019\",\"y\":12},{\"w\":20,\"x\":0,\"h\":2,\"i\":\"note_795\",\"y\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-4-board-1",
+    "name": "全服玩家信息",
+    "space": "客服空间",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1760",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1760_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1760",
+        "name": "全服玩家信息"
+      }
+    ],
+    "source_path": "$.sharedSpaces[2].children[0].dashboard",
+    "report_ids": [
+      "4738"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "全服玩家信息",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 1,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4738,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4738\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-5-board-1",
+    "name": "前7日游戏体验",
+    "space": "游戏行为",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1754",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1754_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1754",
+        "name": "前7日游戏体验"
+      }
+    ],
+    "source_path": "$.sharedSpaces[3].children[0].dashboard",
+    "report_ids": [
+      "4726",
+      "4728",
+      "4729",
+      "4730",
+      "4731",
+      "4732"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "前7日游戏体验",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 0,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 5,
+          "report_graph_shape": "",
+          "report_id": 4726,
+          "report_width": 0,
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4728,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 4729,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "L19",
+          "report_id": 4730,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L19",
+          "report_id": 4731,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 4732,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4728\",\"x\":0,\"y\":10,\"w\":10,\"h\":10},{\"i\":\"4729\",\"x\":10,\"y\":0,\"w\":10,\"h\":10},{\"i\":\"4731\",\"x\":0,\"y\":20,\"w\":20,\"h\":18},{\"i\":\"4732\",\"x\":0,\"y\":30,\"w\":10,\"h\":10},{\"i\":\"4730\",\"x\":10,\"y\":30,\"w\":10,\"h\":10},{\"i\":\"4726\",\"x\":0,\"y\":0,\"w\":10,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-5-board-2",
+    "name": "英雄&阵容",
+    "space": "游戏行为",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1755",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1755_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1755",
+        "name": "英雄&阵容"
+      }
+    ],
+    "source_path": "$.sharedSpaces[3].children[1].dashboard",
+    "report_ids": [
+      "4733",
+      "6064"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "英雄&阵容",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 1,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L19",
+          "report_id": 4733,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 6064,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4733\",\"x\":0,\"y\":0,\"w\":20,\"h\":17},{\"i\":\"6064\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-5-board-3",
+    "name": "流失",
+    "space": "游戏行为",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1756",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1756_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1756",
+        "name": "流失"
+      }
+    ],
+    "source_path": "$.sharedSpaces[3].children[2].dashboard",
+    "report_ids": [
+      "4734"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "流失",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4734,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":13,\"i\":\"4734\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-5-board-4",
+    "name": "付费",
+    "space": "游戏行为",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1757",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1757_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1757",
+        "name": "付费"
+      }
+    ],
+    "source_path": "$.sharedSpaces[3].children[3].dashboard",
+    "report_ids": [
+      "4730",
+      "4735",
+      "5553"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "付费",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 3,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "",
+          "report_id": 4730,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4735,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 5553,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4735\",\"x\":0,\"y\":0,\"w\":10,\"h\":10},{\"i\":\"4730\",\"x\":10,\"y\":0,\"w\":10,\"h\":10},{\"i\":\"5553\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-5-board-5",
+    "name": "激励广告",
+    "space": "游戏行为",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1758",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1758_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1758",
+        "name": "激励广告"
+      }
+    ],
+    "source_path": "$.sharedSpaces[3].children[4].dashboard",
+    "report_ids": [
+      "4736"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "激励广告",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 4,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L19",
+          "report_id": 4736,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4736\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-5-board-6",
+    "name": "在线人数",
+    "space": "游戏行为",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1759",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1759_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1759",
+        "name": "在线人数"
+      }
+    ],
+    "source_path": "$.sharedSpaces[3].children[5].dashboard",
+    "report_ids": [
+      "4737"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "在线人数",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 5,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4737,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4737\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-6-board-1",
+    "name": "【微小】大盘数据",
+    "space": "微小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1748",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1748_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1748",
+        "name": "【微小】大盘数据"
+      }
+    ],
+    "source_path": "$.sharedSpaces[4].children[0].dashboard",
+    "report_ids": [
+      "4703",
+      "4704",
+      "4705"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【微小】大盘数据",
+      "definitionDTO": {
+        "dsEndTime": "2036-02-06 11:33:08",
+        "dsStartTime": "2026-02-06 11:33:08",
+        "scheduleConfig": "{\"cronJob\":\"1 5 3 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"3\",\"minute\":\"5\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 1,
+      "noteMappings": [
+        782
+      ],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4703,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4704,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4705,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4703\",\"y\":2},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4704\",\"y\":22},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4705\",\"y\":12},{\"w\":20,\"x\":0,\"h\":2,\"i\":\"note_782\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-6-board-2",
+    "name": "【微小】投放数据",
+    "space": "微小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1749",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1749_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1749",
+        "name": "【微小】投放数据"
+      }
+    ],
+    "source_path": "$.sharedSpaces[4].children[1].dashboard",
+    "report_ids": [
+      "4706",
+      "4707",
+      "4708",
+      "4709"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【微小】投放数据",
+      "definitionDTO": {
+        "dsEndTime": "2036-04-20 15:36:42",
+        "dsStartTime": "2026-04-20 15:36:42",
+        "scheduleConfig": "{\"cronJob\":\"1 0 3 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"3\",\"minute\":\"0\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2,
+      "noteMappings": [],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4706,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4707,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 4708,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4709,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4706\",\"y\":21},{\"w\":20,\"x\":0,\"h\":11,\"i\":\"4707\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4708\",\"y\":31},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4709\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-6-board-3",
+    "name": "【微小】留存",
+    "space": "微小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1750",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1750_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1750",
+        "name": "【微小】留存"
+      }
+    ],
+    "source_path": "$.sharedSpaces[4].children[2].dashboard",
+    "report_ids": [
+      "4710",
+      "4711",
+      "4712",
+      "4713",
+      "4714",
+      "4715",
+      "4716",
+      "4717"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【微小】留存",
+      "definitionDTO": {
+        "dsEndTime": "2035-12-18 10:52:40",
+        "dsStartTime": "2025-12-18 10:52:40",
+        "scheduleConfig": "{\"cronJob\":\"1 42 1 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"1\",\"minute\":\"42\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 3,
+      "noteMappings": [
+        783
+      ],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4710,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4711,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4712,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 4713,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "",
+          "report_id": 4714,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 5,
+          "report_graph_shape": "",
+          "report_id": 4715,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 6,
+          "report_graph_shape": "",
+          "report_id": 4716,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 7,
+          "report_graph_shape": "",
+          "report_id": 4717,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4710\",\"x\":0,\"y\":0,\"w\":10,\"h\":10},{\"i\":\"4711\",\"x\":0,\"y\":14,\"w\":10,\"h\":10},{\"i\":\"4712\",\"x\":0,\"y\":34,\"w\":10,\"h\":10},{\"i\":\"4713\",\"x\":10,\"y\":0,\"w\":10,\"h\":10},{\"i\":\"4714\",\"x\":10,\"y\":14,\"w\":10,\"h\":10},{\"i\":\"4715\",\"x\":10,\"y\":24,\"w\":10,\"h\":10},{\"i\":\"4716\",\"x\":0,\"y\":24,\"w\":10,\"h\":10},{\"i\":\"4717\",\"x\":10,\"y\":34,\"w\":10,\"h\":10},{\"i\":\"note_783\",\"x\":0,\"y\":10,\"w\":20,\"h\":4}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-6-board-4",
+    "name": "【微小】激活登录",
+    "space": "微小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1752",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1752_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1752",
+        "name": "【微小】激活登录"
+      }
+    ],
+    "source_path": "$.sharedSpaces[4].children[3].dashboard",
+    "report_ids": [
+      "4722",
+      "4723",
+      "6326"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【微小】激活登录",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 4,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L19",
+          "report_id": 4722,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L19",
+          "report_id": 4723,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 6326,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4722\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"4723\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"6326\",\"x\":0,\"y\":20,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-6-board-5",
+    "name": "【微小】LTV",
+    "space": "微小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1751",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1751_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1751",
+        "name": "【微小】LTV"
+      }
+    ],
+    "source_path": "$.sharedSpaces[4].children[4].dashboard",
+    "report_ids": [
+      "4718",
+      "4719",
+      "4720",
+      "4721"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【微小】LTV",
+      "definitionDTO": {
+        "dsEndTime": "2035-12-18 10:41:14",
+        "dsStartTime": "2025-12-18 10:41:14",
+        "scheduleConfig": "{\"cronJob\":\"1 1 2 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"2\",\"minute\":\"1\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 5,
+      "noteMappings": [],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4718,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4719,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4720,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4721,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4718\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4719\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4720\",\"y\":20},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4721\",\"y\":30}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-6-board-6",
+    "name": "【微小】服务器生态",
+    "space": "微小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_1753",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_1753_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_1753",
+        "name": "【微小】服务器生态"
+      }
+    ],
+    "source_path": "$.sharedSpaces[4].children[5].dashboard",
+    "report_ids": [
+      "4725",
+      "5679"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【微小】服务器生态",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 6,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4725,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5679,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4725\",\"x\":0,\"y\":10,\"w\":20,\"h\":15},{\"i\":\"5679\",\"x\":0,\"y\":0,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-7-board-1",
+    "name": "【app】大盘数据",
+    "space": "app-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2133",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2133_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2133",
+        "name": "【app】大盘数据"
+      }
+    ],
+    "source_path": "$.sharedSpaces[5].children[0].dashboard",
+    "report_ids": [
+      "4703",
+      "4704",
+      "4705"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【app】大盘数据",
+      "definitionDTO": {
+        "dsEndTime": "2036-02-06 11:33:08",
+        "dsStartTime": "2026-02-06 11:33:08",
+        "scheduleConfig": "{\"cronJob\":\"1 5 3 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"3\",\"minute\":\"5\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [
+        874
+      ],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4703,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4704,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4705,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4703\",\"y\":2},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4704\",\"y\":22},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4705\",\"y\":12},{\"w\":20,\"x\":0,\"h\":2,\"i\":\"note_874\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-7-board-2",
+    "name": "【app】投放数据",
+    "space": "app-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2134",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2134_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2134",
+        "name": "【app】投放数据"
+      }
+    ],
+    "source_path": "$.sharedSpaces[5].children[1].dashboard",
+    "report_ids": [
+      "4706",
+      "4707",
+      "4708",
+      "4709"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【app】投放数据",
+      "definitionDTO": {
+        "dsEndTime": "2036-04-20 15:36:42",
+        "dsStartTime": "2026-04-20 15:36:42",
+        "scheduleConfig": "{\"cronJob\":\"1 0 3 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"3\",\"minute\":\"0\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4706,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4707,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 4708,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4709,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4706\",\"y\":21},{\"w\":20,\"x\":0,\"h\":11,\"i\":\"4707\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4708\",\"y\":31},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4709\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-7-board-3",
+    "name": "【app】留存",
+    "space": "app-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2135",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2135_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2135",
+        "name": "【app】留存"
+      }
+    ],
+    "source_path": "$.sharedSpaces[5].children[2].dashboard",
+    "report_ids": [
+      "4710",
+      "4711",
+      "4712",
+      "4713",
+      "4714",
+      "4715",
+      "4716",
+      "4717"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【app】留存",
+      "definitionDTO": {
+        "dsEndTime": "2035-12-18 10:52:40",
+        "dsStartTime": "2025-12-18 10:52:40",
+        "scheduleConfig": "{\"cronJob\":\"1 42 1 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"1\",\"minute\":\"42\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [
+        875
+      ],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4710,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4711,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4712,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 4713,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "",
+          "report_id": 4714,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 5,
+          "report_graph_shape": "",
+          "report_id": 4715,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 6,
+          "report_graph_shape": "",
+          "report_id": 4716,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 7,
+          "report_graph_shape": "",
+          "report_id": 4717,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4710\",\"y\":0},{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4711\",\"y\":14},{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4712\",\"y\":34},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4713\",\"y\":0},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4714\",\"y\":14},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4715\",\"y\":24},{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4716\",\"y\":24},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4717\",\"y\":34},{\"w\":20,\"x\":0,\"h\":4,\"i\":\"note_875\",\"y\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-7-board-4",
+    "name": "【app】激活登录",
+    "space": "app-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2136",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2136_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2136",
+        "name": "【app】激活登录"
+      }
+    ],
+    "source_path": "$.sharedSpaces[5].children[3].dashboard",
+    "report_ids": [
+      "4722",
+      "4723",
+      "6326"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【app】激活登录",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L19",
+          "report_id": 4722,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L19",
+          "report_id": 4723,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 6326,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"4722\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"4723\",\"x\":0,\"y\":10,\"w\":20,\"h\":10},{\"i\":\"6326\",\"x\":0,\"y\":20,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-7-board-5",
+    "name": "【app】LTV",
+    "space": "app-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2137",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2137_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2137",
+        "name": "【app】LTV"
+      }
+    ],
+    "source_path": "$.sharedSpaces[5].children[4].dashboard",
+    "report_ids": [
+      "4718",
+      "4719",
+      "4720",
+      "4721"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【app】LTV",
+      "definitionDTO": {
+        "dsEndTime": "2035-12-18 10:41:14",
+        "dsStartTime": "2025-12-18 10:41:14",
+        "scheduleConfig": "{\"cronJob\":\"1 1 2 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"2\",\"minute\":\"1\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4718,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4719,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4720,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4721,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4718\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4719\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4720\",\"y\":20},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4721\",\"y\":30}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-7-board-6",
+    "name": "【app】服务器生态",
+    "space": "app-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2138",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2138_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2138",
+        "name": "【app】服务器生态"
+      }
+    ],
+    "source_path": "$.sharedSpaces[5].children[5].dashboard",
+    "report_ids": [
+      "4725",
+      "5679"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【app】服务器生态",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4725,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5679,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":15,\"i\":\"4725\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5679\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-8-board-1",
+    "name": "【抖小】大盘数据",
+    "space": "抖小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2211",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2211_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2211",
+        "name": "【抖小】大盘数据"
+      }
+    ],
+    "source_path": "$.sharedSpaces[6].children[0].dashboard",
+    "report_ids": [
+      "4703",
+      "4704",
+      "4705"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": []
+      },
+      "dashbord_name": "【抖小】大盘数据",
+      "definitionDTO": {
+        "dsEndTime": "2036-02-06 11:33:08",
+        "dsStartTime": "2026-02-06 11:33:08",
+        "scheduleConfig": "{\"cronJob\":\"1 5 3 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"3\",\"minute\":\"5\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [
+        896
+      ],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4703,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4704,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4705,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4703\",\"y\":2},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4704\",\"y\":22},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4705\",\"y\":12},{\"w\":20,\"x\":0,\"h\":2,\"i\":\"note_896\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-8-board-2",
+    "name": "【抖小】投放数据",
+    "space": "抖小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2212",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2212_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2212",
+        "name": "【抖小】投放数据"
+      }
+    ],
+    "source_path": "$.sharedSpaces[6].children[1].dashboard",
+    "report_ids": [
+      "4706",
+      "4707",
+      "4708",
+      "4709"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【抖小】投放数据",
+      "definitionDTO": {
+        "dsEndTime": "2036-04-20 15:36:42",
+        "dsStartTime": "2026-04-20 15:36:42",
+        "scheduleConfig": "{\"cronJob\":\"1 0 3 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"3\",\"minute\":\"0\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4706,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4707,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "",
+          "report_id": 4708,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4709,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4706\",\"y\":21},{\"w\":20,\"x\":0,\"h\":11,\"i\":\"4707\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4708\",\"y\":31},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4709\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-8-board-3",
+    "name": "【抖小】留存",
+    "space": "抖小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2213",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2213_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2213",
+        "name": "【抖小】留存"
+      }
+    ],
+    "source_path": "$.sharedSpaces[6].children[2].dashboard",
+    "report_ids": [
+      "4710",
+      "4711",
+      "4712",
+      "4713",
+      "4714",
+      "4715",
+      "4716",
+      "4717"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【抖小】留存",
+      "definitionDTO": {
+        "dsEndTime": "2035-12-18 10:52:40",
+        "dsStartTime": "2025-12-18 10:52:40",
+        "scheduleConfig": "{\"cronJob\":\"1 42 1 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"1\",\"minute\":\"42\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [
+        897
+      ],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4710,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4711,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4712,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "",
+          "report_id": 4713,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 4,
+          "report_graph_shape": "",
+          "report_id": 4714,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 5,
+          "report_graph_shape": "",
+          "report_id": 4715,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 6,
+          "report_graph_shape": "",
+          "report_id": 4716,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 7,
+          "report_graph_shape": "",
+          "report_id": 4717,
+          "report_width": 0,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4710\",\"y\":0},{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4711\",\"y\":14},{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4712\",\"y\":34},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4713\",\"y\":0},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4714\",\"y\":14},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4715\",\"y\":24},{\"w\":10,\"x\":0,\"h\":10,\"i\":\"4716\",\"y\":24},{\"w\":10,\"x\":10,\"h\":10,\"i\":\"4717\",\"y\":34},{\"w\":20,\"x\":0,\"h\":4,\"i\":\"note_897\",\"y\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-8-board-4",
+    "name": "【抖小】激活登录",
+    "space": "抖小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2214",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2214_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2214",
+        "name": "【抖小】激活登录"
+      }
+    ],
+    "source_path": "$.sharedSpaces[6].children[3].dashboard",
+    "report_ids": [
+      "4722",
+      "4723"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【抖小】激活登录",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "L19",
+          "report_id": 4722,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L19",
+          "report_id": 4723,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4722\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4723\",\"y\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-8-board-5",
+    "name": "【抖小】LTV",
+    "space": "抖小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2215",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2215_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2215",
+        "name": "【抖小】LTV"
+      }
+    ],
+    "source_path": "$.sharedSpaces[6].children[4].dashboard",
+    "report_ids": [
+      "4718",
+      "4719",
+      "4720",
+      "4721"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "dashbord_name": "【抖小】LTV",
+      "definitionDTO": {
+        "dsEndTime": "2035-12-18 10:41:14",
+        "dsStartTime": "2025-12-18 10:41:14",
+        "scheduleConfig": "{\"cronJob\":\"1 1 2 * * ?\",\"scheduleType\":\"CRON\"}",
+        "scheduleUiConfig": "{\"hasRange\":false,\"hours\":\"2\",\"minute\":\"1\",\"scheduleType\":\"DAY\"}",
+        "timezone": 8
+      },
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 1,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 4718,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 4719,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 2,
+          "report_graph_shape": "L4",
+          "report_id": 4720,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 3,
+          "report_graph_shape": "L4",
+          "report_id": 4721,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4718\",\"y\":0},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4719\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4720\",\"y\":20},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"4721\",\"y\":30}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-8-board-6",
+    "name": "【抖小】服务器生态",
+    "space": "抖小-弯月勇者",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2216",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2216_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2216",
+        "name": "【抖小】服务器生态"
+      }
+    ],
+    "source_path": "$.sharedSpaces[6].children[5].dashboard",
+    "report_ids": [
+      "4725",
+      "5679"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "【抖小】服务器生态",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 1,
+          "index_order": 0,
+          "report_graph_shape": "L4",
+          "report_id": 4725,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": 0,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 5679,
+          "report_width": 1,
+          "sort_type": "-2",
+          "table_format": 1
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"w\":20,\"x\":0,\"h\":15,\"i\":\"4725\",\"y\":10},{\"w\":20,\"x\":0,\"h\":10,\"i\":\"5679\",\"y\":0}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  },
+  {
+    "key": "space-9-board-1",
+    "name": "外挂治理V1",
+    "space": "外挂治理",
+    "space_kind": "project_space",
+    "href": "#/panel/panel/44_2259",
+    "url": "https://ta-data.feiyu.com/#/panel/panel/44_2259_0",
+    "live_url_basis": "observed URL after UI click; exact sidebar href and name",
+    "id_mapping_basis": "observed sidebar exact space and name",
+    "observed_candidates": [
+      {
+        "href": "#/panel/panel/44_2259",
+        "name": "外挂治理V1"
+      }
+    ],
+    "source_path": "$.sharedSpaces[7].children[0].dashboard",
+    "report_ids": [
+      "6339",
+      "6341"
+    ],
+    "config": {
+      "approximate_on": 0,
+      "businessFilter": {
+        "junctionKind": "and",
+        "taFilters": [
+          {
+            "calcuSymbol": "C00",
+            "clusterFilter": false,
+            "clusterTagFilter": false,
+            "columnDesc": "账户ID",
+            "columnName": "#account_id",
+            "columnType": "varchar",
+            "csvSize": 0,
+            "filterType": "SIMPLE",
+            "ftv": [],
+            "hasDeleted": false,
+            "hasHide": false,
+            "hasUpperCase": false,
+            "isPreset": true,
+            "lackValue": true,
+            "ruleType": 0,
+            "selectType": "string",
+            "specifiedClusterDate": "2026-09-22",
+            "subTableType": "",
+            "tableType": "0",
+            "tagFilter": false,
+            "timeRelative": "",
+            "userFilter": false
+          }
+        ]
+      },
+      "cacheConfig": "{\"unit\":\"MINUTE\",\"value\":10}",
+      "dashbord_name": "外挂治理V1",
+      "filter_show": 0,
+      "global_query_on": 0,
+      "index_order": 2147483647,
+      "noteMappings": [],
+      "refresh_type": 0,
+      "reportMappings": [
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 0,
+          "report_graph_shape": "",
+          "report_id": 6339,
+          "report_width": 1,
+          "sort_type": "",
+          "table_format": 0
+        },
+        {
+          "aggregate_data": "{\"show\":false,\"typeList\":[]}",
+          "date_outside": -1,
+          "index_order": 1,
+          "report_graph_shape": "L4",
+          "report_id": 6341,
+          "report_width": 1,
+          "table_format": 0
+        }
+      ],
+      "tags": [],
+      "ui_config": "{\"layout\":[{\"i\":\"6339\",\"x\":0,\"y\":0,\"w\":20,\"h\":10},{\"i\":\"6341\",\"x\":0,\"y\":10,\"w\":20,\"h\":10}],\"version\":\"3.4.0\"}",
+      "zone_offset": 88
+    }
+  }
+]

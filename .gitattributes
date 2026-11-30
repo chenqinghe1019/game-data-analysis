@@ -1,0 +1,2 @@
+# Audit SQL is source evidence; retain its original line endings byte-for-byte.
+knowledge/projects/*/dashboard-audit/*/sql/*.sql -text

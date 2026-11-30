@@ -1,0 +1,74 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "激活渠道ID",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ndate(openid_create_role) \"新增日期\",\"ad_platform\" \"媒体\",\n(CASE \nWHEN first_payment=0 OR first_payment IS NULL THEN 'a_free'\nWHEN first_payment>0 AND  first_payment<=6   THEN 'b_(0,6]'\nWHEN first_payment>6 AND  first_payment<=30   THEN 'c_(6,30]'\nWHEN first_payment>30 AND  first_payment<=100   THEN 'd_(30,100]'\nWHEN first_payment>100 AND  first_payment<=300   THEN 'e_(100,300]'\nWHEN first_payment>300 AND  first_payment<=500   THEN 'f_(300,500]'\nWHEN first_payment>500 AND  first_payment<=1000   THEN 'g_(500,1000]'\nWHEN first_payment>1000 THEN 'h_(1000,+)' \nEND ) R,\ncount(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) \"新增\",\nsum(if(pay_days=1,payment,0)) \"累充1\",\nsum(if(pay_days<=2,payment,0)) \"累充2\",\nsum(if(pay_days<=3,payment,0)) \"累充3\",\nsum(if(pay_days<=4,payment,0)) \"累充4\",\nsum(if(pay_days<=5,payment,0)) \"累充5\",\nsum(if(pay_days<=6,payment,0)) \"累充6\",\nsum(if(pay_days<=7,payment,0)) \"累充7\",\nsum(if(pay_days<=8,payment,0)) \"累充8\",\nsum(if(pay_days<=9,payment,0)) \"累充9\",\nsum(if(pay_days<=10,payment,0)) \"累充10\",\nsum(if(pay_days<=11,payment,0)) \"累充11\",\nsum(if(pay_days<=12,payment,0)) \"累充12\",\nsum(if(pay_days<=13,payment,0)) \"累充13\",\nsum(if(pay_days<=14,payment,0)) \"累充14\",\nsum(if(pay_days<=21,payment,0)) \"累充21\",\nsum(if(pay_days<=30,payment,0)) \"累充30\",\nsum(if(pay_days<=45,payment,0)) \"累充45\",\nsum(if(pay_days<=60,payment,0)) \"累充60\",\nsum(if(pay_days<=75,payment,0)) \"累充75\",\nsum(if(pay_days<=90,payment,0)) \"累充90\",\nsum(if(pay_days<=105,payment,0)) \"累充105\",\nsum(if(pay_days<=120,payment,0)) \"累充120\",\nsum(if(pay_days<=135,payment,0)) \"累充135\",\nsum(if(pay_days<=150,payment,0)) \"累充150\",\nsum(if(pay_days<=180,payment,0)) \"累充180\",\nsum(if(pay_days<=210,payment,0)) \"累充210\",\nsum(if(pay_days<=240,payment,0)) \"累充240\",\nsum(if(pay_days<=270,payment,0)) \"累充270\",\nsum(if(pay_days<=300,payment,0)) \"累充300\",\nsum(if(pay_days<=330,payment,0)) \"累充330\",\nsum(if(pay_days<=360,payment,0)) \"累充360\",\nsum(if(pay_days<=10000,payment,0)) \"累充终身\"\n\nFROM \n(\nSELECT \n\"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",active_channel,openid_create_role,\"ad_platform\",\"system\",logindate,paydate\n,login_days,pay_days,payment\n,sum(if(pay_days=1,payment,0)) over(partition by \"#account_id\") first_payment\nFROM \n(\nSELECT t_3.\"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",active_channel,openid_create_role,\"ad_platform\",\n\"system\",logindate,paydate,\ndate_diff('day',date(openid_create_role),date(logindate))+1 login_days,\ndate_diff('day',date(openid_create_role),date(paydate))+1 pay_days\n,payment\nFROM \n(\nSELECT t_1.\"#account_id\",logindate,paydate,\"system\",payment\nFROM \n(\nSELECT \"#account_id\",\"$part_date\" logindate,count(1) logintimes\nFROM ta.v_event_44 WHERE \"$part_event\" in ('ta_mg_show','active_log','in_out_log') AND ${PartDate:date1} \nGROUP BY \"#account_id\",\"$part_date\"\n) t_1\nLEFT JOIN \n(\nSELECT \"system\",\"#account_id\",\"$part_event\",\"$part_date\" paydate,(\"payment\"/100) payment\nFROM ta.v_event_44 WHERE \"$part_event\" in ('pay_log') AND ${PartDate:date1}  AND \"payment\">0 \n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\" AND t_1.logindate=t_2.paydate\n) t_3\nLEFT JOIN \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",\nfrom_unixtime(\"create_role_time\") create_time,\nmin(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role,\n\"channel_id\" reg_channel,\nFIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel,\n\"latest_online_time\",\nif(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\",\"domain\"\nFROM ta.v_user_44  WHERE  \"domain\"='release'\n) t_4\nON t_3.\"#account_id\"=t_4.\"#account_id\"\nWHERE \"domain\"='release' \n\n)\n\nWHERE date_format(openid_create_role, '%Y-%m-%d %T:%M')>='2025-12-19 11:53'  ----- 限制事件时间 \nAND active_channel${Number:number4} \nAND \"ad_platform\"${Text:text3} \n\n)\nGROUP BY date(openid_create_role),\"ad_platform\",\n(CASE \nWHEN first_payment=0 OR first_payment IS NULL THEN 'a_free'\nWHEN first_payment>0 AND  first_payment<=6   THEN 'b_(0,6]'\nWHEN first_payment>6 AND  first_payment<=30   THEN 'c_(6,30]'\nWHEN first_payment>30 AND  first_payment<=100   THEN 'd_(30,100]'\nWHEN first_payment>100 AND  first_payment<=300   THEN 'e_(100,300]'\nWHEN first_payment>300 AND  first_payment<=500   THEN 'f_(300,500]'\nWHEN first_payment>500 AND  first_payment<=1000   THEN 'g_(500,1000]'\nWHEN first_payment>1000 THEN 'h_(1000,+)' \nEND )\n\nORDER BY date(openid_create_role) DESC,\"ad_platform\",\n(CASE \nWHEN first_payment=0 OR first_payment IS NULL THEN 'a_free'\nWHEN first_payment>0 AND  first_payment<=6   THEN 'b_(0,6]'\nWHEN first_payment>6 AND  first_payment<=30   THEN 'c_(6,30]'\nWHEN first_payment>30 AND  first_payment<=100   THEN 'd_(30,100]'\nWHEN first_payment>100 AND  first_payment<=300   THEN 'e_(100,300]'\nWHEN first_payment>300 AND  first_payment<=500   THEN 'f_(300,500]'\nWHEN first_payment>500 AND  first_payment<=1000   THEN 'g_(500,1000]'\nWHEN first_payment>1000 THEN 'h_(1000,+)' \nEND )"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/19 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2026-06-01",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number4"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": [
+            "bytedance",
+            "tencent"
+          ],
+          "quota": "C00",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 662,
+  "reportDesc": "",
+  "reportId": 4720,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分媒体】【分首日付费R】LTV（nb_open_ID）"
+}

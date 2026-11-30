@@ -1,0 +1,120 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"db4464e5abe48fad0c76395e1e1c4d07\",\"name\":\"挑战人数\",\"dataType\":\"number\",\"value\":\"挑战人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"99055cddc7d03e53bb51dc90fd2019ab\",\"name\":\"通关人数\",\"dataType\":\"number\",\"value\":\"通关人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"086550177b66caac4f978e301477a663\",\"name\":\"挑战通过率_次数\",\"dataType\":\"number\",\"value\":\"挑战通过率_次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"name\":\"首日付费分层\",\"dataType\":\"string\",\"value\":\"首日付费分层@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"b5362b8bfb7da76bdc54a3ea8a3ada15\",\"name\":\"新增日期\",\"dataType\":\"string\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"d4a278266d20862cf35758a81331f0eb\",\"name\":\"关卡ID\",\"dataType\":\"number\",\"value\":\"关卡ID@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"e9a95e956d86d21686a807d0edd812af\",\"name\":\"累计天数\",\"dataType\":\"string\",\"value\":\"累计天数@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"首日付费分层@~@1\":{\"orderName\":\"首日付费分层@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"挑战通过率_次数@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"失败玩家重复挑战率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"挑战人数@~@1\":\"LINE\",\"挑战通过率_次数@~@1\":\"LINE\",\"通关人数@~@1\":\"LINE\",\"失败玩家重复挑战率@~@1\":\"LINE\"},\"opr\":{\"挑战人数@~@1\":\"sum\",\"挑战通过率_次数@~@1\":\"sum\",\"通关人数@~@1\":\"sum\",\"失败玩家重复挑战率@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"挑战人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"挑战人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"通关人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"通关人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"挑战通过率_次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"挑战通过率_次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"失败玩家重复挑战率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"失败玩家重复挑战率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 949,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5094,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"首日付费分层\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"b5362b8bfb7da76bdc54a3ea8a3ada15\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"关卡ID\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"d4a278266d20862cf35758a81331f0eb\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"累计天数\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"e9a95e956d86d21686a807d0edd812af\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"挑战人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"db4464e5abe48fad0c76395e1e1c4d07\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"通关人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"99055cddc7d03e53bb51dc90fd2019ab\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"挑战通过率_次数\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"086550177b66caac4f978e301477a663\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "首日付费分层",
+          "columnName": "首日付费分层"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "关卡ID",
+          "columnName": "关卡ID"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "累计天数",
+          "columnName": "累计天数"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "挑战人数",
+          "columnName": "挑战人数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "通关人数",
+          "columnName": "通关人数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "挑战通过率_次数",
+          "columnName": "挑战通过率_次数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(12)",
+          "columnName": "首日付费分层",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "新增时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "观察日期（需要包含新增时间）",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    row_number() OVER\r\n    (\r\n        ORDER BY\r\n            t.\"日期排序\",\r\n            try_cast(t.\"新增日期\" AS date) DESC,\r\n            t.day_n,\r\n            t.\"分层排序\",\r\n            t.\"首日付费分层\",\r\n            t.\"关卡ID\"\r\n    ) AS \"序号\",\r\n    t.\"新增日期\",\r\n    t.\"累计天数\",\r\n    t.\"首日付费分层\",\r\n    t.\"关卡ID\",\r\n    t.\"挑战人数\",\r\n    t.\"通关人数\",\r\n    t.\"玩家通过占比\",\r\n    t.\"挑战次数\",\r\n    t.\"通关次数\",\r\n    t.\"挑战通过率_次数\",\r\n    t.\"上层通关人数\",\r\n    round(\r\n        t.\"挑战人数\" * 1.0000\r\n        / nullif(t.\"上层通关人数\", 0),\r\n        4\r\n    ) AS \"上层通过到本层挑战转化率\"\r\nFROM\r\n(\r\n    SELECT\r\n        q.\"新增日期\",\r\n        q.\"日期排序\",\r\n        q.\"累计天数\",\r\n        q.day_n,\r\n        q.\"首日付费分层\",\r\n        q.\"分层排序\",\r\n        q.\"关卡ID\",\r\n        q.\"挑战人数\",\r\n        q.\"通关人数\",\r\n        q.\"玩家通过占比\",\r\n        q.\"挑战次数\",\r\n        q.\"通关次数\",\r\n        q.\"挑战通过率_次数\",\r\n\r\n        lag(q.\"通关人数\") OVER\r\n        (\r\n            PARTITION BY\r\n                q.\"新增日期\",\r\n                q.day_n,\r\n                q.\"首日付费分层\"\r\n            ORDER BY q.\"关卡ID\"\r\n        ) AS \"上层通关人数\"\r\n\r\n    FROM\r\n    (\r\n        SELECT *\r\n        FROM\r\n        (\r\n            SELECT\r\n                CASE\r\n                    WHEN grouping(p.\"新增日期\") = 1 THEN '汇总'\r\n                    ELSE p.\"新增日期\"\r\n                END AS \"新增日期\",\r\n\r\n                CASE\r\n                    WHEN grouping(p.\"新增日期\") = 1 THEN 0\r\n                    ELSE 1\r\n                END AS \"日期排序\",\r\n\r\n                concat(\r\n                    'D',\r\n                    cast(p.day_n AS varchar),\r\n                    '累计'\r\n                ) AS \"累计天数\",\r\n\r\n                p.day_n,\r\n\r\n                CASE\r\n                    /* 正常首日付费分层 */\r\n                    WHEN grouping(p.pay_level) = 0\r\n                        THEN p.pay_level\r\n\r\n                    /* 所有首日付费玩家汇总 */\r\n                    WHEN grouping(p.is_paid) = 0\r\n                     AND p.is_paid = 1\r\n                        THEN 'i_付费汇总'\r\n\r\n                    /* 全体玩家汇总 */\r\n                    WHEN grouping(p.pay_level) = 1\r\n                     AND grouping(p.is_paid) = 1\r\n                        THEN '汇总'\r\n\r\n                    ELSE NULL\r\n                END AS \"首日付费分层\",\r\n\r\n                CASE\r\n                    WHEN grouping(p.pay_level) = 1\r\n                     AND grouping(p.is_paid) = 1\r\n                        THEN 0\r\n\r\n                    WHEN grouping(p.is_paid) = 0\r\n                     AND p.is_paid = 1\r\n                        THEN 1\r\n\r\n                    ELSE 2\r\n                END AS \"分层排序\",\r\n\r\n                e.map_id AS \"关卡ID\",\r\n\r\n                count(\r\n                    DISTINCT p.\"#account_id\"\r\n                ) AS \"挑战人数\",\r\n\r\n                count(\r\n                    DISTINCT CASE\r\n                        WHEN e.battle_result = 1\r\n                        THEN p.\"#account_id\"\r\n                    END\r\n                ) AS \"通关人数\",\r\n\r\n                round(\r\n                    count(\r\n                        DISTINCT CASE\r\n                            WHEN e.battle_result = 1\r\n                            THEN p.\"#account_id\"\r\n                        END\r\n                    ) * 1.0000\r\n                    / nullif(\r\n                        count(DISTINCT p.\"#account_id\"),\r\n                        0\r\n                    ),\r\n                    4\r\n                ) AS \"玩家通过占比\",\r\n\r\n                count(1) AS \"挑战次数\",\r\n\r\n                sum(\r\n                    CASE\r\n                        WHEN e.battle_result = 1 THEN 1\r\n                        ELSE 0\r\n                    END\r\n                ) AS \"通关次数\",\r\n\r\n                round(\r\n                    sum(\r\n                        CASE\r\n                            WHEN e.battle_result = 1 THEN 1\r\n                            ELSE 0\r\n                        END\r\n                    ) * 1.0000\r\n                    / nullif(count(1), 0),\r\n                    4\r\n                ) AS \"挑战通过率_次数\"\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    u.\"新增日期\",\r\n                    u.\"#account_id\",\r\n                    d.day_n,\r\n\r\n                    CASE\r\n                        WHEN coalesce(fp.first_day_pay, 0) = 0\r\n                            THEN 'a_free'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 0\r\n                         AND coalesce(fp.first_day_pay, 0) <= 6\r\n                            THEN 'b_(0,6]'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 6\r\n                         AND coalesce(fp.first_day_pay, 0) <= 30\r\n                            THEN 'c_(6,30]'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 30\r\n                         AND coalesce(fp.first_day_pay, 0) <= 100\r\n                            THEN 'd_(30,100]'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 100\r\n                         AND coalesce(fp.first_day_pay, 0) <= 300\r\n                            THEN 'e_(100,300]'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 300\r\n                         AND coalesce(fp.first_day_pay, 0) <= 500\r\n                            THEN 'f_(300,500]'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 500\r\n                         AND coalesce(fp.first_day_pay, 0) <= 1000\r\n                            THEN 'g_(500,1000]'\r\n\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 1000\r\n                            THEN 'h_(1000,+)'\r\n                    END AS pay_level,\r\n\r\n                    CASE\r\n                        WHEN coalesce(fp.first_day_pay, 0) > 0\r\n                            THEN 1\r\n                        ELSE 0\r\n                    END AS is_paid\r\n\r\n                FROM\r\n                (\r\n                    SELECT\r\n                        u0.\"$part_date\" AS \"新增日期\",\r\n                        u0.\"#account_id\"\r\n\r\n                    FROM\r\n                    (\r\n                        SELECT\r\n                            cast(\r\n                                date(\"create_role_time\")\r\n                                AS varchar\r\n                            ) AS \"$part_date\",\r\n\r\n                            cast(\r\n                                \"#account_id\"\r\n                                AS varchar\r\n                            ) AS \"#account_id\"\r\n\r\n                        FROM ta.v_user_41\r\n\r\n                        WHERE \"domain\" = 'release'\r\n                          AND \"#account_id\" IS NOT NULL\r\n                          AND \"create_role_time\" IS NOT NULL\r\n                    ) AS u0\r\n\r\n                    WHERE ${PartDate:date1}\r\n                ) AS u\r\n\r\n                CROSS JOIN UNNEST(\r\n                    sequence(1, 7)\r\n                ) AS d(day_n)\r\n\r\n                CROSS JOIN\r\n                (\r\n                    SELECT\r\n                        max(date(\"$part_date\"))\r\n                            AS observation_end_date\r\n\r\n                    FROM ta.v_event_41\r\n\r\n                    WHERE ${PartDate:date}\r\n                ) AS observation_range\r\n\r\n                LEFT JOIN\r\n                (\r\n                    SELECT\r\n                        cast(\r\n                            \"#account_id\"\r\n                            AS varchar\r\n                        ) AS \"#account_id\",\r\n\r\n                        \"$part_date\",\r\n\r\n                        sum(\r\n                            coalesce(\r\n                                try_cast(\"payment\" AS double),\r\n                                0\r\n                            ) / 100.0000\r\n                        ) AS first_day_pay\r\n\r\n                    FROM ta.v_event_41\r\n\r\n                    WHERE \"$part_event\" = 'pay_log'\r\n                      AND ${PartDate:date1}\r\n                      AND coalesce(\r\n                            try_cast(\"pay_result\" AS double),\r\n                            1\r\n                          ) = 1\r\n                      AND coalesce(\r\n                            try_cast(\"payment\" AS double),\r\n                            0\r\n                          ) > 0\r\n                      AND \"#account_id\" IS NOT NULL\r\n\r\n                    GROUP BY\r\n                        cast(\r\n                            \"#account_id\"\r\n                            AS varchar\r\n                        ),\r\n                        \"$part_date\"\r\n                ) AS fp\r\n                    ON u.\"#account_id\" = fp.\"#account_id\"\r\n                   AND u.\"新增日期\" = fp.\"$part_date\"\r\n\r\n                WHERE date_add(\r\n                        'day',\r\n                        d.day_n - 1,\r\n                        date(u.\"新增日期\")\r\n                      )\r\n                      <= observation_range.observation_end_date\r\n            ) AS p\r\n\r\n            JOIN\r\n            (\r\n                SELECT\r\n                    cast(\r\n                        \"#account_id\"\r\n                        AS varchar\r\n                    ) AS \"#account_id\",\r\n\r\n                    \"$part_date\",\r\n\r\n                    cast(\r\n                        try_cast(\"map_id\" AS double)\r\n                        AS bigint\r\n                    ) AS map_id,\r\n\r\n                    CASE\r\n                        WHEN try_cast(\r\n                            \"battle_result\" AS double\r\n                        ) IN (1, 2)\r\n                        THEN 1\r\n                        ELSE 0\r\n                    END AS battle_result\r\n\r\n                FROM ta.v_event_41\r\n\r\n                WHERE \"$part_event\" = 'battle_result'\r\n                  AND ${PartDate:date}\r\n                  AND try_cast(\r\n                        \"battle_type\" AS double\r\n                      ) = 1\r\n                  AND \"#account_id\" IS NOT NULL\r\n                  AND try_cast(\r\n                        \"map_id\" AS double\r\n                      ) IS NOT NULL\r\n            ) AS e\r\n                ON p.\"#account_id\" = e.\"#account_id\"\r\n               AND date_diff(\r\n                    'day',\r\n                    date(p.\"新增日期\"),\r\n                    date(e.\"$part_date\")\r\n                   ) BETWEEN 0 AND p.day_n - 1\r\n\r\n            GROUP BY GROUPING SETS\r\n            (\r\n                /* 日期 + 各付费分层 */\r\n                (\r\n                    p.\"新增日期\",\r\n                    p.day_n,\r\n                    p.pay_level,\r\n                    e.map_id\r\n                ),\r\n\r\n                /* 日期 + 付费/免费，用于取付费汇总 */\r\n                (\r\n                    p.\"新增日期\",\r\n                    p.day_n,\r\n                    p.is_paid,\r\n                    e.map_id\r\n                ),\r\n\r\n                /* 日期 + 全体汇总 */\r\n                (\r\n                    p.\"新增日期\",\r\n                    p.day_n,\r\n                    e.map_id\r\n                ),\r\n\r\n                /* 全日期 + 各付费分层 */\r\n                (\r\n                    p.day_n,\r\n                    p.pay_level,\r\n                    e.map_id\r\n                ),\r\n\r\n                /* 全日期 + 付费汇总 */\r\n                (\r\n                    p.day_n,\r\n                    p.is_paid,\r\n                    e.map_id\r\n                ),\r\n\r\n                /* 全日期 + 全体汇总 */\r\n                (\r\n                    p.day_n,\r\n                    e.map_id\r\n                )\r\n            )\r\n        ) AS q0\r\n\r\n        /* 去掉 is_paid = 0 生成的免费汇总重复行 */\r\n        WHERE q0.\"首日付费分层\" IS NOT NULL\r\n    ) AS q\r\n) AS t\r\n\r\nORDER BY\r\n    t.\"日期排序\",\r\n    try_cast(t.\"新增日期\" AS date) DESC,\r\n    t.day_n,\r\n    t.\"分层排序\",\r\n    t.\"首日付费分层\",\r\n    t.\"关卡ID\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/07/01 00:00:00@@6",
+          "startToNow": -1,
+          "startTime": "2026-07-01",
+          "paramName": "date1",
+          "endTime": "2026-08-29",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/07/01 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2026-07-01",
+          "paramName": "date",
+          "endTime": "2026-09-03",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 15812,
+  "reportDesc": "",
+  "reportId": 5094,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分首日付费R】新增n日关卡推进"
+}

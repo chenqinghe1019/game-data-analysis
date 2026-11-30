@@ -1,0 +1,85 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Text",
+          "paramDisplay": "角色id",
+          "paramRemark": "",
+          "paramName": "text1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "创角渠道ID",
+          "paramRemark": "",
+          "paramName": "number2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "服务器ID",
+          "paramRemark": "",
+          "paramName": "number3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角时间",
+          "paramRemark": "",
+          "paramName": "time4",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT a1.\"#account_id\" \"角色ID\",\n\"nick_name\" \"角色名称\",\nreg_channel \"创角渠道\",\n\ntotal_payment_real \"角色历史累充rmb\",\n\"region_id\" \"服务器ID\",\ncreate_time \"创角时间\",\nlast_event_time \"最后时间\",\ndate_diff('day',date(last_event_time),date((now()))) \"流失天数\",\n\"ad_platform\" \"媒体平台\",\n\"fighting_power\" \"战力\",\n\n\n\"nb_open_id\" \"星云聚合openID\",\n\"open_id\" \"渠道openID\",\nsum(total_payment_real) over(partition by \"nb_open_id\") \"账号历史累充rmb\",\nactive_channel \"首次激活渠道\",\nopenid_create_role \"账号首次出现时间\",\nmax(last_event_time) over(partition by \"nb_open_id\")  \"账号最后时间\"\n\n\nFROM \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"fighting_power\"\n,\"nb_open_id\",\"open_id\" ,if(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\"\n,from_unixtime(\"create_role_time\") create_time\n,min(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role\n,\"channel_id\" reg_channel\n,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel\n,\"latest_online_time\" \n,date_diff('day',date(from_unixtime(\"latest_online_time\")),date(now())) role_lost_days\n,max(\"latest_online_time\") OVER(PARTITION BY \"nb_open_id\" )  openid_latest_online_time\nFROM ta.v_user_44   WHERE  \"domain\"='release' AND date(from_unixtime(\"create_role_time\"))>=date('2026-06-01') \n) a1\nLEFT JOIN \n(\nSELECT \"#account_id\",sum(\"payment\"/100) total_payment_real,max(\"#event_time\") last_event_time\nFROM ta.v_event_44 WHERE \"$part_event\" in ('ta_mg_show','ta_mg_hide','ta_app_start','ta_app_end','in_out_log','pay_log') AND \"$part_date\">='2026-06-01' AND \"domain\"='release' \nGROUP BY \"#account_id\"\n) a2\nON a1.\"#account_id\"=a2.\"#account_id\"\nWHERE a1.\"#account_id\"${Text:text1} \nAND reg_channel${Number:number2} \nAND \"region_id\"${Number:number3} \nAND date(create_time)${Time:time4} \nORDER BY total_payment_real DESC "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text1"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number2"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number3"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2026/02/02 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-02-02 00:00:00",
+          "paramName": "time4",
+          "endTime": "2026-06-02 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 382,
+  "reportDesc": "",
+  "reportId": 4738,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "全服玩家信息"
+}

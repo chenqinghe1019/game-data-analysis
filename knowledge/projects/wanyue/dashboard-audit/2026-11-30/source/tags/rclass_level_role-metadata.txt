@@ -1,0 +1,57 @@
+- link "AE Agent":
+  - /url: /agent?projectId=44
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=44"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 弯
+- generic: 弯月勇者
+- main:
+  - button:
+  - generic: 首日付费分层
+  - button:
+  - text: 数据详情
+  - text: 版本管理
+  - generic: 有历史版本
+  - generic: 自动更新
+  - generic: 标签类型
+  - generic "tag_condition_default":
+    - text: 条件标签
+    - text: 查看配置
+  - generic: 标签名
+  - generic: rclass_level_role
+  - generic: 显示名
+  - generic: 首日付费分层
+  - generic: 数据类型
+  - generic: 文本
+  - generic: 分析主体
+  - generic: 用户
+  - generic: 创建人
+  - generic: 王斌
+  - generic: 时区
+  - generic: 当地时间
+  - generic: 数据更新时间
+  - generic: 2026-11-30 01:03:19
+  - generic: 更新频率
+  - generic: 每天 01:00
+  - generic: 最新版本用户数
+  - generic: 29,279
+  - generic: 备注
+  - generic: "-"

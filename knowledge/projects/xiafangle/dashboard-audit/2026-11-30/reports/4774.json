@@ -1,0 +1,43 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "WITH first_login AS (\r\n    SELECT\r\n        \"#distinct_id\",\r\n        min(\"#event_time\") AS first_login_time\r\n    FROM ta.v_event_41\r\n    WHERE \"$part_event\" = 'active_log'\r\n      AND ${PartDate:date1}\r\n      AND try_cast(node_id AS bigint) = 50\r\n    GROUP BY\r\n        \"#distinct_id\"\r\n),\r\n\r\nlast_launch_before_login AS (\r\n    SELECT\r\n        l.\"#distinct_id\",\r\n        max(a.\"#event_time\") AS last_launch_time,\r\n        l.first_login_time\r\n    FROM first_login l\r\n    JOIN ta.v_event_41 a\r\n        ON l.\"#distinct_id\" = a.\"#distinct_id\"\r\n       AND a.\"#event_time\" < l.first_login_time\r\n    WHERE a.\"$part_event\" = 'active_log'\r\n      AND ${PartDate:date1}\r\n      AND try_cast(a.node_id AS bigint) = 10\r\n    GROUP BY\r\n        l.\"#distinct_id\",\r\n        l.first_login_time\r\n)\r\n\r\nSELECT\r\n    \"#distinct_id\",\r\n    last_launch_time AS \"前一次Launch时间\",\r\n    first_login_time AS \"首次Login时间\",\r\n    date_diff('second', last_launch_time, first_login_time) AS \"耗时_秒\",\r\n    round(\r\n        date_diff('second', last_launch_time, first_login_time) / 60.0,\r\n        2\r\n    ) AS \"耗时_分钟\"\r\nFROM last_launch_before_login\r\nORDER BY\r\n    \"耗时_秒\" DESC\r\n;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-05-28",
+          "paramName": "date1",
+          "endTime": "2026-06-03"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 535,
+  "reportDesc": "",
+  "reportId": 4774,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "启动登录耗时明细"
+}

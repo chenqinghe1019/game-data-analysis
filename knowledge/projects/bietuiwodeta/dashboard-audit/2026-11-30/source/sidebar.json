@@ -1,0 +1,164 @@
+{
+  "allVisibleBoards": [
+    {
+      "href": "#/panel/panel/51_2233",
+      "name": "【全渠道】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/51_2241",
+      "name": "补偿统计11.18"
+    },
+    {
+      "href": "#/panel/panel/51_2223",
+      "name": "全服玩家信息"
+    },
+    {
+      "href": "#/panel/panel/51_2221",
+      "name": "小时报"
+    },
+    {
+      "href": "#/panel/panel/51_2226",
+      "name": "新增分析-7日付费（角色）"
+    },
+    {
+      "href": "#/panel/panel/51_2227",
+      "name": "新增分析-7日增长（角色）"
+    },
+    {
+      "href": "#/panel/panel/51_2225",
+      "name": "新增分析-留存LTV（角色）"
+    },
+    {
+      "href": "#/panel/panel/51_1972",
+      "name": "激活登录"
+    },
+    {
+      "href": "#/panel/panel/51_2083",
+      "name": "新增首日体验"
+    },
+    {
+      "href": "#/panel/panel/51_2080",
+      "name": "大盘数据"
+    },
+    {
+      "href": "#/panel/panel/51_2088",
+      "name": "投放数据"
+    },
+    {
+      "href": "#/panel/panel/51_2081",
+      "name": "留存"
+    },
+    {
+      "href": "#/panel/panel/51_2082",
+      "name": "LTV"
+    },
+    {
+      "href": "#/panel/panel/51_1984",
+      "name": "在线时长"
+    },
+    {
+      "href": "#/panel/panel/51_2234",
+      "name": "服务器"
+    },
+    {
+      "href": "#/panel/panel/51_2235",
+      "name": "付费"
+    },
+    {
+      "href": "#/panel/panel/51_2242",
+      "name": "投放24h参考"
+    }
+  ],
+  "projectSpaces": [
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/51_2223",
+          "name": "全服玩家信息"
+        }
+      ],
+      "name": "客服空间",
+      "spaceDomId": "space_822"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/51_2221",
+          "name": "小时报"
+        }
+      ],
+      "name": "数据播报",
+      "spaceDomId": "space_820"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/51_2226",
+          "name": "新增分析-7日付费（角色）"
+        },
+        {
+          "href": "#/panel/panel/51_2227",
+          "name": "新增分析-7日增长（角色）"
+        },
+        {
+          "href": "#/panel/panel/51_2225",
+          "name": "新增分析-留存LTV（角色）"
+        }
+      ],
+      "name": "新增分析",
+      "spaceDomId": "space_818"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/51_1972",
+          "name": "激活登录"
+        }
+      ],
+      "name": "激活登录",
+      "spaceDomId": "space_803"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/51_2083",
+          "name": "新增首日体验"
+        },
+        {
+          "href": "#/panel/panel/51_2080",
+          "name": "大盘数据"
+        },
+        {
+          "href": "#/panel/panel/51_2088",
+          "name": "投放数据"
+        },
+        {
+          "href": "#/panel/panel/51_2081",
+          "name": "留存"
+        },
+        {
+          "href": "#/panel/panel/51_2082",
+          "name": "LTV"
+        },
+        {
+          "href": "#/panel/panel/51_1984",
+          "name": "在线时长"
+        },
+        {
+          "href": "#/panel/panel/51_2234",
+          "name": "服务器"
+        },
+        {
+          "href": "#/panel/panel/51_2235",
+          "name": "付费"
+        },
+        {
+          "href": "#/panel/panel/51_2242",
+          "name": "投放24h参考"
+        }
+      ],
+      "name": "别推我的塔",
+      "spaceDomId": "space_801"
+    }
+  ]
+}

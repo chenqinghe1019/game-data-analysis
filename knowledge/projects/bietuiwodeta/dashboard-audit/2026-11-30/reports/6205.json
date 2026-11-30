@@ -1,0 +1,45 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ndate(logindate) \"日期\",\n\"ad_platform\" \"媒体平台\",\ncount(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) \"新增玩家数\",\ncount(DISTINCT if(pay_days=1 ,\"nb_open_id\",NULL)) \"新增首日付费玩家数\",\nround(sum(if(pay_days=1,payment,0)),0) \"新增首日充值金额\",\ncast(if(count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0,0,\ncount(DISTINCT if(pay_days=1 ,\"nb_open_id\",NULL))*1.00*100/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))) AS varchar)||'%' \"新增首日付费率\",\nif(count(DISTINCT if(login_days=1,\"nb_open_id\",NULL))=0,0,\nround(sum(if(pay_days=1,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2)) \"新增首日ARPU\",\nif(count(DISTINCT if(pay_days=1,\"nb_open_id\",NULL))=0,0,\nround(sum(if(pay_days=1,payment,0))*1.00/count(DISTINCT if(pay_days=1,\"nb_open_id\",NULL)),2)) \"新增首日ARPPU\",\n----------------------------- 新增 --------------------------------------\nround(sum(if(\"system\"='ios',payment,0)),2) \"IOS内购流水\",\nround(sum(if(\"system\"<>'ios',payment,0)),2) \"安卓内购流水\",\nround(sum(payment),2) \"内购流水\",\ncount(DISTINCT \"nb_open_id\") \"DAU\",\n\ncount(DISTINCT if(payment>0 ,\"nb_open_id\",NULL)) \"付费人数\",\ncast(if(count(DISTINCT \"nb_open_id\")=0,0,\ncount(DISTINCT if(payment>0 ,\"nb_open_id\",NULL))*1.00*100/count(DISTINCT \"nb_open_id\")) AS varchar)||'%' \"付费率\",\nif(count(DISTINCT \"nb_open_id\")=0,0,\nround(sum(payment)*1.00/count(DISTINCT  \"nb_open_id\"),2)) \"ARPU\",\nif(count(DISTINCT if(payment>0 ,\"nb_open_id\",NULL))=0,0,\nround(sum(payment)*1.00/count(DISTINCT if(payment>0 ,\"nb_open_id\",NULL)),2)) \"ARPPU\"\n\n\nFROM \n\n(\nSELECT \nt_3.\"#account_id\",\"region_id\",\"nb_open_id\",openid_create_role,active_channel,\"ad_platform\",\n\"system\",logindate,paydate,payment,\ndate_diff('day',date(openid_create_role),date(logindate))+1 login_days,\ndate_diff('day',date(openid_create_role),date(paydate))+1 pay_days\n\nFROM \n(\nSELECT \"system\",t_1. \"#account_id\",logindate,paydate,payment\nFROM \n(\nSELECT \"#account_id\",\"$part_date\" logindate,count(1) logintimes\nFROM ta.v_event_51 WHERE \"$part_event\" in ('active_log','create_role','Login','in_out_log') \nAND ${PartDate:date1}\nGROUP BY \"#account_id\",\"$part_date\"\n) t_1\nLEFT JOIN \n(\nSELECT \"system\",\"#account_id\",\"$part_event\",\"$part_date\" paydate,\"payment_method\",round(sum(\"payment\"),2) payment\nFROM ta.v_event_51 WHERE \"$part_event\" in ('pay_log') AND \"payment_method\"='现金购买'\nAND ${PartDate:date1}\nGROUP BY \"system\",\"#account_id\",\"$part_event\",\"$part_date\",\"payment_method\"\n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\" AND t_1.logindate=t_2.paydate\n) t_3\nLEFT JOIN \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"nb_open_id\",\"open_id\",\"domain\",\"channel_id\",\"total_pay_amount\",if(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\"\n,\"create_role_time\",min((\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role\n,from_unixtime(\"latest_online_time\") latest_online_time\n,\"channel_id\",FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY (\"create_role_time\")) active_channel\n--- ,\"ad_platform\"\nFROM ta.v_user_51 \n) t_4\nON t_3.\"#account_id\"=t_4.\"#account_id\"\n)\n\nGROUP BY date(logindate),\"ad_platform\"\nORDER BY date(logindate) DESC ,\"ad_platform\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/11/16 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-11-16",
+          "paramName": "date1",
+          "endTime": "2026-11-16",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 418,
+  "reportDesc": "",
+  "reportId": 6205,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分媒体】大盘数据（nb_open_ID）"
+}

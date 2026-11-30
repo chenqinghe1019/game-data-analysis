@@ -1,0 +1,97 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"ed7387ec7d94d3df55cc5eb78fbccf76\",\"name\":\"触发账号数\",\"dataType\":\"number\",\"value\":\"触发账号数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"1b3d198a0667dd3193f23a284ce7ea20\",\"name\":\"转化率\",\"dataType\":\"number\",\"value\":\"转化率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}]],\"groupFieds\":[[{\"id\":\"a5e27e48dd6944c8f066fb6b14f50f82\",\"name\":\"node_id\",\"dataType\":\"string\",\"value\":\"node_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"c240616306ef4b15ad99e625e63257d5\",\"name\":\"引导名称\",\"dataType\":\"string\",\"value\":\"引导名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"e1645383da026d1965f48078d727b602\",\"name\":\"新增日期\",\"dataType\":\"datetime\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"node_id@~@1\":{\"type\":\"order\",\"orderName\":\"触发账号数@~@1\",\"orderType\":\"desc\"}},\"quotaOrder\":{},\"format\":{\"转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"触发账号数@~@1\":\"LINE\",\"转化率@~@1\":\"LINE\"},\"opr\":{\"触发账号数@~@1\":\"sum\",\"转化率@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"触发账号数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"触发账号数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"转化率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"转化率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 856,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4756,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":true,\"fieldName\":\"node_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"a5e27e48dd6944c8f066fb6b14f50f82\",\"schema\":\"ta_dim\",\"table\":\"dim_44_0_19779\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":true,\"fieldName\":\"引导名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"c240616306ef4b15ad99e625e63257d5\",\"schema\":\"ta_dim\",\"table\":\"dim_44_0_19779\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"b5362b8bfb7da76bdc54a3ea8a3ada15\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"触发账号数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"ed7387ec7d94d3df55cc5eb78fbccf76\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"转化率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"1b3d198a0667dd3193f23a284ce7ea20\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "node_id",
+          "columnName": "node_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "引导名称",
+          "columnName": "引导名称"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "触发账号数",
+          "columnName": "触发账号数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "转化率",
+          "columnName": "转化率"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "partitionBy": [
+            {
+              "columnType": "string",
+              "columnOriginalType": "varchar",
+              "columnName": "node_id"
+            }
+          ],
+          "refIndex": 0,
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "WITH user_base AS\r\n(\r\n    select  \"#account_id\",\"$part_date\" \"新增日期\"\r\n    from\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            cast(date(from_unixtime(\"create_role_time\")) as varchar) AS \"$part_date\"\r\n        FROM ta.v_user_44\r\n        WHERE \"create_role_time\" IS NOT NULL\r\n    )\r\n    where       ${PartDate:date1} \r\n),\r\n\r\ndate_base AS\r\n(\r\n    SELECT DISTINCT\r\n        \"新增日期\"\r\n    FROM user_base\r\n),\r\n\r\nevent_base AS\r\n(\r\n    SELECT\r\n        u.\"新增日期\",\r\n        CAST(\r\n            try_cast(try_cast(e.\"node_id\" AS double) AS bigint)\r\n            AS varchar\r\n        ) AS \"node_id\",\r\n        e.\"#account_id\"\r\n    FROM ta.v_event_44 e\r\n    INNER JOIN user_base u\r\n        ON e.\"#account_id\" = u.\"#account_id\"\r\n    WHERE e.\"$part_event\" = 'guide_log'\r\n      AND ${PartDate:date1}\r\n      AND e.\"node_id\" IS NOT NULL\r\n),\r\n\r\nnode_cnt AS\r\n(\r\n    SELECT\r\n        \"新增日期\",\r\n        \"node_id\",\r\n        count(DISTINCT \"#account_id\") AS \"触发账号数\"\r\n    FROM event_base\r\n    GROUP BY\r\n        \"新增日期\",\r\n        \"node_id\"\r\n),\r\n\r\ndenominator AS\r\n(\r\n    SELECT\r\n        \"新增日期\",\r\n        count(DISTINCT \"#account_id\") AS \"分母账号数\"\r\n    FROM event_base\r\n    WHERE \"node_id\" = '5001'\r\n    GROUP BY\r\n        \"新增日期\"\r\n)\r\n\r\nSELECT\r\n    d.\"新增日期\",\r\n    row_number() over(\r\n        PARTITION BY d.\"新增日期\"\r\n        ORDER BY try_cast(m.\"node_id@guide_id\" AS bigint)\r\n    ) AS \"序号\",\r\n    m.\"node_id@guide_id\" AS \"node_id\",\r\n    m.\"node_id@guide_mark\" AS \"引导标识\",\r\n    m.\"node_id@guide_name\" AS \"引导名称\",\r\n    COALESCE(a.\"触发账号数\", 0) AS \"触发账号数\",\r\n    COALESCE(b.\"分母账号数\", 0) AS \"分母账号数\",\r\n    CASE \r\n        WHEN COALESCE(b.\"分母账号数\", 0) = 0 THEN 0\r\n        ELSE COALESCE(a.\"触发账号数\", 0) * 1.0000 / b.\"分母账号数\"\r\n    END AS \"转化率\"\r\nFROM date_base d\r\nCROSS JOIN ta_dim.dim_44_0_19779 m\r\nLEFT JOIN node_cnt a\r\n    ON d.\"新增日期\" = a.\"新增日期\"\r\n   AND m.\"node_id@guide_id\" = a.\"node_id\"\r\nLEFT JOIN denominator b\r\n    ON d.\"新增日期\" = b.\"新增日期\"\r\nORDER BY\r\n    d.\"新增日期\" DESC,\r\n    \"序号\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/06/01 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-06-01",
+          "paramName": "date1",
+          "endTime": "2026-06-02",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 491,
+  "reportDesc": "",
+  "reportId": 4756,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "引导触发"
+}

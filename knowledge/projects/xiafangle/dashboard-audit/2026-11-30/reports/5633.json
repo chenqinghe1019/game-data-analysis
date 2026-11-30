@@ -1,0 +1,383 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "columnSortType": "desc",
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "支付金额",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "支付金额",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "付费人数",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "付费人数",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "付费率",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "付费率",
+        "eventName": "in_out_log,pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "ARPU",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "ARPU",
+        "eventName": "in_out_log,pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "ARPPU",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "ARPPU",
+        "eventName": "pay_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"YGU6yWOc\",\"stage\":\"dist\"},{\"eventUuid\":\"kKP2A9qSAve-fJT1\",\"stage\":\"dist\"},{\"eventUuid\":\"6i9AmE8aHysIUcMj\",\"stage\":\"dist\"},{\"eventUuid\":\"jtSn8aUC8YuF5hsT\",\"stage\":\"dist\"},{\"eventUuid\":\"r3OfN5Yi8s4O46Yv\",\"stage\":\"dist\"}],\"visualInfo\":[{\"name\":\"支付金额\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"YGU6yWOc\"},{\"name\":\"付费人数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"kKP2A9qSAve-fJT1\"},{\"name\":\"付费率\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"6i9AmE8aHysIUcMj\"},{\"name\":\"ARPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"jtSn8aUC8YuF5hsT\"},{\"name\":\"ARPPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"r3OfN5Yi8s4O46Yv\"}],\"markLineInfo\":[],\"stageFlag\":false,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "支付金额",
+        "show": false,
+        "eventUuid": "YGU6yWOc",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费人数",
+        "show": false,
+        "eventUuid": "kKP2A9qSAve-fJT1",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费率",
+        "show": false,
+        "eventUuid": "6i9AmE8aHysIUcMj",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ARPU",
+        "show": false,
+        "eventUuid": "jtSn8aUC8YuF5hsT",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ARPPU",
+        "show": false,
+        "eventUuid": "r3OfN5Yi8s4O46Yv",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 2,
+      "type": "less"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "2"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "dist",
+        "eventUuid": "YGU6yWOc"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "kKP2A9qSAve-fJT1"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "6i9AmE8aHysIUcMj"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "jtSn8aUC8YuF5hsT"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "r3OfN5Yi8s4O46Yv"
+      }
+    ],
+    "stageFlag": false,
+    "byType": "date",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "metricName": "payamount",
+        "filts": [],
+        "eventNameDisplay": "支付金额",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "YGU6yWOc",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "支付金额",
+        "metric": {
+          "depAggregates": [
+            "SUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "payamount",
+          "metricDesc": "支付金额",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      },
+      {
+        "metricName": "payusers",
+        "filts": [],
+        "eventNameDisplay": "付费人数",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "kKP2A9qSAve-fJT1",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "付费人数",
+        "metric": {
+          "depAggregates": [
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "payusers",
+          "metricDesc": "付费人数",
+          "quotaProperties": [],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      },
+      {
+        "metricName": "pay_rate",
+        "filts": [],
+        "eventNameDisplay": "付费率",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "6i9AmE8aHysIUcMj",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "付费率",
+        "metric": {
+          "depAggregates": [
+            "TRIG_USER_NUM",
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            },
+            {
+              "eventName": "in_out_log"
+            }
+          ],
+          "metricName": "pay_rate",
+          "metricDesc": "付费率",
+          "quotaProperties": [],
+          "format": "FORMAT_PERCENT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "in_out_log,pay_log"
+      },
+      {
+        "metricName": "arpu",
+        "filts": [],
+        "eventNameDisplay": "ARPU",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "jtSn8aUC8YuF5hsT",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "ARPU",
+        "metric": {
+          "depAggregates": [
+            "SUM",
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            },
+            {
+              "eventName": "in_out_log"
+            }
+          ],
+          "metricName": "arpu",
+          "metricDesc": "ARPU",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "in_out_log,pay_log"
+      },
+      {
+        "metricName": "arppu",
+        "filts": [],
+        "eventNameDisplay": "ARPPU",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "r3OfN5Yi8s4O46Yv",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "ARPPU",
+        "metric": {
+          "depAggregates": [
+            "SUM",
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "arppu",
+          "metricDesc": "ARPPU",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "2"
+          ],
+          "comparator": "greaterEqual",
+          "tableType": "user",
+          "subTableType": "",
+          "calcuSymbol": "C030",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-09-07",
+          "filterType": "SIMPLE",
+          "columnDesc": "season",
+          "columnName": "season",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "tableType": "user",
+          "propertyRange": "",
+          "propertyRangeType": "def",
+          "columnDesc": "season",
+          "columnName": "season"
+        }
+      ],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "0-7",
+      "startTime": "2026-09-01 00:00:00",
+      "endTime": "2026-09-07 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5633,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "【合服】合服流水（当前赛季划分）"
+}

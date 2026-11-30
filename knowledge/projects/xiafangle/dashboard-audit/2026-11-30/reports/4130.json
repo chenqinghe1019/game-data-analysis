@@ -1,0 +1,142 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"LINE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true},\"2\":{\"isShowName\":false,\"isAdaption\":false,\"isShowTickName\":true,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"均值最高战力@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50}},\"filterFieds\":[{\"id\":\"8010745274af0f6d7430cca69da332f3\",\"name\":\"active_days\",\"dataType\":\"number\",\"value\":\"active_days@~@5\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"f628e69787e8288a0e134e7bc884b343\",\"name\":\"均值最高战力\",\"dataType\":\"number\",\"value\":\"均值最高战力@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}],[]],\"groupFieds\":[[{\"id\":\"8010745274af0f6d7430cca69da332f3\",\"name\":\"active_days\",\"dataType\":\"number\",\"value\":\"active_days@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],[{\"id\":\"8d07dbaa128912fab8b12568f5db6122\",\"name\":\"cumulative_payment_R\",\"dataType\":\"string\",\"value\":\"cumulative_payment_R@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"active_days@~@1\":{\"type\":\"order\",\"orderName\":\"active_days@~@1\",\"orderType\":\"asc\"},\"cumulative_payment_R@~@1\":{\"type\":\"order\",\"orderName\":\"cumulative_payment_R@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"均值最高战力@~@1\":\"LINE\"},\"opr\":{\"power@~@1\":\"avg\",\"均值最高战力@~@1\":\"avg\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"均值最高战力@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"均值最高战力@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 735,
+    "graphType": "LINE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 41,
+    "reportId": 4130,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"active_days\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8010745274af0f6d7430cca69da332f3\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"cumulative_payment_R\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"8d07dbaa128912fab8b12568f5db6122\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"均值最高战力\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"f628e69787e8288a0e134e7bc884b343\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "active_days",
+          "columnName": "active_days"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "cumulative_payment_R",
+          "columnName": "cumulative_payment_R"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A104",
+          "columnDesc": "均值最高战力",
+          "columnName": "均值最高战力"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "bigint",
+          "columnName": "active_days",
+          "order": "asc"
+        },
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(12)",
+          "columnName": "cumulative_payment_R",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "新增日期",
+          "paramRemark": "",
+          "paramName": "time",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "活跃天数",
+          "paramRemark": "",
+          "paramName": "number6",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "服务器id",
+          "paramRemark": "",
+          "paramName": "number8",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT cumulative_payment_R,active_days,round(avg(\"最高战力\"),2) \"均值最高战力\"\n\nFROM \n\n(\nSELECT \"#account_id\",\"region_id\",date(create_role_time) create_role_time,cumulative_payment_R,active_days\n,round(max(power),2) \"最高战力\"\n\nFROM \n\n\n(\nSELECT \nt_1.\"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\",last_logintime\n,active_days,daily_payment,cumulative_payment\n,(CASE \n    WHEN cumulative_payment=0 OR cumulative_payment IS NULL THEN 'a_free'\n    WHEN cumulative_payment>0 AND cumulative_payment<=6 THEN 'b_(0,6]'\n    WHEN cumulative_payment>6 AND cumulative_payment<=30 THEN 'c_(6,30]'\n    WHEN cumulative_payment>30 AND cumulative_payment<=100 THEN 'd_(30,100]'\n    WHEN cumulative_payment>100 AND cumulative_payment<=300 THEN 'e_(100,300]'\n    WHEN cumulative_payment>300 AND cumulative_payment<=500 THEN 'f_(300,500]'\n    WHEN cumulative_payment>500 AND cumulative_payment<=1000 THEN 'g_(500,1000]'\n    WHEN cumulative_payment>1000 THEN 'h_(1000,+)'\nEND) cumulative_payment_R\n,\"$part_date\",\"map_id\",\"battle_uid\",power,battle_star_time,battle_end_time,battle_result,battle_time_s\n,row_number() over(partition by  t_1.\"#account_id\" ORDER BY if(battle_star_time IS NULL,battle_end_time,battle_star_time) DESC) paixu_desc\nFROM \n(    \n    SELECT \n    \"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\",days active_days\n    ,if(sum(login_times)>0,1,0) is_login-- 当天是否登录\n    ,sum(login_times) login_times-- 当天登录次数\n    ,sum(online_time) online_time -- 当天在线时长\n    ,sum(payment) daily_payment -- 当天付费金额\n    ,sum(sum(payment)) over(partition by \"#account_id\" )  cumulative_payment -- 截至当天累计付费金额\n    ,max(last_logintime) last_logintime\n\n    FROM     \n\n    (\n        SELECT \n        a.\"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\"\n        ,date_diff('day',date(create_role_time),date(\"$part_date\")) days,\"$part_date\"\n        ,login_times,online_time,payment,last_logintime\n\n        FROM     \n        ( \n            SELECT \n            \"#account_id\",\"$part_date\"\n            ,count(DISTINCT \"#event_time\") login_times\n            ,sum(\"online_time\") online_time\n            ,sum((\"payment\"/100)) payment\n            ,max(\"#event_time\") last_logintime\n\n            FROM ta.v_event_41 \n            WHERE \"$part_event\" in ('ta_app_start','ta_app_end','active_log','in_out_log','pay_log')  \n            AND ${PartDate:date1}  AND \"domain\"='release'\n            GROUP BY \"#account_id\",\"$part_date\"\n        ) a\n\n        LEFT JOIN \n\n        (\n            SELECT \n            \"#account_id\",\"nick_name\",\"region_id\",\"channel_id\" reg_channel\n            ,(\"create_role_time\") create_role_time\n            ,\"nb_open_id\",\"open_id\"\n            ,date(min((\"create_role_time\")) over(partition by if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\"))) openid_create_role\n            ,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\") ORDER BY \"create_role_time\") active_channel\n            ,\"ad_platform\"\n            FROM ta.v_user_41   \n            WHERE \"domain\"='release'\n        ) b\n\n        ON a.\"#account_id\"=b.\"#account_id\"\n    )\n    WHERE coalesce(\"ad_platform\",'自然量')${Text:text2} and create_role_time ${Time:time} \n    AND days>=0 AND days<=6\n    GROUP BY \"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\",days\n) t_1  ----------- 用户每天活跃、付费、累计付费情况\n\nLEFT JOIN \n\n(\n    SELECT \n    \"#account_id\",\"$part_date\",\"map_id\",\"battle_uid\"\n    ,max(\"power\") power\n    ,max((CASE WHEN \"$part_event\"='battle_star' THEN \"#event_time\" END)) battle_star_time\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN \"#event_time\" END)) battle_end_time\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN \"battle_result\" END)) battle_result\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN round(cast(\"battle_time\" AS double),1) END)) battle_time_s\n    \n    FROM ta.v_event_41 \n    WHERE \"$part_event\" in ('battle_star','battle_result','change_power_log') \n    AND ${PartDate:date1} ------------------ 排除掉滚服玩家缓存战力数据\n\n    GROUP BY  \"#account_id\",\"$part_date\",\"map_id\",\"battle_uid\"\n) t_2 -------------- 战斗开始&结束\n\nON t_1.\"#account_id\"=t_2.\"#account_id\"\nAND t_1.active_days=date_diff('day',date(t_1.create_role_time),date(t_2.\"$part_date\"))\n\nWHERE active_days${Number:number6} \nAND active_days>=0\nAND \"region_id\"${Number:number8} \n)\nGROUP BY \"#account_id\",\"region_id\",date(create_role_time),cumulative_payment_R,active_days\n\n)\n\nGROUP BY  cumulative_payment_R,active_days "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/19 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2026-10-28",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-07-01 00:00:00",
+          "paramName": "time",
+          "endTime": "2026-07-08 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C02",
+          "paramName": "number6"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number8"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 6724,
+  "reportDesc": "",
+  "reportId": 4130,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【前7日体验】每天战力增长情况（累计付费R）"
+}

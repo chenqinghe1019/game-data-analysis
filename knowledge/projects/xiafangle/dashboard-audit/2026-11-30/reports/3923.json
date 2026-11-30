@@ -1,0 +1,99 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowColorScale\":false,\"isShowRowTotal\":false,\"isShowColTotal\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"8874c49272356cae29967459d364ed34\",\"name\":\"角色数\",\"dataType\":\"number\",\"value\":\"角色数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"ecfb7eaf56808a72aeff52dc0fe7ba47\",\"name\":\"次数\",\"dataType\":\"number\",\"value\":\"次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"2a539385fc6aaae0d7f73d206b744e40\",\"name\":\"人均次数\",\"dataType\":\"number\",\"value\":\"人均次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"0861fd57d4f1c5beb63cee84751a82d0\",\"name\":\"location_id\",\"dataType\":\"string\",\"value\":\"location_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"dbe43035e4b98e096d19ea7b894d0cd8\",\"name\":\"location_name\",\"dataType\":\"string\",\"value\":\"location_name@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"2cbbb179f63f2bbe3f2ec7186b605e27\",\"name\":\"change_reason\",\"dataType\":\"string\",\"value\":\"change_reason@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"location_id@~@1\":{\"type\":\"order\",\"orderName\":\"location_id@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"角色数@~@1\":\"LINE\",\"次数@~@1\":\"LINE\",\"人均次数@~@1\":\"LINE\"},\"opr\":{\"角色数@~@1\":\"sum\",\"次数@~@1\":\"sum\",\"人均次数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"角色数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"人均次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"人均次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 672,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 41,
+    "reportId": 3923,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"location_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"0861fd57d4f1c5beb63cee84751a82d0\",\"schema\":\"ta\",\"table\":\"v_event_41\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"location_name\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"dbe43035e4b98e096d19ea7b894d0cd8\",\"schema\":\"ta\",\"table\":\"v_event_41\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"change_reason\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"2cbbb179f63f2bbe3f2ec7186b605e27\",\"schema\":\"ta\",\"table\":\"v_event_41\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"角色数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8874c49272356cae29967459d364ed34\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"ecfb7eaf56808a72aeff52dc0fe7ba47\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"人均次数\",\"fieldOriginalType\":\"decimal(22,2)\",\"fieldType\":\"number\",\"id\":\"2a539385fc6aaae0d7f73d206b744e40\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "location_id",
+          "columnName": "location_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "location_name",
+          "columnName": "location_name"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "change_reason",
+          "columnName": "change_reason"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "角色数",
+          "columnName": "角色数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "次数",
+          "columnName": "次数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "人均次数",
+          "columnName": "人均次数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "location_id",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \"$part_date\",\"location_id\",\"location_name\",\"change_reason\"\n\n,count(DISTINCT \"#account_id\") \"角色数\",count(1) \"次数\",(count(1)*1.00/count(DISTINCT \"#account_id\")) \"人均次数\"\n\nFROM \n(\nSELECT \"#account_id\",\"nb_open_id\",\"channel_id\",\"region_id\",\n\"$part_event\",\"#event_time\",\"$part_date\",\n\"location_id\",\"location_name\",\"change_reason\"\nFROM v_event_41 WHERE \"$part_event\"='ad_log' AND ${PartDate:date1} AND  date_format(\"#event_time\", '%Y-%m-%d %T:%M')>='2025-10-16 09:45'  ----- 限制事件时间\n)\nGROUP BY \"$part_date\",\"location_id\",\"location_name\",\"change_reason\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-1",
+          "startToNow": -1,
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2025-12-19",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 219,
+  "reportDesc": "",
+  "reportId": 3923,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "激励广告"
+}

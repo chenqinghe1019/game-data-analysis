@@ -1,0 +1,116 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"f_ae4cb375_3\",\"name\":\"礼包名\",\"dataType\":\"string\",\"value\":\"礼包名@~@2\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"f_c87e59b1_4\",\"name\":\"新增人数\",\"dataType\":\"number\",\"value\":\"新增人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_1482c050_4\",\"name\":\"付费人数\",\"dataType\":\"number\",\"value\":\"付费人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_23b95e07_3\",\"name\":\"付费率\",\"dataType\":\"number\",\"value\":\"付费率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_9e56780c_6\",\"name\":\"付费人数占比\",\"dataType\":\"number\",\"value\":\"付费人数占比@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_1279b84_4\",\"name\":\"付费金额\",\"dataType\":\"number\",\"value\":\"付费金额@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_24f92728_6\",\"name\":\"付费金额占比\",\"dataType\":\"number\",\"value\":\"付费金额占比@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f_f920258d_5\",\"name\":\"ARPPU\",\"dataType\":\"number\",\"value\":\"ARPPU@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"f_6d16ded7_4\",\"name\":\"新增日期\",\"dataType\":\"datetime\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"f_ae4cb375_3\",\"name\":\"礼包名\",\"dataType\":\"string\",\"value\":\"礼包名@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"新增日期@~@1\":{\"orderName\":\"新增日期@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"付费率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"付费人数占比@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"付费金额@~@1\":{\"type\":\"format\",\"formatType\":\"float_2\"},\"付费金额占比@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"ARPPU@~@1\":{\"type\":\"format\",\"formatType\":\"float_2\"}},\"chartType\":{\"新增人数@~@1\":\"LINE\",\"付费人数@~@1\":\"LINE\",\"付费率@~@1\":\"LINE\",\"付费人数占比@~@1\":\"LINE\",\"付费金额@~@1\":\"LINE\",\"付费金额占比@~@1\":\"LINE\",\"ARPPU@~@1\":\"LINE\"},\"opr\":{\"新增人数@~@1\":\"sum\",\"付费人数@~@1\":\"sum\",\"付费率@~@1\":\"sum\",\"付费人数占比@~@1\":\"sum\",\"付费金额@~@1\":\"sum\",\"付费金额占比@~@1\":\"sum\",\"ARPPU@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"新增人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"新增人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费人数占比@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费人数占比@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费金额@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费金额@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费金额占比@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费金额占比@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"ARPPU@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"ARPPU@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 892,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4814,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_6d16ded7_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_ae4cb375_3\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"礼包名\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_c87e59b1_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"新增人数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_1482c050_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"付费人数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_23b95e07_3\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"付费率\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_9e56780c_6\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"付费人数占比\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_1279b84_4\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"付费金额\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_24f92728_6\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"付费金额占比\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"id\":\"f_f920258d_5\",\"schema\":\"\",\"table\":\"\",\"fieldName\":\"ARPPU\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "礼包名",
+          "columnName": "礼包名"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "新增人数",
+          "columnName": "新增人数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "付费人数",
+          "columnName": "付费人数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "付费率",
+          "columnName": "付费率"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "付费人数占比",
+          "columnName": "付费人数占比"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "付费金额",
+          "columnName": "付费金额"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "付费金额占比",
+          "columnName": "付费金额占比"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "ARPPU",
+          "columnName": "ARPPU"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "新增日期",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nWITH new_account AS (\n    SELECT\n        \"#account_id\",\n        create_role_ts,\n        date_format(create_role_ts, '%Y-%m-%d') AS \"新增日期\"\n    FROM (\n        SELECT\n            \"#account_id\",\n            from_unixtime(CAST(\n                CASE\n                    WHEN min(\"create_role_time\") > 10000000000 THEN min(\"create_role_time\") / 1000\n                    ELSE min(\"create_role_time\")\n                END AS bigint\n            )) AS create_role_ts\n        FROM ta.v_user_44\n        WHERE \"#account_id\" IS NOT NULL\n          AND \"create_role_time\" IS NOT NULL\n          AND \"domain\" = 'release'\n        GROUP BY \"#account_id\"\n    ) t\n    WHERE date(create_role_ts) ${Time:time1}\n),\n\npay_event AS (\n    SELECT\n        e.\"#account_id\",\n        e.\"#event_time\",\n        e.\"order_id\",\n        COALESCE(NULLIF(e.\"product_name\", ''), '未知礼包') AS product_name,\n        CAST(e.\"payment\" AS double) / 100.0 AS payment_rmb\n    FROM ta.v_event_44 e\n    JOIN new_account n\n      ON e.\"#account_id\" = n.\"#account_id\"\n     AND CAST(e.\"$part_date\" AS date) = date(n.create_role_ts)\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.\"#account_id\" IS NOT NULL\n      AND CAST(e.\"payment\" AS double) > 0\n),\npay_ranked AS (\n    SELECT\n        *,\n        row_number() OVER (\n            PARTITION BY \"#account_id\"\n            ORDER BY \"#event_time\", order_id\n        ) AS rn\n    FROM pay_event\n),\nday1_pay AS (\n    SELECT\n        \"#account_id\",\n        sum(payment_rmb) AS day1_pay_rmb,\n        max(CASE WHEN rn = 1 THEN product_name END) AS \"礼包名\"\n    FROM pay_ranked\n    GROUP BY \"#account_id\"\n),\ndate_base AS (\n    SELECT\n        \"新增日期\",\n        count(DISTINCT \"#account_id\") AS new_accounts\n    FROM new_account\n    GROUP BY \"新增日期\"\n),\ndate_pay_base AS (\n    SELECT\n        n.\"新增日期\",\n        count(DISTINCT p.\"#account_id\") AS day1_pay_accounts,\n        sum(p.day1_pay_rmb) AS day1_pay_amount\n    FROM new_account n\n    JOIN day1_pay p\n      ON n.\"#account_id\" = p.\"#account_id\"\n    GROUP BY n.\"新增日期\"\n),\nproduct_pay AS (\n    SELECT\n        n.\"新增日期\",\n        p.\"礼包名\",\n        count(DISTINCT p.\"#account_id\") AS pay_accounts,\n        sum(p.day1_pay_rmb) AS pay_amount\n    FROM new_account n\n    JOIN day1_pay p\n      ON n.\"#account_id\" = p.\"#account_id\"\n    GROUP BY\n        n.\"新增日期\",\n        p.\"礼包名\"\n)\nSELECT\n    p.\"新增日期\",\n    p.\"礼包名\",\n    b.new_accounts AS \"新增人数\",\n    p.pay_accounts AS \"付费人数\",\n    round(p.pay_accounts * 1.0000 / NULLIF(b.new_accounts, 0), 4) AS \"付费率\",\n    round(p.pay_accounts * 1.0000 / NULLIF(pb.day1_pay_accounts, 0), 4) AS \"付费人数占比\",\n    round(p.pay_amount, 2) AS \"付费金额\",\n    round(p.pay_amount * 1.0000 / NULLIF(pb.day1_pay_amount, 0), 4) AS \"付费金额占比\",\n    round(p.pay_amount / NULLIF(p.pay_accounts, 0), 2) AS \"ARPPU\"\nFROM product_pay p\nJOIN date_base b\n  ON p.\"新增日期\" = b.\"新增日期\"\nJOIN date_pay_base pb\n  ON p.\"新增日期\" = pb.\"新增日期\"\nORDER BY\n    p.\"新增日期\" DESC,\n    p.pay_accounts DESC,\n    p.pay_amount DESC,\n    p.\"礼包名\"\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "1-30",
+          "startToNow": -1,
+          "startTime": "2026-05-10 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-06-08 00:00:00",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 4814,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "首日付费分析-按礼包"
+}

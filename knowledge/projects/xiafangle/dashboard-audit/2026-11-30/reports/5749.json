@@ -1,0 +1,70 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {},
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "新增时间",
+          "paramRemark": "",
+          "paramName": "time2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT date(openid_create_role) \"新增时间\",\ncount(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END)) \"新增\",\ncount(DISTINCT (CASE WHEN day=0 AND \"1-1战斗开始\">0 THEN \"nb_open_id\" END)) \"1-1战斗开始\",\ncount(DISTINCT (CASE WHEN day=0 AND \"1-1战斗结算\">0 THEN \"nb_open_id\" END)) \"1-1战斗结算\",\ncount(DISTINCT (CASE WHEN day=0 AND \"1-2战斗开始\">0 THEN \"nb_open_id\" END)) \"1-2战斗开始\",\ncount(DISTINCT (CASE WHEN day=0 AND \"1-2战斗结算\">0 THEN \"nb_open_id\" END)) \"1-2战斗结算\",\ncount(DISTINCT (CASE WHEN day=0 AND \"1-3战斗开始\">0 THEN \"nb_open_id\" END)) \"1-3战斗开始\",\ncount(DISTINCT (CASE WHEN day=0 AND \"1-3战斗结算\">0 THEN \"nb_open_id\" END)) \"1-3战斗结算\",\n\ncount(DISTINCT (CASE WHEN day=0 AND \"付费次数\">0 THEN \"nb_open_id\" END)) \"首日付费\",\ncount(DISTINCT (CASE WHEN day=1 AND \"登录次数\">0 THEN \"nb_open_id\" END)) \"次留\",\n\n\n\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"1-1战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"1-1开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"1-1战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"1-1结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"1-2战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"1-2开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"1-2战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"1-2结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"1-3战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"1-3开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"1-3战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"1-3结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"2-1战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"2-1开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"2-1战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"2-1结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"2-2战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"2-2开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"2-2战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"2-2结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"2-3战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"2-3开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"2-3战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"2-3结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"3-1战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"3-1开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"3-1战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"3-1结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"3-2战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"3-2开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"3-2战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"3-2结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"3-3战斗开始\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"3-3开始漏斗%\",\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"3-3战斗结算\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"3-3结算漏斗%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=0 AND \"付费次数\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"付费率%\",\n\nif(count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))=0,0,\ncount(DISTINCT (CASE WHEN day=1 AND \"登录次数\">0 THEN \"nb_open_id\" END))*1.000/count(DISTINCT (CASE WHEN day=0 AND \"登录次数\">0 THEN \"nb_open_id\" END))) \"次留%\"\nFROM \n(\nSELECT \nt_1.\"#account_id\",\"nb_open_id\",\"open_id\",openid_create_role,active_channel,\"ad_platform\"\n,date_diff('day',date(openid_create_role),date(\"$part_date\")) day\n,\"登录次数\"\n,\"1-1战斗开始\"\n,\"1-1战斗结算\"\n,\"1-2战斗开始\"\n,\"1-2战斗结算\"\n,\"1-3战斗开始\"\n,\"1-3战斗结算\"\n,\"2-1战斗开始\"\n,\"2-1战斗结算\"\n,\"2-2战斗开始\"\n,\"2-2战斗结算\"\n,\"2-3战斗开始\"\n,\"2-3战斗结算\"\n,\"3-1战斗开始\"\n,\"3-1战斗结算\"\n,\"3-2战斗开始\"\n,\"3-2战斗结算\"\n,\"3-3战斗开始\"\n,\"3-3战斗结算\"\n,\"付费次数\",\"付费金额\"\nFROM \n(\n    SELECT \"#account_id\",if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\") \"nb_open_id\",\"open_id\",date(min(from_unixtime(\"create_role_time\")) over(partition by if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\"))) openid_create_role\n    ,FIRST_VALUE(if(\"channel_id\" IS NULL,'2',\"channel_id\")) OVER(PARTITION BY if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\") ORDER BY from_unixtime(\"create_role_time\"))  active_channel\n    ,if(\"ad_platform\" IS NULL ,'nature',\"ad_platform\" ) \"ad_platform\" \n    ,\"ad_adverser_id\" \"广告主ID\"\n    ,\"ad_campaign_id\" \"广告计划ID\"\n    ,\"ad_campaign_name\" \"广告计划名称\"\n    ,\"ad_creative_id\" \"广告创意ID\"\n    ,\"ad_creative_name\" \"广告创意名称\"\n    ,\"ad_id\" \"广告ID\"\n    ,\"ad_mid3\" \"巨量引擎视频素材ID\"\n    ,\"ad_name\" \"广告名称\"\n    ,\"ad_operator_name\" \"优化师\"\n    ,\"ad_promoted_id\" \"推广活动ID\"\n    ,\"ad_promoted_name\" \"推广活动名称\"\n    FROM ta.v_user_22   WHERE  \"domain\"='release' \n) t_1\nLEFT JOIN \n(\n    SELECT  \"#account_id\",\"$part_date\"\n    ,count(DISTINCT logintime) \"登录次数\"\n    ,count(DISTINCT battle_logt_time_101) \"1-1战斗开始\"\n    ,count(DISTINCT   battle_end_time_101) \"1-1战斗结算\"\n    ,count(DISTINCT battle_logt_time_102) \"1-2战斗开始\"\n    ,count(DISTINCT   battle_end_time_102) \"1-2战斗结算\"\n    ,count(DISTINCT battle_logt_time_103) \"1-3战斗开始\"\n    ,count(DISTINCT   battle_end_time_103) \"1-3战斗结算\"\n    ,count(DISTINCT battle_start_time_201) \"2-1战斗开始\"\n    ,count(DISTINCT   battle_end_time_201) \"2-1战斗结算\"\n    ,count(DISTINCT battle_start_time_202) \"2-2战斗开始\"\n    ,count(DISTINCT   battle_end_time_202) \"2-2战斗结算\"\n    ,count(DISTINCT battle_start_time_203) \"2-3战斗开始\"\n    ,count(DISTINCT   battle_end_time_203) \"2-3战斗结算\"\n    ,count(DISTINCT battle_start_time_301) \"3-1战斗开始\"\n    ,count(DISTINCT   battle_end_time_301) \"3-1战斗结算\"\n    ,count(DISTINCT battle_start_time_302) \"3-2战斗开始\"\n    ,count(DISTINCT   battle_end_time_302) \"3-2战斗结算\"\n    ,count(DISTINCT battle_start_time_303) \"3-3战斗开始\"\n    ,count(DISTINCT   battle_end_time_303) \"3-3战斗结算\"\n    ,count(DISTINCT paytime) \"付费次数\"\n    ,sum(payment) \"付费金额\"\n    \n    FROM \n    (\n    SELECT \"#account_id\",\"$part_date\",\"#event_time\",\"$part_event\"\n    ,(CASE WHEN \"$part_event\" in ('ta_app_start','ta_app_end','active_log','log_in_out') THEN \"#event_time\" END) logintime  ---- 登录登出行为\n    ,(CASE WHEN \"$part_event\" in ('battle_log') AND \"map_id\"=101 THEN \"#event_time\" END)  battle_logt_time_101 ---- 1-1开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=101 THEN \"#event_time\" END)  battle_end_time_101 ---- 1-1开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log') AND \"map_id\"=102 THEN \"#event_time\" END)  battle_logt_time_102 ---- 1-2开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=102 THEN \"#event_time\" END)  battle_end_time_102 ---- 1-2开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log') AND \"map_id\"=103 THEN \"#event_time\" END)  battle_logt_time_103 ---- 1-3开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=103 THEN \"#event_time\" END)  battle_end_time_103 ---- 1-3开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log')  AND \"map_id\"=201 THEN \"#event_time\" END)  battle_start_time_201 ---- 2-1开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=201 THEN \"#event_time\" END)  battle_end_time_201 ---- 2-1开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log')  AND \"map_id\"=202 THEN \"#event_time\" END)  battle_start_time_202 ---- 2-2开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=202 THEN \"#event_time\" END)  battle_end_time_202 ---- 2-2开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log')  AND \"map_id\"=203 THEN \"#event_time\" END)  battle_start_time_203 ---- 2-3开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=203 THEN \"#event_time\" END)  battle_end_time_203 ---- 2-3开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log')  AND \"map_id\"=301 THEN \"#event_time\" END)  battle_start_time_301 ---- 3-1开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=301 THEN \"#event_time\" END)  battle_end_time_301 ---- 3-1开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log')  AND \"map_id\"=302 THEN \"#event_time\" END)  battle_start_time_302 ---- 3-2开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=302 THEN \"#event_time\" END)  battle_end_time_302 ---- 3-2开始结算\n    ,(CASE WHEN \"$part_event\" in ('battle_log')  AND \"map_id\"=303 THEN \"#event_time\" END)  battle_start_time_303 ---- 3-3开始战斗\n    ,(CASE WHEN \"$part_event\" in ('battle_result') AND \"map_id\"=303 THEN \"#event_time\" END)  battle_end_time_303 ---- 3-3开始结算\n    ,(CASE WHEN \"$part_event\" in ('pay_log') AND  \"payment\">0  THEN \"#event_time\" END) paytime  ---- 付费行为\n    ,(CASE WHEN \"$part_event\"='pay_log' AND  \"payment\">0 THEN (\"payment\"/100) END) payment ---- 付费金额\n    \n    FROM ta.v_event_22 WHERE \"$part_event\" in ('ta_app_start','ta_app_end','active_log','log_in_out','pay_log','battle_log','battle_result')  \n    AND date(\"$part_date\")${Time:time1}\n    AND (CASE WHEN \"$part_event\" in ('battle_log','battle_result') THEN \"map_id\" in (101,102,103,201,202,203,301,302,303) ELSE \"map_id\" IS NULL END)\n    )\n    GROUP BY \"#account_id\",\"$part_date\"\n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\"\nWHERE date(openid_create_role)${Time:time2} AND \"ad_platform\"${Text:text3} \n)\nGROUP BY date(openid_create_role)\nORDER BY date(openid_create_role) DESC "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2026-08-20 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-08-26 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "0-7",
+          "startToNow": -1,
+          "startTime": "2026-08-20 00:00:00",
+          "paramName": "time2",
+          "endTime": "2026-08-26 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 38348,
+  "reportDesc": "",
+  "reportId": 5749,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "新增前期关键行为转化（nb_open_id）(1)"
+}

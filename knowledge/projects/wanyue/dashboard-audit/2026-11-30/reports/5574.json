@@ -1,0 +1,104 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"4e195e26bc1840b7e0fc664d41ca70df\",\"name\":\"人均日终存量\",\"dataType\":\"number\",\"value\":\"人均日终存量@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"b5362b8bfb7da76bdc54a3ea8a3ada15\",\"name\":\"新增日期\",\"dataType\":\"string\",\"value\":\"新增日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"name\":\"首日付费分层\",\"dataType\":\"string\",\"value\":\"首日付费分层@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"9979736267f64dd679105058938fed53\",\"name\":\"分层新增人数\",\"dataType\":\"number\",\"value\":\"分层新增人数@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"e9a95e956d86d21686a807d0edd812af\",\"name\":\"累计天数\",\"dataType\":\"string\",\"value\":\"累计天数@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"ff374f1163daa4136353b9603e63dbd0\",\"name\":\"资源名称\",\"dataType\":\"string\",\"value\":\"资源名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"人均日终存量@~@1\":\"LINE\"},\"opr\":{\"人均日终存量@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"人均日终存量@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"人均日终存量@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1016,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 5574,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增日期\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"b5362b8bfb7da76bdc54a3ea8a3ada15\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"首日付费分层\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"7b66b4daeefefa7cb3f1f6e16623468f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"分层新增人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"9979736267f64dd679105058938fed53\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"累计天数\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"e9a95e956d86d21686a807d0edd812af\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"资源名称\",\"fieldOriginalType\":\"varchar(4)\",\"fieldType\":\"string\",\"id\":\"ff374f1163daa4136353b9603e63dbd0\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"人均日终存量\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"4e195e26bc1840b7e0fc664d41ca70df\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "新增日期",
+          "columnName": "新增日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "首日付费分层",
+          "columnName": "首日付费分层"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "分层新增人数",
+          "columnName": "分层新增人数"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "累计天数",
+          "columnName": "累计天数"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "资源名称",
+          "columnName": "资源名称"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "人均日终存量",
+          "columnName": "人均日终存量"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    row_number() OVER\r\n    (\r\n        ORDER BY\r\n            t.\"日期排序\",\r\n            try_cast(t.\"新增日期\" AS date) DESC,\r\n            t.day_n,\r\n            t.\"分层排序\",\r\n            t.\"资源排序\"\r\n    ) AS \"序号\",\r\n    t.\"新增日期\",\r\n    concat('D', cast(t.day_n AS varchar)) AS \"累计天数\",\r\n    t.\"首日付费分层\",\r\n    t.\"资源ID\",\r\n    t.\"资源名称\",\r\n    t.\"分层新增人数\",\r\n    t.\"当日有记录人数\",\r\n    t.\"记录覆盖率\",\r\n    t.\"人均日终存量\",\r\n    t.\"日终存量中位数\",\r\n    t.\"日终存量合计\"\r\nFROM\r\n(\r\n    SELECT\r\n        CASE\r\n            WHEN GROUPING(q.\"新增日期\") = 1\r\n                THEN '日期汇总'\r\n            ELSE cast(q.\"新增日期\" AS varchar)\r\n        END AS \"新增日期\",\r\n\r\n        CASE\r\n            WHEN GROUPING(q.\"新增日期\") = 1 THEN 0\r\n            ELSE 1\r\n        END AS \"日期排序\",\r\n\r\n        q.day_n,\r\n        q.\"首日付费分层\",\r\n        q.\"分层排序\",\r\n        q.\"资源ID\",\r\n\r\n        CASE\r\n            WHEN q.\"资源ID\" = 1 THEN '钻石'\r\n            WHEN q.\"资源ID\" = 3 THEN '能量饮料'\r\n            WHEN q.\"资源ID\" = 20 THEN '巴士票'\r\n            WHEN q.\"资源ID\" = 1000006 THEN '高级灵签'\r\n            WHEN q.\"资源ID\" = 1000103 THEN '铁锭'\r\n            WHEN q.\"资源ID\" = 24 THEN '天赋石'\r\n        END AS \"资源名称\",\r\n\r\n        CASE\r\n            WHEN q.\"资源ID\" = 1 THEN 1\r\n            WHEN q.\"资源ID\" = 3 THEN 2\r\n            WHEN q.\"资源ID\" = 20 THEN 3\r\n            WHEN q.\"资源ID\" = 1000006 THEN 4\r\n            WHEN q.\"资源ID\" = 1000103 THEN 5\r\n            WHEN q.\"资源ID\" = 24 THEN 6\r\n        END AS \"资源排序\",\r\n\r\n        CASE\r\n            WHEN GROUPING(q.\"新增日期\") = 1\r\n                THEN max(q.\"日期汇总分层新增人数\")\r\n            ELSE max(q.\"分层新增人数\")\r\n        END AS \"分层新增人数\",\r\n\r\n        count(DISTINCT q.\"#account_id\") AS \"当日有记录人数\",\r\n\r\n        round(\r\n            count(DISTINCT q.\"#account_id\") * 1.0000\r\n            / nullif(\r\n                CASE\r\n                    WHEN GROUPING(q.\"新增日期\") = 1\r\n                        THEN max(q.\"日期汇总分层新增人数\")\r\n                    ELSE max(q.\"分层新增人数\")\r\n                END,\r\n                0\r\n            ),\r\n            4\r\n        ) AS \"记录覆盖率\",\r\n\r\n        round(avg(q.\"日终存量\"), 2) AS \"人均日终存量\",\r\n\r\n        round(\r\n            approx_percentile(q.\"日终存量\", 0.5),\r\n            2\r\n        ) AS \"日终存量中位数\",\r\n\r\n        round(sum(q.\"日终存量\"), 2) AS \"日终存量合计\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            p.\"#account_id\",\r\n            p.\"新增日期\",\r\n            p.\"首日付费分层\",\r\n            p.\"分层排序\",\r\n            p.\"分层新增人数\",\r\n            p.\"日期汇总分层新增人数\",\r\n\r\n            date_diff(\r\n                'day',\r\n                p.\"新增日期\",\r\n                r.\"资源日期\"\r\n            ) + 1 AS day_n,\r\n\r\n            r.\"资源ID\",\r\n            r.\"日终存量\"\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                c.\"#account_id\",\r\n                c.\"新增日期\",\r\n                c.\"首日付费分层\",\r\n                c.\"分层排序\",\r\n\r\n                count(*) OVER\r\n                (\r\n                    PARTITION BY\r\n                        c.\"新增日期\",\r\n                        c.\"首日付费分层\",\r\n                        c.\"分层排序\"\r\n                ) AS \"分层新增人数\",\r\n\r\n                count(*) OVER\r\n                (\r\n                    PARTITION BY\r\n                        c.\"首日付费分层\",\r\n                        c.\"分层排序\"\r\n                ) AS \"日期汇总分层新增人数\"\r\n\r\n            FROM\r\n            (\r\n                SELECT DISTINCT\r\n                    b.\"#account_id\",\r\n                    b.\"新增日期\",\r\n\r\n                    CASE\r\n                        WHEN coalesce(b.first_day_pay, 0) = 0\r\n                            THEN 'a_free'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 0\r\n                            AND coalesce(b.first_day_pay, 0) <= 6\r\n                            THEN 'b_(0,6]'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 6\r\n                            AND coalesce(b.first_day_pay, 0) <= 30\r\n                            THEN 'c_(6,30]'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 30\r\n                            AND coalesce(b.first_day_pay, 0) <= 100\r\n                            THEN 'd_(30,100]'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 100\r\n                            AND coalesce(b.first_day_pay, 0) <= 300\r\n                            THEN 'e_(100,300]'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 300\r\n                            AND coalesce(b.first_day_pay, 0) <= 500\r\n                            THEN 'f_(300,500]'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 500\r\n                            AND coalesce(b.first_day_pay, 0) <= 1000\r\n                            THEN 'g_(500,1000]'\r\n                        WHEN coalesce(b.first_day_pay, 0) > 1000\r\n                            THEN 'h_(1000,+)'\r\n                    END AS \"首日付费分层\",\r\n\r\n                    CASE\r\n                        WHEN coalesce(b.first_day_pay, 0) = 0 THEN 1\r\n                        WHEN coalesce(b.first_day_pay, 0) > 0\r\n                            AND coalesce(b.first_day_pay, 0) <= 6\r\n                            THEN 2\r\n                        WHEN coalesce(b.first_day_pay, 0) > 6\r\n                            AND coalesce(b.first_day_pay, 0) <= 30\r\n                            THEN 3\r\n                        WHEN coalesce(b.first_day_pay, 0) > 30\r\n                            AND coalesce(b.first_day_pay, 0) <= 100\r\n                            THEN 4\r\n                        WHEN coalesce(b.first_day_pay, 0) > 100\r\n                            AND coalesce(b.first_day_pay, 0) <= 300\r\n                            THEN 5\r\n                        WHEN coalesce(b.first_day_pay, 0) > 300\r\n                            AND coalesce(b.first_day_pay, 0) <= 500\r\n                            THEN 6\r\n                        WHEN coalesce(b.first_day_pay, 0) > 500\r\n                            AND coalesce(b.first_day_pay, 0) <= 1000\r\n                            THEN 7\r\n                        WHEN coalesce(b.first_day_pay, 0) > 1000\r\n                            THEN 8\r\n                    END AS \"分层排序\"\r\n\r\n                FROM\r\n                (\r\n                    SELECT\r\n                        u.\"#account_id\",\r\n                        u.\"新增日期\",\r\n                        fp.first_day_pay\r\n\r\n                    FROM\r\n                    (\r\n                        SELECT DISTINCT\r\n                            \"#account_id\",\r\n                            try_cast(\"$part_date\" AS date) AS \"新增日期\"\r\n                        FROM\r\n                        (\r\n                            SELECT\r\n                                \"#account_id\",\r\n                                cast(\r\n                                    date(create_role_time) AS varchar\r\n                                ) AS \"$part_date\"\r\n                            FROM ta.v_user_41\r\n                            WHERE \"domain\" = 'release'\r\n                                AND create_role_time IS NOT NULL\r\n                        ) user_src\r\n                        WHERE ${PartDate:date}\r\n                    ) u\r\n\r\n                    INNER JOIN\r\n                    (\r\n                        SELECT DISTINCT\r\n                            \"#account_id\",\r\n                            \"$part_date\"\r\n                        FROM ta.v_event_41\r\n                        WHERE ${PartDate:date}\r\n                            AND \"#event_name\" = 'in_out_log'\r\n                    ) active\r\n                        ON u.\"#account_id\" = active.\"#account_id\"\r\n                        AND cast(u.\"新增日期\" AS varchar) = active.\"$part_date\"\r\n\r\n                    LEFT JOIN\r\n                    (\r\n                        SELECT\r\n                            \"#account_id\",\r\n                            \"$part_date\",\r\n\r\n                            round(\r\n                                sum(\r\n                                    coalesce(\r\n                                        try_cast(payment AS double),\r\n                                        0\r\n                                    )\r\n                                ) / 100.0000,\r\n                                2\r\n                            ) AS first_day_pay\r\n\r\n                        FROM ta.v_event_41\r\n                        WHERE ${PartDate:date}\r\n                            AND \"#event_name\" = 'pay_log'\r\n                        GROUP BY\r\n                            \"#account_id\",\r\n                            \"$part_date\"\r\n                    ) fp\r\n                        ON u.\"#account_id\" = fp.\"#account_id\"\r\n                        AND cast(u.\"新增日期\" AS varchar) = fp.\"$part_date\"\r\n                ) b\r\n            ) c\r\n        ) p\r\n\r\n        INNER JOIN\r\n        (\r\n            SELECT\r\n                \"#account_id\",\r\n                try_cast(\"$part_date\" AS date) AS \"资源日期\",\r\n                cast(item_id AS bigint) AS \"资源ID\",\r\n\r\n                max_by(\r\n                    item_result,\r\n                    \"#event_time\"\r\n                ) AS \"日终存量\"\r\n\r\n            FROM ta.v_event_41\r\n            WHERE ${PartDate:date1}\r\n                AND\r\n                (\r\n                    (\r\n                        \"#event_name\" = 'money_log'\r\n                        AND cast(item_id AS bigint) IN (1, 3)\r\n                    )\r\n                    OR\r\n                    (\r\n                        \"#event_name\" = 'item_log'\r\n                        AND cast(item_id AS bigint) IN\r\n                        (\r\n                            20,\r\n                            1000006,\r\n                            1000103,\r\n                            24\r\n                        )\r\n                    )\r\n                )\r\n                AND item_result IS NOT NULL\r\n            GROUP BY\r\n                \"#account_id\",\r\n                try_cast(\"$part_date\" AS date),\r\n                cast(item_id AS bigint)\r\n        ) r\r\n            ON p.\"#account_id\" = r.\"#account_id\"\r\n            AND date_diff(\r\n                'day',\r\n                p.\"新增日期\",\r\n                r.\"资源日期\"\r\n            ) BETWEEN 0 AND 6\r\n    ) q\r\n\r\n    GROUP BY GROUPING SETS\r\n    (\r\n        (\r\n            q.\"新增日期\",\r\n            q.day_n,\r\n            q.\"首日付费分层\",\r\n            q.\"分层排序\",\r\n            q.\"资源ID\"\r\n        ),\r\n        (\r\n            q.day_n,\r\n            q.\"首日付费分层\",\r\n            q.\"分层排序\",\r\n            q.\"资源ID\"\r\n        )\r\n    )\r\n) t\r\nORDER BY\r\n    t.\"日期排序\",\r\n    try_cast(t.\"新增日期\" AS date) DESC,\r\n    t.day_n,\r\n    t.\"分层排序\",\r\n    t.\"资源排序\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-07-01",
+          "paramName": "date",
+          "endTime": "2026-07-08",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/07/01 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2026-07-01",
+          "paramName": "date1",
+          "endTime": "2026-07-13",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 10564,
+  "reportDesc": "",
+  "reportId": 5574,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分首日付费R】新增n日人均剩余资源"
+}

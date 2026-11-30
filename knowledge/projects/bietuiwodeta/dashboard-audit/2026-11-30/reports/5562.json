@@ -1,0 +1,134 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"8874c49272356cae29967459d364ed34\",\"name\":\"角色数\",\"dataType\":\"number\",\"value\":\"角色数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"2123aac5458f8a71d775f7d3adec23c6\",\"name\":\"平均每日在线时长（分钟）\",\"dataType\":\"number\",\"value\":\"平均每日在线时长（分钟）@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"3606a448ed9a22ead7e37f7bb3326b91\",\"name\":\"channel_id\",\"dataType\":\"string\",\"value\":\"channel_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"4afc6fc18f1a577da70e9b0f7b819baa\",\"name\":\"区间排序\",\"dataType\":\"number\",\"value\":\"区间排序@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"4a6f11bf729f3b2371f5abd27374cdb0\",\"name\":\"在线时长区间\",\"dataType\":\"string\",\"value\":\"在线时长区间@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"574bbea43b56cc794531b5e4983de678\",\"name\":\"$part_date\",\"dataType\":\"datetime\",\"value\":\"$part_date@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"$part_date@~@1\":{\"type\":\"order\",\"orderName\":\"$part_date@~@1\",\"orderType\":\"desc\"},\"channel_id@~@1\":{\"type\":\"order\",\"orderName\":\"channel_id@~@1\",\"orderType\":\"desc\"},\"区间排序@~@1\":{\"type\":\"order\",\"orderName\":\"区间排序@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"平均每日在线时长（分钟）@~@1\":\"LINE\",\"角色数@~@1\":\"LINE\"},\"opr\":{\"平均每日在线时长（分钟）@~@1\":\"avg\",\"角色数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"角色数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"平均每日在线时长（分钟）@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"平均每日在线时长（分钟）@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1009,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 51,
+    "reportId": 5562,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"channel_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"3606a448ed9a22ead7e37f7bb3326b91\",\"schema\":\"ta\",\"table\":\"v_user_51\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"区间排序\",\"fieldOriginalType\":\"integer\",\"fieldType\":\"number\",\"id\":\"4afc6fc18f1a577da70e9b0f7b819baa\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"在线时长区间\",\"fieldOriginalType\":\"varchar(7)\",\"fieldType\":\"string\",\"id\":\"4a6f11bf729f3b2371f5abd27374cdb0\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"$part_date\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"574bbea43b56cc794531b5e4983de678\",\"schema\":\"ta\",\"table\":\"v_event_51\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"角色数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8874c49272356cae29967459d364ed34\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"平均每日在线时长（分钟）\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"2123aac5458f8a71d775f7d3adec23c6\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "channel_id",
+          "columnName": "channel_id"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "区间排序",
+          "columnName": "区间排序"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "在线时长区间",
+          "columnName": "在线时长区间"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "$part_date",
+          "columnName": "$part_date"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "角色数",
+          "columnName": "角色数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A104",
+          "columnDesc": "平均每日在线时长（分钟）",
+          "columnName": "平均每日在线时长（分钟）"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "channel_id",
+          "order": "desc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "integer",
+          "columnName": "区间排序",
+          "order": "asc"
+        },
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "varchar",
+          "columnName": "$part_date",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角时间",
+          "paramRemark": "",
+          "paramName": "time2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "创角天数",
+          "paramRemark": "",
+          "paramName": "number3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \"channel_id\",\"$part_date\"\r\n,COALESCE(\"区间排序\",0) \"区间排序\"\r\n,COALESCE(\"在线时长区间\",'汇总') \"在线时长区间\"\r\n,COUNT(DISTINCT \"#account_id\") \"角色数\"\r\n,ROUND(SUM(\"每日在线时长（分钟）\"),2) \"总在线时长（分钟）\"\r\n,ROUND(AVG(\"每日在线时长（分钟）\"),2) \"平均每日在线时长（分钟）\"\r\nFROM\r\n(\r\nSELECT \"#account_id\",\"channel_id\",\"$part_date\",days,\"每日在线时长（分钟）\"\r\n,CASE WHEN \"每日在线时长（分钟）\"=0 THEN '0分钟'\r\n      WHEN \"每日在线时长（分钟）\"<=10 THEN '0-10分钟'\r\n      WHEN \"每日在线时长（分钟）\"<=30 THEN '10-30分钟'\r\n      WHEN \"每日在线时长（分钟）\"<=60 THEN '30-60分钟'\r\n      WHEN \"每日在线时长（分钟）\"<=120 THEN '1-2小时'\r\n      WHEN \"每日在线时长（分钟）\"<=180 THEN '2-3小时'\r\n      WHEN \"每日在线时长（分钟）\"<=300 THEN '3-5小时'\r\n      ELSE '5小时以上' END \"在线时长区间\"\r\n,CASE WHEN \"每日在线时长（分钟）\"=0 THEN 0\r\n      WHEN \"每日在线时长（分钟）\"<=10 THEN 1\r\n      WHEN \"每日在线时长（分钟）\"<=30 THEN 2\r\n      WHEN \"每日在线时长（分钟）\"<=60 THEN 3\r\n      WHEN \"每日在线时长（分钟）\"<=120 THEN 4\r\n      WHEN \"每日在线时长（分钟）\"<=180 THEN 5\r\n      WHEN \"每日在线时长（分钟）\"<=300 THEN 6\r\n      ELSE 7 END \"区间排序\"\r\nFROM\r\n(\r\nSELECT a.\"#account_id\",a.\"channel_id\",b.\"$part_date\"\r\n,date_diff('day',date(a.\"create_role_time\"),date(b.\"$part_date\")) days\r\n,ROUND(b.online_seconds/60,2) \"每日在线时长（分钟）\"\r\nFROM\r\n(\r\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"nb_open_id\",\"open_id\",\"domain\",\"total_pay_amount\"\r\n,\"create_role_time\",MIN(\"create_role_time\") OVER(PARTITION BY \"nb_open_id\") openid_create_role\r\n,\"latest_login_time\",\"latest_online_time\"\r\n,\"channel_id\",FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY \"create_role_time\") active_channel\r\nFROM ta.v_user_51\r\n) a\r\nJOIN\r\n(\r\nSELECT \"#account_id\",\"$part_date\"\r\n,SUM(COALESCE(CAST(\"online_time\" AS DOUBLE),0)) online_seconds\r\nFROM ta.v_event_51\r\nWHERE \"$part_event\"='in_out_log' AND ${PartDate:date1}\r\nGROUP BY \"#account_id\",\"$part_date\"\r\n) b\r\nON a.\"#account_id\"=b.\"#account_id\"\r\nWHERE date(a.\"create_role_time\")${Time:time2}\r\n)\r\nWHERE days${Number:number3}\r\n)\r\nGROUP BY GROUPING SETS\r\n(\r\n(\"channel_id\",\"$part_date\",\"区间排序\",\"在线时长区间\")\r\n,(\"channel_id\",\"$part_date\")\r\n)\r\nORDER BY \"channel_id\",\"$part_date\",\"区间排序\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startToNow": -1,
+          "startTime": "2026-08-27",
+          "paramName": "date1",
+          "endTime": "2026-09-02",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Time",
+          "quota": "C04",
+          "paramName": "time2"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 914,
+  "reportDesc": "",
+  "reportId": 5562,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "在线时长"
+}

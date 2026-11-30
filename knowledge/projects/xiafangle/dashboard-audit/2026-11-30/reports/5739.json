@@ -1,0 +1,104 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "aggregateData": {
+      "typeList": [
+        "sum"
+      ],
+      "show": true
+    },
+    "rowSpanType": "fold",
+    "compareData": {
+      "show": true,
+      "monthOnMonth": [
+        "DEF"
+      ],
+      "yearOnYear": [
+        "Y"
+      ]
+    },
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "customEvent": "",
+        "quota": "#vp@payment_rmb",
+        "eventNameDisplay": "月流水",
+        "checked": "1",
+        "eventName": "pay_log",
+        "analysis": "A103",
+        "type": 0,
+        "analysisDesc": "总和"
+      }
+    ],
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "checked": "1",
+        "groups": [
+          "总体"
+        ]
+      }
+    ],
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"sAKZl63E\",\"stage\":\"sum\"}],\"visualInfo\":[{\"name\":\"月流水\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"sAKZl63E\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"date\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1,\"intervalDateValue\":\"合计\",\"intervalGroupValue\":\"合计\",\"intervalHistogramType\":\"user\",\"retentionTableShowType\":\"date\",\"funnelType\":\"conversion\"}",
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "月流水",
+        "eventUuid": "sAKZl63E",
+        "analysis": "SUM",
+        "type": "normal",
+        "analysisDesc": "总和",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "付费金额（元）",
+        "eventDesc": "付费",
+        "quota": "#vp@payment_rmb",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "queryFeature": {
+        "globalQueryOn": false,
+        "approximateOn": false
+      },
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2025-04-17",
+          "filterType": "SIMPLE",
+          "columnDesc": "环境",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [],
+      "timeParticleSize": "month",
+      "relation": "and",
+      "firstDayOfWeek": 1,
+      "recentDay": "0-121",
+      "startTime": "2026-04-13 00:00:00",
+      "endTime": "2026-08-11 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5739,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "月流水"
+}

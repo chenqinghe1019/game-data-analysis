@@ -1,0 +1,60 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体平台",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\n    t.reg_date AS \"新增日期\",\n    t.ad_platform AS \"媒体平台\",\n    t.R,\n\n    count(DISTINCT if(login_days=1,nb_open_id,NULL)) AS \"新增\",\n\n    round(sum(if(pay_days=1,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV1\",\n    round(sum(if(pay_days<=2,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV2\",\n    round(sum(if(pay_days<=3,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV3\",\n    round(sum(if(pay_days<=4,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV4\",\n    round(sum(if(pay_days<=5,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV5\",\n    round(sum(if(pay_days<=6,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV6\",\n    round(sum(if(pay_days<=7,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV7\",\n    round(sum(if(pay_days<=8,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV8\",\n    round(sum(if(pay_days<=9,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV9\",\n    round(sum(if(pay_days<=10,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV10\",\n    round(sum(if(pay_days<=11,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV11\",\n    round(sum(if(pay_days<=12,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV12\",\n    round(sum(if(pay_days<=13,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV13\",\n    round(sum(if(pay_days<=14,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV14\",\n\n    round(sum(if(pay_days<=21,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV21\",\n    round(sum(if(pay_days<=30,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV30\",\n    round(sum(if(pay_days<=45,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV45\",\n    round(sum(if(pay_days<=60,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV60\",\n    round(sum(if(pay_days<=75,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV75\",\n    round(sum(if(pay_days<=90,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV90\",\n    round(sum(if(pay_days<=105,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV105\",\n    round(sum(if(pay_days<=120,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV120\",\n    round(sum(if(pay_days<=135,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV135\",\n    round(sum(if(pay_days<=150,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV150\",\n    round(sum(if(pay_days<=180,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV180\",\n    round(sum(if(pay_days<=210,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV210\",\n    round(sum(if(pay_days<=240,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV240\",\n    round(sum(if(pay_days<=270,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV270\",\n    round(sum(if(pay_days<=300,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV300\",\n    round(sum(if(pay_days<=330,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV330\",\n    round(sum(if(pay_days<=360,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV360\",\n\n    round(sum(if(pay_days<=10000,payment,0))*1.00/nullif(count(DISTINCT if(login_days=1,nb_open_id,NULL)),0),2) AS \"LTV终身\"\n\nFROM\n(\n    -- 1. 首日R分层\n    SELECT\n        reg_date,\n        ad_platform,\n        nb_open_id,\n        login_days,\n        pay_days,\n        payment,\n\n        CASE\n            WHEN first_payment IS NULL OR first_payment <= 0\n                THEN 'a_free'\n\n            WHEN first_payment <= 6\n                THEN 'b_(0,6]'\n\n            WHEN first_payment <= 30\n                THEN 'c_(6,30]'\n\n            WHEN first_payment <= 100\n                THEN 'd_(30,100]'\n\n            WHEN first_payment <= 300\n                THEN 'e_(100,300]'\n\n            WHEN first_payment <= 500\n                THEN 'f_(300,500]'\n\n            WHEN first_payment <= 1000\n                THEN 'g_(500,1000]'\n\n            WHEN first_payment > 1000\n                THEN 'h_(1000,+)'\n        END AS R\n\n    FROM\n    (\n        -- 2. 账号维度首日累计付费\n        SELECT\n            a.*,\n\n            round(\n                sum(\n                    if(\n                        pay_days = 1,\n                        coalesce(payment, 0),\n                        0\n                    )\n                ) OVER (\n                    PARTITION BY nb_open_id\n                ),\n                2\n            ) AS first_payment\n\n        FROM\n        (\n            -- 3. 登录、付费及用户信息关联\n            SELECT\n                t_3.\"#account_id\",\n                t_4.nb_open_id,\n                t_4.ad_platform,\n\n                date(t_4.openid_create_role) AS reg_date,\n\n                t_3.logindate,\n                t_3.paydate,\n\n                coalesce(t_3.payment, 0) AS payment,\n\n                date_diff(\n                    'day',\n                    date(t_4.openid_create_role),\n                    date(t_3.logindate)\n                ) + 1 AS login_days,\n\n                date_diff(\n                    'day',\n                    date(t_4.openid_create_role),\n                    date(t_3.paydate)\n                ) + 1 AS pay_days\n\n            FROM\n            (\n                -- 4. 每日登录与付费关联\n                SELECT\n                    t_1.\"#account_id\",\n                    t_1.logindate,\n                    t_2.paydate,\n                    t_2.payment\n\n                FROM\n                (\n                    -- 每日登录角色去重\n                    SELECT\n                        \"#account_id\",\n                        \"$part_date\" AS logindate\n\n                    FROM ta.v_event_51\n\n                    WHERE \"$part_event\" IN (\n                        'active_log',\n                        'create_role',\n                        'Login',\n                        'in_out_log'\n                    )\n\n                      AND ${PartDate:date1}\n\n                    GROUP BY\n                        \"#account_id\",\n                        \"$part_date\"\n\n                ) t_1\n\n                LEFT JOIN\n                (\n                    -- 每日现金付费\n                    SELECT\n                        \"#account_id\",\n                        \"$part_date\" AS paydate,\n\n                        round(\n                            sum(\"payment\"),\n                            2\n                        ) AS payment\n\n                    FROM ta.v_event_51\n\n                    WHERE \"$part_event\" = 'pay_log'\n\n                      AND \"payment_method\" = '现金购买'\n\n                      AND ${PartDate:date1}\n\n                    GROUP BY\n                        \"#account_id\",\n                        \"$part_date\"\n\n                ) t_2\n\n                    ON t_1.\"#account_id\" = t_2.\"#account_id\"\n\n                   AND t_1.logindate = t_2.paydate\n\n            ) t_3\n\n            INNER JOIN\n            (\n                -- 5. 角色账号映射、首次创角时间及新增媒体\n                SELECT DISTINCT\n                    \"#account_id\",\n\n                    cast(\"nb_open_id\" AS varchar) AS nb_open_id,\n\n                    -- 全历史首次创角时间\n                    min(\"create_role_time\") OVER (\n                        PARTITION BY \"nb_open_id\"\n                    ) AS openid_create_role,\n\n                    -- 首次创角对应媒体\n                    first_value(\n                        coalesce(\n                            nullif(\n                                trim(cast(\"ad_platform\" AS varchar)),\n                                ''\n                            ),\n                            '自然量'\n                        )\n                    ) OVER (\n                        PARTITION BY \"nb_open_id\"\n\n                        ORDER BY\n                            \"create_role_time\",\n                            \"#account_id\"\n                    ) AS ad_platform\n\n                FROM ta.v_user_51\n\n                WHERE \"nb_open_id\" IS NOT NULL\n                  AND \"#account_id\" IS NOT NULL\n\n            ) t_4\n\n                ON t_3.\"#account_id\" = t_4.\"#account_id\"\n\n            -- 6. 保留原新增日期及媒体筛选\n            WHERE date(t_4.openid_create_role)\n                  >= DATE '2026-11-16'\n\n              AND date(t_4.openid_create_role)\n                  <= CURRENT_DATE\n\n              AND t_4.ad_platform ${Text:text2}\n\n        ) a\n\n    ) b\n\n) t\n\n-- 7. 新增日期、媒体及首日R分层\nGROUP BY\n    t.reg_date,\n    t.ad_platform,\n    t.R\n\nORDER BY\n    t.reg_date DESC,\n    t.ad_platform,\n    t.R"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/11/16 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-11-16",
+          "paramName": "date1",
+          "endTime": "2026-11-27",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": [
+            "自然量"
+          ],
+          "quota": "C01",
+          "paramName": "text2"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 884,
+  "reportDesc": "",
+  "reportId": 6349,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【分媒体分首日R】LTV"
+}

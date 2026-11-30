@@ -1,0 +1,57 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "number1"
+        }
+      ],
+      "sql": "WITH\r\n-- 1. 新增玩家\r\nuser_create AS (\r\n    SELECT\r\n        u.account_id,\r\n        u.create_date\r\n    FROM (\r\n        SELECT\r\n            t.account_id,\r\n            t.create_date,\r\n            CAST(t.create_date AS varchar) AS \"$part_date\"\r\n        FROM (\r\n            SELECT\r\n                CAST(\"#account_id\" AS varchar) AS account_id,\r\n                MIN(\r\n                    COALESCE(\r\n                        DATE(\r\n                            TRY_CAST(\r\n                                CAST(create_role_time AS varchar) AS timestamp\r\n                            )\r\n                        ),\r\n                        DATE(\r\n                            FROM_UNIXTIME(\r\n                                TRY_CAST(\r\n                                    CAST(create_role_time AS varchar) AS double\r\n                                )\r\n                            )\r\n                        )\r\n                    )\r\n                ) AS create_date\r\n            FROM ta.v_user_44\r\n            WHERE \"#account_id\" IS NOT NULL\r\n              AND create_role_time IS NOT NULL\r\n            GROUP BY 1\r\n        ) t\r\n    ) u\r\n    WHERE u.${PartDate:date}\r\n),\r\n\r\n-- 2. 生成新增D1-D30\r\nuser_days AS (\r\n    SELECT\r\n        u.account_id,\r\n        u.create_date,\r\n        n.days + 1 AS new_day,\r\n        DATE_ADD('day', n.days, u.create_date) AS target_date\r\n    FROM user_create u\r\n    CROSS JOIN UNNEST(\r\n        SEQUENCE(0, 29)\r\n    ) AS n(days)\r\n    WHERE n.days + 1 ${Number:number1}\r\n      AND DATE_ADD('day', n.days, u.create_date) < CURRENT_DATE\r\n),\r\n\r\n-- 3. 玩家每日付费\r\npay_daily AS (\r\n    SELECT\r\n        CAST(e.\"#account_id\" AS varchar) AS account_id,\r\n        DATE(e.\"#event_time\") AS pay_date,\r\n        SUM(\r\n            COALESCE(\r\n                TRY_CAST(e.payment AS double),\r\n                0\r\n            )\r\n        ) / 100.0000 AS daily_payment\r\n    FROM ta.v_event_44 e\r\n    INNER JOIN user_create u\r\n        ON CAST(e.\"#account_id\" AS varchar) = u.account_id\r\n    WHERE e.\"$part_event\" = 'pay_log'\r\n      AND COALESCE(\r\n            TRY_CAST(e.payment AS double),\r\n            0\r\n          ) > 0\r\n      AND DATE(e.\"#event_time\")\r\n          BETWEEN u.create_date\r\n              AND DATE_ADD('day', 29, u.create_date)\r\n    GROUP BY 1,2\r\n),\r\n\r\n-- 4. 截至新增第N天累计付费\r\nuser_payment AS (\r\n    SELECT\r\n        ud.account_id,\r\n        ud.create_date,\r\n        ud.new_day,\r\n        ud.target_date,\r\n        COALESCE(\r\n            SUM(p.daily_payment),\r\n            0\r\n        ) AS cumulative_payment\r\n    FROM user_days ud\r\n    LEFT JOIN pay_daily p\r\n        ON ud.account_id = p.account_id\r\n       AND p.pay_date BETWEEN ud.create_date AND ud.target_date\r\n    GROUP BY 1,2,3,4\r\n),\r\n\r\n-- 5. 每日动态累计付费分层\r\nuser_layer AS (\r\n    SELECT\r\n        account_id,\r\n        create_date,\r\n        new_day,\r\n        target_date,\r\n        CASE\r\n            WHEN cumulative_payment <= 0 THEN 'a_free'\r\n            WHEN cumulative_payment <= 6 THEN 'b_(0,6]'\r\n            WHEN cumulative_payment <= 30 THEN 'c_(6,30]'\r\n            WHEN cumulative_payment <= 100 THEN 'd_(30,100]'\r\n            WHEN cumulative_payment <= 300 THEN 'e_(100,300]'\r\n            WHEN cumulative_payment <= 500 THEN 'f_(300,500]'\r\n            WHEN cumulative_payment <= 1000 THEN 'g_(500,1000]'\r\n            ELSE 'h_(1000,+)'\r\n        END AS payment_layer\r\n    FROM user_payment\r\n),\r\n\r\n-- 6. 英雄配置表\r\nhero_dim AS (\r\n    SELECT\r\n        TRY_CAST(hero_id AS bigint) AS hero_id,\r\n        CAST(hero_name AS varchar) AS hero_name,\r\n        CAST(hero_quality AS varchar) AS hero_quality,\r\n        CASE\r\n            WHEN CAST(hero_quality AS varchar) IN ('橙+', '橙色') THEN 5\r\n            WHEN CAST(hero_quality AS varchar) = '紫色' THEN 4\r\n            WHEN CAST(hero_quality AS varchar) = '蓝色' THEN 3\r\n            WHEN CAST(hero_quality AS varchar) = '绿色' THEN 2\r\n            ELSE NULL\r\n        END AS quality_star\r\n    FROM ta_ext.hero_44\r\n    WHERE hero_id IS NOT NULL\r\n),\r\n\r\n-- 7. 英雄获得事件\r\nhero_get AS (\r\n    SELECT\r\n        CAST(e.\"#account_id\" AS varchar) AS account_id,\r\n        DATE(e.\"#event_time\") AS event_date,\r\n        e.\"#event_time\" AS event_time,\r\n        TRY_CAST(\r\n            TRY_CAST(e.hero_id AS double) AS bigint\r\n        ) AS hero_id,\r\n        TRY_CAST(e.star AS double) AS get_star,\r\n        COALESCE(\r\n            TRY_CAST(e.hero_num AS double),\r\n            1\r\n        ) AS hero_num\r\n    FROM ta.v_event_44 e\r\n    INNER JOIN user_create u\r\n        ON CAST(e.\"#account_id\" AS varchar) = u.account_id\r\n    WHERE e.\"$part_event\" = 'hero_get_log'\r\n      AND e.hero_id IS NOT NULL\r\n      AND DATE(e.\"#event_time\")\r\n          BETWEEN u.create_date\r\n              AND DATE_ADD('day', 29, u.create_date)\r\n),\r\n\r\n-- 8. 英雄升星事件\r\nhero_star_up AS (\r\n    SELECT\r\n        CAST(e.\"#account_id\" AS varchar) AS account_id,\r\n        DATE(e.\"#event_time\") AS event_date,\r\n        e.\"#event_time\" AS event_time,\r\n        TRY_CAST(\r\n            TRY_CAST(e.hero_id AS double) AS bigint\r\n        ) AS hero_id,\r\n        TRY_CAST(e.star_after AS double) AS up_star\r\n    FROM ta.v_event_44 e\r\n    INNER JOIN user_create u\r\n        ON CAST(e.\"#account_id\" AS varchar) = u.account_id\r\n    WHERE e.\"$part_event\" = 'hero_star_up_log'\r\n      AND e.hero_id IS NOT NULL\r\n      AND DATE(e.\"#event_time\")\r\n          BETWEEN u.create_date\r\n              AND DATE_ADD('day', 29, u.create_date)\r\n),\r\n\r\n-- 9. 玩家截至新增第N天的英雄快照\r\nhero_snapshot AS (\r\n    SELECT\r\n        ul.account_id,\r\n        ul.payment_layer,\r\n        ul.new_day,\r\n        g.hero_id,\r\n\r\n        MAX(g.get_star) AS get_star,\r\n        MAX(s.up_star) AS up_star,\r\n        SUM(\r\n            COALESCE(g.hero_num, 0)\r\n        ) AS total_get_num\r\n\r\n    FROM user_layer ul\r\n\r\n    LEFT JOIN hero_get g\r\n        ON ul.account_id = g.account_id\r\n       AND g.event_date BETWEEN ul.create_date AND ul.target_date\r\n\r\n    LEFT JOIN hero_star_up s\r\n        ON ul.account_id = s.account_id\r\n       AND g.hero_id = s.hero_id\r\n       AND s.event_date BETWEEN ul.create_date AND ul.target_date\r\n\r\n    WHERE g.hero_id IS NOT NULL\r\n\r\n    GROUP BY\r\n        ul.account_id,\r\n        ul.payment_layer,\r\n        ul.new_day,\r\n        g.hero_id\r\n),\r\n\r\n-- 10. 每个玩家每个英雄的最高星级\r\nplayer_hero AS (\r\n    SELECT\r\n        hs.account_id,\r\n        hs.payment_layer,\r\n        hs.new_day,\r\n        hs.hero_id,\r\n        hd.hero_name,\r\n\r\n        COALESCE(\r\n            hs.up_star,\r\n            hs.get_star,\r\n            hd.quality_star\r\n        ) AS player_hero_star\r\n\r\n    FROM hero_snapshot hs\r\n    LEFT JOIN hero_dim hd\r\n        ON hs.hero_id = hd.hero_id\r\n\r\n    WHERE hs.total_get_num > 0\r\n      AND COALESCE(\r\n            hs.up_star,\r\n            hs.get_star,\r\n            hd.quality_star\r\n          ) IS NOT NULL\r\n),\r\n\r\n-- 11. 汇总结果\r\nresult AS (\r\n    SELECT\r\n        payment_layer,\r\n        new_day,\r\n        hero_id,\r\n        MAX(hero_name) AS hero_name,\r\n        ROUND(\r\n            AVG(player_hero_star),\r\n            2\r\n        ) AS avg_max_star,\r\n        COUNT(DISTINCT account_id) AS player_count\r\n    FROM player_hero\r\n    GROUP BY\r\n        payment_layer,\r\n        new_day,\r\n        hero_id\r\n)\r\n\r\n-- 12. 最终输出\r\nSELECT\r\n    ROW_NUMBER() OVER (\r\n        ORDER BY\r\n            payment_layer,\r\n            new_day,\r\n            hero_id\r\n    ) AS \"序号\",\r\n    payment_layer AS \"累计付费分层\",\r\n    new_day AS \"新增第N天\",\r\n    hero_id AS \"英雄ID\",\r\n    hero_name AS \"英雄名称\",\r\n    avg_max_star AS \"人均最高星级\",\r\n    player_count AS \"玩家数\"\r\nFROM result\r\nORDER BY\r\n    payment_layer,\r\n    new_day,\r\n    hero_id"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-3",
+          "startToNow": -1,
+          "startTime": "2026-10-26",
+          "paramName": "date",
+          "endTime": "2026-10-28",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C020",
+          "paramName": "number1"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 2056,
+  "reportDesc": "",
+  "reportId": 6064,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "英雄人均最高星级-历史付费分层"
+}

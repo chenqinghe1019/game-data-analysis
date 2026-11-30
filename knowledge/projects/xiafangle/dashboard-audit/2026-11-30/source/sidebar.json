@@ -1,0 +1,826 @@
+{
+  "allVisibleBoards": [
+    {
+      "href": "#/panel/panel/41_2041",
+      "name": "服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2042",
+      "name": "新增（激活—>登录—>关键行为"
+    },
+    {
+      "href": "#/panel/panel/41_1461",
+      "name": "【微小】每日数据"
+    },
+    {
+      "href": "#/panel/panel/41_1474",
+      "name": "在线时长"
+    },
+    {
+      "href": "#/panel/panel/41_1481",
+      "name": "战斗"
+    },
+    {
+      "href": "#/panel/panel/41_1727",
+      "name": "首日后承接问题"
+    },
+    {
+      "href": "#/panel/panel/41_2261",
+      "name": "夏日海滩（支付宝）"
+    },
+    {
+      "href": "#/panel/panel/41_2000",
+      "name": "林仕杰需求"
+    },
+    {
+      "href": "#/panel/panel/41_1932",
+      "name": "投放付费调控观察"
+    },
+    {
+      "href": "#/panel/panel/41_1850",
+      "name": "新增分析-首日体验"
+    },
+    {
+      "href": "#/panel/panel/41_1902",
+      "name": "新增分析-基础数据"
+    },
+    {
+      "href": "#/panel/panel/41_1903",
+      "name": "新增分析-流失定位（角色）"
+    },
+    {
+      "href": "#/panel/panel/41_1877",
+      "name": "新增分析-前7日推进（角色）"
+    },
+    {
+      "href": "#/panel/panel/41_1781",
+      "name": "新增分析-留存LTV（openid）"
+    },
+    {
+      "href": "#/panel/panel/41_1841",
+      "name": "新增分析-7日游戏进度（角色）"
+    },
+    {
+      "href": "#/panel/panel/41_1773",
+      "name": "下方了（进游转化观察）"
+    },
+    {
+      "href": "#/panel/panel/41_2178",
+      "name": "考试数据"
+    },
+    {
+      "href": "#/panel/panel/41_1838",
+      "name": "新增分析-留存LTV（角色）"
+    },
+    {
+      "href": "#/panel/panel/41_1853",
+      "name": "新增分析-7日付费（角色）"
+    },
+    {
+      "href": "#/panel/panel/41_1854",
+      "name": "新增分析-7日增长（角色）"
+    },
+    {
+      "href": "#/panel/panel/41_2025",
+      "name": "VIP流失预警"
+    },
+    {
+      "href": "#/panel/panel/41_2027",
+      "name": "VIP已流失"
+    },
+    {
+      "href": "#/panel/panel/41_2187",
+      "name": "全服玩家充值信息"
+    },
+    {
+      "href": "#/panel/panel/41_2264",
+      "name": "S3进入增长"
+    },
+    {
+      "href": "#/panel/panel/41_2232",
+      "name": "SLG活跃付费"
+    },
+    {
+      "href": "#/panel/panel/41_1894",
+      "name": "活动看板（模板）"
+    },
+    {
+      "href": "#/panel/panel/41_1958",
+      "name": "卡池看板（模板）"
+    },
+    {
+      "href": "#/panel/panel/41_2186",
+      "name": "万圣节活动"
+    },
+    {
+      "href": "#/panel/panel/41_2084",
+      "name": "夏日海滩"
+    },
+    {
+      "href": "#/panel/panel/41_1959",
+      "name": "闹诡金矿"
+    },
+    {
+      "href": "#/panel/panel/41_2076",
+      "name": "押镖"
+    },
+    {
+      "href": "#/panel/panel/41_2164",
+      "name": "双战令"
+    },
+    {
+      "href": "#/panel/panel/41_1942",
+      "name": "引力ROI报表"
+    },
+    {
+      "href": "#/panel/panel/41_1931",
+      "name": "数据监控+roi"
+    },
+    {
+      "href": "#/panel/panel/41_1916",
+      "name": "外挂治理V1"
+    },
+    {
+      "href": "#/panel/panel/41_1842",
+      "name": "微小IOS流水占比监控"
+    },
+    {
+      "href": "#/panel/panel/41_1534",
+      "name": "全服玩家信息"
+    },
+    {
+      "href": "#/panel/panel/41_1929",
+      "name": "大R流失风险监控（测试）"
+    },
+    {
+      "href": "#/panel/panel/41_1968",
+      "name": "资源监控"
+    },
+    {
+      "href": "#/panel/panel/41_1917",
+      "name": "关卡调整监控"
+    },
+    {
+      "href": "#/panel/panel/41_1533",
+      "name": "前7日游戏体验"
+    },
+    {
+      "href": "#/panel/panel/41_1589",
+      "name": "英雄&阵容"
+    },
+    {
+      "href": "#/panel/panel/41_1475",
+      "name": "流失"
+    },
+    {
+      "href": "#/panel/panel/41_1473",
+      "name": "付费"
+    },
+    {
+      "href": "#/panel/panel/41_1471",
+      "name": "激励广告"
+    },
+    {
+      "href": "#/panel/panel/41_1470",
+      "name": "在线人数"
+    },
+    {
+      "href": "#/panel/panel/41_2037",
+      "name": "每日数据"
+    },
+    {
+      "href": "#/panel/panel/41_2038",
+      "name": "大盘数据（按天统计）"
+    },
+    {
+      "href": "#/panel/panel/41_2039",
+      "name": "大盘数据（按周/月统计）"
+    },
+    {
+      "href": "#/panel/panel/41_2040",
+      "name": "大盘数据（服务器）"
+    },
+    {
+      "href": "#/panel/panel/41_2079",
+      "name": "【全渠道】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_1464",
+      "name": "【全渠道】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_2098",
+      "name": "【全渠道】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2097",
+      "name": "【全渠道】合服生态"
+    },
+    {
+      "href": "#/panel/panel/41_2181",
+      "name": "【全渠道】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2182",
+      "name": "【全渠道】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_1462",
+      "name": "【微小】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/41_1463",
+      "name": "【微小】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_1465",
+      "name": "【微小】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_1466",
+      "name": "【微小】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2043",
+      "name": "【微小】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_1540",
+      "name": "【微小】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_1982",
+      "name": "【微小】合服生态"
+    },
+    {
+      "href": "#/panel/panel/41_1978",
+      "name": "微信小游戏一直播包"
+    },
+    {
+      "href": "#/panel/panel/41_2028",
+      "name": "【App】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/41_2029",
+      "name": "【App】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_2030",
+      "name": "【App】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2031",
+      "name": "【App】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_2032",
+      "name": "【App】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_2033",
+      "name": "【App】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2150",
+      "name": "【支付宝】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/41_2151",
+      "name": "【支付宝】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_2152",
+      "name": "【支付宝】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_2153",
+      "name": "【支付宝】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2154",
+      "name": "【支付宝】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_2155",
+      "name": "【支付宝】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2156",
+      "name": "【支付宝】合服生态"
+    },
+    {
+      "href": "#/panel/panel/41_2053",
+      "name": "【投放包】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/41_2054",
+      "name": "【投放包】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_2055",
+      "name": "【投放包】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2056",
+      "name": "【投放包】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_2057",
+      "name": "【投放包】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_2058",
+      "name": "【投放包】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2063",
+      "name": "【抖小】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/41_2064",
+      "name": "【抖小】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_2065",
+      "name": "【抖小】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_2066",
+      "name": "【抖小】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2067",
+      "name": "【抖小】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_2062",
+      "name": "【抖小】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2050",
+      "name": "【直播】大盘数据"
+    },
+    {
+      "href": "#/panel/panel/41_2052",
+      "name": "【直播】投放数据"
+    },
+    {
+      "href": "#/panel/panel/41_2049",
+      "name": "【直播】LTV"
+    },
+    {
+      "href": "#/panel/panel/41_2051",
+      "name": "【直播】留存"
+    },
+    {
+      "href": "#/panel/panel/41_2048",
+      "name": "【直播】激活登录"
+    },
+    {
+      "href": "#/panel/panel/41_2047",
+      "name": "【直播】服务器生态"
+    },
+    {
+      "href": "#/panel/panel/41_2104",
+      "name": "汇总数据"
+    },
+    {
+      "href": "#/panel/panel/41_2045",
+      "name": "转端数据"
+    }
+  ],
+  "projectSpaces": [
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2178",
+          "name": "考试数据"
+        }
+      ],
+      "name": "支付宝-考试",
+      "spaceDomId": "space_815"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1838",
+          "name": "新增分析-留存LTV（角色）"
+        },
+        {
+          "href": "#/panel/panel/41_1853",
+          "name": "新增分析-7日付费（角色）"
+        },
+        {
+          "href": "#/panel/panel/41_1854",
+          "name": "新增分析-7日增长（角色）"
+        }
+      ],
+      "name": "新增分析",
+      "spaceDomId": "space_794"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2025",
+          "name": "VIP流失预警"
+        },
+        {
+          "href": "#/panel/panel/41_2027",
+          "name": "VIP已流失"
+        },
+        {
+          "href": "#/panel/panel/41_2187",
+          "name": "全服玩家充值信息"
+        }
+      ],
+      "name": "VIP-用户运营",
+      "spaceDomId": "space_791"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2264",
+          "name": "S3进入增长"
+        },
+        {
+          "href": "#/panel/panel/41_2232",
+          "name": "SLG活跃付费"
+        },
+        {
+          "href": "#/panel/panel/41_1894",
+          "name": "活动看板（模板）"
+        },
+        {
+          "href": "#/panel/panel/41_1958",
+          "name": "卡池看板（模板）"
+        },
+        {
+          "href": "#/panel/panel/41_2186",
+          "name": "万圣节活动"
+        },
+        {
+          "href": "#/panel/panel/41_2084",
+          "name": "夏日海滩"
+        },
+        {
+          "href": "#/panel/panel/41_1959",
+          "name": "闹诡金矿"
+        },
+        {
+          "href": "#/panel/panel/41_2076",
+          "name": "押镖"
+        },
+        {
+          "href": "#/panel/panel/41_2164",
+          "name": "双战令"
+        }
+      ],
+      "name": "活动统计",
+      "spaceDomId": "space_789"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1942",
+          "name": "引力ROI报表"
+        }
+      ],
+      "name": "数据监控-ROI数据",
+      "spaceDomId": "space_784"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1931",
+          "name": "数据监控+roi"
+        }
+      ],
+      "name": "数据监控与预估",
+      "spaceDomId": "space_781"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1916",
+          "name": "外挂治理V1"
+        }
+      ],
+      "name": "外挂治理",
+      "spaceDomId": "space_779"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1842",
+          "name": "微小IOS流水占比监控"
+        }
+      ],
+      "name": "平台政策指标监控",
+      "spaceDomId": "space_766"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1534",
+          "name": "全服玩家信息"
+        },
+        {
+          "href": "#/panel/panel/41_1929",
+          "name": "大R流失风险监控（测试）"
+        }
+      ],
+      "name": "客服空间",
+      "spaceDomId": "space_689"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1968",
+          "name": "资源监控"
+        },
+        {
+          "href": "#/panel/panel/41_1917",
+          "name": "关卡调整监控"
+        },
+        {
+          "href": "#/panel/panel/41_1533",
+          "name": "前7日游戏体验"
+        },
+        {
+          "href": "#/panel/panel/41_1589",
+          "name": "英雄&阵容"
+        },
+        {
+          "href": "#/panel/panel/41_1475",
+          "name": "流失"
+        },
+        {
+          "href": "#/panel/panel/41_1473",
+          "name": "付费"
+        },
+        {
+          "href": "#/panel/panel/41_1471",
+          "name": "激励广告"
+        },
+        {
+          "href": "#/panel/panel/41_1470",
+          "name": "在线人数"
+        }
+      ],
+      "name": "游戏行为",
+      "spaceDomId": "space_654"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2037",
+          "name": "每日数据"
+        },
+        {
+          "href": "#/panel/panel/41_2038",
+          "name": "大盘数据（按天统计）"
+        },
+        {
+          "href": "#/panel/panel/41_2039",
+          "name": "大盘数据（按周/月统计）"
+        },
+        {
+          "href": "#/panel/panel/41_2040",
+          "name": "大盘数据（服务器）"
+        },
+        {
+          "href": "#/panel/panel/41_2079",
+          "name": "【全渠道】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_1464",
+          "name": "【全渠道】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_2098",
+          "name": "【全渠道】服务器生态"
+        },
+        {
+          "href": "#/panel/panel/41_2097",
+          "name": "【全渠道】合服生态"
+        },
+        {
+          "href": "#/panel/panel/41_2181",
+          "name": "【全渠道】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2182",
+          "name": "【全渠道】LTV"
+        }
+      ],
+      "name": "全渠道-下方了",
+      "spaceDomId": "space_795"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_1462",
+          "name": "【微小】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/41_1463",
+          "name": "【微小】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_1465",
+          "name": "【微小】LTV"
+        },
+        {
+          "href": "#/panel/panel/41_1466",
+          "name": "【微小】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2043",
+          "name": "【微小】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_1540",
+          "name": "【微小】服务器生态"
+        },
+        {
+          "href": "#/panel/panel/41_1982",
+          "name": "【微小】合服生态"
+        },
+        {
+          "href": "#/panel/panel/41_1978",
+          "name": "微信小游戏一直播包"
+        }
+      ],
+      "name": "微小-下方了",
+      "spaceDomId": "space_653"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2028",
+          "name": "【App】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/41_2029",
+          "name": "【App】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_2030",
+          "name": "【App】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2031",
+          "name": "【App】LTV"
+        },
+        {
+          "href": "#/panel/panel/41_2032",
+          "name": "【App】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_2033",
+          "name": "【App】服务器生态"
+        }
+      ],
+      "name": "App-下方了",
+      "spaceDomId": "space_792"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2150",
+          "name": "【支付宝】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/41_2151",
+          "name": "【支付宝】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_2152",
+          "name": "【支付宝】LTV"
+        },
+        {
+          "href": "#/panel/panel/41_2153",
+          "name": "【支付宝】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2154",
+          "name": "【支付宝】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_2155",
+          "name": "【支付宝】服务器生态"
+        },
+        {
+          "href": "#/panel/panel/41_2156",
+          "name": "【支付宝】合服生态"
+        }
+      ],
+      "name": "支付宝-下方了",
+      "spaceDomId": "space_811"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2053",
+          "name": "【投放包】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/41_2054",
+          "name": "【投放包】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_2055",
+          "name": "【投放包】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2056",
+          "name": "【投放包】LTV"
+        },
+        {
+          "href": "#/panel/panel/41_2057",
+          "name": "【投放包】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_2058",
+          "name": "【投放包】服务器生态"
+        }
+      ],
+      "name": "投放(App)-下方了",
+      "spaceDomId": "space_798"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2063",
+          "name": "【抖小】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/41_2064",
+          "name": "【抖小】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_2065",
+          "name": "【抖小】LTV"
+        },
+        {
+          "href": "#/panel/panel/41_2066",
+          "name": "【抖小】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2067",
+          "name": "【抖小】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_2062",
+          "name": "【抖小】服务器生态"
+        }
+      ],
+      "name": "抖小-下方了",
+      "spaceDomId": "space_799"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2050",
+          "name": "【直播】大盘数据"
+        },
+        {
+          "href": "#/panel/panel/41_2052",
+          "name": "【直播】投放数据"
+        },
+        {
+          "href": "#/panel/panel/41_2049",
+          "name": "【直播】LTV"
+        },
+        {
+          "href": "#/panel/panel/41_2051",
+          "name": "【直播】留存"
+        },
+        {
+          "href": "#/panel/panel/41_2048",
+          "name": "【直播】激活登录"
+        },
+        {
+          "href": "#/panel/panel/41_2047",
+          "name": "【直播】服务器生态"
+        }
+      ],
+      "name": "直播-下方了",
+      "spaceDomId": "space_797"
+    },
+    {
+      "boards": [
+        {
+          "href": "#/panel/panel/41_2104",
+          "name": "汇总数据"
+        },
+        {
+          "href": "#/panel/panel/41_2045",
+          "name": "转端数据"
+        }
+      ],
+      "name": "转端数据-下方了",
+      "spaceDomId": "space_796"
+    }
+  ]
+}

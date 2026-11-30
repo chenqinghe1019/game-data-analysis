@@ -1,0 +1,49 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nWITH\n-- 1. 全服主线战斗\nbattle_base AS (\n    SELECT\n        CAST(e.\"#account_id\" AS VARCHAR) AS role_id,\n        TRY_CAST(e.\"region_id\" AS BIGINT) AS server_id,\n        TRY_CAST(e.\"#user_id\" AS BIGINT) AS user_id,\n        CAST(e.\"#event_time\" AS TIMESTAMP) AS battle_time,\n        CAST(e.\"$part_date\" AS DATE) AS battle_date,\n        TRY_CAST(e.\"map_id\" AS BIGINT) AS map_id,\n        CAST(e.\"battle_uid\" AS VARCHAR) AS battle_uid,\n\n        REDUCE(\n            e.\"battle_array\",\n            CAST(0 AS DOUBLE),\n            (s, x) -> s + COALESCE(\n                TRY_CAST(x.value AS DOUBLE), 0\n            ),\n            s -> s\n        ) AS total_damage\n\n    FROM ta.v_event_41 e\n    WHERE e.\"$part_event\" = 'battle_check'\n      AND e.${PartDate:date}\n      AND COALESCE(\n            CAST(e.\"domain\" AS VARCHAR),\n            'release'\n          ) = 'release'\n      AND TRY_CAST(e.\"battle_type\" AS INTEGER) = 1\n      AND TRY_CAST(e.\"map_id\" AS BIGINT) > 0\n      AND e.\"#account_id\" IS NOT NULL\n      AND e.\"battle_array\" IS NOT NULL\n      AND CARDINALITY(e.\"battle_array\") > 0\n),\n\n-- 2. 相同battle_uid重复上报取最新记录\nbattle_dedup AS (\n    SELECT *\n    FROM (\n        SELECT\n            b.*,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    role_id,\n                    server_id,\n                    map_id,\n                    COALESCE(\n                        battle_uid,\n                        CAST(battle_time AS VARCHAR)\n                    )\n                ORDER BY battle_time DESC\n            ) AS rn\n        FROM battle_base b\n    ) t\n    WHERE rn = 1\n      AND total_damage >= 0\n),\n\n-- 3. 用户ID补充映射\nuser_map AS (\n    SELECT\n        CAST(\"#account_id\" AS VARCHAR) AS role_id,\n        MAX(TRY_CAST(\"#user_id\" AS BIGINT)) AS user_id\n    FROM ta.v_user_41\n    WHERE \"#account_id\" IS NOT NULL\n    GROUP BY 1\n),\n\n-- 4. 历史VIP标签\nvip_history AS (\n    SELECT\n        TRY_CAST(\"#long_id\" AS BIGINT) AS user_id,\n        TRY_CAST(\"$tag_date\" AS INTEGER) AS tag_date,\n        MAX(\n            TRY_CAST(tag_value_num AS INTEGER)\n        ) AS vip_level\n    FROM ta.history_tag_41\n    WHERE cluster_name = 'vip_level_today'\n    GROUP BY 1, 2\n),\n\n-- 5. 匹配战斗当天VIP，并划分VIP层\nbattle_vip AS (\n    SELECT\n        b.role_id,\n        b.server_id,\n        b.battle_time,\n        b.battle_date,\n        b.map_id,\n        b.battle_uid,\n        b.total_damage,\n\n        COALESCE(v.vip_level, 0) AS vip_level,\n\n        CASE\n            WHEN COALESCE(v.vip_level, 0) = 0\n                THEN 'VIP0'\n            WHEN COALESCE(v.vip_level, 0) = 1\n                THEN 'VIP1'\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 2 AND 3\n                THEN 'VIP2-3'\n            ELSE 'VIP4+'\n        END AS vip_group\n\n    FROM battle_dedup b\n\n    LEFT JOIN user_map u\n        ON b.role_id = u.role_id\n\n    LEFT JOIN vip_history v\n        ON COALESCE(b.user_id, u.user_id) = v.user_id\n       AND v.tag_date = TRY_CAST(\n            DATE_FORMAT(b.battle_date, '%Y%m%d')\n            AS INTEGER\n       )\n),\n\n-- 6. 全服同关卡P99（回退基准）\nmap_stats AS (\n    SELECT\n        map_id,\n        COUNT(*) AS sample_count,\n        APPROX_PERCENTILE(\n            total_damage, 0.99\n        ) AS p99_damage\n    FROM battle_vip\n    GROUP BY map_id\n),\n\n-- 7. 同关卡、同VIP层P99\nvip_stats AS (\n    SELECT\n        map_id,\n        vip_group,\n        COUNT(*) AS sample_count,\n        APPROX_PERCENTILE(\n            total_damage, 0.99\n        ) AS p99_damage\n    FROM battle_vip\n    GROUP BY map_id, vip_group\n),\n\n-- 8. 匹配动态基准\nbattle_scored AS (\n    SELECT\n        b.*,\n\n        CASE\n            WHEN v.sample_count >= 1000\n             AND v.p99_damage > 0\n                THEN v.p99_damage\n            ELSE m.p99_damage\n        END AS p99_reference,\n\n        CASE\n            WHEN v.sample_count >= 1000\n             AND v.p99_damage > 0\n                THEN v.sample_count\n            ELSE m.sample_count\n        END AS reference_sample_count,\n\n        CASE\n            WHEN v.sample_count >= 1000\n             AND v.p99_damage > 0\n                THEN '同关卡同VIP'\n            ELSE '同关卡全服'\n        END AS reference_type\n\n    FROM battle_vip b\n\n    LEFT JOIN map_stats m\n        ON b.map_id = m.map_id\n\n    LEFT JOIN vip_stats v\n        ON b.map_id = v.map_id\n       AND b.vip_group = v.vip_group\n),\n\n-- 9. 计算伤害倍率\nbattle_ratio AS (\n    SELECT\n        s.*,\n        s.total_damage\n            / NULLIF(s.p99_reference, 0)\n            AS damage_ratio\n    FROM battle_scored s\n),\n\n-- 10. 玩家跨关卡异常统计\nplayer_repeat AS (\n    SELECT\n        role_id,\n\n        COUNT(\n            DISTINCT CASE\n                WHEN damage_ratio > 5\n                THEN map_id\n            END\n        ) AS abnormal_map_count,\n\n        COUNT_IF(\n            damage_ratio > 5\n        ) AS abnormal_battle_count\n\n    FROM battle_ratio\n    GROUP BY role_id\n),\n\n-- 11. 风险等级判断\nrisk_detail AS (\n    SELECT\n        b.*,\n        COALESCE(p.abnormal_map_count, 0)\n            AS abnormal_map_count,\n\n        COALESCE(p.abnormal_battle_count, 0)\n            AS abnormal_battle_count,\n\n        CASE\n            WHEN b.damage_ratio > 20\n                THEN 'S1_极高风险'\n\n            WHEN b.damage_ratio > 10\n                THEN 'S2_高风险'\n\n            WHEN b.damage_ratio > 5\n             AND p.abnormal_map_count >= 2\n                THEN 'S3_多关卡异常'\n\n            WHEN b.damage_ratio > 5\n                THEN 'S4_观察'\n\n            ELSE '正常'\n        END AS risk_level\n\n    FROM battle_ratio b\n\n    LEFT JOIN player_repeat p\n        ON b.role_id = p.role_id\n)\n\n-- 12. 输出异常战斗明细\nSELECT\n    role_id AS \"角色ID\",\n    server_id AS \"服务器ID\",\n    vip_level AS \"战斗当天VIP\",\n    vip_group AS \"VIP分层\",\n\n    battle_time AS \"战斗时间\",\n    map_id AS \"主线关卡ID\",\n    battle_uid AS \"battle_uid\",\n\n    ROUND(total_damage, 2) AS \"整场总伤害\",\n\n    ROUND(p99_reference, 2) AS \"关卡P99基准\",\n\n    ROUND(damage_ratio, 2) AS \"伤害/P99倍率\",\n\n    reference_type AS \"基准来源\",\n    reference_sample_count AS \"基准样本数\",\n\n    abnormal_map_count AS \"超5倍关卡数\",\n    abnormal_battle_count AS \"超5倍战斗数\",\n\n    risk_level AS \"伤害异常等级\"\n\nFROM risk_detail\n\nWHERE risk_level <> '正常'\n\nORDER BY\n    damage_ratio DESC,\n    battle_time DESC;\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-11-05 00:00:00",
+          "paramName": "date",
+          "endTime": "2026-11-11 00:00:00"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "uiCommonConfig": {
+        "tableSorts": [
+          {
+            "columnType": "datetime",
+            "sortMethod": "DESC",
+            "columnOriginalType": "timestamp(3)",
+            "sortFieldId": "战斗时间_[¥¥]_4"
+          }
+        ]
+      }
+    }
+  },
+  "queryDurationMs": 24958,
+  "reportDesc": "",
+  "reportId": 6181,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "关卡伤害异常监测"
+}

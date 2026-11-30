@@ -1,0 +1,163 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Text",
+          "paramDisplay": "角色id",
+          "paramRemark": "",
+          "paramName": "text1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "创角渠道ID",
+          "paramRemark": "",
+          "paramName": "number2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "服务器ID",
+          "paramRemark": "",
+          "paramName": "number3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角时间",
+          "paramRemark": "",
+          "paramName": "time4",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "openid",
+          "paramRemark": "",
+          "paramName": "text5",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "星云openid",
+          "paramRemark": "",
+          "paramName": "text6",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "角色昵称",
+          "paramRemark": "",
+          "paramName": "text7",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "角色真实累充",
+          "paramRemark": "",
+          "paramName": "number8",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "openid真实累充",
+          "paramRemark": "",
+          "paramName": "number9",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "用户来源",
+          "paramRemark": "",
+          "paramName": "text10",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\n    x.\"媒体平台\",\n    x.\"创角渠道\",\n    x.\"角色id\",\n    x.\"角色名\",\n\n    round(\n        x.role_payment_real,\n        2\n    ) AS \"角色历史累充\",\n\n    round(\n        x.openid_payment_real,\n        2\n    ) AS \"账号历史累充\",\n\n    round(\n        x.\"角色最近一次充值金额\",\n        2\n    ) AS \"角色最近一次充值金额\",\n\n    x.\"角色最近一次充值时间\",\n\n    x.\"服务器ID\",\n    x.\"是否滚服\",\n    x.\"流失天数\",\n    x.\"战力\",\n\n    round(\n        x.\"首日角色充值金额\",\n        2\n    ) AS \"首日角色充值金额\",\n\n    x.\"首日战力\",\n    x.\"赛季\",\n\n    x.\"最近7天最常登录IP城市\",\n    x.\"最近一次IP城市\",\n\n    x.\"创角时间\",\n    x.\"创角最后时间\",\n\n    x.\"账号首次出现时间\",\n    x.\"账号最后时间\",\n\n    x.\"星云聚合openid\",\n    x.\"渠道openid\"\n\nFROM\n(\n    SELECT\n        b.*,\n\n        CASE\n            WHEN b.nb_open_id_raw IS NULL\n              OR trim(cast(b.nb_open_id_raw AS varchar)) = ''\n            THEN b.role_payment_real\n\n            ELSE sum(b.role_payment_real) OVER\n            (\n                PARTITION BY b.nb_open_id_raw\n            )\n        END AS openid_payment_real\n\n    FROM\n    (\n        SELECT\n\n            /*================ 媒体平台 =================*/\n            coalesce(\n                nullif(\n                    trim(cast(a1.\"ad_platform\" AS varchar)),\n                    ''\n                ),\n                '自然量'\n            ) AS \"媒体平台\",\n\n\n            /*================ 角色信息 =================*/\n            coalesce(\n                nullif(\n                    trim(cast(a1.\"#account_id\" AS varchar)),\n                    ''\n                ),\n                '未获取'\n            ) AS \"角色id\",\n\n            coalesce(\n                nullif(\n                    trim(cast(a1.\"nick_name\" AS varchar)),\n                    ''\n                ),\n                '未获取'\n            ) AS \"角色名\",\n\n\n            /*================ 角色付费 =================*/\n            coalesce(\n                a2.total_payment_real,\n                cast(0 AS double)\n            ) AS role_payment_real,\n\n            coalesce(\n                a2.latest_payment_real,\n                cast(0 AS double)\n            ) AS \"角色最近一次充值金额\",\n\n            a2.latest_payment_time AS \"角色最近一次充值时间\",\n\n\n            /*================ 区服 =================*/\n            coalesce(\n                try_cast(a1.\"region_id\" AS bigint),\n                cast(-1 AS bigint)\n            ) AS \"服务器ID\",\n\n            CASE\n                WHEN try_cast(a1.\"region_id\" AS bigint) IS NULL\n                  OR try_cast(a1.active_region_id AS bigint) IS NULL\n                THEN '未获取'\n\n                WHEN try_cast(a1.active_region_id AS bigint)\n                   = try_cast(a1.\"region_id\" AS bigint)\n                THEN '纯新'\n\n                ELSE '滚服'\n            END AS \"是否滚服\",\n\n\n            /*================ 流失 =================*/\n            date_diff(\n                'day',\n                date(\n                    coalesce(\n                        a1.\"latest_online_time\",\n                        a1.create_time\n                    )\n                ),\n                current_date\n            ) AS \"流失天数\",\n\n\n            /*================ 战力 =================*/\n            coalesce(\n                try_cast(a1.\"fighting_power\" AS double),\n                cast(0 AS double)\n            ) AS \"战力\",\n\n            coalesce(\n                a2.first_day_payment_real,\n                cast(0 AS double)\n            ) AS \"首日角色充值金额\",\n\n            coalesce(\n                a3.first_day_fighting_power,\n                cast(0 AS double)\n            ) AS \"首日战力\",\n\n\n            /*================ 赛季 =================*/\n            coalesce(\n                nullif(\n                    trim(cast(a1.\"season\" AS varchar)),\n                    ''\n                ),\n                '未获取'\n            ) AS \"赛季\",\n\n\n            /*================ IP城市 =================*/\n            coalesce(\n                nullif(\n                    trim(cast(a4.frequent_city_7d AS varchar)),\n                    ''\n                ),\n                '未获取'\n            ) AS \"最近7天最常登录IP城市\",\n\n            coalesce(\n                nullif(\n                    trim(cast(a5.latest_city AS varchar)),\n                    ''\n                ),\n                '未获取'\n            ) AS \"最近一次IP城市\",\n\n\n            /*================ 创角 =================*/\n            a1.create_time AS \"创角时间\",\n\n            coalesce(\n                a1.\"latest_online_time\",\n                a1.create_time\n            ) AS \"创角最后时间\",\n\n            coalesce(\n                try_cast(a1.reg_channel AS bigint),\n                cast(-1 AS bigint)\n            ) AS \"创角渠道\",\n\n\n            /*================ 账号时间 =================*/\n            a1.openid_create_role AS \"账号首次出现时间\",\n\n            coalesce(\n                a1.openid_latest_online_time,\n                a1.openid_create_role\n            ) AS \"账号最后时间\",\n\n\n            /*================ OPENID =================*/\n            coalesce(\n                nullif(\n                    trim(cast(a1.\"nb_open_id\" AS varchar)),\n                    ''\n                ),\n                '未聚合'\n            ) AS \"星云聚合openid\",\n\n            coalesce(\n                nullif(\n                    trim(cast(a1.\"open_id\" AS varchar)),\n                    ''\n                ),\n                '未获取'\n            ) AS \"渠道openid\",\n\n            if(\n                a1.\"nb_open_id\" IS NOT NULL\n                AND trim(cast(a1.\"nb_open_id\" AS varchar)) <> '',\n                '是',\n                '否'\n            ) AS \"是否聚合nb_open_id\",\n\n            /* 原始 nb_open_id，仅用于账号累充计算 */\n            a1.\"nb_open_id\" AS nb_open_id_raw\n\n        FROM\n        (\n            SELECT\n                \"#account_id\",\n                \"nick_name\",\n                \"region_id\",\n\n                /*================ 首次区服 =================*/\n                CASE\n                    WHEN \"nb_open_id\" IS NULL\n                      OR trim(cast(\"nb_open_id\" AS varchar)) = ''\n                    THEN \"region_id\"\n\n                    ELSE first_value(\"region_id\") OVER\n                    (\n                        PARTITION BY \"nb_open_id\"\n                        ORDER BY\n                            \"create_role_time\",\n                            \"#account_id\"\n                    )\n                END AS active_region_id,\n\n                \"season\",\n                \"fighting_power\",\n                \"nb_open_id\",\n                \"open_id\",\n\n                CASE\n                    WHEN \"ad_platform\" IS NULL\n                      OR trim(cast(\"ad_platform\" AS varchar)) = ''\n                    THEN '自然量'\n\n                    ELSE cast(\"ad_platform\" AS varchar)\n                END AS \"ad_platform\",\n\n                \"create_role_time\" AS create_time,\n                \"latest_online_time\",\n\n                /*================ 账号首次出现时间 =================*/\n                CASE\n                    WHEN \"nb_open_id\" IS NULL\n                      OR trim(cast(\"nb_open_id\" AS varchar)) = ''\n                    THEN \"create_role_time\"\n\n                    ELSE min(\"create_role_time\") OVER\n                    (\n                        PARTITION BY \"nb_open_id\"\n                    )\n                END AS openid_create_role,\n\n                \"channel_id\" AS reg_channel,\n\n                /*================ 账号最后在线时间 =================*/\n                CASE\n                    WHEN \"nb_open_id\" IS NULL\n                      OR trim(cast(\"nb_open_id\" AS varchar)) = ''\n                    THEN coalesce(\n                        \"latest_online_time\",\n                        \"create_role_time\"\n                    )\n\n                    ELSE max(\n                        coalesce(\n                            \"latest_online_time\",\n                            \"create_role_time\"\n                        )\n                    ) OVER\n                    (\n                        PARTITION BY \"nb_open_id\"\n                    )\n                END AS openid_latest_online_time\n\n            FROM (SELECT \"#account_id\", nick_name, region_id, season, fighting_power, nb_open_id, open_id, ad_platform, create_role_time, channel_id, domain, CASE WHEN latest_online_time > 100000000000 THEN cast(from_unixtime(latest_online_time / 1000.0, 'Asia/Shanghai') AS timestamp(3)) WHEN latest_online_time > 0 THEN cast(from_unixtime(latest_online_time, 'Asia/Shanghai') AS timestamp(3)) END AS latest_online_time FROM ta.v_user_51) user_data\n\n            WHERE \"domain\" = 'release'\n              AND date(\"create_role_time\") >= date('2026-11-16')\n        ) a1\n\n\n        /*================ 角色付费 =================*/\n        LEFT JOIN\n        (\n            SELECT\n                e.\"#account_id\",\n\n                sum(\n                    try_cast(e.\"payment\" AS double)\n                ) AS total_payment_real,\n\n                sum(\n                    CASE\n                        WHEN date(e.\"#event_time\") = date(u.create_role_time)\n                        THEN try_cast(e.\"payment\" AS double)\n                        ELSE 0\n                    END\n                ) AS first_day_payment_real,\n\n                max_by(\n                    try_cast(e.\"payment\" AS double),\n                    e.\"#event_time\"\n                ) AS latest_payment_real,\n\n                max(\n                    e.\"#event_time\"\n                ) AS latest_payment_time\n\n            FROM ta.v_event_51 e\n\n            INNER JOIN\n            (\n                SELECT\n                    \"#account_id\",\n                    min(\"create_role_time\") AS create_role_time\n\n                FROM ta.v_user_51\n\n                WHERE \"domain\" = 'release'\n                  AND date(\"create_role_time\") >= date('2026-11-16')\n\n                GROUP BY\n                    \"#account_id\"\n            ) u\n                ON e.\"#account_id\" = u.\"#account_id\"\n\n            WHERE e.\"$part_date\" >= '2026-11-16'\n              AND e.\"$part_event\" = 'pay_log'\n              AND e.\"domain\" = 'release'\n              AND e.\"payment_method\" = '现金购买'\n              AND try_cast(e.\"payment\" AS double) > 0\n\n            GROUP BY\n                e.\"#account_id\"\n        ) a2\n            ON a1.\"#account_id\" = a2.\"#account_id\"\n\n\n        /*================ 首日战力 =================*/\n        LEFT JOIN\n        (\n            SELECT\n                e.\"#account_id\",\n\n                max(\n                    try_cast(e.\"power\" AS double)\n                ) AS first_day_fighting_power\n\n            FROM ta.v_event_51 e\n\n            INNER JOIN\n            (\n                SELECT\n                    \"#account_id\",\n                    min(\"create_role_time\") AS create_role_time\n\n                FROM ta.v_user_51\n\n                WHERE \"domain\" = 'release'\n                  AND date(\"create_role_time\") >= date('2026-11-16')\n\n                GROUP BY\n                    \"#account_id\"\n            ) u\n                ON e.\"#account_id\" = u.\"#account_id\"\n\n            WHERE e.\"$part_date\" >= '2026-11-16'\n              AND e.\"$part_event\" = 'money_log'\n              AND e.\"domain\" = 'release'\n              AND date(e.\"#event_time\") = date(u.create_role_time)\n              AND try_cast(e.\"power\" AS double) IS NOT NULL\n\n            GROUP BY\n                e.\"#account_id\"\n        ) a3\n            ON a1.\"#account_id\" = a3.\"#account_id\"\n\n\n        /*================ 最近7天最常登录城市 =================*/\n        LEFT JOIN\n        (\n            SELECT\n                t.\"#account_id\",\n                t.\"#city\" AS frequent_city_7d\n\n            FROM\n            (\n                SELECT\n                    s.\"#account_id\",\n                    s.\"#city\",\n                    s.city_count,\n                    s.latest_city_time,\n\n                    row_number() OVER\n                    (\n                        PARTITION BY s.\"#account_id\"\n\n                        ORDER BY\n                            s.city_count DESC,\n                            s.latest_city_time DESC,\n                            s.\"#city\"\n                    ) AS city_rank\n\n                FROM\n                (\n                    SELECT\n                        e.\"#account_id\",\n                        e.\"#city\",\n\n                        count(*) AS city_count,\n\n                        max(\n                            e.\"#event_time\"\n                        ) AS latest_city_time\n\n                    FROM ta.v_event_51 e\n\n                    WHERE e.\"$part_date\" BETWEEN\n                          cast(greatest(date('2026-11-16'), date_add('day', -6, current_date)) AS varchar)\n                          AND cast(\n                              current_date\n                              AS varchar\n                          )\n\n                      AND e.\"$part_event\" = 'ta_app_start'\n\n                      AND e.\"domain\" = 'release'\n\n                      AND e.\"#city\" IS NOT NULL\n                      AND trim(cast(e.\"#city\" AS varchar)) <> ''\n\n                    GROUP BY\n                        e.\"#account_id\",\n                        e.\"#city\"\n                ) s\n            ) t\n\n            WHERE t.city_rank = 1\n        ) a4\n            ON a1.\"#account_id\" = a4.\"#account_id\"\n\n\n        /*================ 最近一次城市 =================*/\n        LEFT JOIN\n        (\n            SELECT\n                e.\"#account_id\",\n\n                max_by(\n                    e.\"#city\",\n                    e.\"#event_time\"\n                ) AS latest_city\n\n            FROM ta.v_event_51 e\n\n            WHERE e.\"$part_date\" >= '2026-11-16'\n\n              AND e.\"$part_event\" = 'ta_app_start'\n\n              AND e.\"domain\" = 'release'\n\n              AND e.\"#city\" IS NOT NULL\n              AND trim(cast(e.\"#city\" AS varchar)) <> ''\n\n            GROUP BY\n                e.\"#account_id\"\n        ) a5\n            ON a1.\"#account_id\" = a5.\"#account_id\"\n\n    ) b\n) x\n\n\nWHERE x.\"角色id\"${Text:text1}\n\n  AND x.\"创角渠道\"${Number:number2}\n\n  AND x.\"服务器ID\"${Number:number3}\n\n  AND date(x.\"创角时间\")${Time:time4}\n\n  AND x.\"渠道openid\"${Text:text5}\n\n  AND x.\"是否聚合nb_open_id\"${Text:text6}\n\n  AND x.\"角色名\"${Text:text7}\n\n  AND x.role_payment_real${Number:number8}\n\n  AND x.openid_payment_real${Number:number9}\n\n  AND x.\"媒体平台\"${Text:text10}\n\n\nORDER BY\n    \"账号历史累充\" desc,\n    x.\"服务器ID\" DESC,\n    x.role_payment_real DESC"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text1"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number2"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number3"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2026/11/16 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-11-16 00:00:00",
+          "paramName": "time4",
+          "endTime": "2026-11-24 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text5"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text6"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text7"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "0",
+          "quota": "C03",
+          "paramName": "number8"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number9"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text10"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 965,
+  "reportDesc": "",
+  "reportId": 6210,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "全服玩家信息"
+}

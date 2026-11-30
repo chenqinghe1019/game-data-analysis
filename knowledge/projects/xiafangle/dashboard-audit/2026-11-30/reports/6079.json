@@ -1,0 +1,69 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Selector",
+          "paramDisplay": "活跃限制（用于统计活跃和分层）",
+          "paramRemark": "",
+          "paramName": "selector2",
+          "selectorItems": [
+            {
+              "selectorName": "天使双战令",
+              "selectorValue": "\"$part_date\" between '2026-10-11' and '2026-10-16'"
+            },
+            {
+              "selectorName": "末日战令",
+              "selectorValue": "\"$part_date\" between '2026-10-24' and '2026-10-29'"
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "礼包筛选",
+          "paramRemark": "",
+          "paramName": "selector1",
+          "selectorItems": [
+            {
+              "selectorName": "双战令",
+              "selectorValue": "限时双战令"
+            }
+          ],
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nWITH\r\n-- 1. 活动自然日范围\r\nactivity_period AS (\r\n    SELECT\r\n        MIN(CAST(\"$part_date\" AS DATE)) AS start_date,\r\n        MAX(CAST(\"$part_date\" AS DATE)) AS end_date\r\n    FROM ta.v_event_41\r\n    WHERE ${Selector:selector2}\r\n),\r\n\r\n-- 2. 活动商品\r\nproduct_cfg AS (\r\n    SELECT DISTINCT\r\n        TRY_CAST(product_id AS BIGINT) AS product_id,\r\n        CAST(product_name AS VARCHAR) AS product_name\r\n    FROM ta_ext.product_id_name_41\r\n    WHERE product_id IS NOT NULL\r\n      AND product_name IS NOT NULL\r\n      AND REGEXP_LIKE(\r\n          COALESCE(CAST(product_type_two AS VARCHAR), ''),\r\n          '${Selector:selector1}'\r\n      )\r\n),\r\n\r\n-- 3. 全量角色基础信息\r\nuser_base AS (\r\n    SELECT\r\n        CAST(\"#account_id\" AS VARCHAR) AS account_id,\r\n        MIN(TRY_CAST(create_role_time AS TIMESTAMP)) AS create_time,\r\n        MIN(DATE(server_open_time)) AS server_open_date,\r\n        MIN_BY(\r\n            CAST(region_id AS VARCHAR),\r\n            TRY_CAST(create_role_time AS TIMESTAMP)\r\n        ) AS region_id\r\n    FROM ta.v_user_41\r\n    WHERE domain = 'release'\r\n      AND \"#account_id\" IS NOT NULL\r\n      AND region_id IS NOT NULL\r\n      AND create_role_time IS NOT NULL\r\n      AND server_open_time IS NOT NULL\r\n    GROUP BY 1\r\n),\r\n\r\n-- 4. 区服开服时间\r\nserver_base AS (\r\n    SELECT\r\n        region_id,\r\n        MIN(server_open_date) AS server_open_date\r\n    FROM user_base\r\n    GROUP BY 1\r\n),\r\n\r\n-- 5. 活动对应区服\r\n-- 活动结束前达到开服第8天\r\neligible_servers AS (\r\n    SELECT\r\n        s.region_id,\r\n        s.server_open_date\r\n    FROM server_base s\r\n    CROSS JOIN activity_period a\r\n    WHERE DATE_ADD('day', 7, s.server_open_date)\r\n          <= a.end_date\r\n),\r\n\r\n-- 6. 活动开始前VIP\r\n-- 按时间取最后一次有效VIP变更\r\nvip_before AS (\r\n    SELECT\r\n        CAST(v.\"#account_id\" AS VARCHAR) AS account_id,\r\n        MAX_BY(\r\n            TRY_CAST(v.\"after\" AS BIGINT),\r\n            v.\"#event_time\"\r\n        ) FILTER (\r\n            WHERE TRY_CAST(v.\"after\" AS BIGINT) IS NOT NULL\r\n        ) AS vip_level\r\n    FROM ta.v_event_41 v\r\n    CROSS JOIN activity_period a\r\n    WHERE v.\"domain\" = 'release'\r\n      AND v.\"$part_event\" = 'vip_change_log'\r\n      AND v.\"#account_id\" IS NOT NULL\r\n      AND v.\"$part_date\" >= CAST(\r\n          (\r\n              SELECT MIN(server_open_date)\r\n              FROM eligible_servers\r\n          ) AS VARCHAR\r\n      )\r\n      AND v.\"$part_date\" < CAST(a.start_date AS VARCHAR)\r\n      AND v.\"#event_time\" <\r\n          CAST(a.start_date AS TIMESTAMP)\r\n    GROUP BY 1\r\n),\r\n\r\n-- 7. VIP分层基础表\r\n-- 包含对应区服全部历史角色\r\nall_user_layer AS (\r\n    SELECT\r\n        u.account_id,\r\n        u.region_id,\r\n        u.create_time,\r\n        s.server_open_date,\r\n\r\n        CASE\r\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 0 AND 3\r\n                THEN 'a.V0-V3'\r\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 4 AND 6\r\n                THEN 'b.V4-V6'\r\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 7 AND 9\r\n                THEN 'c.V7-V9'\r\n            ELSE 'd.V10+'\r\n        END AS vip_layer,\r\n\r\n        CASE\r\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 0 AND 3 THEN 1\r\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 4 AND 6 THEN 2\r\n            WHEN COALESCE(v.vip_level, 0) BETWEEN 7 AND 9 THEN 3\r\n            ELSE 4\r\n        END AS layer_sort\r\n\r\n    FROM user_base u\r\n    INNER JOIN eligible_servers s\r\n        ON u.region_id = s.region_id\r\n    LEFT JOIN vip_before v\r\n        ON u.account_id = v.account_id\r\n),\r\n\r\n-- 8. 对应区服历史登录角色\r\n-- 不限制活动日期\r\n-- 不限制开服第8天\r\n-- 统计开服至今至少登录过一次的角色\r\nhistory_login AS (\r\n    SELECT DISTINCT\r\n        u.account_id\r\n    FROM all_user_layer u\r\n    INNER JOIN ta.v_event_41 e\r\n        ON CAST(e.\"#account_id\" AS VARCHAR)\r\n            = u.account_id\r\n       AND e.\"#event_time\" >=\r\n           GREATEST(\r\n               CAST(u.server_open_date AS TIMESTAMP),\r\n               u.create_time\r\n           )\r\n       AND e.\"#event_time\" <\r\n           CAST(\r\n               DATE_ADD('day', 1, CURRENT_DATE)\r\n               AS TIMESTAMP\r\n           )\r\n    WHERE e.\"domain\" = 'release'\r\n      AND e.\"$part_event\" = 'in_out_log'\r\n      AND e.\"#account_id\" IS NOT NULL\r\n      AND e.\"$part_date\" >= CAST(\r\n          (\r\n              SELECT MIN(server_open_date)\r\n              FROM eligible_servers\r\n          ) AS VARCHAR\r\n      )\r\n      AND e.\"$part_date\" <= CAST(CURRENT_DATE AS VARCHAR)\r\n),\r\n\r\n-- 9. 历史登录角色VIP汇总\r\nhistory_stats AS (\r\n    SELECT\r\n        CASE\r\n            WHEN GROUPING(u.vip_layer) = 1 THEN '汇总'\r\n            ELSE u.vip_layer\r\n        END AS vip_layer,\r\n\r\n        COUNT(DISTINCT u.account_id) AS history_login_users\r\n\r\n    FROM all_user_layer u\r\n    INNER JOIN history_login h\r\n        ON u.account_id = h.account_id\r\n\r\n    GROUP BY GROUPING SETS (\r\n        (u.vip_layer),\r\n        ()\r\n    )\r\n),\r\n\r\n-- 10. 活动期间真实活跃角色\r\n-- 必须在活动自然日内登录\r\n-- 登录当天开服天数大于7\r\nactivity_active AS (\r\n    SELECT DISTINCT\r\n        u.account_id\r\n    FROM ta.v_event_41 e\r\n    INNER JOIN all_user_layer u\r\n        ON CAST(e.\"#account_id\" AS VARCHAR)\r\n            = u.account_id\r\n    CROSS JOIN activity_period a\r\n    WHERE ${Selector:selector2}\r\n      AND e.\"domain\" = 'release'\r\n      AND e.\"$part_event\" = 'in_out_log'\r\n      AND e.\"#account_id\" IS NOT NULL\r\n      AND e.\"#event_time\" >= u.create_time\r\n      AND DATE(e.\"#event_time\") >=\r\n          DATE_ADD(\r\n              'day',\r\n              7,\r\n              u.server_open_date\r\n          )\r\n      AND DATE(e.\"#event_time\")\r\n          BETWEEN a.start_date AND a.end_date\r\n),\r\n\r\n-- 11. 活动付费流水\r\n-- 不强制活动活跃\r\n-- 但要求支付时开服天数大于7\r\nactivity_pay_events AS (\r\n    SELECT\r\n        u.account_id,\r\n\r\n        (\r\n            COALESCE(\r\n                TRY_CAST(e.\"payment\" AS DOUBLE),\r\n                0\r\n            )\r\n            +\r\n            COALESCE(\r\n                TRY_CAST(e.\"token_payment\" AS DOUBLE),\r\n                0\r\n            )\r\n        ) / 100.0000 AS payment_amount\r\n\r\n    FROM ta.v_event_41 e\r\n\r\n    INNER JOIN product_cfg cfg\r\n        ON TRY_CAST(e.\"product_id\" AS BIGINT)\r\n            = cfg.product_id\r\n       AND CAST(e.\"product_name\" AS VARCHAR)\r\n            = cfg.product_name\r\n\r\n    INNER JOIN all_user_layer u\r\n        ON CAST(e.\"#account_id\" AS VARCHAR)\r\n            = u.account_id\r\n\r\n    CROSS JOIN activity_period a\r\n\r\n    WHERE ${Selector:selector2}\r\n      AND e.\"domain\" = 'release'\r\n      AND e.\"$part_event\" = 'pay_log'\r\n      AND e.\"#account_id\" IS NOT NULL\r\n      AND e.\"#event_time\" >= u.create_time\r\n      AND DATE(e.\"#event_time\") >=\r\n          DATE_ADD(\r\n              'day',\r\n              7,\r\n              u.server_open_date\r\n          )\r\n      AND DATE(e.\"#event_time\")\r\n          BETWEEN a.start_date AND a.end_date\r\n      AND (\r\n          COALESCE(\r\n              TRY_CAST(e.\"payment\" AS DOUBLE), 0\r\n          ) > 0\r\n          OR\r\n          COALESCE(\r\n              TRY_CAST(e.\"token_payment\" AS DOUBLE), 0\r\n          ) > 0\r\n      )\r\n),\r\n\r\n-- 12. 活动角色付费汇总\r\nactivity_payment AS (\r\n    SELECT\r\n        account_id,\r\n        SUM(payment_amount) AS payment_amount\r\n    FROM activity_pay_events\r\n    GROUP BY 1\r\n),\r\n\r\n-- 13. 活动统计角色\r\n-- 活动结束前已创角的角色\r\nactivity_users AS (\r\n    SELECT\r\n        u.account_id,\r\n        u.vip_layer,\r\n        u.layer_sort,\r\n\r\n        CASE\r\n            WHEN act.account_id IS NOT NULL THEN 1\r\n            ELSE 0\r\n        END AS is_active,\r\n\r\n        COALESCE(\r\n            p.payment_amount,\r\n            0\r\n        ) AS payment_amount\r\n\r\n    FROM all_user_layer u\r\n    CROSS JOIN activity_period a\r\n\r\n    LEFT JOIN activity_active act\r\n        ON u.account_id = act.account_id\r\n\r\n    LEFT JOIN activity_payment p\r\n        ON u.account_id = p.account_id\r\n\r\n    WHERE u.create_time <\r\n        CAST(\r\n            DATE_ADD('day', 1, a.end_date)\r\n            AS TIMESTAMP\r\n        )\r\n),\r\n\r\n-- 14. 活动VIP汇总\r\nactivity_stats AS (\r\n    SELECT\r\n        CASE\r\n            WHEN GROUPING(vip_layer) = 1 THEN '汇总'\r\n            ELSE vip_layer\r\n        END AS vip_layer,\r\n\r\n        CASE\r\n            WHEN GROUPING(vip_layer) = 1 THEN 0\r\n            ELSE layer_sort\r\n        END AS layer_sort,\r\n\r\n        COUNT(*) AS total_users,\r\n\r\n        SUM(is_active) AS active_users,\r\n\r\n        SUM(\r\n            CASE\r\n                WHEN payment_amount > 0 THEN 1\r\n                ELSE 0\r\n            END\r\n        ) AS pay_users,\r\n\r\n        COALESCE(\r\n            SUM(payment_amount),\r\n            0\r\n        ) AS pay_amount\r\n\r\n    FROM activity_users\r\n\r\n    GROUP BY GROUPING SETS (\r\n        (vip_layer, layer_sort),\r\n        ()\r\n    )\r\n)\r\n\r\n-- 15. 最终输出\r\nSELECT\r\n    ROW_NUMBER() OVER (\r\n        ORDER BY a.layer_sort\r\n    ) AS \"序号\",\r\n\r\n    a.vip_layer AS \"VIP层级（活动开始前）\",\r\n\r\n    d.start_date AS \"活动开始日期\",\r\n    d.end_date AS \"活动结束日期\",\r\n\r\n    a.total_users AS \"符合条件角色数\",\r\n\r\n    a.active_users AS \"活动活跃角色数\",\r\n\r\n    COALESCE(\r\n        h.history_login_users,\r\n        0\r\n    ) AS \"对应区服历史登录角色数\",\r\n\r\n\r\n    ROUND(\r\n        a.pay_amount * 1.0000\r\n        / NULLIF(h.history_login_users, 0),\r\n        4\r\n    ) AS \"活动LTV贡献\",\r\n\r\n    a.pay_users AS \"活动付费人数\",\r\n\r\n    ROUND(\r\n        a.pay_users * 1.0000\r\n        / NULLIF(a.active_users, 0),\r\n        4\r\n    ) AS \"活动付费率\",\r\n\r\n    ROUND(\r\n        a.pay_amount,\r\n        2\r\n    ) AS \"活动付费金额\",\r\n\r\n    ROUND(\r\n        a.pay_amount * 1.0000\r\n        / NULLIF(a.active_users, 0),\r\n        2\r\n    ) AS \"活动ARPU\",\r\n\r\n    ROUND(\r\n        a.pay_amount * 1.0000\r\n        / NULLIF(a.pay_users, 0),\r\n        2\r\n    ) AS \"活动ARPPU\"\r\n\r\nFROM activity_stats a\r\nCROSS JOIN activity_period d\r\n\r\nLEFT JOIN history_stats h\r\n    ON a.vip_layer = h.vip_layer\r\n\r\nORDER BY a.layer_sort\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Selector",
+          "paramExpress": "天使双战令",
+          "paramName": "selector2"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "双战令",
+          "paramName": "selector1"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 21474,
+  "reportDesc": "",
+  "reportId": 6079,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "双战令基础数据（筛选完整参与玩家）"
+}

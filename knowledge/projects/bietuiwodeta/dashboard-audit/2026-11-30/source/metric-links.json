@@ -1,0 +1,22 @@
+[
+  {
+    "href": "#/data/metric/38_r?currentProjectId=51",
+    "name": "server_cash_arppu"
+  },
+  {
+    "href": "#/data/metric/37_r?currentProjectId=51",
+    "name": "server_cash_arpu"
+  },
+  {
+    "href": "#/data/metric/36_r?currentProjectId=51",
+    "name": "server_cash_pay_rate"
+  },
+  {
+    "href": "#/data/metric/35_r?currentProjectId=51",
+    "name": "server_cash_paying_roles"
+  },
+  {
+    "href": "#/data/metric/34_r?currentProjectId=51",
+    "name": "server_active_roles"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {},
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "角色ID",
+          "paramRemark": "",
+          "paramName": "text",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nWITH login_season AS (\r\n    SELECT\r\n        CAST(\"#account_id\" AS varchar) AS role_id,\r\n        CAST(\"$part_date\" AS date) AS login_date,\r\n\r\n        MAX_BY(\r\n            TRY_CAST(\"season\" AS bigint),\r\n            CAST(\"#event_time\" AS timestamp)\r\n        ) FILTER (\r\n            WHERE TRY_CAST(\"season\" AS bigint) IS NOT NULL\r\n        ) AS season_id\r\n\r\n    FROM ta.v_event_41\r\n\r\n    WHERE \"$part_event\" = 'in_out_log'\r\n      AND ${PartDate:date}\r\n      AND COALESCE(\r\n            CAST(\"domain\" AS varchar),\r\n            'release'\r\n          ) = 'release'\r\n      AND \"#account_id\" IS NOT NULL\r\n\r\n    GROUP BY 1, 2\r\n),\r\n\r\nraw AS (\r\n    SELECT\r\n        l.season_id,\r\n\r\n        CAST(e.\"#account_id\" AS varchar) AS role_id,\r\n\r\n        TRY_CAST(e.\"region_id\" AS bigint) AS server_id,\r\n\r\n        COALESCE(\r\n            TRY_CAST(e.\"total_payment\" AS double),\r\n            0\r\n        ) / 100.0 AS payment_amount,\r\n\r\n        CAST(e.\"#event_time\" AS timestamp) AS abnormal_time,\r\n\r\n        NULLIF(\r\n            TRIM(CAST(e.\"battle_uid\" AS varchar)),\r\n            ''\r\n        ) AS battle_uid,\r\n\r\n        TRY_CAST(e.\"battle_type\" AS integer) AS battle_type,\r\n        TRY_CAST(e.\"map_id\" AS integer) AS map_id,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"duration\" AS varchar)), '')\r\n            AS double\r\n        ) AS duration,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"refreshCard\" AS varchar)), '')\r\n            AS double\r\n        ) AS refresh_card,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"reportHpMax\" AS varchar)), '')\r\n            AS double\r\n        ) AS report_hp_max,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"svrHpMax\" AS varchar)), '')\r\n            AS double\r\n        ) AS svr_hp_max,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"HpLost\" AS varchar)), '')\r\n            AS double\r\n        ) AS hp_lost,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"shieldHpLost\" AS varchar)), '')\r\n            AS double\r\n        ) AS shield_hp_lost,\r\n\r\n        CAST(NULL AS double) AS shield_hp,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"HealHp\" AS varchar)), '')\r\n            AS double\r\n        ) AS heal_hp,\r\n\r\n        TRY_CAST(\r\n            NULLIF(TRIM(CAST(e.\"attackedTimes\" AS varchar)), '')\r\n            AS double\r\n        ) AS attacked_times\r\n\r\n    FROM ta.v_event_41 e\r\n\r\n    LEFT JOIN login_season l\r\n        ON CAST(e.\"#account_id\" AS varchar) = l.role_id\r\n       AND CAST(e.\"$part_date\" AS date) = l.login_date\r\n\r\n    WHERE e.\"$part_event\" = 'battle_check'\r\n      AND e.${PartDate:date}\r\n      AND TRY_CAST(e.\"map_id\" AS integer) > 10\r\n      AND COALESCE(\r\n            CAST(e.\"domain\" AS varchar),\r\n            'release'\r\n          ) = 'release'\r\n      AND e.\"#account_id\" ${Text:text}\r\n),\r\n\r\nfiltered AS (\r\n    SELECT *\r\n    FROM raw\r\n    WHERE battle_type <> 8\r\n      AND attacked_times >= 100\r\n),\r\n\r\nclassified AS (\r\n    SELECT\r\n        *,\r\n\r\n        ARRAY_JOIN(\r\n            FILTER(\r\n                ARRAY[\r\n                    CASE\r\n                        WHEN refresh_card > 2\r\n                        THEN '对局内刷卡次数修改'\r\n                    END,\r\n\r\n                    CASE\r\n                        WHEN battle_type = 1\r\n                         AND duration < 100\r\n                        THEN '通关时间异常'\r\n                    END,\r\n\r\n                    CASE\r\n                        WHEN hp_lost IS NULL\r\n                        THEN '城墙扣血量为空'\r\n                    END,\r\n\r\n                    CASE\r\n                        WHEN attacked_times >= 100\r\n                         AND hp_lost = 0\r\n                         AND shield_hp_lost = 0\r\n                        THEN '受击但城墙护盾均未扣血'\r\n                    END\r\n                ],\r\n                abnormal_name -> abnormal_name IS NOT NULL\r\n            ),\r\n            '、'\r\n        ) AS abnormal_type\r\n\r\n    FROM filtered\r\n)\r\n\r\nSELECT\r\n    season_id AS \"赛季ID\",\r\n    role_id AS \"角色ID\",\r\n    server_id AS \"服务器ID\",\r\n    ROUND(payment_amount, 2) AS \"累充金额\",\r\n    abnormal_time AS \"异常时间\",\r\n\r\n    abnormal_type AS \"异常情况\",\r\n\r\n    refresh_card AS \"修改刷卡次数\",\r\n\r\n    attacked_times AS \"城墙受击次数\",\r\n\r\n    report_hp_max AS \"客户端城墙血量\",\r\n    svr_hp_max AS \"服务端城墙血量\",\r\n\r\n    hp_lost AS \"城墙扣血量\",\r\n    shield_hp_lost AS \"护盾扣血量\",\r\n\r\n    shield_hp AS \"生成护盾量\",\r\n    heal_hp AS \"回血量\",\r\n\r\n    ROUND(\r\n        hp_lost / NULLIF(report_hp_max, 0),\r\n        4\r\n    ) AS \"扣血量/客户端城墙血量\",\r\n\r\n    ROUND(duration, 2) AS \"实际通关时间（秒）\",\r\n\r\n    100.0 AS \"通关时间异常阈值（秒）\",\r\n\r\n    battle_uid AS \"异常battle_uid\",\r\n    battle_type AS \"battle_type\",\r\n    map_id AS \"map_id\"\r\n\r\nFROM classified\r\n\r\nWHERE NULLIF(TRIM(abnormal_type), '') IS NOT NULL\r\n\r\nORDER BY\r\n    abnormal_time DESC,\r\n    role_id,\r\n    battle_uid;\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-2",
+          "startToNow": -1,
+          "startTime": "2026-10-26",
+          "paramName": "date",
+          "endTime": "2026-10-27",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "uiCommonConfig": {
+        "tableSorts": [
+          {
+            "columnType": "number",
+            "sortMethod": "DESC",
+            "columnOriginalType": "double",
+            "sortFieldId": "累充金额_[¥¥]_3"
+          }
+        ]
+      }
+    }
+  },
+  "queryDurationMs": 1314,
+  "reportDesc": "",
+  "reportId": 5240,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "外挂治理"
+}

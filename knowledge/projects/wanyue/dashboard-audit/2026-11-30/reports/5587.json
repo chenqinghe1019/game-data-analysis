@@ -1,0 +1,301 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "retentionStageInfo": {
+      "initDateEvent": "sum",
+      "initEventUserNum": "sum",
+      "simStat": "weight_avg"
+    },
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "total": false,
+    "rtnRateOrNum": "R1",
+    "displayQuotas": [
+      {
+        "eventDesc": "",
+        "eventNameDisplay": "",
+        "eventName": "in_out_log",
+        "checked": 0,
+        "eventType": "event",
+        "type": 0
+      },
+      {
+        "eventDesc": "",
+        "eventNameDisplay": "",
+        "eventName": "in_out_log",
+        "checked": 0,
+        "eventType": "event",
+        "type": 1
+      },
+      {
+        "quotaDesc": "",
+        "customEvent": "pay_log.A101_1",
+        "quota": "",
+        "eventNameDisplay": "累计付费率",
+        "eventName": "累计付费率",
+        "checked": 0,
+        "analysis": "",
+        "type": 2,
+        "analysisDesc": ""
+      },
+      {
+        "eventDesc": "",
+        "quota": "",
+        "eventNameDisplay": "",
+        "eventName": "in_out_log",
+        "checked": 0,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 3,
+        "analysisDesc": "触发用户数"
+      }
+    ],
+    "relationProps": false,
+    "retentionTableShowType": "date",
+    "retentionCollectSet": {
+      "collectType": "week",
+      "collectFirstDay": 1,
+      "useCollect": false
+    },
+    "chartSort": "num-desc",
+    "uiCommonConfig": "{\"useRoi\":true,\"tableSorts\":[],\"retentionLineType\":\"rate\",\"retentionDisplaySet\":{},\"retentionCollectSet\":{\"useCollect\":false,\"collectType\":\"week\",\"collectFirstDay\":1},\"chartSort\":\"num-desc\",\"showChartLabel\":false,\"retentionTableShowType\":\"date\",\"relationProps\":false}",
+    "collectFirstDay": 1,
+    "retentionLineType": "rate",
+    "retentionDisplaySet": {},
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 10,
+      "type": "less"
+    },
+    "useRoi": true,
+    "retentionType": "retention",
+    "simStatDisplay": true,
+    "displayGroups": [
+      {
+        "groups": [
+          "总体"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "a_free"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "(null)"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "g_(500,1000]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "b_(0,6]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "d_(30,100]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "c_(6,30]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "e_(100,300]"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "f_(300,500]"
+        ],
+        "checked": 1
+      }
+    ],
+    "relationPropSplit": true,
+    "graphShape": "L4"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数（事件-创角）",
+            "columnName": "#vp@active_days_create",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "",
+        "type": "first",
+        "relation": "and",
+        "relationUser": "and",
+        "eventName": "in_out_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "",
+        "type": "second",
+        "relation": "and",
+        "relationUser": "and",
+        "eventName": "in_out_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "累计付费率",
+        "format": "FORMAT_PERCENT",
+        "type": "simultaneous_display",
+        "analysisDesc": "",
+        "relation": "and",
+        "relationUser": "and",
+        "customEvent": "pay_log.TRIG_USER_NUM_STAGE",
+        "quota": "",
+        "formulation": {
+          "formulationDeps": [
+            {
+              "quota": {
+                "quotaDesc": "触发用户数的周期累计总和",
+                "quotaName": "TRIG_USER_NUM_STAGE"
+              },
+              "event": {
+                "eventDesc": "付费",
+                "eventName": "pay_log"
+              }
+            }
+          ]
+        },
+        "eventName": "累计付费率",
+        "customFilters": [
+          {
+            "filts": [
+              {
+                "ftv": [
+                  "0"
+                ],
+                "comparator": "greater",
+                "tableType": "event",
+                "calcuSymbol": "C03",
+                "selectType": "number",
+                "specifiedClusterDate": "2026-07-03",
+                "filterType": "SIMPLE",
+                "columnDesc": "",
+                "columnName": "payment",
+                "timeUnit": ""
+              },
+              {
+                "ftv": [],
+                "comparator": "isTrue",
+                "tableType": "event",
+                "subTableType": "vprop_sql",
+                "calcuSymbol": "C09",
+                "selectType": "bool",
+                "specifiedClusterDate": "2026-07-10",
+                "filterType": "SIMPLE",
+                "columnDesc": "是否首日付费",
+                "columnName": "#vp@is_first_pay_day",
+                "timeUnit": ""
+              }
+            ],
+            "index": 0,
+            "relation": "and"
+          }
+        ]
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "equal",
+            "tableType": "event",
+            "subTableType": "vprop_sql",
+            "calcuSymbol": "C00",
+            "selectType": "number",
+            "specifiedClusterDate": "2026-06-30",
+            "filterType": "SIMPLE",
+            "columnDesc": "活跃天数（事件-创角）",
+            "columnName": "#vp@active_days_create",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "",
+        "analysis": "TRIG_USER_NUM",
+        "type": "init_date_stat",
+        "analysisDesc": "触发用户数",
+        "relation": "and",
+        "relationUser": "and",
+        "finalFormat": "FORMAT_PERCENT",
+        "finalOperator": "DIVIDE",
+        "quota": "",
+        "eventName": "in_out_log",
+        "initDateStatFirst": false
+      }
+    ],
+    "eventView": {
+      "retentionStageInfo": {
+        "initDateEvent": "sum",
+        "initEventUserNum": "sum",
+        "simStat": "weight_avg"
+      },
+      "statType": "retention",
+      "collectFirstDay": 1,
+      "hideIncompleteData": false,
+      "filts": [],
+      "unitNum": 7,
+      "groupBy": [
+        {
+          "tableType": "user_cluster",
+          "subTableType": "tag_by_dynamic_condition",
+          "propertyRange": "",
+          "specifiedClusterDate": "2026-09-03",
+          "columnDesc": "首日付费分层",
+          "columnName": "rclass_level_role"
+        }
+      ],
+      "timeParticleSize": "day",
+      "taIdMeasureVo": {
+        "tableType": "event",
+        "columnDesc": "账户ID",
+        "columnName": "#account_id"
+      },
+      "relation": "and",
+      "recentDay": "1-7",
+      "startTime": "2026-08-27 00:00:00",
+      "endTime": "2026-09-02 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5587,
+  "reportModel": 1,
+  "reportModelDesc": "RETENTION",
+  "reportName": "新增后累计付费率（角色）-拆分付费分层"
+}

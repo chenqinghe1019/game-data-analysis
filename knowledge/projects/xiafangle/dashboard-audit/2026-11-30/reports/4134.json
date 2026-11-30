@@ -1,0 +1,125 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"STACK_BAR\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000,\"subXgroups\":50}},\"filterFieds\":[{\"id\":\"8010745274af0f6d7430cca69da332f3\",\"name\":\"active_days\",\"dataType\":\"number\",\"value\":\"active_days@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"8d07dbaa128912fab8b12568f5db6122\",\"name\":\"cumulative_payment_R\",\"dataType\":\"string\",\"value\":\"cumulative_payment_R@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"8874c49272356cae29967459d364ed34\",\"name\":\"角色数\",\"dataType\":\"number\",\"value\":\"角色数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"name\":\"map_id\",\"dataType\":\"number\",\"value\":\"map_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],[{\"id\":\"5e3f2b601e0f2ae518ac933ac87e8a7e\",\"name\":\"battle_result\",\"dataType\":\"number\",\"value\":\"battle_result@~@3\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"map_id@~@1\":{\"type\":\"order\",\"orderName\":\"map_id@~@1\",\"orderType\":\"asc\"},\"battle_result@~@3\":{\"type\":\"order\",\"orderName\":\"battle_result@~@3\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"player_num@~@1\":\"BAR\",\"avg_lost_times@~@1\":\"BAR\",\"角色数@~@1\":\"BAR\"},\"opr\":{\"player_num@~@1\":\"sum\",\"avg_lost_times@~@1\":\"avg\",\"角色数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"角色数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 739,
+    "graphType": "STACK_BAR",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 41,
+    "reportId": 4134,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"map_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"schema\":\"ta\",\"table\":\"v_event_41\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"battle_result\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"5e3f2b601e0f2ae518ac933ac87e8a7e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"角色数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8874c49272356cae29967459d364ed34\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "map_id",
+          "columnName": "map_id"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "battle_result",
+          "columnName": "battle_result"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "角色数",
+          "columnName": "角色数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "map_id",
+          "order": "asc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "battle_result",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "活跃天数",
+          "paramRemark": "",
+          "paramName": "number6",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "服务器ID",
+          "paramRemark": "",
+          "paramName": "number8",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\ncumulative_payment_R,active_days,\n\"map_id\",battle_result,\ncount(DISTINCT \"#account_id\") \"角色数\"\n\n\nFROM \n(\nSELECT \nt_1.\"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\",last_logintime\n,active_days,daily_payment,cumulative_payment\n,(CASE \n    WHEN cumulative_payment=0 OR cumulative_payment IS NULL THEN 'a_free'\n    WHEN cumulative_payment>0 AND cumulative_payment<=6 THEN 'b_(0,6]'\n    WHEN cumulative_payment>6 AND cumulative_payment<=30 THEN 'c_(6,30]'\n    WHEN cumulative_payment>30 AND cumulative_payment<=100 THEN 'd_(30,100]'\n    WHEN cumulative_payment>100 AND cumulative_payment<=300 THEN 'e_(100,300]'\n    WHEN cumulative_payment>300 AND cumulative_payment<=500 THEN 'f_(300,500]'\n    WHEN cumulative_payment>500 AND cumulative_payment<=1000 THEN 'g_(500,1000]'\n    WHEN cumulative_payment>1000 THEN 'h_(1000,+)'\nEND) cumulative_payment_R\n,\"$part_date\",\"map_id\",\"battle_uid\",power,battle_star_time,battle_end_time,battle_result,battle_time_s\n,row_number() over(partition by  t_1.\"#account_id\" ORDER BY if(battle_star_time IS NULL,battle_end_time,battle_star_time) DESC) paixu_desc\nFROM \n(    \n    SELECT \n    \"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\",days active_days\n    ,if(sum(login_times)>0,1,0) is_login-- 当天是否登录\n    ,sum(login_times) login_times-- 当天登录次数\n    ,sum(online_time) online_time -- 当天在线时长\n    ,sum(payment) daily_payment -- 当天付费金额\n    ,sum(sum(payment)) over(partition by \"#account_id\" order by days rows between unbounded preceding and current row) cumulative_payment -- 截至当天累计付费金额\n    ,max(last_logintime) last_logintime\n\n    FROM     \n\n    (\n        SELECT \n        a.\"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\"\n        ,date_diff('day',date(create_role_time),date(\"$part_date\")) days,\"$part_date\"\n        ,login_times,online_time,payment,last_logintime\n\n        FROM     \n        ( \n            SELECT \n            \"#account_id\",\"$part_date\"\n            ,count(DISTINCT \"#event_time\") login_times\n            ,sum(\"online_time\") online_time\n            ,sum((\"payment\"/100)) payment\n            ,max(\"#event_time\") last_logintime\n\n            FROM ta.v_event_41 \n            WHERE \"$part_event\" in ('ta_app_start','ta_app_end','active_log','log_in_out','pay_log')  \n            AND ${PartDate:date1}  AND \"domain\"='release'\n            GROUP BY \"#account_id\",\"$part_date\"\n        ) a\n\n        LEFT JOIN \n\n        (\n            SELECT \n            \"#account_id\",\"nick_name\",\"region_id\",\"channel_id\" reg_channel\n            ,(\"create_role_time\") create_role_time\n            ,\"nb_open_id\",\"open_id\"\n            ,date(min((\"create_role_time\")) over(partition by if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\"))) openid_create_role\n            ,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY if(\"open_id\" IS NULL,\"nb_open_id\",\"open_id\") ORDER BY \"create_role_time\") active_channel\n            ,\"ad_platform\"\n            FROM ta.v_user_41   \n            WHERE \"domain\"='release'\n        ) b\n\n        ON a.\"#account_id\"=b.\"#account_id\"\n    )\n    WHERE \"ad_platform\"${Text:text2} \n    AND days>=0 AND days<=6\n    GROUP BY \"#account_id\",\"nick_name\",\"region_id\",create_role_time,reg_channel,\"ad_platform\",days\n) t_1  ----------- 用户每天活跃、付费、累计付费情况\n\nLEFT JOIN \n\n(\n    SELECT \n    \"#account_id\",\"$part_date\",\"map_id\",\"battle_uid\"\n    ,max(\"power\") power\n    ,max((CASE WHEN \"$part_event\"='battle_star' THEN \"#event_time\" END)) battle_star_time\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN \"#event_time\" END)) battle_end_time\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN \"battle_result\" END)) battle_result\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN round(cast(\"battle_time\" AS double),1) END)) battle_time_s\n    \n    FROM ta.v_event_41 \n    WHERE \"$part_event\" in ('battle_star','battle_result') \n    AND ${PartDate:date1} AND \"battle_type\" in (1) AND \"map_id\">1 ------------------ 排除掉滚服玩家缓存战力数据\n\n    GROUP BY  \"#account_id\",\"$part_date\",\"map_id\",\"battle_uid\"\n) t_2 -------------- 战斗开始&结束\n\nON t_1.\"#account_id\"=t_2.\"#account_id\"\nAND t_1.active_days=date_diff('day',date(t_1.create_role_time),date(t_2.\"$part_date\"))\n\nWHERE active_days${Number:number6} \nAND active_days>=0\nAND \"region_id\"${Number:number8} \n)\nWHERE paixu_desc=1\nGROUP BY cumulative_payment_R,active_days,\"map_id\",battle_result"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/19 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2026-05-19",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text2"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "7",
+          "quota": "C02",
+          "paramName": "number6"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number8"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 6458,
+  "reportDesc": "",
+  "reportId": 4134,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【前7日体验】主线关卡进度（最后一关）（每日累计R）"
+}

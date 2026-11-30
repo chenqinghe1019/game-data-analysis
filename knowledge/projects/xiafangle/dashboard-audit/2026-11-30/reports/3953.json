@@ -1,0 +1,85 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"60777c3f6a295db40260bcd515e4ab5d\",\"name\":\"daily_online_time_s\",\"dataType\":\"number\",\"value\":\"daily_online_time_s@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}]],\"groupFieds\":[[{\"id\":\"ae6bbda56b6f877112eac130e83aa0a2\",\"name\":\"firstday_payment_R\",\"dataType\":\"string\",\"value\":\"firstday_payment_R@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"firstday_payment_R@~@1\":{\"orderName\":\"firstday_payment_R@~@1\",\"orderType\":\"asc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{},\"chartType\":{\"daily_online_time_s@~@1\":\"LINE\"},\"opr\":{\"daily_online_time_s@~@1\":\"avg\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"daily_online_time_s@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"daily_online_time_s@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 680,
+    "graphType": "TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 41,
+    "reportId": 3953,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"firstday_payment_R\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"ae6bbda56b6f877112eac130e83aa0a2\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"daily_online_time_s\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"60777c3f6a295db40260bcd515e4ab5d\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "firstday_payment_R",
+          "columnName": "firstday_payment_R"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A104",
+          "columnDesc": "daily_online_time_s",
+          "columnName": "daily_online_time_s"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(12)",
+          "columnName": "firstday_payment_R",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角时间",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\nSELECT c.\"#account_id\",create_time,\"latest_online_time\",create_lost_days,firstday_payment,firstday_payment_R\n,\"$part_date\",daily_online_time_s\nFROM \n(\nSELECT a.\"#account_id\",create_time,\"latest_online_time\",date_diff('day',date(create_time),date(\"latest_online_time\")) create_lost_days\n,\"$part_date\",daily_online_time_s\n\nFROM \n(\nSELECT \"#account_id\",\"$part_date\",max(\"online_time\") daily_online_time_s\nFROM ta.v_event_41 WHERE \"$part_event\" in ('in_out_log') AND ${PartDate:date1} \nGROUP BY \"#account_id\",\"$part_date\"\n) a\nLEFT join\n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",\n\"create_role_time\" create_time,\nmin(\"create_role_time\") over(partition by \"nb_open_id\") openid_create_role,\n\"channel_id\" reg_channel,\nFIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY \"create_role_time\")  active_channel,\n\"latest_online_time\",\nif(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\",\"domain\"\nFROM ta.v_user_41  WHERE  \"domain\"='release'\n) b\nON a.\"#account_id\"=b.\"#account_id\"\n) c\nLEFT JOIN \n(\nSELECT \"#varchar_id\",\"tag_value_num\" firstday_payment,\n(CASE \n    WHEN \"tag_value_num\">=1 AND \"tag_value_num\"<7 THEN 'a_[1,7)'\n    WHEN \"tag_value_num\">=7 AND \"tag_value_num\"<101 THEN 'b_[7,101)'\n    WHEN \"tag_value_num\">=101 AND \"tag_value_num\"<301 THEN 'c_[101,301)'\n    WHEN \"tag_value_num\">=301 AND \"tag_value_num\"<501 THEN 'd_[301,501)'\n    WHEN \"tag_value_num\">=501 AND \"tag_value_num\"<1001 THEN 'e_[501,1001)'\nEND) firstday_payment_R\nFROM user_result_cluster_41 WHERE \"cluster_name\"='tag_20251223_2'\n) d\nON c.\"#account_id\"=d.\"#varchar_id\"\n\nWHERE  date(create_time)${Time:time1} "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2025-12-25"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C04",
+          "paramName": "time1"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 624,
+  "reportDesc": "",
+  "reportId": 3953,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "在线时长"
+}

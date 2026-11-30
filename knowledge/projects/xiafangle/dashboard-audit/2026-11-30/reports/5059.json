@@ -1,0 +1,170 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"2bef22f90b77cae936bac4a065413ce0\",\"name\":\"days\",\"dataType\":\"number\",\"value\":\"days@~@2\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"632856c48e8b3d952d7fb754a4aa0622\",\"name\":\"D7_total_payment_R\",\"dataType\":\"string\",\"value\":\"D7_total_payment_R@~@3\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}],\"quotaFieds\":[[{\"id\":\"274a49e6828e517e09faa5525ccd05d8\",\"name\":\"上阵率\",\"dataType\":\"number\",\"value\":\"上阵率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"4b2a11940718ec46e80ddb45df69f30f\",\"name\":\"最大星级\",\"dataType\":\"number\",\"value\":\"最大星级@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"632856c48e8b3d952d7fb754a4aa0622\",\"name\":\"D7_total_payment_R\",\"dataType\":\"string\",\"value\":\"D7_total_payment_R@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"4cce2b1d3bc44b39aaf33e89c6bde237\",\"name\":\"roleid\",\"dataType\":\"number\",\"value\":\"roleid@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"8e834710a61cf9800d50da49ff97fb54\",\"name\":\"英雄名称\",\"dataType\":\"string\",\"value\":\"英雄名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"2bef22f90b77cae936bac4a065413ce0\",\"name\":\"days\",\"dataType\":\"number\",\"value\":\"days@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"days@~@1\":{\"type\":\"order\",\"orderName\":\"days@~@1\",\"orderType\":\"asc\"},\"roleid@~@1\":{\"type\":\"order\",\"orderName\":\"roleid@~@1\",\"orderType\":\"asc\"},\"D7_total_payment_R@~@1\":{\"type\":\"order\",\"orderName\":\"D7_total_payment_R@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{\"上阵率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"场次@~@1\":\"LINE\",\"上阵率@~@1\":\"LINE\",\"最大星级@~@1\":\"LINE\"},\"opr\":{\"场次@~@1\":\"sum\",\"上阵率@~@1\":\"avg\",\"最大星级@~@1\":\"sum\"},\"normalFilter\":{\"D7_total_payment_R@~@3\":{\"range\":[{\"value\":\"g_(500,1000]\",\"label\":\"g_(500,1000]\"},{\"value\":\"h_(1000,+)\",\"label\":\"h_(1000,+)\"},{\"value\":\"d_(30,100]\",\"label\":\"d_(30,100]\"},{\"value\":\"c_(6,30]\",\"label\":\"c_(6,30]\"},{\"value\":\"f_(300,500]\",\"label\":\"f_(300,500]\"},{\"value\":\"b_(0,6]\",\"label\":\"b_(0,6]\"},{\"value\":\"e_(100,300]\",\"label\":\"e_(100,300]\"}],\"value\":\"\",\"isAllChecked\":false,\"type\":\"string\"}},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"上阵率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"上阵率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最大星级@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最大星级@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 945,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5059,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"D7_total_payment_R\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"632856c48e8b3d952d7fb754a4aa0622\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"roleid\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"4cce2b1d3bc44b39aaf33e89c6bde237\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"英雄名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"8e834710a61cf9800d50da49ff97fb54\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"days\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"2bef22f90b77cae936bac4a065413ce0\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"上阵率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"274a49e6828e517e09faa5525ccd05d8\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最大星级\",\"fieldOriginalType\":\"integer\",\"fieldType\":\"number\",\"id\":\"4b2a11940718ec46e80ddb45df69f30f\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "D7_total_payment_R",
+          "columnName": "D7_total_payment_R"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "roleid",
+          "columnName": "roleid"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "英雄名称",
+          "columnName": "英雄名称"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "days",
+          "columnName": "days"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A104",
+          "columnDesc": "上阵率",
+          "columnName": "上阵率"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "最大星级",
+          "columnName": "最大星级"
+        }
+      ],
+      "filters": [
+        {
+          "columnType": "string",
+          "calcuSymbol": "C00",
+          "columnOriginalType": "varchar(12)",
+          "ftv": [
+            "g_(500,1000]",
+            "h_(1000,+)",
+            "d_(30,100]",
+            "c_(6,30]",
+            "f_(300,500]",
+            "b_(0,6]",
+            "e_(100,300]"
+          ],
+          "columnName": "D7_total_payment_R"
+        }
+      ],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(12)",
+          "columnName": "D7_total_payment_R",
+          "order": "asc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "bigint",
+          "columnName": "roleid",
+          "order": "asc"
+        },
+        {
+          "columnType": "number",
+          "columnOriginalType": "bigint",
+          "columnName": "days",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "活跃天数",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角时间",
+          "paramRemark": "",
+          "paramName": "time3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text2",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nSELECT\r\n    t.D7_total_payment_R,\r\n    t.days,\r\n    t.roleid,\r\n    COALESCE(\r\n        h.heroname,\r\n        CAST(t.roleid AS varchar)\r\n    ) AS \"英雄名称\",\r\n    t.\"最大星级\",\r\n    t.\"中位星级\",\r\n    t.\"场次\",\r\n    t.\"角色数\",\r\n    t.\"场次\" * 1.0000\r\n        / NULLIF(\r\n            SUM(t.\"场次\") OVER (\r\n                PARTITION BY t.D7_total_payment_R, t.days\r\n            ), 0\r\n        ) AS \"上阵率\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        CASE\r\n            WHEN D7_total_payment = 0 OR D7_total_payment IS NULL THEN 'a_free'\r\n            WHEN D7_total_payment > 0 AND D7_total_payment <= 6 THEN 'b_(0,6]'\r\n            WHEN D7_total_payment > 6 AND D7_total_payment <= 30 THEN 'c_(6,30]'\r\n            WHEN D7_total_payment > 30 AND D7_total_payment <= 100 THEN 'd_(30,100]'\r\n            WHEN D7_total_payment > 100 AND D7_total_payment <= 300 THEN 'e_(100,300]'\r\n            WHEN D7_total_payment > 300 AND D7_total_payment <= 500 THEN 'f_(300,500]'\r\n            WHEN D7_total_payment > 500 AND D7_total_payment <= 1000 THEN 'g_(500,1000]'\r\n            WHEN D7_total_payment > 1000 THEN 'h_(1000,+)'\r\n        END AS D7_total_payment_R,\r\n\r\n        date_diff(\r\n            'day',\r\n            date(create_role_time),\r\n            date(\"$part_date\")\r\n        ) AS days,\r\n\r\n        roleid,\r\n\r\n        max(hero_star) AS \"最大星级\",\r\n\r\n        round(\r\n            approx_percentile(\r\n                CAST(hero_star AS double),\r\n                0.5\r\n            ), 2\r\n        ) AS \"中位星级\",\r\n\r\n        count(DISTINCT \"battle_uid\") AS \"场次\",\r\n\r\n        count(DISTINCT t_1.\"#account_id\") AS \"角色数\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            a.\"#account_id\",\r\n            a.\"$part_event\",\r\n            a.\"#event_time\",\r\n            a.\"$part_date\",\r\n            a.\"power\",\r\n            a.\"battle_uid\",\r\n            a.\"battle_type\",\r\n            a.\"map_id\",\r\n\r\n            u.hero_index,\r\n            u.roleid,\r\n            u.hero_star\r\n\r\n        FROM ta.v_event_41 a\r\n\r\n        CROSS JOIN UNNEST(\r\n            transform(\r\n                a.battle_array,\r\n                x -> CAST(\r\n                    ROW(x.roleid, x.star)\r\n                    AS ROW(\r\n                        roleid bigint,\r\n                        hero_star integer\r\n                    )\r\n                )\r\n            )\r\n        ) WITH ORDINALITY AS u(\r\n            roleid,\r\n            hero_star,\r\n            hero_index\r\n        )\r\n\r\n        WHERE a.\"$part_event\" = 'battle_star'\r\n\r\n          AND TRY_CAST(a.\"battle_type\" AS integer) <> 8\r\n\r\n          AND NOT (\r\n              TRY_CAST(a.\"battle_type\" AS integer) = 1\r\n              AND COALESCE(\r\n                  TRY_CAST(a.\"map_id\" AS integer),\r\n                  999999999\r\n              ) <= 6\r\n          )\r\n\r\n          AND DATE(a.\"$part_date\") >= DATE '2025-12-19'\r\n\r\n          AND a.\"#event_time\" >= TIMESTAMP '2025-12-19 11:53:00'\r\n\r\n          AND ${PartDate:date1}\r\n    ) t_1\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            \"#account_id\",\r\n            \"nick_name\",\r\n            \"region_id\",\r\n            create_role_time,\r\n            reg_channel,\r\n            \"ad_platform\",\r\n\r\n            sum(\r\n                CASE\r\n                    WHEN days <= 6 THEN payment\r\n                    ELSE 0\r\n                END\r\n            ) AS D7_total_payment\r\n\r\n        FROM\r\n        (\r\n            SELECT\r\n                a.\"#account_id\",\r\n                \"nick_name\",\r\n                \"region_id\",\r\n                create_role_time,\r\n                reg_channel,\r\n                \"ad_platform\",\r\n\r\n                date_diff(\r\n                    'day',\r\n                    date(create_role_time),\r\n                    date(\"$part_date\")\r\n                ) AS days,\r\n\r\n                \"$part_date\",\r\n                login_times,\r\n                payment\r\n\r\n            FROM\r\n            (\r\n                SELECT\r\n                    \"#account_id\",\r\n                    \"$part_date\",\r\n\r\n                    count(DISTINCT \"#event_time\") AS login_times,\r\n\r\n                    sum((\"payment\" / 100)) AS payment\r\n\r\n                FROM ta.v_event_41\r\n\r\n                WHERE \"$part_event\" IN (\r\n                    'active_log',\r\n                    'in_out_log',\r\n                    'pay_log'\r\n                )\r\n\r\n                  AND ${PartDate:date1}\r\n\r\n                GROUP BY\r\n                    \"#account_id\",\r\n                    \"$part_date\"\r\n            ) a\r\n\r\n            LEFT JOIN\r\n            (\r\n                SELECT\r\n                    \"#account_id\",\r\n                    \"nick_name\",\r\n                    \"region_id\",\r\n                    \"create_role_time\" AS create_role_time,\r\n                    \"channel_id\" AS reg_channel,\r\n                    \"nb_open_id\",\r\n                    \"open_id\",\r\n\r\n                    date(\r\n                        min(\"create_role_time\") OVER (\r\n                            PARTITION BY \"nb_open_id\"\r\n                        )\r\n                    ) AS openid_create_role,\r\n\r\n                    FIRST_VALUE(\"channel_id\") OVER (\r\n                        PARTITION BY \"nb_open_id\"\r\n                        ORDER BY \"create_role_time\"\r\n                    ) AS active_channel,\r\n\r\n                    \"ad_platform\"\r\n\r\n                FROM ta.v_user_41\r\n\r\n                WHERE \"domain\" = 'release'\r\n            ) b\r\n                ON a.\"#account_id\" = b.\"#account_id\"\r\n        )\r\n\r\n        GROUP BY\r\n            1, 2, 3, 4, 5, 6\r\n    ) t_2\r\n        ON t_1.\"#account_id\" = t_2.\"#account_id\"\r\n\r\n    WHERE date_diff(\r\n        'day',\r\n        date(create_role_time),\r\n        date(\"$part_date\")\r\n    )${Number:number4}\r\n\r\n      AND date_diff(\r\n          'day',\r\n          date(create_role_time),\r\n          date(\"$part_date\")\r\n      ) >= 0\r\n\r\n      AND date(create_role_time)${Time:time3}\r\n\r\n      AND coalesce(\"ad_platform\", '自然量')${Text:text2}\r\n\r\n    GROUP BY\r\n        CASE\r\n            WHEN D7_total_payment = 0 OR D7_total_payment IS NULL THEN 'a_free'\r\n            WHEN D7_total_payment > 0 AND D7_total_payment <= 6 THEN 'b_(0,6]'\r\n            WHEN D7_total_payment > 6 AND D7_total_payment <= 30 THEN 'c_(6,30]'\r\n            WHEN D7_total_payment > 30 AND D7_total_payment <= 100 THEN 'd_(30,100]'\r\n            WHEN D7_total_payment > 100 AND D7_total_payment <= 300 THEN 'e_(100,300]'\r\n            WHEN D7_total_payment > 300 AND D7_total_payment <= 500 THEN 'f_(300,500]'\r\n            WHEN D7_total_payment > 500 AND D7_total_payment <= 1000 THEN 'g_(500,1000]'\r\n            WHEN D7_total_payment > 1000 THEN 'h_(1000,+)'\r\n        END,\r\n\r\n        date_diff(\r\n            'day',\r\n            date(create_role_time),\r\n            date(\"$part_date\")\r\n        ),\r\n\r\n        roleid\r\n) t\r\n\r\n-- 英雄名称配置表\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        TRY_CAST(\"heroid\" AS bigint) AS roleid,\r\n        MAX(CAST(\"heroname\" AS varchar)) AS heroname\r\n\r\n    FROM ta_ext.heroid_41\r\n\r\n    WHERE TRY_CAST(\"heroid\" AS bigint) IS NOT NULL\r\n\r\n    GROUP BY 1\r\n) h\r\n    ON t.roleid = h.roleid\r\n\r\nORDER BY\r\n    t.D7_total_payment_R,\r\n    t.days,\r\n    \"上阵率\" DESC;\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/06/30 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2026-06-30 00:00:00",
+          "paramName": "date1",
+          "endTime": "2026-11-04 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "6",
+          "quota": "C020",
+          "paramName": "number4"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "2026/06/30 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2026-06-30 00:00:00",
+          "paramName": "time3",
+          "endTime": "2026-11-04 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": [
+            "自然量"
+          ],
+          "quota": "C01",
+          "paramName": "text2"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 659,
+  "reportDesc": "",
+  "reportId": 5059,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【英雄&阵容】英雄上阵率-去除2-6前-7日付费分层"
+}

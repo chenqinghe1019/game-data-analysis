@@ -1,0 +1,49 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "WITH\n-- 1. 别推我的塔：全历史首次创角\nfirst_role_51 AS (\n    SELECT\n        CAST(\"nb_open_id\" AS VARCHAR) AS nb_open_id,\n        MIN(\"create_role_time\") AS first_create_time,\n\n        MIN_BY(\n            COALESCE(\n                NULLIF(TRIM(CAST(\"ad_platform\" AS VARCHAR)), ''),\n                '自然量'\n            ),\n            \"create_role_time\"\n        ) AS ad_platform,\n\n        MIN_BY(\n            CAST(\"channel_id\" AS VARCHAR),\n            \"create_role_time\"\n        ) AS active_channel\n\n    FROM ta.v_user_51\n    WHERE \"nb_open_id\" IS NOT NULL\n      AND \"create_role_time\" IS NOT NULL\n    GROUP BY 1\n),\n\n-- 2. 下方了：全历史首次创角\nfirst_role_41 AS (\n    SELECT\n        CAST(\"nb_open_id\" AS VARCHAR) AS nb_open_id,\n        MIN(\"create_role_time\") AS first_create_time,\n\n        MIN_BY(\n            COALESCE(\n                NULLIF(TRIM(CAST(\"ad_platform\" AS VARCHAR)), ''),\n                '自然量'\n            ),\n            \"create_role_time\"\n        ) AS ad_platform,\n\n        MIN_BY(\n            CAST(\"channel_id\" AS VARCHAR),\n            \"create_role_time\"\n        ) AS active_channel\n\n    FROM ta.v_user_41\n    WHERE \"nb_open_id\" IS NOT NULL\n      AND \"create_role_time\" IS NOT NULL\n    GROUP BY 1\n),\n\n-- 3. 别推我的塔：tencent新增\ncohort_51 AS (\n    SELECT\n        '别推我的塔' AS game_name,\n        nb_open_id,\n        first_create_time,\n        DATE(first_create_time) AS reg_day,\n        ad_platform,\n        active_channel\n\n    FROM (\n        SELECT\n            *,\n            CAST(DATE(first_create_time) AS VARCHAR) AS \"$part_date\"\n        FROM first_role_51\n    ) t\n\n    WHERE ${PartDate:date1}\n      AND ad_platform = 'tencent'\n      AND first_create_time <= DATE_ADD(\n          'hour',\n          -24,\n          CAST(CURRENT_TIMESTAMP AS TIMESTAMP)\n      )\n),\n\n-- 4. 下方了：微小tencent新增\ncohort_41 AS (\n    SELECT\n        '下方了' AS game_name,\n        nb_open_id,\n        first_create_time,\n        DATE(first_create_time) AS reg_day,\n        ad_platform,\n        active_channel\n\n    FROM (\n        SELECT\n            *,\n            CAST(DATE(first_create_time) AS VARCHAR) AS \"$part_date\"\n        FROM first_role_41\n    ) t\n\n    WHERE ${PartDate:date1}\n      AND active_channel = '3056211'\n      AND ad_platform = 'tencent'\n      AND first_create_time <= DATE_ADD(\n          'hour',\n          -24,\n          CAST(CURRENT_TIMESTAMP AS TIMESTAMP)\n      )\n),\n\n-- 5. 合并两个项目新增玩家\ncohort_all AS (\n    SELECT * FROM cohort_51\n    UNION ALL\n    SELECT * FROM cohort_41\n),\n\n-- 6. 别推我的塔：24h现金订单\n-- payment单位为元，不除以100\npay_51 AS (\n    SELECT\n        '别推我的塔' AS game_name,\n        c.nb_open_id,\n        e.\"#event_time\" AS pay_time,\n        TRY_CAST(e.\"payment\" AS DOUBLE) AS payment_yuan\n\n    FROM cohort_51 c\n    INNER JOIN ta.v_event_51 e\n        ON CAST(e.\"nb_open_id\" AS VARCHAR) = c.nb_open_id\n\n       AND e.\"#event_time\" >= c.first_create_time\n       AND e.\"#event_time\" < DATE_ADD(\n           'hour', 24, c.first_create_time\n       )\n\n       AND e.\"$part_date\" BETWEEN\n           CAST(c.reg_day AS VARCHAR)\n           AND CAST(\n               DATE_ADD('day', 1, c.reg_day)\n               AS VARCHAR\n           )\n\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.\"domain\" = 'release'\n      AND e.\"payment_method\" = '现金购买'\n      AND TRY_CAST(e.\"payment\" AS DOUBLE) > 0\n),\n\n-- 7. 下方了：24h现金订单\n-- payment单位为分，除以100转元\npay_41 AS (\n    SELECT\n        '下方了' AS game_name,\n        c.nb_open_id,\n        e.\"#event_time\" AS pay_time,\n        TRY_CAST(e.\"payment\" AS DOUBLE) / 100.0 AS payment_yuan\n\n    FROM cohort_41 c\n    INNER JOIN ta.v_event_41 e\n        ON CAST(e.\"nb_open_id\" AS VARCHAR) = c.nb_open_id\n\n       AND e.\"#event_time\" >= c.first_create_time\n       AND e.\"#event_time\" < DATE_ADD(\n           'hour', 24, c.first_create_time\n       )\n\n       AND e.\"$part_date\" BETWEEN\n           CAST(c.reg_day AS VARCHAR)\n           AND CAST(\n               DATE_ADD('day', 1, c.reg_day)\n               AS VARCHAR\n           )\n\n    WHERE e.\"$part_event\" = 'pay_log'\n      AND e.\"domain\" = 'release'\n      AND TRY_CAST(e.\"payment\" AS DOUBLE) > 0\n),\n\n-- 8. 合并两个项目的现金订单\npay_all AS (\n    SELECT * FROM pay_51\n    UNION ALL\n    SELECT * FROM pay_41\n),\n\n-- 9. 账号24h付费汇总\npay_24h AS (\n    SELECT\n        game_name,\n        nb_open_id,\n\n        SUM(payment_yuan) AS pay_amount_24h,\n\n        COUNT(*) AS pay_times_24h,\n\n        MIN(pay_time) AS first_pay_time,\n\n        MAX(pay_time) AS last_pay_time,\n\n        MAX(payment_yuan) AS max_single_payment,\n\n        COUNT_IF(\n            payment_yuan >= 648\n        ) AS pay_648_times,\n\n        SUM(\n            CASE\n                WHEN payment_yuan >= 648\n                THEN payment_yuan\n                ELSE 0\n            END\n        ) AS pay_648_amount\n\n    FROM pay_all\n    GROUP BY 1, 2\n)\n\n-- 10. 双项目玩家明细\nSELECT\n    c.game_name AS \"游戏\",\n\n    CAST(c.reg_day AS VARCHAR) AS \"新增日期\",\n\n    c.nb_open_id AS \"nb_open_id\",\n\n    c.first_create_time AS \"首次创角时间\",\n\n    c.active_channel AS \"激活渠道\",\n\n    c.ad_platform AS \"媒体平台\",\n\n    CASE\n        WHEN COALESCE(p.pay_amount_24h, 0) > 0\n        THEN '是'\n        ELSE '否'\n    END AS \"24h是否付费\",\n\n    ROUND(\n        COALESCE(p.pay_amount_24h, 0),\n        2\n    ) AS \"24h累计付费金额\",\n\n    COALESCE(\n        p.pay_times_24h, 0\n    ) AS \"24h付费次数\",\n\n    p.first_pay_time AS \"24h首次付费时间\",\n\n    p.last_pay_time AS \"24h末次付费时间\",\n\n    ROUND(\n        COALESCE(p.max_single_payment, 0),\n        2\n    ) AS \"24h最大单笔付费\",\n\n    COALESCE(\n        p.pay_648_times, 0\n    ) AS \"648档位及以上购买次数\",\n\n    ROUND(\n        COALESCE(p.pay_648_amount, 0),\n        2\n    ) AS \"648档位及以上购买金额\",\n\n    CASE\n        WHEN COALESCE(p.pay_648_times, 0) > 0\n        THEN '是'\n        ELSE '否'\n    END AS \"是否购买648档位及以上\",\n\n    CASE\n        WHEN COALESCE(p.pay_amount_24h, 0) >= 648\n        THEN '是'\n        ELSE '否'\n    END AS \"24h累计付费是否达到648\"\n\nFROM cohort_all c\n\nLEFT JOIN pay_24h p\n    ON c.game_name = p.game_name\n   AND c.nb_open_id = p.nb_open_id\n\nORDER BY\n    c.reg_day,\n    c.game_name,\n    COALESCE(p.pay_amount_24h, 0) DESC,\n    c.nb_open_id"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-4",
+          "startToNow": -1,
+          "startTime": "2026-11-16",
+          "paramName": "date1",
+          "endTime": "2026-11-19",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "projectIds": [
+        51,
+        41
+      ]
+    }
+  },
+  "queryDurationMs": 2851,
+  "reportDesc": "",
+  "reportId": 6309,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "投放24h观察 - 玩家明细"
+}

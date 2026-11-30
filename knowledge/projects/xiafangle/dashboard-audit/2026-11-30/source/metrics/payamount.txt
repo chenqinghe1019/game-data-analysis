@@ -1,0 +1,63 @@
+- link "AE Agent":
+  - /url: /agent?projectId=41
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=41"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 下
+- generic: 下方了
+- main:
+  - generic: 数据
+  - button:
+  - generic: 数据管理
+  - generic "事件"
+  - generic "事件属性"
+  - generic "用户属性"
+  - generic "数据表"
+  - generic "指标"
+  - generic "汇率换算"
+  - generic: 埋点管理
+  - generic "埋点方案"
+  - generic "数据验收"
+  - generic "上报管理"
+  - generic "实时数据"
+  - generic "Debug 模式"
+  - generic: 数据接入
+  - generic "接入指南"
+  - generic "三方集成"
+  - navigation:
+    - list:
+      - link "指标":
+        - /url: /#/data/metric/list
+      - text: /
+      - listitem: 详情页
+  - generic: payamount
+  - generic: 支付金额
+  - button "前往编辑":
+    - generic: 前往编辑
+  - generic "创建方式"
+  - generic: 事件分析
+  - generic "展示格式"
+  - generic: 2 位小数
+  - generic "备注"
+  - generic: 计算方式
+  - generic "付费"
+  - generic: 的
+  - generic: 付费金额（元）.总和

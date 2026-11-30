@@ -1,0 +1,85 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Selector",
+          "paramDisplay": "活跃限制（用于统计活跃和分层）",
+          "paramRemark": "",
+          "paramName": "selector2",
+          "selectorItems": [
+            {
+              "selectorName": "夏日海滩",
+              "selectorValue": ">=8"
+            },
+            {
+              "selectorName": "夏日海滩（支付宝）",
+              "selectorValue": "between 5 and 14"
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "统计周期",
+          "paramRemark": "",
+          "paramName": "date2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "商店拆分",
+          "paramRemark": "",
+          "paramName": "selector4",
+          "selectorItems": [
+            {
+              "selectorName": "夏日钻石商店",
+              "selectorValue": "=14822"
+            },
+            {
+              "selectorName": "夏日捕鱼商店",
+              "selectorValue": "=14745 "
+            }
+          ],
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nwith\r\n-- 1. 活动天数参数\r\nactivity_param as (\r\n    select\r\n        min(day_num) start_day,\r\n        max(day_num) end_day\r\n    from unnest(sequence(1, 1000)) as t(day_num)\r\n    where day_num ${Selector:selector2}\r\n),\r\n\r\n-- 2. 统计日期范围\r\nstats_period as (\r\n    select\r\n        min(cast(\"$part_date\" as date)) start_date,\r\n        max(cast(\"$part_date\" as date)) end_date\r\n    from ta.v_event_41\r\n    where ${PartDate:date2}\r\n),\r\n\r\n-- 3. 玩家开服日期\r\nuser_server as (\r\n    select\r\n        cast(\"#account_id\" as varchar) account_id,\r\n        min(date(server_open_time)) server_open_date\r\n    from ta.v_user_41\r\n    where domain = 'release'\r\n      and \"#account_id\" is not null\r\n      and server_open_time is not null\r\n    group by 1\r\n),\r\n\r\n-- 4. 活动活跃玩家与实际时间窗口\r\nactivity_users as (\r\n    select distinct\r\n        u.account_id,\r\n\r\n        cast(\r\n            greatest(\r\n                date_add(\r\n                    'day',\r\n                    cast(p.start_day - 1 as integer),\r\n                    u.server_open_date\r\n                ),\r\n                s.start_date\r\n            ) as timestamp\r\n        ) activity_start,\r\n\r\n        cast(\r\n            case\r\n                when p.end_day = 1000\r\n                    then date_add(\r\n                        'day', 1, s.end_date\r\n                    )\r\n                else least(\r\n                    date_add(\r\n                        'day',\r\n                        cast(p.end_day as integer),\r\n                        u.server_open_date\r\n                    ),\r\n                    date_add(\r\n                        'day', 1, s.end_date\r\n                    )\r\n                )\r\n            end as timestamp\r\n        ) activity_end\r\n\r\n    from ta.v_event_41 a\r\n\r\n    inner join user_server u\r\n        on cast(a.\"#account_id\" as varchar)\r\n           = u.account_id\r\n\r\n    cross join activity_param p\r\n    cross join stats_period s\r\n\r\n    where ${PartDate:date2}\r\n      and a.\"$part_event\" = 'in_out_log'\r\n      and a.domain = 'release'\r\n      and a.\"#account_id\" is not null\r\n      and p.start_day is not null\r\n\r\n      and (\r\n          date_diff(\r\n              'day',\r\n              u.server_open_date,\r\n              date(a.\"#event_time\")\r\n          ) + 1\r\n      ) ${Selector:selector2}\r\n),\r\n\r\n-- 5. 玩家活动期间累计消耗钻石\r\n-- 已确认item_num为负数\r\n-- 使用负的累计值转为正消耗量\r\ndiamond_spend as (\r\n    select\r\n        u.account_id,\r\n\r\n        -sum(\r\n            coalesce(\r\n                try_cast(e.item_num as double),\r\n                0\r\n            )\r\n        ) diamonds_spent\r\n\r\n    from activity_users u\r\n\r\n    inner join ta.v_event_41 e\r\n        on cast(e.\"#account_id\" as varchar)\r\n           = u.account_id\r\n       and e.\"#event_time\" >= u.activity_start\r\n       and e.\"#event_time\" < u.activity_end\r\n\r\n    where ${PartDate:date2}\r\n      and e.\"$part_event\" = 'money_log'\r\n      and e.domain = 'release'\r\n\r\n      and try_cast(\r\n          e.change_type as bigint\r\n      ) = 2\r\n\r\n      and (\r\n          try_cast(e.item_id as bigint) = 1\r\n          or cast(e.item_name as varchar) = '钻石'\r\n      )\r\n\r\n    group by 1\r\n),\r\n\r\n-- 6. 按累计消钻计算档位\r\ntier_base as (\r\n    select\r\n        account_id,\r\n        diamonds_spent,\r\n\r\n        case\r\n            when diamonds_spent <= 100000\r\n                then cast(\r\n                    ceil(diamonds_spent / 10000.0)\r\n                    as bigint\r\n                )\r\n            else\r\n                10 + cast(\r\n                    ceil(\r\n                        (diamonds_spent - 100000)\r\n                        / 50000.0\r\n                    ) as bigint\r\n                )\r\n        end tier_no\r\n\r\n    from diamond_spend\r\n\r\n    where diamonds_spent > 0\r\n),\r\n\r\n-- 7. 生成钻石消耗分层名称\r\ntier_users as (\r\n    select\r\n        account_id,\r\n        diamonds_spent,\r\n        tier_no,\r\n\r\n        concat(\r\n            '(',\r\n            cast(\r\n                case\r\n                    when tier_no <= 10\r\n                        then tier_no - 1\r\n                    else\r\n                        10 + (tier_no - 11) * 5\r\n                end as varchar\r\n            ),\r\n            '万,',\r\n            cast(\r\n                case\r\n                    when tier_no <= 10\r\n                        then tier_no\r\n                    else\r\n                        10 + (tier_no - 10) * 5\r\n                end as varchar\r\n            ),\r\n            '万]'\r\n        ) tier_name\r\n\r\n    from tier_base\r\n),\r\n\r\n-- 8. 每个消钻档位总人数\r\ntier_counts as (\r\n    select\r\n        tier_no,\r\n        tier_name,\r\n        count(distinct account_id) tier_user_count\r\n    from tier_users\r\n    group by 1, 2\r\n),\r\n\r\n-- 9. 各消钻档位商店商品获得\r\ngoods_stats as (\r\n    select\r\n        t.tier_no,\r\n\r\n        case\r\n            when e.\"$part_event\" = 'item_log'\r\n                then '道具'\r\n            when e.\"$part_event\" = 'money_log'\r\n                then '货币'\r\n        end resource_type,\r\n\r\n        cast(e.item_id as varchar) item_id,\r\n\r\n        coalesce(\r\n            nullif(\r\n                trim(\r\n                    cast(e.item_name as varchar)\r\n                ),\r\n                ''\r\n            ),\r\n            '未知商品'\r\n        ) item_name,\r\n\r\n        count(\r\n            distinct t.account_id\r\n        ) buyer_count,\r\n\r\n        sum(\r\n            coalesce(\r\n                try_cast(e.item_num as double),\r\n                0\r\n            )\r\n        ) acquired_quantity\r\n\r\n    from tier_users t\r\n\r\n    inner join activity_users u\r\n        on t.account_id = u.account_id\r\n\r\n    inner join ta.v_event_41 e\r\n        on cast(e.\"#account_id\" as varchar)\r\n           = t.account_id\r\n       and e.\"#event_time\" >= u.activity_start\r\n       and e.\"#event_time\" < u.activity_end\r\n\r\n    where ${PartDate:date2}\r\n      and e.domain = 'release'\r\n\r\n      and e.\"$part_event\" in (\r\n          'item_log',\r\n          'money_log'\r\n      )\r\n\r\n      and try_cast(\r\n          e.change_type as bigint\r\n      ) = 1\r\n\r\n      and try_cast(\r\n          e.change_reason as bigint\r\n      ) ${Selector:selector4}\r\n\r\n      and e.item_id is not null\r\n\r\n    group by\r\n        1, 2, 3, 4\r\n)\r\n\r\n-- 10. 最终统计\r\nselect\r\n    row_number() over (\r\n        order by\r\n            c.tier_no,\r\n            g.resource_type,\r\n            g.item_id,\r\n            g.item_name\r\n    ) \"序号\",\r\n\r\n    c.tier_name \"钻石消耗分层\",\r\n\r\n    c.tier_user_count \"消钻分层人数\",\r\n\r\n    coalesce(\r\n        g.resource_type,\r\n        '无匹配商品获得'\r\n    ) \"资源类型\",\r\n\r\n    g.item_id \"商品ID\",\r\n\r\n    g.item_name \"商品名称\",\r\n\r\n    round(\r\n        coalesce(g.acquired_quantity, 0),\r\n        2\r\n    ) \"获得数量\",\r\n\r\n    coalesce(\r\n        g.buyer_count, 0\r\n    ) \"购买人数\",\r\n\r\n    round(\r\n        coalesce(g.buyer_count, 0) * 1.0000\r\n        / nullif(c.tier_user_count, 0),\r\n        4\r\n    ) \"购买人数占比（分层内）\",\r\n\r\n    round(\r\n        coalesce(g.acquired_quantity, 0) * 1.0000\r\n        / nullif(g.buyer_count, 0),\r\n        2\r\n    ) \"人均获得数量\"\r\n\r\nfrom tier_counts c\r\n\r\nleft join goods_stats g\r\n    on c.tier_no = g.tier_no\r\n\r\norder by\r\n    c.tier_no,\r\n    g.resource_type,\r\n    g.item_id,\r\n    g.item_name;\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "",
+          "startToNow": -1,
+          "startTime": "2026-09-28",
+          "paramName": "date2",
+          "endTime": "2026-10-07",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "夏日海滩",
+          "paramName": "selector2"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "夏日钻石商店",
+          "paramName": "selector4"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 48636,
+  "reportDesc": "",
+  "reportId": 5942,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "钻石商店购买-夏日海滩"
+}

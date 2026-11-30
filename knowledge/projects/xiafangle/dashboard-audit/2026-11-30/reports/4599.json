@@ -1,0 +1,153 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"8874c49272356cae29967459d364ed34\",\"name\":\"角色数\",\"dataType\":\"number\",\"value\":\"角色数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"8d0214eed6b0de0860aa6ab0b3800bf4\",\"name\":\"通过率\",\"dataType\":\"number\",\"value\":\"通过率@~@2\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}]],\"groupFieds\":[[{\"id\":\"399c091b18fac49a0baacc4fcc1317dd\",\"name\":\"map_id\",\"dataType\":\"number\",\"value\":\"map_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"8d07dbaa128912fab8b12568f5db6122\",\"name\":\"cumulative_payment_R\",\"dataType\":\"string\",\"value\":\"cumulative_payment_R@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"map_id@~@1\":{\"type\":\"order\",\"orderName\":\"map_id@~@1\",\"orderType\":\"asc\"},\"cumulative_payment_R@~@1\":{\"type\":\"order\",\"orderName\":\"cumulative_payment_R@~@1\",\"orderType\":\"asc\"}},\"quotaOrder\":{},\"format\":{\"通过率@~@2\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"通过率@~@2\":\"LINE\",\"角色数@~@1\":\"LINE\"},\"opr\":{\"通过率@~@2\":\"avg\",\"角色数@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"角色数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"角色数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"通过率@~@2\":{\"isShowLabel\":false,\"selectedQuota\":\"通过率@~@2\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 820,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 41,
+    "reportId": 4599,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"map_id\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"30c8821ff83ae719191234fb16255c9a\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"cumulative_payment_R\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"8d07dbaa128912fab8b12568f5db6122\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"角色数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8874c49272356cae29967459d364ed34\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"通过率\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"8d0214eed6b0de0860aa6ab0b3800bf4\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "number",
+          "columnDesc": "map_id",
+          "columnName": "map_id"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "cumulative_payment_R",
+          "columnName": "cumulative_payment_R"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "角色数",
+          "columnName": "角色数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A104",
+          "columnDesc": "通过率",
+          "columnName": "通过率"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "number",
+          "columnOriginalType": "double",
+          "columnName": "map_id",
+          "order": "asc"
+        },
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar(12)",
+          "columnName": "cumulative_payment_R",
+          "order": "asc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": " 媒体",
+          "paramRemark": "",
+          "paramName": "text1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "创角天数",
+          "paramRemark": "",
+          "paramName": "time2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "创角天数",
+          "paramRemark": "",
+          "paramName": "number3",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "战斗类型",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ncumulative_payment_R\n,if(\"map_id\" IS NULL,1,\"map_id\") map_id\n,count(DISTINCT \"#account_id\") \"角色数\"\n,count(if(battle_result in (1,2),\"battle_uid\",NULL)) \"通关场次\"\n,count(\"battle_uid\") \"总场次\"\n,if(count(\"battle_uid\")=0,0,round(count(if(battle_result in (1,2),\"battle_uid\",NULL))*1.0000/count(\"battle_uid\"),4)) \"通过率\"\n\nFROM \n\n(\n\nSELECT t1.\"#account_id\",\"nb_open_id\",\"open_id\", \"ad_platform\",openid_create_role,create_time,active_channel\n,t1.\"$part_date\",active_days\n,login_times,online_time,payment,cumulative_payment\n,(CASE \n    WHEN cumulative_payment=0 OR cumulative_payment IS NULL THEN 'a_free'\n    WHEN cumulative_payment>0 AND cumulative_payment<=6 THEN 'b_(0,6]'\n    WHEN cumulative_payment>6 AND cumulative_payment<=30 THEN 'c_(6,30]'\n    WHEN cumulative_payment>30 AND cumulative_payment<=100 THEN 'd_(30,100]'\n    WHEN cumulative_payment>100 AND cumulative_payment<=300 THEN 'e_(100,300]'\n    WHEN cumulative_payment>300 AND cumulative_payment<=500 THEN 'f_(300,500]'\n    WHEN cumulative_payment>500 AND cumulative_payment<=1000 THEN 'g_(500,1000]'\n    WHEN cumulative_payment>1000 THEN 'h_(1000,+)'\nEND) cumulative_payment_R\n,\"map_id\",\"battle_uid\",power,battle_star_time,battle_end_time,if(battle_result IS NULL,0,battle_result) battle_result,battle_time_s\n\nFROM \n(\n    SELECT a.\"#account_id\",\"nb_open_id\",\"open_id\", \"ad_platform\",openid_create_role,create_time,active_channel\n    ,\"$part_date\",date_diff('day',date(create_time),date(\"$part_date\")) active_days\n    ,login_times,online_time,payment\n    ,sum(payment) over(partition by a.\"#account_id\" order by date_diff('day',date(create_time),date(\"$part_date\")) rows between unbounded preceding and current row) cumulative_payment\n    \n    FROM \n    (\n        SELECT \"#account_id\",\"$part_date\"\n        ,count(DISTINCT (CASE WHEN \"$part_event\"='in_out_log' THEN \"#event_time\" ELSE NULL END)) login_times\n        ,sum(DISTINCT (CASE WHEN \"$part_event\"='in_out_log' THEN\"online_time\" ELSE NULL END)) online_time\n        ,sum((CASE WHEN \"$part_event\"='pay_log' AND \"payment\">0 THEN (\"payment\"/100) ELSE 0 END)) payment\n        FROM ta.v_event_41 WHERE \"$part_event\" in ('ta_app_start','ta_app_end','active_log','in_out_log','pay_log') AND ${PartDate:date1} \n        GROUP BY \"#account_id\",\"$part_date\"\n    ) a\n    LEFT JOIN\n    (\n        SELECT \n        \"#account_id\",\"nick_name\",\"region_id\",\"season\",\"nb_open_id\",\"open_id\",\"ad_platform\"\n        ,\"create_role_time\" create_time\n        ,min(\"create_role_time\") over(partition by \"nb_open_id\") openid_create_role\n        ,\"channel_id\" reg_channel,FIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY \"create_role_time\")  active_channel\n        ,\"#active_time\",\"#reg_time\"\n        FROM ta.v_user_41   WHERE  \"domain\"='release' \n    ) b\n    ON a.\"#account_id\"=b.\"#account_id\"\n    WHERE \"ad_platform\"${Text:text1} \n    AND date(create_time)${Time:time2} \n    AND date_diff('day',date(create_time),date(\"$part_date\"))${Number:number3} \n) t1\nLEFT JOIN \n(\n    SELECT \n    \"#account_id\",\"$part_date\",\"map_id\",\"battle_uid\"\n    ,max(\"power\") power\n    ,max((CASE WHEN \"$part_event\"='battle_star' THEN \"#event_time\" END)) battle_star_time\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN \"#event_time\" END)) battle_end_time\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN \"battle_result\" END)) battle_result\n    ,max((CASE WHEN \"$part_event\"='battle_result' THEN round(cast(\"battle_time\" AS double),1) END)) battle_time_s\n    FROM ta.v_event_41 \n    WHERE \"$part_event\" in ('battle_star','battle_result') \n    AND ${PartDate:date1} AND \"battle_type\"${Number:number4}\n    GROUP BY  \"#account_id\",\"$part_date\",\"map_id\",\"battle_uid\"\n) t2\nON t1.\"#account_id\"=t2.\"#account_id\" AND t1.\"$part_date\"=t2.\"$part_date\"\nWHERE \"map_id\" IS NOT NULL\n)\n\nGROUP BY cumulative_payment_R,if(\"map_id\" IS NULL,1,\"map_id\") "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-30",
+          "startToNow": -1,
+          "startTime": "2026-05-06",
+          "paramName": "date1",
+          "endTime": "2026-06-04",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text1"
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "1-30",
+          "startToNow": -1,
+          "startTime": "2026-05-06 00:00:00",
+          "paramName": "time2",
+          "endTime": "2026-06-04 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": [
+            "0"
+          ],
+          "quota": "C00",
+          "paramName": "number3"
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": [
+            "1"
+          ],
+          "quota": "C00",
+          "paramName": "number4"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 967,
+  "reportDesc": "",
+  "reportId": 4599,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【前7日体验】主线关卡通关率（用来说明关卡难度）（默认创角首日）（每日累计R）"
+}

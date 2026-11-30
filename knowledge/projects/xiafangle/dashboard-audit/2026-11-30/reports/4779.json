@@ -1,0 +1,60 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "变化日期区间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "玩家uid",
+          "paramRemark": "",
+          "paramName": "text",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    e.\"#account_id\" AS \"账号ID\",\r\n\r\n    e.change_reason AS \"变化原因ID\",\r\n    COALESCE(d.\"change_reason@reason_name\", e.change_reason) AS \"变化原因\",\r\n\r\n    count(*) AS \"战力变化次数\",\r\n\r\n    sum(\r\n        try_cast(e.\"after\" AS double) - try_cast(e.\"before\" AS double)\r\n    ) AS \"战力净变化\",\r\n\r\n    avg(\r\n        try_cast(e.\"after\" AS double) - try_cast(e.\"before\" AS double)\r\n    ) AS \"单次平均战力变化\",\r\n\r\n    max(\r\n        try_cast(e.\"after\" AS double) - try_cast(e.\"before\" AS double)\r\n    ) AS \"单次最大战力变化\",\r\n\r\n    min(e.\"#event_time\") AS \"首次变化时间\",\r\n    max(e.\"#event_time\") AS \"最后变化时间\"\r\n\r\nFROM ta.v_event_41 e\r\n\r\nLEFT JOIN ta_dim.dim_41_0_16734 d\r\n    ON cast(e.change_reason AS varchar) = d.\"change_reason@change_reson\"\r\n\r\nWHERE e.\"$part_event\" = 'change_power_log'\r\n  AND ${PartDate:date1}\r\n  AND (\r\n        e.\"#account_id\" ${Text:text}\r\n      )\r\n\r\nGROUP BY\r\n    e.\"#account_id\",\r\n    e.change_reason,\r\n    COALESCE(d.\"change_reason@reason_name\", e.change_reason)\r\n\r\nORDER BY\r\n    \"账号ID\",\r\n    \"战力净变化\" DESC;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-1",
+          "startToNow": -1,
+          "startTime": "2026-07-31",
+          "paramName": "date1",
+          "endTime": "2026-07-31",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": [
+            "UILZREOJL9YJ"
+          ],
+          "quota": "C00",
+          "paramName": "text"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 302,
+  "reportDesc": "",
+  "reportId": 4779,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "玩家战力变化原因"
+}

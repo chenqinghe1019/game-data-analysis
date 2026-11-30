@@ -1,0 +1,113 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":false,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"992a4986c028469c6ec95657865774cd\",\"name\":\"设备数\",\"dataType\":\"number\",\"value\":\"设备数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"1b3d198a0667dd3193f23a284ce7ea20\",\"name\":\"转化率\",\"dataType\":\"number\",\"value\":\"转化率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"groupFieds\":[[{\"id\":\"358b893fe607ba2de9961982b7754f11\",\"name\":\"node_id\",\"dataType\":\"string\",\"value\":\"node_id@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[{\"id\":\"b5155fb16d5ec63f4c0fa243196cc2f4\",\"name\":\"$part_date\",\"dataType\":\"datetime\",\"value\":\"$part_date@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"$part_date@~@1\":{\"type\":\"order\",\"orderName\":\"$part_date@~@1\",\"orderType\":\"desc\"},\"node_id@~@1\":{\"orderName\":\"root[&]2026-10-26[&]设备数@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false,\"orderQuery\":{\"$part_date@~@1\":\"2026-10-26\",\"$$extra$$\":\"设备数@~@1\"}}},\"quotaOrder\":{},\"format\":{\"转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"设备数@~@1\":\"LINE\",\"转化率@~@1\":\"LINE\"},\"opr\":{\"设备数@~@1\":\"sum\",\"转化率@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"设备数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"设备数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"转化率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"转化率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 838,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 44,
+    "reportId": 4722,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"node_id\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"358b893fe607ba2de9961982b7754f11\",\"schema\":\"ta\",\"table\":\"v_event_44\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"$part_date\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"de011eda435a2033696db8c9d4937350\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"设备数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"992a4986c028469c6ec95657865774cd\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"转化率\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"84a856cf6b7eb4ce92a2b3685f6921e7\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "node_id",
+          "columnName": "node_id"
+        },
+        {
+          "columnType": "datetime",
+          "columnDesc": "$part_date",
+          "columnName": "$part_date"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "设备数",
+          "columnName": "设备数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "转化率",
+          "columnName": "转化率"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "refIndex": 0,
+          "order": "desc"
+        },
+        {
+          "columnType": "datetime",
+          "columnOriginalType": "varchar",
+          "columnName": "$part_date",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "是否排除重复触发激活埋点",
+          "paramRemark": "",
+          "paramName": "selector",
+          "selectorItems": [
+            {
+              "selectorName": "是",
+              "selectorValue": "True"
+            },
+            {
+              "selectorName": "否",
+              "selectorValue": "False"
+            }
+          ],
+          "useTimezone": 0
+        }
+      ],
+      "sql": "\r\nWITH\r\n-- 1. 全历史扫描首次激活\r\n-- 不添加日期筛选，确保是真正历史首次\r\nfirst_launch AS (\r\n    SELECT\r\n        \"#distinct_id\",\r\n        MIN(\"#event_time\") AS first_launch_time\r\n\r\n    FROM v_event_44\r\n\r\n    WHERE \"$part_event\" = 'active_log'\r\n      AND \"node_id\" = 'launch_scene_start'\r\n      AND \"#distinct_id\" IS NOT NULL\r\n\r\n    GROUP BY \"#distinct_id\"\r\n),\r\n\r\n-- 2. 首次激活日期\r\nlaunch_raw AS (\r\n    SELECT\r\n        \"#distinct_id\",\r\n        first_launch_time,\r\n\r\n        CAST(\r\n            DATE(first_launch_time)\r\n            AS varchar\r\n        ) AS \"$part_date\"\r\n\r\n    FROM first_launch\r\n),\r\n\r\n-- 3. 筛选首次激活日期\r\nlaunch_devices AS (\r\n    SELECT\r\n        \"#distinct_id\",\r\n        first_launch_time,\r\n        \"$part_date\"\r\n\r\n    FROM launch_raw\r\n\r\n    WHERE ${PartDate:date1}\r\n),\r\n\r\n-- 4. 每日首次激活设备总数\r\ndaily_total AS (\r\n    SELECT\r\n        \"$part_date\",\r\n        COUNT(DISTINCT \"#distinct_id\") AS \"总数\"\r\n\r\n    FROM launch_devices\r\n\r\n    GROUP BY \"$part_date\"\r\n),\r\n\r\n-- 5. 首次激活当天的其他节点事件\r\nevents_raw AS (\r\n    SELECT\r\n        l.\"$part_date\",\r\n        l.\"#distinct_id\",\r\n        l.first_launch_time,\r\n\r\n        e.\"node_id\",\r\n        e.\"#event_time\"\r\n\r\n    FROM launch_devices l\r\n\r\n    INNER JOIN v_event_44 e\r\n        ON l.\"#distinct_id\" = e.\"#distinct_id\"\r\n\r\n       AND e.\"$part_date\" = l.\"$part_date\"\r\n\r\n       AND e.\"#event_time\" >= l.first_launch_time\r\n\r\n    WHERE e.\"$part_event\" = 'active_log'\r\n\r\n      AND e.\"node_id\" IS NOT NULL\r\n\r\n      AND (\r\n          NOT REGEXP_LIKE(e.\"node_id\", 'Create_role_play')\r\n          OR e.\"node_id\" = 'Create_role_play_10'\r\n      )\r\n),\r\n\r\n-- 6. 计算各节点首次触发\r\nevents_ranked AS (\r\n    SELECT\r\n        *,\r\n\r\n        ROW_NUMBER() OVER (\r\n            PARTITION BY\r\n                \"#distinct_id\",\r\n                \"node_id\"\r\n            ORDER BY\r\n                \"#event_time\" ASC\r\n        ) AS rnk\r\n\r\n    FROM events_raw\r\n),\r\n\r\n-- 7. 保留原有Selector逻辑\r\nevents_filtered AS (\r\n    SELECT *\r\n    FROM events_ranked\r\n\r\n    WHERE CASE\r\n        WHEN ${Selector:selector} THEN rnk = 1\r\n        ELSE TRUE\r\n    END\r\n),\r\n\r\n-- 8. 每日各节点设备数\r\nnode_devices AS (\r\n    SELECT\r\n        \"$part_date\",\r\n        \"node_id\",\r\n\r\n        COUNT(DISTINCT \"#distinct_id\") AS \"设备数\"\r\n\r\n    FROM events_filtered\r\n\r\n    GROUP BY\r\n        \"$part_date\",\r\n        \"node_id\"\r\n)\r\n\r\n-- 9. 最终输出\r\nSELECT\r\n    a.\"$part_date\",\r\n    a.\"node_id\",\r\n    a.\"设备数\",\r\n\r\n    COALESCE(\r\n        ROUND(\r\n            a.\"设备数\" * 1.0000\r\n            / NULLIF(b.\"总数\", 0),\r\n            4\r\n        ),\r\n        0\r\n    ) AS \"转化率\",\r\n\r\n    b.\"总数\"\r\n\r\nFROM node_devices a\r\n\r\nLEFT JOIN daily_total b\r\n    ON a.\"$part_date\" = b.\"$part_date\"\r\n\r\nORDER BY\r\n    a.\"$part_date\" DESC,\r\n    a.\"node_id\";\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/06/01 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-06-01",
+          "paramName": "date1",
+          "endTime": "2026-10-28",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "是",
+          "paramName": "selector"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 2282,
+  "reportDesc": "",
+  "reportId": 4722,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "激活登录（排除剧情）"
+}

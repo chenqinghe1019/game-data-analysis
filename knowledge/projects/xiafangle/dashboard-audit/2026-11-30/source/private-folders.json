@@ -1,0 +1,94 @@
+[
+  {
+    "boards": [
+      {
+        "href": "#/panel/panel/41_2041",
+        "name": "服务器生态"
+      },
+      {
+        "href": "#/panel/panel/41_2042",
+        "name": "新增（激活—>登录—>关键行为"
+      }
+    ],
+    "expanded": true,
+    "name": "空间-全渠道-一步两步"
+  },
+  {
+    "boards": [],
+    "expanded": true,
+    "name": "新增分析"
+  },
+  {
+    "boards": [
+      {
+        "href": "#/panel/panel/41_1461",
+        "name": "【微小】每日数据"
+      },
+      {
+        "href": "#/panel/panel/41_1474",
+        "name": "在线时长"
+      },
+      {
+        "href": "#/panel/panel/41_1481",
+        "name": "战斗"
+      },
+      {
+        "href": "#/panel/panel/41_1727",
+        "name": "首日后承接问题"
+      }
+    ],
+    "expanded": true,
+    "name": "黄曼茜kk-移交工作"
+  },
+  {
+    "boards": [],
+    "expanded": true,
+    "name": "共享给我的"
+  },
+  {
+    "boards": [
+      {
+        "href": "#/panel/panel/41_2261",
+        "name": "夏日海滩（支付宝）"
+      },
+      {
+        "href": "#/panel/panel/41_2000",
+        "name": "林仕杰需求"
+      },
+      {
+        "href": "#/panel/panel/41_1932",
+        "name": "投放付费调控观察"
+      },
+      {
+        "href": "#/panel/panel/41_1850",
+        "name": "新增分析-首日体验"
+      },
+      {
+        "href": "#/panel/panel/41_1902",
+        "name": "新增分析-基础数据"
+      },
+      {
+        "href": "#/panel/panel/41_1903",
+        "name": "新增分析-流失定位（角色）"
+      },
+      {
+        "href": "#/panel/panel/41_1877",
+        "name": "新增分析-前7日推进（角色）"
+      },
+      {
+        "href": "#/panel/panel/41_1781",
+        "name": "新增分析-留存LTV（openid）"
+      },
+      {
+        "href": "#/panel/panel/41_1841",
+        "name": "新增分析-7日游戏进度（角色）"
+      },
+      {
+        "href": "#/panel/panel/41_1773",
+        "name": "下方了（进游转化观察）"
+      }
+    ],
+    "expanded": true,
+    "name": "未分组"
+  }
+]

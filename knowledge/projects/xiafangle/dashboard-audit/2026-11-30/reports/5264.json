@@ -1,0 +1,45 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT   \r\n    year(t.pay_date) AS \"年份\",  \r\n    month(t.pay_date) AS \"月份\",  \r\n    t.pay_date AS \"日期\",  \r\n    t.active_channel,  \r\n    t.event_channel,\r\n    coalesce(c.channel_name, '未获取') AS \"event_channel名称\",\r\n  \r\n    round(  \r\n        sum(  \r\n            if(lower(t.\"system\") = 'ios', t.payment, 0)  \r\n        ),  \r\n        2  \r\n    ) AS \"IOS内购流水\",  \r\n  \r\n    round(  \r\n        sum(  \r\n            if(lower(t.\"system\") <> 'ios', t.payment, 0)  \r\n        ),  \r\n        2  \r\n    ) AS \"安卓内购流水\",  \r\n  \r\n    round(  \r\n        sum(t.payment),  \r\n        2  \r\n    ) AS \"内购流水\",  \r\n  \r\n    round(  \r\n        sum(  \r\n            if(  \r\n                t.active_channel in ('3056211' ,'3056214')\r\n                AND t.event_channel IN ( \r\n                    SELECT DISTINCT  \r\n                        cast(\"channel_id\" AS varchar) \r\n                    FROM ta_ext.channel_id_41 \r\n                    WHERE \"channel_type\" IN ( \r\n                        '官方Android渠道', \r\n                        '官方Apple渠道'\r\n                    ) \r\n                ), \r\n                t.payment,  \r\n                0  \r\n            )  \r\n        ),  \r\n        2  \r\n    ) AS \"转端流水\"  \r\n  \r\nFROM  \r\n(  \r\n    SELECT  \r\n        u.active_channel,  \r\n  \r\n        cast(p.\"channel_id\" AS varchar) AS event_channel,  \r\n  \r\n        p.\"system\",  \r\n  \r\n        date(p.\"$part_date\") AS pay_date,  \r\n  \r\n        cast(p.\"payment\" AS double) / 100.0 AS payment  \r\n  \r\n    FROM ta.v_event_41 p  \r\n  \r\n    INNER JOIN  \r\n    (  \r\n        SELECT  \r\n            \"nb_open_id\",  \r\n  \r\n            min_by(  \r\n                cast(\"channel_id\" AS varchar),  \r\n                \"create_role_time\"  \r\n            ) AS active_channel  \r\n  \r\n        FROM ta.v_user_41  \r\n  \r\n        WHERE \"domain\" = 'release'  \r\n          AND \"nb_open_id\" IS NOT NULL  \r\n          AND \"channel_id\" IS NOT NULL  \r\n          AND \"create_role_time\" IS NOT NULL  \r\n  \r\n        GROUP BY  \r\n            \"nb_open_id\"  \r\n    ) u  \r\n        ON p.\"nb_open_id\" = u.\"nb_open_id\"  \r\n  \r\n    WHERE p.\"$part_event\" = 'pay_log'  \r\n      AND p.\"domain\" = 'release'  \r\n      AND p.\"nb_open_id\" IS NOT NULL  \r\n      AND p.\"channel_id\" IS NOT NULL  \r\n      AND p.\"payment\" > 0  \r\n      AND p.${PartDate:date1} \r\n) t  \r\n\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        cast(\"channel_id\" AS varchar) AS channel_id,\r\n        max(cast(\"channel_name\" AS varchar)) AS channel_name\r\n    FROM ta_ext.channel_id_41\r\n    WHERE \"channel_id\" IS NOT NULL\r\n    GROUP BY\r\n        cast(\"channel_id\" AS varchar)\r\n) c\r\n    ON t.event_channel = c.channel_id\r\n  \r\nGROUP BY  \r\n    year(t.pay_date),  \r\n    month(t.pay_date),  \r\n    t.pay_date,  \r\n    t.active_channel,  \r\n    t.event_channel,\r\n    c.channel_name\r\n  \r\nORDER BY  \r\n    t.pay_date,  \r\n    t.active_channel,  \r\n    t.event_channel"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/07/01 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2026-07-01",
+          "paramName": "date1",
+          "endTime": "2026-10-14",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 1907,
+  "reportDesc": "",
+  "reportId": 5264,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【月度查询用】【分包体】每日流水构成"
+}

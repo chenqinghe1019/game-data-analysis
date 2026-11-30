@@ -69,3 +69,8 @@ last_verified: 2026-10-08
 
 ## 原则
 弯月勇者 SQL 不得套用下方了 v41 的支付单位、battle_type 或渠道配置。
+
+## 2026-11-30 数数空间与报表现状核查
+
+- [完整目录与逐报配置](dashboard-audit/2026-11-30/README.md)；[逻辑及差异](dashboard-audit/2026-11-30/INTERPRETATION.md)；[空间/全局/探索筛选](dashboard-audit/2026-11-30/FILTERS.md)；[指标与依赖](dashboard-audit/2026-11-30/DEPENDENCIES.md)。
+- 这是当前可见配置快照，含个人/共享历史资产；未逐报重算，已发现冲突作为待核项保留，不覆盖用户已确认业务口径。后续使用先定位空间和reportId，核对主体、金额、日期起算与分母。

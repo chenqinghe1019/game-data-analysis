@@ -1,0 +1,146 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [],
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "道具变化后结果",
+        "eventDesc": "",
+        "customEvent": "",
+        "quota": "item_result",
+        "eventNameDisplay": "人均钻石存量",
+        "eventName": "item_change_day",
+        "checked": 0,
+        "eventType": "event",
+        "analysis": "A105",
+        "type": 0,
+        "analysisDesc": "人均值"
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"D7qmuZI6\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"人均钻石存量\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"D7qmuZI6\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "人均钻石存量",
+        "show": false,
+        "eventUuid": "D7qmuZI6",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 10,
+      "type": "less"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "D7qmuZI6"
+      }
+    ],
+    "stageFlag": true,
+    "byType": "event",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "人均钻石存量",
+        "eventUuid": "D7qmuZI6",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "用户唯一ID",
+              "columnName": "#user_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "PER_CAPITA_NUM",
+        "type": "normal",
+        "analysisDesc": "人均值",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "道具变化后结果",
+        "eventDesc": "",
+        "quota": "item_result",
+        "eventName": "item_change_day"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "钻石"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2026-09-28",
+          "filterType": "SIMPLE",
+          "columnDesc": "道具名称",
+          "columnName": "item_name",
+          "timeUnit": ""
+        },
+        {
+          "ftv": [
+            "8"
+          ],
+          "comparator": "greaterEqual",
+          "tableType": "event",
+          "subTableType": "vprop_sql",
+          "calcuSymbol": "C030",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-09-28",
+          "filterType": "SIMPLE",
+          "columnDesc": "开服天数（默认+1）",
+          "columnName": "#vp@server_open_days",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "tableType": "event",
+          "subTableType": "vprop_sql",
+          "propertyRange": "",
+          "columnDesc": "当日VIP等级",
+          "columnName": "#vp@vip_level_text"
+        }
+      ],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "0-1",
+      "startTime": "2026-09-28 00:00:00",
+      "endTime": "2026-09-28 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5855,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "钻石存量变化"
+}

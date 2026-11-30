@@ -1,0 +1,574 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "startToNow": -1,
+    "showChartLabel": false,
+    "tableSorts": [
+      {
+        "code": "_date",
+        "index": 1,
+        "key": "_date",
+        "order": "desc"
+      },
+      {
+        "code": "合服ID@@zone_id@@0@@",
+        "name": "合服ID",
+        "index": 2,
+        "removeSameName": false,
+        "key": "合服ID@@zone_id@@0@@",
+        "order": "desc"
+      },
+      {
+        "name": "总体",
+        "order": "desc"
+      }
+    ],
+    "columnSortType": -2,
+    "total": false,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "活跃人数",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "活跃玩家数",
+        "eventName": "in_out_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "登录登出",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "活跃公会数量",
+        "eventName": "in_out_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "服务器id",
+        "eventDesc": "登录登出",
+        "customEvent": "",
+        "quota": "region_id",
+        "eventNameDisplay": "活跃区服数",
+        "eventName": "in_out_log",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A108",
+        "type": 0,
+        "analysisDesc": "去重数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "支付金额",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "支付金额",
+        "eventName": "pay_log",
+        "checked": 1,
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "付费人数",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "付费人数",
+        "eventName": "pay_log",
+        "checked": 1,
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "付费率",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "付费率",
+        "eventName": "in_out_log,pay_log",
+        "checked": 1,
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "ARPU",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "ARPU",
+        "eventName": "in_out_log,pay_log",
+        "checked": 1,
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      },
+      {
+        "eventDesc": "ARPPU",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "ARPPU",
+        "eventName": "pay_log",
+        "checked": 1,
+        "analysis": "A100",
+        "type": 0,
+        "analysisDesc": "总次数"
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[{\"key\":\"_date\",\"order\":\"desc\",\"index\":1,\"code\":\"_date\"},{\"key\":\"合服ID@@zone_id@@0@@\",\"order\":\"desc\",\"name\":\"合服ID\",\"removeSameName\":false,\"code\":\"合服ID@@zone_id@@0@@\",\"index\":2},{\"order\":\"desc\",\"name\":\"总体\"}],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"yK9yR_N9KZJSjjrv\",\"stage\":\"dist\"},{\"eventUuid\":\"oaaAGRjBkqwZaXay\",\"stage\":\"dist\"},{\"eventUuid\":\"7k2rssQYi5wP2a-q\",\"stage\":\"dist\"},{\"eventUuid\":\"YGU6yWOc\",\"stage\":\"dist\"},{\"eventUuid\":\"uVoyCPos-CKhq1zv\",\"stage\":\"dist\"},{\"eventUuid\":\"3C7C6VnlkTrTzKAt\",\"stage\":\"dist\"},{\"eventUuid\":\"9bOq9QKyZ7WoS0kZ\",\"stage\":\"dist\"},{\"eventUuid\":\"QSW25F4r0Qq1Qo4f\",\"stage\":\"dist\"}],\"visualInfo\":[{\"name\":\"活跃玩家数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"yK9yR_N9KZJSjjrv\"},{\"name\":\"活跃公会数量\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"oaaAGRjBkqwZaXay\"},{\"name\":\"活跃区服数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"7k2rssQYi5wP2a-q\"},{\"name\":\"支付金额\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"YGU6yWOc\"},{\"name\":\"付费人数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"uVoyCPos-CKhq1zv\"},{\"name\":\"付费率\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"3C7C6VnlkTrTzKAt\"},{\"name\":\"ARPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"9bOq9QKyZ7WoS0kZ\"},{\"name\":\"ARPPU\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"QSW25F4r0Qq1Qo4f\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2,\"startToNow\":-1,\"startToYesterday\":-1}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "活跃玩家数",
+        "show": false,
+        "eventUuid": "yK9yR_N9KZJSjjrv",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "活跃公会数量",
+        "show": false,
+        "eventUuid": "oaaAGRjBkqwZaXay",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "活跃区服数",
+        "show": false,
+        "eventUuid": "7k2rssQYi5wP2a-q",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "支付金额",
+        "show": false,
+        "eventUuid": "YGU6yWOc",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费人数",
+        "show": false,
+        "eventUuid": "uVoyCPos-CKhq1zv",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "付费率",
+        "show": false,
+        "eventUuid": "3C7C6VnlkTrTzKAt",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ARPU",
+        "show": false,
+        "eventUuid": "9bOq9QKyZ7WoS0kZ",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "ARPPU",
+        "show": false,
+        "eventUuid": "QSW25F4r0Qq1Qo4f",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 2,
+      "type": "less"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "1,1,18"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "19,19,33"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "dist",
+        "eventUuid": "yK9yR_N9KZJSjjrv"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "oaaAGRjBkqwZaXay"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "7k2rssQYi5wP2a-q"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "YGU6yWOc"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "uVoyCPos-CKhq1zv"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "3C7C6VnlkTrTzKAt"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "9bOq9QKyZ7WoS0kZ"
+      },
+      {
+        "stage": "dist",
+        "eventUuid": "QSW25F4r0Qq1Qo4f"
+      }
+    ],
+    "stageFlag": true,
+    "byType": "event",
+    "layerExpandedIndex": "",
+    "startToYesterday": -1,
+    "graphShape": "L0"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "metricName": "activeusers",
+        "filts": [],
+        "eventNameDisplay": "活跃玩家数",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "yK9yR_N9KZJSjjrv",
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "活跃人数",
+        "metric": {
+          "depAggregates": [
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "in_out_log"
+            }
+          ],
+          "metricName": "activeusers",
+          "metricDesc": "活跃人数",
+          "quotaProperties": [],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "in_out_log"
+      },
+      {
+        "filts": [
+          {
+            "ftv": [
+              "0"
+            ],
+            "comparator": "notEqual",
+            "tableType": "event",
+            "subTableType": "",
+            "calcuSymbol": "C01",
+            "selectType": "string",
+            "specifiedClusterDate": "2026-09-24",
+            "filterType": "SIMPLE",
+            "columnDesc": "clan_uid",
+            "columnName": "clan_uid",
+            "timeUnit": ""
+          }
+        ],
+        "eventNameDisplay": "活跃公会数量",
+        "eventUuid": "oaaAGRjBkqwZaXay",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "",
+              "columnName": "clan_uid"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "登录登出",
+        "quota": "",
+        "eventName": "in_out_log"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "活跃区服数",
+        "eventUuid": "7k2rssQYi5wP2a-q",
+        "analysis": "DISTINCT",
+        "type": "normal",
+        "analysisDesc": "去重数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "服务器id",
+        "eventDesc": "登录登出",
+        "quota": "region_id",
+        "eventName": "in_out_log"
+      },
+      {
+        "metricName": "payamount",
+        "filts": [],
+        "eventNameDisplay": "支付金额",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "YGU6yWOc",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "支付金额",
+        "metric": {
+          "depAggregates": [
+            "SUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "payamount",
+          "metricDesc": "支付金额",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      },
+      {
+        "metricName": "payusers",
+        "filts": [],
+        "eventNameDisplay": "付费人数",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "uVoyCPos-CKhq1zv",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "付费人数",
+        "metric": {
+          "depAggregates": [
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "payusers",
+          "metricDesc": "付费人数",
+          "quotaProperties": [],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      },
+      {
+        "metricName": "pay_rate",
+        "filts": [],
+        "eventNameDisplay": "付费率",
+        "format": "FORMAT_PERCENT",
+        "eventUuid": "3C7C6VnlkTrTzKAt",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "付费率",
+        "metric": {
+          "depAggregates": [
+            "TRIG_USER_NUM",
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            },
+            {
+              "eventName": "in_out_log"
+            }
+          ],
+          "metricName": "pay_rate",
+          "metricDesc": "付费率",
+          "quotaProperties": [],
+          "format": "FORMAT_PERCENT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "in_out_log,pay_log"
+      },
+      {
+        "metricName": "arpu",
+        "filts": [],
+        "eventNameDisplay": "ARPU",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "9bOq9QKyZ7WoS0kZ",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "ARPU",
+        "metric": {
+          "depAggregates": [
+            "SUM",
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            },
+            {
+              "eventName": "in_out_log"
+            }
+          ],
+          "metricName": "arpu",
+          "metricDesc": "ARPU",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "in_out_log,pay_log"
+      },
+      {
+        "metricName": "arppu",
+        "filts": [],
+        "eventNameDisplay": "ARPPU",
+        "format": "FORMAT_FLOAT",
+        "eventUuid": "QSW25F4r0Qq1Qo4f",
+        "analysis": "TOTAL_TIMES",
+        "type": "normal",
+        "analysisDesc": "总次数",
+        "analysisParams": "",
+        "relation": "and",
+        "eventDesc": "ARPPU",
+        "metric": {
+          "depAggregates": [
+            "SUM",
+            "TRIG_USER_NUM"
+          ],
+          "depEvents": [
+            {
+              "eventName": "pay_log"
+            }
+          ],
+          "metricName": "arppu",
+          "metricDesc": "ARPPU",
+          "quotaProperties": [
+            {
+              "tableType": "event",
+              "columnName": "#vp@payment_yuan"
+            }
+          ],
+          "format": "FORMAT_FLOAT",
+          "metricMode": 0
+        },
+        "quota": "",
+        "eventName": "pay_log"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [],
+          "comparator": "notNull",
+          "tableType": "event",
+          "calcuSymbol": "C04",
+          "selectType": "number",
+          "specifiedClusterDate": "2026-09-07",
+          "filterType": "SIMPLE",
+          "columnDesc": "合服ID",
+          "columnName": "zone_id",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "clusterDatePolicy": "LATEST",
+          "tableType": "event",
+          "propertyRange": "",
+          "propertyRangeType": "discrete",
+          "columnDesc": "合服ID",
+          "columnName": "zone_id"
+        },
+        {
+          "tableType": "event",
+          "subTableType": "vprop_dict",
+          "propertyRange": "",
+          "propertyRangeType": "def",
+          "columnDesc": "合服范围_起始_合服ID",
+          "columnName": "zone_id@start_region"
+        },
+        {
+          "tableType": "event",
+          "subTableType": "vprop_dict",
+          "propertyRange": "",
+          "propertyRangeType": "def",
+          "columnDesc": "合服范围_结束_合服ID",
+          "columnName": "zone_id@end_region"
+        }
+      ],
+      "timeParticleSize": "day",
+      "relation": "and",
+      "recentDay": "2026/09/07 00:00:00@@0",
+      "startTime": "2026-09-07 00:00:00",
+      "endTime": "2026-09-24 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 5637,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "【合服-分合服ID】合服后每日数据"
+}

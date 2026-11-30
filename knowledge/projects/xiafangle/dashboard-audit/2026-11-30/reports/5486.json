@@ -1,0 +1,132 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"bec8dba4933c9047f4ebe5fbe359601f\",\"name\":\"平均战力提升\",\"dataType\":\"number\",\"value\":\"平均战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"be92887d0caa274911a8d194bbb96086\",\"name\":\"最大值/P99倍数\",\"dataType\":\"number\",\"value\":\"最大值/P99倍数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"c36d81774786b8357e1c9ba3223dd865\",\"name\":\"最大战力提升\",\"dataType\":\"number\",\"value\":\"最大战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"c58b219d340fbe8657e08cf3bbcc4b85\",\"name\":\"P99战力提升\",\"dataType\":\"number\",\"value\":\"P99战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"3ee1b9a7a7cf2fab497bc11790ea08c3\",\"name\":\"P75战力提升\",\"dataType\":\"number\",\"value\":\"P75战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"75e7d989666a44b80f7b4a458cc50f96\",\"name\":\"P50战力提升\",\"dataType\":\"number\",\"value\":\"P50战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"2e84ac078ef653ca7435fda6f6b04b95\",\"name\":\"P25战力提升\",\"dataType\":\"number\",\"value\":\"P25战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"5bae00cb62471ea7c4ecb1ab05ae8be1\",\"name\":\"最小战力提升\",\"dataType\":\"number\",\"value\":\"最小战力提升@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"name\":\"日期\",\"dataType\":\"datetime\",\"value\":\"日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"3856b465e7cb528fe085565d6006fa60\",\"name\":\"开服天数\",\"dataType\":\"number\",\"value\":\"开服天数@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"68d9e35e88fd221d1458145f16ca7728\",\"name\":\"累计付费分层\",\"dataType\":\"string\",\"value\":\"累计付费分层@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{\"最大值/P99倍数@~@1\":{\"orderName\":\"最大值/P99倍数@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"format\":{},\"chartType\":{\"平均战力提升@~@1\":\"LINE\",\"最小战力提升@~@1\":\"LINE\",\"P25战力提升@~@1\":\"LINE\",\"P50战力提升@~@1\":\"LINE\",\"P75战力提升@~@1\":\"LINE\",\"最大战力提升@~@1\":\"LINE\",\"最大值/P99倍数@~@1\":\"LINE\",\"P99战力提升@~@1\":\"LINE\"},\"opr\":{\"平均战力提升@~@1\":\"sum\",\"最小战力提升@~@1\":\"sum\",\"P25战力提升@~@1\":\"sum\",\"P50战力提升@~@1\":\"sum\",\"P75战力提升@~@1\":\"sum\",\"最大战力提升@~@1\":\"sum\",\"最大值/P99倍数@~@1\":\"sum\",\"P99战力提升@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"平均战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"平均战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最大值/P99倍数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最大值/P99倍数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最大战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最大战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"P99战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"P99战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"P75战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"P75战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"P50战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"P50战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"P25战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"P25战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"最小战力提升@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"最小战力提升@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 999,
+    "graphType": "TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5486,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"日期\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"2e2f79a56d7acd1f0314403910dace71\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"开服天数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"3856b465e7cb528fe085565d6006fa60\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"累计付费分层\",\"fieldOriginalType\":\"varchar(12)\",\"fieldType\":\"string\",\"id\":\"68d9e35e88fd221d1458145f16ca7728\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"平均战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"bec8dba4933c9047f4ebe5fbe359601f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最大值/P99倍数\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"be92887d0caa274911a8d194bbb96086\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最大战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"c36d81774786b8357e1c9ba3223dd865\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"P99战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"c58b219d340fbe8657e08cf3bbcc4b85\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"P75战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"3ee1b9a7a7cf2fab497bc11790ea08c3\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"P50战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"75e7d989666a44b80f7b4a458cc50f96\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"P25战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"2e84ac078ef653ca7435fda6f6b04b95\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"最小战力提升\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"5bae00cb62471ea7c4ecb1ab05ae8be1\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "日期",
+          "columnName": "日期"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "开服天数",
+          "columnName": "开服天数"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "累计付费分层",
+          "columnName": "累计付费分层"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "平均战力提升",
+          "columnName": "平均战力提升"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "最大值/P99倍数",
+          "columnName": "最大值/P99倍数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "最大战力提升",
+          "columnName": "最大战力提升"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "P99战力提升",
+          "columnName": "P99战力提升"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "P75战力提升",
+          "columnName": "P75战力提升"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "P50战力提升",
+          "columnName": "P50战力提升"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "P25战力提升",
+          "columnName": "P25战力提升"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "最小战力提升",
+          "columnName": "最小战力提升"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "refIndex": 1,
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "select\r\n    row_number() over(\r\n        order by q.\"日期\", q.\"开服天数\", q.\"分层排序\"\r\n    ) \"序号\",\r\n\r\n    q.\"日期\",\r\n    q.\"开服天数\",\r\n    q.\"累计付费分层\",\r\n    q.\"活跃玩家数\",\r\n    q.\"战力有变动玩家数\",\r\n    q.\"战力提升玩家数\",\r\n\r\n    round(\r\n        q.\"平均战力提升\",\r\n        2\r\n    ) \"平均战力提升\",\r\n\r\n    round(\r\n        q.\"最小战力提升\",\r\n        2\r\n    ) \"最小战力提升\",\r\n\r\n    round(\r\n        q.\"P25战力提升\",\r\n        2\r\n    ) \"P25战力提升\",\r\n\r\n    round(\r\n        q.\"P50战力提升\",\r\n        2\r\n    ) \"P50战力提升\",\r\n\r\n    round(\r\n        q.\"P75战力提升\",\r\n        2\r\n    ) \"P75战力提升\",\r\n\r\n    round(\r\n        q.\"P99战力提升\",\r\n        2\r\n    ) \"P99战力提升\",\r\n\r\n    round(\r\n        q.\"最大战力提升\",\r\n        2\r\n    ) \"最大战力提升\",\r\n\r\n    round(\r\n        q.\"最大战力提升\"\r\n        / nullif(\r\n            q.\"P99战力提升\",\r\n            0\r\n        ),\r\n        2\r\n    ) \"最大值/P99倍数\"\r\n\r\nfrom\r\n(\r\n    select\r\n        t.\"日期\",\r\n        t.\"开服天数\",\r\n        t.\"累计付费分层\",\r\n        t.\"分层排序\",\r\n\r\n        count(*) \"活跃玩家数\",\r\n\r\n        sum(\r\n            case\r\n                when t.\"当天战力提升\" <> 0 then 1\r\n                else 0\r\n            end\r\n        ) \"战力有变动玩家数\",\r\n\r\n        sum(\r\n            case\r\n                when t.\"当天战力提升\" > 0 then 1\r\n                else 0\r\n            end\r\n        ) \"战力提升玩家数\",\r\n\r\n        avg(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            )\r\n        ) \"平均战力提升\",\r\n\r\n        min(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            )\r\n        ) \"最小战力提升\",\r\n\r\n        approx_percentile(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            ),\r\n            0.25\r\n        ) \"P25战力提升\",\r\n\r\n        approx_percentile(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            ),\r\n            0.50\r\n        ) \"P50战力提升\",\r\n\r\n        approx_percentile(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            ),\r\n            0.75\r\n        ) \"P75战力提升\",\r\n\r\n        approx_percentile(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            ),\r\n            0.99\r\n        ) \"P99战力提升\",\r\n\r\n        max(\r\n            cast(\r\n                t.\"当天战力提升\"\r\n                as double\r\n            )\r\n        ) \"最大战力提升\"\r\n\r\n    from\r\n    (\r\n        select\r\n            s.\"日期\",\r\n            s.\"#account_id\",\r\n            s.\"开服天数\",\r\n            s.\"累计付费金额\",\r\n\r\n            case\r\n                when s.\"累计付费金额\" = 0\r\n                    then 'a_free'\r\n\r\n                when s.\"累计付费金额\" > 0\r\n                 and s.\"累计付费金额\" <= 6\r\n                    then 'b_(0,6]'\r\n\r\n                when s.\"累计付费金额\" > 6\r\n                 and s.\"累计付费金额\" <= 30\r\n                    then 'c_(6,30]'\r\n\r\n                when s.\"累计付费金额\" > 30\r\n                 and s.\"累计付费金额\" <= 100\r\n                    then 'd_(30,100]'\r\n\r\n                when s.\"累计付费金额\" > 100\r\n                 and s.\"累计付费金额\" <= 300\r\n                    then 'e_(100,300]'\r\n\r\n                when s.\"累计付费金额\" > 300\r\n                 and s.\"累计付费金额\" <= 500\r\n                    then 'f_(300,500]'\r\n\r\n                when s.\"累计付费金额\" > 500\r\n                 and s.\"累计付费金额\" <= 1000\r\n                    then 'g_(500,1000]'\r\n\r\n                else 'h_(1000,+)'\r\n            end \"累计付费分层\",\r\n\r\n            case\r\n                when s.\"累计付费金额\" = 0 then 1\r\n                when s.\"累计付费金额\" <= 6 then 2\r\n                when s.\"累计付费金额\" <= 30 then 3\r\n                when s.\"累计付费金额\" <= 100 then 4\r\n                when s.\"累计付费金额\" <= 300 then 5\r\n                when s.\"累计付费金额\" <= 500 then 6\r\n                when s.\"累计付费金额\" <= 1000 then 7\r\n                else 8\r\n            end \"分层排序\",\r\n\r\n            coalesce(\r\n                pw.\"当天战力提升\",\r\n                0\r\n            ) \"当天战力提升\"\r\n\r\n        from\r\n        (\r\n            select\r\n                a.\"日期\",\r\n                a.\"#account_id\",\r\n                a.\"开服天数\",\r\n\r\n                coalesce(\r\n                    sum(\r\n                        pay.\"当日付费金额\"\r\n                    ),\r\n                    0\r\n                ) \"累计付费金额\"\r\n\r\n            from\r\n            (\r\n                select distinct\r\n                    date(\r\n                        e.\"#event_time\"\r\n                    ) \"日期\",\r\n\r\n                    cast(\r\n                        e.\"#account_id\"\r\n                        as varchar\r\n                    ) \"#account_id\",\r\n\r\n                    date_diff(\r\n                        'day',\r\n                        date(\r\n                            u.\"server_open_time\"\r\n                        ),\r\n                        date(\r\n                            e.\"#event_time\"\r\n                        )\r\n                    ) + 1 \"开服天数\"\r\n\r\n                from ta.v_event_41 e\r\n\r\n                inner join ta.v_user_41 u\r\n                    on cast(\r\n                        e.\"#account_id\"\r\n                        as varchar\r\n                    )\r\n                    =\r\n                    cast(\r\n                        u.\"#account_id\"\r\n                        as varchar\r\n                    )\r\n\r\n                where ${PartDate:date}\r\n                  and e.\"domain\" = 'release'\r\n                  and u.\"domain\" = 'release'\r\n                  and e.\"$part_event\" = 'in_out_log'\r\n                  and e.\"#account_id\" is not null\r\n                  and u.\"server_open_time\" is not null\r\n                  and date(\r\n                        e.\"#event_time\"\r\n                      ) >= date(\r\n                        u.\"server_open_time\"\r\n                      )\r\n            ) a\r\n\r\n            left join\r\n            (\r\n                select\r\n                    cast(\r\n                        e.\"#account_id\"\r\n                        as varchar\r\n                    ) \"#account_id\",\r\n\r\n                    date(\r\n                        e.\"#event_time\"\r\n                    ) \"付费日期\",\r\n\r\n                    sum(\r\n                        coalesce(\r\n                            try_cast(\r\n                                e.\"payment\"\r\n                                as double\r\n                            ),\r\n                            0\r\n                        )\r\n                    ) / 100.0000\r\n                    \"当日付费金额\"\r\n\r\n                from ta.v_event_41 e\r\n\r\n                where e.\"domain\" = 'release'\r\n                  and e.\"$part_event\" = 'pay_log'\r\n                  and e.\"#account_id\" is not null\r\n                  and coalesce(\r\n                        try_cast(\r\n                            e.\"payment\"\r\n                            as double\r\n                        ),\r\n                        0\r\n                      ) > 0\r\n\r\n                group by\r\n                    1,\r\n                    2\r\n            ) pay\r\n\r\n                on a.\"#account_id\"\r\n                   = pay.\"#account_id\"\r\n\r\n               and pay.\"付费日期\"\r\n                   <= a.\"日期\"\r\n\r\n            group by\r\n                1,\r\n                2,\r\n                3\r\n        ) s\r\n\r\n        left join\r\n        (\r\n            select\r\n                z.\"日期\",\r\n                z.\"#account_id\",\r\n\r\n                z.\"结束战力\"\r\n                - z.\"开始战力\"\r\n                \"当天战力提升\"\r\n\r\n            from\r\n            (\r\n                select\r\n                    date(\r\n                        e.\"#event_time\"\r\n                    ) \"日期\",\r\n\r\n                    cast(\r\n                        e.\"#account_id\"\r\n                        as varchar\r\n                    ) \"#account_id\",\r\n\r\n                    min_by(\r\n                        try_cast(\r\n                            e.\"before\"\r\n                            as double\r\n                        ),\r\n                        e.\"#event_time\"\r\n                    ) \"开始战力\",\r\n\r\n                    max_by(\r\n                        try_cast(\r\n                            e.\"after\"\r\n                            as double\r\n                        ),\r\n                        e.\"#event_time\"\r\n                    ) \"结束战力\"\r\n\r\n                from ta.v_event_41 e\r\n\r\n                where ${PartDate:date}\r\n                  and e.\"domain\" = 'release'\r\n                  and e.\"$part_event\" = 'change_power_log'\r\n                  and e.\"#account_id\" is not null\r\n                  and try_cast(\r\n                        e.\"before\"\r\n                        as double\r\n                      ) is not null\r\n                  and try_cast(\r\n                        e.\"after\"\r\n                        as double\r\n                      ) is not null\r\n\r\n                group by\r\n                    1,\r\n                    2\r\n            ) z\r\n        ) pw\r\n\r\n            on s.\"日期\"\r\n               = pw.\"日期\"\r\n\r\n           and s.\"#account_id\"\r\n               = pw.\"#account_id\"\r\n    ) t\r\n\r\n    group by\r\n        1,\r\n        2,\r\n        3,\r\n        4\r\n) q\r\n\r\norder by\r\n    q.\"日期\",\r\n    q.\"开服天数\",\r\n    q.\"分层排序\";"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-1",
+          "startToNow": -1,
+          "startTime": "2026-08-23",
+          "paramName": "date",
+          "endTime": "2026-08-23",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 12417,
+  "reportDesc": "",
+  "reportId": 5486,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "战力监控"
+}

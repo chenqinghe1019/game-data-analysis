@@ -1,0 +1,318 @@
+{
+  "cacheSeconds": 0,
+  "frontConfig": {
+    "topNOptions": 10,
+    "pieNums": 2,
+    "directConversion": false,
+    "hideIncompleteData": false,
+    "showChartLabel": false,
+    "tableSorts": [
+      {
+        "code": "_date",
+        "index": 1,
+        "key": "_date",
+        "order": "desc"
+      },
+      {
+        "code": "战斗类型@@battle_type@@0@@",
+        "name": "战斗类型",
+        "index": 2,
+        "removeSameName": false,
+        "key": "战斗类型@@battle_type@@0@@",
+        "order": "asc"
+      },
+      {
+        "code": "关卡id@@map_id@@0@@",
+        "name": "关卡id",
+        "index": 3,
+        "removeSameName": false,
+        "key": "关卡id@@map_id@@0@@",
+        "order": "asc"
+      },
+      {
+        "name": "总体",
+        "order": "asc"
+      }
+    ],
+    "total": true,
+    "displayQuotas": [
+      {
+        "quotaDesc": "",
+        "eventDesc": "战斗开始",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "战斗开始.触发角色数",
+        "eventName": "battle_star",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A101",
+        "type": 0,
+        "analysisDesc": "触发用户数"
+      },
+      {
+        "quotaDesc": "",
+        "eventDesc": "战斗开始",
+        "customEvent": "",
+        "quota": "",
+        "eventNameDisplay": "战斗开始.角色均次数",
+        "eventName": "battle_star",
+        "checked": 1,
+        "eventType": "event",
+        "analysis": "A102",
+        "type": 0,
+        "analysisDesc": "人均次数"
+      }
+    ],
+    "chartSort": "num-desc",
+    "showChartPercent": true,
+    "uiCommonConfig": "{\"tableSorts\":[{\"key\":\"_date\",\"order\":\"desc\",\"index\":1,\"code\":\"_date\"},{\"key\":\"战斗类型@@battle_type@@0@@\",\"order\":\"asc\",\"name\":\"战斗类型\",\"removeSameName\":false,\"code\":\"战斗类型@@battle_type@@0@@\",\"index\":2},{\"key\":\"关卡id@@map_id@@0@@\",\"order\":\"asc\",\"name\":\"关卡id\",\"removeSameName\":false,\"code\":\"关卡id@@map_id@@0@@\",\"index\":3},{\"order\":\"asc\",\"name\":\"总体\"}],\"chartSort\":\"num-desc\",\"stageInfo\":[{\"eventUuid\":\"CJVvNBYA\",\"stage\":\"anv\"},{\"eventUuid\":\"nRlgxiNwjm1qpcU2\",\"stage\":\"anv\"}],\"visualInfo\":[{\"name\":\"战斗开始.触发角色数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"CJVvNBYA\"},{\"name\":\"战斗开始.角色均次数\",\"type\":\"line\",\"show\":false,\"isSplit\":false,\"eventUuid\":\"nRlgxiNwjm1qpcU2\"}],\"markLineInfo\":[],\"stageFlag\":true,\"showChartLabel\":false,\"showChartPercent\":true,\"topNOptions\":10,\"pieNums\":2,\"byType\":\"event\",\"comparedTimeStage\":null,\"comparedTimeStages\":[],\"layerExpandedIndex\":\"\",\"columnSortType\":-2}",
+    "markLineInfo": [],
+    "visualInfo": [
+      {
+        "isSplit": false,
+        "name": "战斗开始.触发角色数",
+        "show": false,
+        "eventUuid": "CJVvNBYA",
+        "type": "line"
+      },
+      {
+        "isSplit": false,
+        "name": "战斗开始.角色均次数",
+        "show": false,
+        "eventUuid": "nRlgxiNwjm1qpcU2",
+        "type": "line"
+      }
+    ],
+    "rowSpanType": "fold",
+    "comparedTimeStages": [],
+    "displayGroupsDefault": {
+      "isUse": true,
+      "nullHide": false,
+      "totalHide": false,
+      "limit": 15,
+      "type": "most"
+    },
+    "simStatDisplay": false,
+    "displayGroups": [
+      {
+        "groups": [
+          "1,1"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,2"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,3"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,4"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,5"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,6"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,7"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,8"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,9"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,13"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,12"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,10"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,11"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "1,20"
+        ],
+        "checked": 1
+      },
+      {
+        "groups": [
+          "3,1"
+        ],
+        "checked": 1
+      }
+    ],
+    "stageInfo": [
+      {
+        "stage": "anv",
+        "eventUuid": "CJVvNBYA"
+      },
+      {
+        "stage": "anv",
+        "eventUuid": "nRlgxiNwjm1qpcU2"
+      }
+    ],
+    "stageFlag": true,
+    "byType": "event",
+    "layerExpandedIndex": "",
+    "graphShape": "L1"
+  },
+  "openQuery": {
+    "events": [
+      {
+        "filts": [],
+        "eventNameDisplay": "战斗开始.触发角色数",
+        "eventUuid": "CJVvNBYA",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "账户ID",
+              "columnName": "#account_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "TRIG_USER_NUM",
+        "type": "normal",
+        "analysisDesc": "触发用户数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "战斗开始",
+        "quota": "",
+        "eventName": "battle_star"
+      },
+      {
+        "filts": [],
+        "eventNameDisplay": "战斗开始.角色均次数",
+        "eventUuid": "nRlgxiNwjm1qpcU2",
+        "quotaEntities": [
+          {
+            "taIdMeasure": {
+              "tableType": "event",
+              "columnDesc": "账户ID",
+              "columnName": "#account_id"
+            },
+            "index": 0
+          }
+        ],
+        "analysis": "PER_CAPITA_TIMES",
+        "type": "normal",
+        "analysisDesc": "人均次数",
+        "analysisParams": "",
+        "relation": "and",
+        "quotaDesc": "",
+        "eventDesc": "战斗开始",
+        "quota": "",
+        "eventName": "battle_star"
+      }
+    ],
+    "eventView": {
+      "comparedTimeList": [],
+      "filts": [
+        {
+          "ftv": [
+            "2025-12-19 11:53:00"
+          ],
+          "comparator": "greaterEqual",
+          "tableType": "user_cluster",
+          "subTableType": "tag_by_dynamic_sql",
+          "calcuSymbol": "C030",
+          "selectType": "datetime",
+          "specifiedClusterDate": "2025-12-23",
+          "filterType": "SIMPLE",
+          "columnDesc": "星云openid激活时间",
+          "columnName": "tag_20251223_1",
+          "timeUnit": ""
+        },
+        {
+          "ftv": [
+            "release"
+          ],
+          "comparator": "equal",
+          "tableType": "event",
+          "calcuSymbol": "C00",
+          "selectType": "string",
+          "specifiedClusterDate": "2025-12-23",
+          "filterType": "SIMPLE",
+          "columnDesc": "环境",
+          "columnName": "domain",
+          "timeUnit": ""
+        }
+      ],
+      "comparedByTime": false,
+      "groupBy": [
+        {
+          "tableType": "event",
+          "propertyRange": "",
+          "propertyRangeType": "def",
+          "columnDesc": "战斗类型",
+          "columnName": "battle_type"
+        },
+        {
+          "tableType": "event",
+          "propertyRange": "",
+          "propertyRangeType": "discrete",
+          "columnDesc": "关卡id",
+          "columnName": "map_id"
+        }
+      ],
+      "timeParticleSize": "total",
+      "relation": "and",
+      "firstDayOfWeek": 1,
+      "recentDay": "1-7",
+      "startTime": "2025-12-16 00:00:00",
+      "endTime": "2025-12-22 23:59:59"
+    }
+  },
+  "queryDurationMs": 0,
+  "reportDesc": "",
+  "reportId": 3936,
+  "reportModel": 0,
+  "reportModelDesc": "EVENT",
+  "reportName": "开始战斗"
+}

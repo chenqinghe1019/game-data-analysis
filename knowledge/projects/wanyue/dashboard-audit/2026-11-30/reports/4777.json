@@ -1,0 +1,43 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "WITH first_active AS (\r\n    -- 每个设备的全生命周期首次 launch_scene_start\r\n    -- 注意：2026-01-01 建议改成项目上线日期，用来排除老设备\r\n    SELECT\r\n        \"#distinct_id\",\r\n        min(\"#event_time\") AS first_active_time,\r\n        min_by(\"$part_date\", \"#event_time\") AS \"$part_date\"\r\n    FROM ta.v_event_44\r\n    WHERE \"$part_event\" = 'active_log'\r\n      AND \"$part_date\" >= '2026-01-01'\r\n      AND \"$part_date\" <= '2026-06-05'\r\n      AND node_id = 'launch_scene_start'\r\n    GROUP BY\r\n        \"#distinct_id\"\r\n),\r\n\r\nhide_events AS (\r\n    SELECT\r\n        \"#distinct_id\",\r\n        \"#event_time\",\r\n        try_cast(\"#duration\" AS double) AS hide_duration\r\n    FROM ta.v_event_44\r\n    WHERE \"$part_event\" = 'ta_mg_hide'\r\n      AND \"$part_date\" >= '2026-06-01'\r\n      AND \"$part_date\" <= '2026-06-05'\r\n),\r\n\r\nfirst_hide_after_active AS (\r\n    -- 首次激活后，第一次触发 ta_mg_hide\r\n    SELECT\r\n        f.\"#distinct_id\",\r\n        f.\"$part_date\",\r\n        f.first_active_time,\r\n        min(h.\"#event_time\") AS first_hide_time,\r\n        min_by(h.hide_duration, h.\"#event_time\") AS first_hide_duration\r\n    FROM first_active f\r\n    JOIN hide_events h\r\n        ON f.\"#distinct_id\" = h.\"#distinct_id\"\r\n       AND h.\"#event_time\" >= f.first_active_time\r\n    GROUP BY\r\n        f.\"#distinct_id\",\r\n        f.\"$part_date\",\r\n        f.first_active_time\r\n),\r\n\r\nactive_key_events AS (\r\n    SELECT\r\n        \"#distinct_id\",\r\n        \"#event_time\",\r\n        node_id\r\n    FROM ta.v_event_44\r\n    WHERE \"$part_event\" = 'active_log'\r\n      AND \"$part_date\" >= '2026-06-01'\r\n      AND \"$part_date\" <= '2026-06-05'\r\n      AND node_id IN (\r\n          'launch_scene_loading_success',\r\n          'login_nebula_success_first',\r\n          'login_game_success_first',\r\n          'Create_role_play_10'\r\n      )\r\n),\r\n\r\nnode_hit_before_hide AS (\r\n    -- 判断首次激活到首次 ta_mg_hide 之间是否触发过关键节点\r\n    SELECT\r\n        h.\"#distinct_id\",\r\n        h.\"$part_date\",\r\n        h.first_active_time,\r\n        h.first_hide_time,\r\n        h.first_hide_duration,\r\n\r\n        min(CASE WHEN a.node_id = 'launch_scene_loading_success' THEN a.\"#event_time\" END) AS launch_scene_loading_success_time,\r\n        min(CASE WHEN a.node_id = 'login_nebula_success_first' THEN a.\"#event_time\" END) AS login_nebula_success_first_time,\r\n        min(CASE WHEN a.node_id = 'login_game_success_first' THEN a.\"#event_time\" END) AS login_game_success_first_time,\r\n        min(CASE WHEN a.node_id = 'Create_role_play_10' THEN a.\"#event_time\" END) AS create_role_play_10_time\r\n\r\n    FROM first_hide_after_active h\r\n    LEFT JOIN active_key_events a\r\n        ON h.\"#distinct_id\" = a.\"#distinct_id\"\r\n       AND a.\"#event_time\" >= h.first_active_time\r\n       AND a.\"#event_time\" <= h.first_hide_time\r\n    GROUP BY\r\n        h.\"#distinct_id\",\r\n        h.\"$part_date\",\r\n        h.first_active_time,\r\n        h.first_hide_time,\r\n        h.first_hide_duration\r\n),\r\n\r\nresult AS (\r\n    SELECT\r\n        \"$part_date\",\r\n        \"#distinct_id\",\r\n        first_active_time,\r\n        first_hide_time,\r\n        first_hide_duration,\r\n\r\n        date_diff('second', first_active_time, first_hide_time) AS active_to_hide_cost_seconds,\r\n\r\n        launch_scene_loading_success_time,\r\n        login_nebula_success_first_time,\r\n        login_game_success_first_time,\r\n        create_role_play_10_time,\r\n\r\n        CASE\r\n            WHEN launch_scene_loading_success_time IS NULL THEN '1_触发首次激活_未触发launch_scene_loading_success_但触发ta_mg_hide'\r\n            WHEN login_nebula_success_first_time IS NULL THEN '2_触发首次激活_未触发login_nebula_success_first_但触发ta_mg_hide'\r\n            WHEN login_game_success_first_time IS NULL THEN '3_触发首次激活_未触发login_game_success_first_但触发ta_mg_hide'\r\n            WHEN create_role_play_10_time IS NULL THEN '4_触发首次激活_未触发Create_role_play_10_但触发ta_mg_hide'\r\n        END AS loss_type,\r\n\r\n        CASE\r\n            WHEN launch_scene_loading_success_time IS NULL THEN 'launch_scene_loading_success'\r\n            WHEN login_nebula_success_first_time IS NULL THEN 'login_nebula_success_first'\r\n            WHEN login_game_success_first_time IS NULL THEN 'login_game_success_first'\r\n            WHEN create_role_play_10_time IS NULL THEN 'Create_role_play_10'\r\n        END AS missing_node_id\r\n\r\n    FROM node_hit_before_hide\r\n)\r\n\r\nSELECT\r\n    \"$part_date\" AS \"激活日期\",\r\n    \"#distinct_id\",\r\n    first_active_time AS \"首次激活launch_scene_start时间\",\r\n    first_hide_time AS \"首次ta_mg_hide时间\",\r\n    active_to_hide_cost_seconds AS \"首次激活到ta_mg_hide耗时_秒\",\r\n    first_hide_duration AS \"ta_mg_hide事件耗时\",\r\n\r\n    loss_type AS \"流失判断\",\r\n    missing_node_id AS \"未触发节点\",\r\n\r\n    launch_scene_loading_success_time AS \"launch_scene_loading_success时间\",\r\n    login_nebula_success_first_time AS \"login_nebula_success_first时间\",\r\n    login_game_success_first_time AS \"login_game_success_first时间\",\r\n    create_role_play_10_time AS \"Create_role_play_10时间\"\r\n\r\nFROM result\r\nWHERE loss_type IS NOT NULL\r\n  AND ${PartDate:date1}\r\nORDER BY\r\n    \"激活日期\",\r\n    missing_node_id,\r\n    active_to_hide_cost_seconds DESC\r\n;"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-05-28",
+          "paramName": "date1",
+          "endTime": "2026-06-03"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 781,
+  "reportDesc": "",
+  "reportId": 4777,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "启动到退出流失判断"
+}

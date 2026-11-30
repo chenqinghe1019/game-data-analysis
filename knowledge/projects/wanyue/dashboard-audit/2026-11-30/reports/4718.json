@@ -1,0 +1,71 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Number",
+          "paramDisplay": "激活渠道ID",
+          "paramRemark": "",
+          "paramName": "number4",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT \ndate(openid_create_role) \"新增日期\",\n-- \"ad_platform\" \"媒体平台\",\ncount(DISTINCT if(login_days=1,\"nb_open_id\",NULL)) \"新增\",\nround(sum(if(pay_days=1,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV1\",\nround(sum(if(pay_days<=2,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV2\",\nround(sum(if(pay_days<=3,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV3\",\nround(sum(if(pay_days<=4,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV4\",\nround(sum(if(pay_days<=5,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV5\",\nround(sum(if(pay_days<=6,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV6\",\nround(sum(if(pay_days<=7,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV7\",\nround(sum(if(pay_days<=8,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV8\",\nround(sum(if(pay_days<=9,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV9\",\nround(sum(if(pay_days<=10,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV10\",\nround(sum(if(pay_days<=11,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV11\",\nround(sum(if(pay_days<=12,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV12\",\nround(sum(if(pay_days<=13,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV13\",\nround(sum(if(pay_days<=14,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV14\",\nround(sum(if(pay_days<=21,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV21\",\nround(sum(if(pay_days<=30,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV30\",\nround(sum(if(pay_days<=45,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV45\",\nround(sum(if(pay_days<=60,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV60\",\nround(sum(if(pay_days<=75,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV75\",\nround(sum(if(pay_days<=90,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV90\",\nround(sum(if(pay_days<=105,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV105\",\nround(sum(if(pay_days<=120,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV120\",\nround(sum(if(pay_days<=135,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV135\",\nround(sum(if(pay_days<=150,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV150\",\nround(sum(if(pay_days<=180,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV180\",\nround(sum(if(pay_days<=210,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV210\",\nround(sum(if(pay_days<=240,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV240\",\nround(sum(if(pay_days<=270,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV270\",\nround(sum(if(pay_days<=300,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV300\",\nround(sum(if(pay_days<=330,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV330\",\nround(sum(if(pay_days<=360,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV360\",\n\nround(sum(if(pay_days<=390,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV390\",\nround(sum(if(pay_days<=420,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV420\",\nround(sum(if(pay_days<=450,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV450\",\nround(sum(if(pay_days<=480,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV480\",\nround(sum(if(pay_days<=510,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV510\",\nround(sum(if(pay_days<=540,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV540\",\nround(sum(if(pay_days<=570,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV570\",\nround(sum(if(pay_days<=600,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV600\",\nround(sum(if(pay_days<=630,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV630\",\nround(sum(if(pay_days<=660,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV660\",\nround(sum(if(pay_days<=690,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV690\",\nround(sum(if(pay_days<=720,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV720\",\n\nround(sum(if(pay_days<=750,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV750\",\nround(sum(if(pay_days<=780,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV780\",\nround(sum(if(pay_days<=810,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV810\",\nround(sum(if(pay_days<=840,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV840\",\nround(sum(if(pay_days<=870,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV870\",\nround(sum(if(pay_days<=900,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV900\",\nround(sum(if(pay_days<=930,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV930\",\nround(sum(if(pay_days<=960,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV960\",\nround(sum(if(pay_days<=990,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV990\",\nround(sum(if(pay_days<=1020,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV1020\",\nround(sum(if(pay_days<=1050,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV1050\",\nround(sum(if(pay_days<=1080,payment,0))*1.00/count(DISTINCT if(login_days=1,\"nb_open_id\",NULL)),2) \"LTV1080\"\n\nFROM \n(\n\nSELECT t_3.\"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",active_channel,openid_create_role,\"ad_platform\",\n\"system\",logindate,paydate,payment,\ndate_diff('day',date(openid_create_role),date(logindate))+1 login_days,\ndate_diff('day',date(openid_create_role),date(paydate))+1 pay_days\n\nFROM \n(\nSELECT t_1.\"#account_id\",logindate,paydate,\"system\",payment\nFROM \n(\nSELECT \"#account_id\",\"$part_date\" logindate,count(1) logintimes\nFROM ta.v_event_44 WHERE \"$part_event\" in ('ta_mg_show','active_log','in_out_log') AND ${PartDate:date1} \nGROUP BY \"#account_id\",\"$part_date\"\n) t_1\nLEFT JOIN \n(\nSELECT \"system\",\"#account_id\",\"$part_event\",\"$part_date\" paydate,(\"payment\"/100) payment\nFROM ta.v_event_44 WHERE \"$part_event\" in ('pay_log') AND ${PartDate:date1}  AND \"payment\">0 \n) t_2\nON t_1.\"#account_id\"=t_2.\"#account_id\" AND t_1.logindate=t_2.paydate\n) t_3\nLEFT JOIN \n(\nSELECT \"#account_id\",\"nick_name\",\"region_id\",\"open_id\",\"nb_open_id\",\nfrom_unixtime(\"create_role_time\") create_time,\nmin(from_unixtime(\"create_role_time\")) over(partition by \"nb_open_id\") openid_create_role,\n\"channel_id\" reg_channel,\nFIRST_VALUE(\"channel_id\") OVER(PARTITION BY \"nb_open_id\" ORDER BY from_unixtime(\"create_role_time\"))  active_channel,\n\"latest_online_time\",\nif(\"ad_platform\" IS NULL,'自然量',\"ad_platform\") \"ad_platform\",\"domain\"\nFROM ta.v_user_44  WHERE  \"domain\"='release'\n) t_4\nON t_3.\"#account_id\"=t_4.\"#account_id\"\nWHERE \"domain\"='release' \n)\nWHERE date_format(openid_create_role, '%Y-%m-%d %T:%M')>='2025-12-19 11:53'  ----- 限制事件时间 \nAND active_channel${Number:number4} \nAND \"ad_platform\"${Text:text3} \n\nGROUP BY date(openid_create_role)\nORDER BY date(openid_create_role) DESC "
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2025/12/19 00:00:00@@0",
+          "startToNow": -1,
+          "startTime": "2025-12-19",
+          "paramName": "date1",
+          "endTime": "2026-06-01",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Number",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "number4"
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 892,
+  "reportDesc": "",
+  "reportId": 4718,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "LTV（nb_open_ID）"
+}

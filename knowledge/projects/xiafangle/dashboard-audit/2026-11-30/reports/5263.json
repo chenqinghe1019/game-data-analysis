@@ -1,0 +1,37 @@
+{
+  "cacheSeconds": 0,
+  "openQuery": {
+    "visualView": {
+      "groupBys": [],
+      "aggregates": [],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [],
+      "sql": "SELECT \r\n    active_channel,\r\n    \"项目\",\r\n    \"APPID\",\r\n    \"日期\",\r\n    \"媒体平台\",\r\n    \"消耗\"\r\nFROM (\r\n    SELECT \r\n        row_number() OVER (\r\n            PARTITION BY \r\n                e.\"ge_date\",\r\n                e.\"ge_app_id\",\r\n                e.\"ge_ad_platform\"\r\n            ORDER BY e.\"#event_time\" DESC\r\n        ) AS paixu,\r\n\r\n        cast(c.\"channel_id\" AS varchar) AS active_channel,\r\n\r\n        CASE\r\n            WHEN c.\"channel_name\" LIKE '%抖音%' THEN '抖音小游戏'\r\n            WHEN c.\"channel_name\" LIKE '%微信%' THEN '微信小游戏'\r\n            ELSE coalesce(c.\"channel_name\", '未获取')\r\n        END AS \"项目\",\r\n\r\n        e.\"ge_app_id\" AS \"APPID\",\r\n        e.\"ge_date\" AS \"日期\",\r\n        coalesce(e.\"ge_ad_platform\", '未知媒体') AS \"媒体平台\",\r\n        e.\"ge_ad_cost\" AS \"消耗\"\r\n\r\n    FROM ta.v_event_41 e\r\n\r\n    LEFT JOIN ta_ext.channel_id_41 c\r\n        ON try_cast(e.\"ge_app_id\" AS bigint)\r\n         = try_cast(c.\"gravity_app_id\" AS bigint)\r\n\r\n    WHERE e.\"$part_event\" = 'roi_ad_platform'\r\n      AND e.\"$part_date\" >= '2025-03-13'\r\n) t\r\n\r\nWHERE paixu = 1\r\n  AND \"媒体平台\" <> 'natural'\r\n\r\nORDER BY \r\n    \"日期\",\r\n    \"项目\",\r\n    \"媒体平台\""
+    },
+    "eventView": {
+      "sqlViewParams": [],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": [],
+      "uiCommonConfig": {
+        "tableSorts": [
+          {
+            "columnType": "datetime",
+            "sortMethod": "DESC",
+            "columnOriginalType": "varchar",
+            "sortFieldId": "日期_[¥¥]_3"
+          }
+        ]
+      }
+    }
+  },
+  "queryDurationMs": 663,
+  "reportDesc": "",
+  "reportId": 5263,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "消耗数据"
+}

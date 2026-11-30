@@ -1,0 +1,96 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[{\"id\":\"ff97b4efb4288ab6e6afe1619bdcfe20\",\"name\":\"赛季\",\"dataType\":\"string\",\"value\":\"赛季@~@2\",\"isQuota\":false,\"isQuotaFilter\":false}],\"quotaFieds\":[[{\"id\":\"274a49e6828e517e09faa5525ccd05d8\",\"name\":\"上阵率\",\"dataType\":\"number\",\"value\":\"上阵率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}]],\"groupFieds\":[[{\"id\":\"ff97b4efb4288ab6e6afe1619bdcfe20\",\"name\":\"赛季\",\"dataType\":\"string\",\"value\":\"赛季@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false},{\"id\":\"8e834710a61cf9800d50da49ff97fb54\",\"name\":\"英雄名称\",\"dataType\":\"string\",\"value\":\"英雄名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}],[{\"id\":\"fd45e878f6726e17eae78ee65eedd363\",\"name\":\"VIP等级\",\"dataType\":\"number\",\"value\":\"VIP等级@~@1\",\"isQuota\":false,\"isQuotaFilter\":false,\"chosen\":false,\"selected\":false}]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{\"赛季@~@1\":{\"orderName\":\"赛季@~@1\",\"orderType\":\"desc\",\"type\":\"order\",\"sorted\":true,\"isTotal\":false}},\"quotaOrder\":{},\"format\":{\"上阵率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"场次@~@1\":\"LINE\",\"上阵率@~@1\":\"LINE\"},\"opr\":{\"场次@~@1\":\"sum\",\"上阵率@~@1\":\"avg\"},\"normalFilter\":{\"赛季@~@2\":{\"range\":[{\"value\":\"S1\",\"label\":\"S1\"},{\"value\":\"S2\",\"label\":\"S2\"}],\"value\":\"\",\"isAllChecked\":false,\"type\":\"string\"}},\"quotaFilter\":{}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"上阵率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"上阵率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1058,
+    "graphType": "CROSS_TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 41,
+    "reportId": 5860,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"赛季\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"ff97b4efb4288ab6e6afe1619bdcfe20\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"英雄名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"8e834710a61cf9800d50da49ff97fb54\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"VIP等级\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"fd45e878f6726e17eae78ee65eedd363\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"上阵率\",\"fieldOriginalType\":\"decimal(24,4)\",\"fieldType\":\"number\",\"id\":\"274a49e6828e517e09faa5525ccd05d8\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "string",
+          "columnDesc": "赛季",
+          "columnName": "赛季"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "英雄名称",
+          "columnName": "英雄名称"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "VIP等级",
+          "columnName": "VIP等级"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A104",
+          "columnDesc": "上阵率",
+          "columnName": "上阵率"
+        }
+      ],
+      "filters": [
+        {
+          "columnType": "string",
+          "calcuSymbol": "C00",
+          "columnOriginalType": "varchar",
+          "ftv": [
+            "S1",
+            "S2"
+          ],
+          "columnName": "赛季"
+        }
+      ],
+      "aggregateFilters": [],
+      "orderBys": [
+        {
+          "columnType": "string",
+          "columnOriginalType": "varchar",
+          "columnName": "赛季",
+          "order": "desc"
+        }
+      ]
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\r\n    CASE\r\n        WHEN q.\"赛季\" = -1 THEN '未获取'\r\n        ELSE concat('S', cast(q.\"赛季\" AS varchar))\r\n    END AS \"赛季\",\r\n\r\n    q.\"VIP等级\",\r\n\r\n    q.\"roleid\" AS \"英雄ID\",\r\n\r\n    CASE\r\n        WHEN q.\"roleid\" = 5031 THEN '萱萱'\r\n        WHEN q.\"roleid\" = 4031 THEN '雅典娜'\r\n        ELSE coalesce(\r\n            hero.\"heroname\",\r\n            cast(q.\"roleid\" AS varchar)\r\n        )\r\n    END AS \"英雄名称\",\r\n\r\n    q.\"上阵场次\",\r\n    total_battle.\"总战斗场次\",\r\n    q.\"角色数\",\r\n\r\n    q.\"上阵场次\" * 1.0000\r\n    / nullif(\r\n        total_battle.\"总战斗场次\",\r\n        0\r\n    ) AS \"上阵率\"\r\n\r\nFROM\r\n(\r\n    SELECT\r\n        coalesce(\r\n            user_info.\"season\",\r\n            -1\r\n        ) AS \"赛季\",\r\n\r\n        coalesce(\r\n            vip.\"VIP等级\",\r\n            0\r\n        ) AS \"VIP等级\",\r\n\r\n        battle.\"roleid\",\r\n\r\n        count(\r\n            DISTINCT row(\r\n                cast(\r\n                    battle.\"#account_id\"\r\n                    AS varchar\r\n                ),\r\n                cast(\r\n                    battle.\"battle_uid\"\r\n                    AS varchar\r\n                )\r\n            )\r\n        ) AS \"上阵场次\",\r\n\r\n        count(\r\n            DISTINCT battle.\"#account_id\"\r\n        ) AS \"角色数\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            a.\"#account_id\",\r\n            a.\"$part_date\",\r\n            a.\"#event_time\",\r\n            a.\"battle_uid\",\r\n\r\n            t.\"roleid\"\r\n\r\n        FROM ta.v_event_41 a\r\n\r\n        CROSS JOIN UNNEST(\r\n            transform(\r\n                a.\"battle_array\",\r\n                x -> cast(\r\n                    row(\r\n                        x.roleid\r\n                    )\r\n                    AS row(\r\n                        roleid bigint\r\n                    )\r\n                )\r\n            )\r\n        ) WITH ORDINALITY\r\n        AS t(\r\n            \"roleid\",\r\n            \"hero_index\"\r\n        )\r\n\r\n        WHERE a.\"$part_event\" = 'battle_star'\r\n\r\n          AND a.\"battle_type\" in (1,3,5)\r\n\r\n          AND a.\"battle_uid\" IS NOT NULL\r\n\r\n          AND date(\r\n                a.\"$part_date\"\r\n              ) >= date '2025-12-19'\r\n\r\n          AND a.\"#event_time\"\r\n                >= timestamp '2025-12-19 11:53:00'\r\n\r\n          AND ${PartDate:date1}\r\n    ) battle\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            cast(\r\n                u.\"#account_id\"\r\n                AS varchar\r\n            ) AS \"#account_id\",\r\n\r\n            try_cast(\r\n                u.\"season\"\r\n                AS bigint\r\n            ) AS \"season\"\r\n\r\n        FROM ta.v_user_41 u\r\n\r\n        WHERE u.\"domain\" = 'release'\r\n    ) user_info\r\n\r\n        ON cast(\r\n            battle.\"#account_id\"\r\n            AS varchar\r\n        ) = user_info.\"#account_id\"\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            battle_day.\"#account_id\",\r\n            battle_day.\"战斗日期\",\r\n\r\n            coalesce(\r\n                max_by(\r\n                    try_cast(\r\n                        vip_event.\"after\"\r\n                        AS bigint\r\n                    ),\r\n                    vip_event.\"#event_time\"\r\n                ),\r\n                0\r\n            ) AS \"VIP等级\"\r\n\r\n        FROM\r\n        (\r\n            SELECT DISTINCT\r\n                cast(\r\n                    e.\"#account_id\"\r\n                    AS varchar\r\n                ) AS \"#account_id\",\r\n\r\n                date(\r\n                    e.\"$part_date\"\r\n                ) AS \"战斗日期\"\r\n\r\n            FROM ta.v_event_41 e\r\n\r\n            WHERE e.\"$part_event\" = 'battle_star'\r\n\r\n              AND e.\"battle_type\" in (1,3,5)\r\n\r\n              AND e.\"battle_uid\" IS NOT NULL\r\n\r\n              AND date(\r\n                    e.\"$part_date\"\r\n                  ) >= date '2025-12-19'\r\n\r\n              AND e.\"#event_time\"\r\n                    >= timestamp '2025-12-19 11:53:00'\r\n\r\n              AND ${PartDate:date1}\r\n\r\n              AND e.\"#account_id\" IS NOT NULL\r\n        ) battle_day\r\n\r\n        LEFT JOIN\r\n        (\r\n            SELECT\r\n                cast(\r\n                    v.\"#account_id\"\r\n                    AS varchar\r\n                ) AS \"#account_id\",\r\n\r\n                v.\"#event_time\",\r\n                v.\"after\"\r\n\r\n            FROM ta.v_event_41 v\r\n\r\n            WHERE v.\"$part_event\" = 'vip_change_log'\r\n\r\n              AND v.\"domain\" = 'release'\r\n\r\n              AND v.\"$part_date\" >= '2023-10-01'\r\n\r\n              AND v.\"$part_date\"\r\n                    <= cast(\r\n                        current_date\r\n                        AS varchar\r\n                    )\r\n\r\n              AND v.\"#account_id\" IS NOT NULL\r\n\r\n              AND try_cast(\r\n                    v.\"after\"\r\n                    AS bigint\r\n                  ) IS NOT NULL\r\n        ) vip_event\r\n\r\n            ON battle_day.\"#account_id\"\r\n                = vip_event.\"#account_id\"\r\n\r\n           AND vip_event.\"#event_time\"\r\n                < cast(\r\n                    date_add(\r\n                        'day',\r\n                        1,\r\n                        battle_day.\"战斗日期\"\r\n                    )\r\n                    AS timestamp\r\n                )\r\n\r\n        GROUP BY\r\n            1,\r\n            2\r\n    ) vip\r\n\r\n        ON cast(\r\n            battle.\"#account_id\"\r\n            AS varchar\r\n        ) = vip.\"#account_id\"\r\n\r\n       AND date(\r\n            battle.\"$part_date\"\r\n           ) = vip.\"战斗日期\"\r\n\r\n    GROUP BY\r\n        coalesce(\r\n            user_info.\"season\",\r\n            -1\r\n        ),\r\n\r\n        coalesce(\r\n            vip.\"VIP等级\",\r\n            0\r\n        ),\r\n\r\n        battle.\"roleid\"\r\n) q\r\n\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        coalesce(\r\n            user_info.\"season\",\r\n            -1\r\n        ) AS \"赛季\",\r\n\r\n        coalesce(\r\n            vip.\"VIP等级\",\r\n            0\r\n        ) AS \"VIP等级\",\r\n\r\n        count(\r\n            DISTINCT row(\r\n                cast(\r\n                    battle.\"#account_id\"\r\n                    AS varchar\r\n                ),\r\n                cast(\r\n                    battle.\"battle_uid\"\r\n                    AS varchar\r\n                )\r\n            )\r\n        ) AS \"总战斗场次\"\r\n\r\n    FROM\r\n    (\r\n        SELECT\r\n            a.\"#account_id\",\r\n            a.\"$part_date\",\r\n            a.\"#event_time\",\r\n            a.\"battle_uid\"\r\n\r\n        FROM ta.v_event_41 a\r\n\r\n        WHERE a.\"$part_event\" = 'battle_star'\r\n\r\n          AND a.\"battle_type\" in (1,3,5)\r\n\r\n          AND a.\"battle_uid\" IS NOT NULL\r\n\r\n          AND date(\r\n                a.\"$part_date\"\r\n              ) >= date '2025-12-19'\r\n\r\n          AND a.\"#event_time\"\r\n                >= timestamp '2025-12-19 11:53:00'\r\n\r\n          AND ${PartDate:date1}\r\n\r\n          AND a.\"#account_id\" IS NOT NULL\r\n    ) battle\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            cast(\r\n                u.\"#account_id\"\r\n                AS varchar\r\n            ) AS \"#account_id\",\r\n\r\n            try_cast(\r\n                u.\"season\"\r\n                AS bigint\r\n            ) AS \"season\"\r\n\r\n        FROM ta.v_user_41 u\r\n\r\n        WHERE u.\"domain\" = 'release'\r\n    ) user_info\r\n\r\n        ON cast(\r\n            battle.\"#account_id\"\r\n            AS varchar\r\n        ) = user_info.\"#account_id\"\r\n\r\n    LEFT JOIN\r\n    (\r\n        SELECT\r\n            battle_day.\"#account_id\",\r\n            battle_day.\"战斗日期\",\r\n\r\n            coalesce(\r\n                max_by(\r\n                    try_cast(\r\n                        vip_event.\"after\"\r\n                        AS bigint\r\n                    ),\r\n                    vip_event.\"#event_time\"\r\n                ),\r\n                0\r\n            ) AS \"VIP等级\"\r\n\r\n        FROM\r\n        (\r\n            SELECT DISTINCT\r\n                cast(\r\n                    e.\"#account_id\"\r\n                    AS varchar\r\n                ) AS \"#account_id\",\r\n\r\n                date(\r\n                    e.\"$part_date\"\r\n                ) AS \"战斗日期\"\r\n\r\n            FROM ta.v_event_41 e\r\n\r\n            WHERE e.\"$part_event\" = 'battle_star'\r\n\r\n              AND e.\"battle_type\" in (1,3,5)\r\n\r\n              AND e.\"battle_uid\" IS NOT NULL\r\n\r\n              AND date(\r\n                    e.\"$part_date\"\r\n                  ) >= date '2025-12-19'\r\n\r\n              AND e.\"#event_time\"\r\n                    >= timestamp '2025-12-19 11:53:00'\r\n\r\n              AND ${PartDate:date1}\r\n\r\n              AND e.\"#account_id\" IS NOT NULL\r\n        ) battle_day\r\n\r\n        LEFT JOIN\r\n        (\r\n            SELECT\r\n                cast(\r\n                    v.\"#account_id\"\r\n                    AS varchar\r\n                ) AS \"#account_id\",\r\n\r\n                v.\"#event_time\",\r\n                v.\"after\"\r\n\r\n            FROM ta.v_event_41 v\r\n\r\n            WHERE v.\"$part_event\" = 'vip_change_log'\r\n\r\n              AND v.\"domain\" = 'release'\r\n\r\n              AND v.\"$part_date\" >= '2023-10-01'\r\n\r\n              AND v.\"$part_date\"\r\n                    <= cast(\r\n                        current_date\r\n                        AS varchar\r\n                    )\r\n\r\n              AND v.\"#account_id\" IS NOT NULL\r\n\r\n              AND try_cast(\r\n                    v.\"after\"\r\n                    AS bigint\r\n                  ) IS NOT NULL\r\n        ) vip_event\r\n\r\n            ON battle_day.\"#account_id\"\r\n                = vip_event.\"#account_id\"\r\n\r\n           AND vip_event.\"#event_time\"\r\n                < cast(\r\n                    date_add(\r\n                        'day',\r\n                        1,\r\n                        battle_day.\"战斗日期\"\r\n                    )\r\n                    AS timestamp\r\n                )\r\n\r\n        GROUP BY\r\n            1,\r\n            2\r\n    ) vip\r\n\r\n        ON cast(\r\n            battle.\"#account_id\"\r\n            AS varchar\r\n        ) = vip.\"#account_id\"\r\n\r\n       AND date(\r\n            battle.\"$part_date\"\r\n           ) = vip.\"战斗日期\"\r\n\r\n    GROUP BY\r\n        coalesce(\r\n            user_info.\"season\",\r\n            -1\r\n        ),\r\n\r\n        coalesce(\r\n            vip.\"VIP等级\",\r\n            0\r\n        )\r\n) total_battle\r\n\r\n    ON q.\"赛季\"\r\n        = total_battle.\"赛季\"\r\n\r\n   AND q.\"VIP等级\"\r\n        = total_battle.\"VIP等级\"\r\n\r\nLEFT JOIN\r\n(\r\n    SELECT\r\n        try_cast(\r\n            \"heroid\"\r\n            AS bigint\r\n        ) AS \"heroid\",\r\n\r\n        max(\r\n            cast(\r\n                \"heroname\"\r\n                AS varchar\r\n            )\r\n        ) AS \"heroname\"\r\n\r\n    FROM ta_ext.heroid_41\r\n\r\n    WHERE \"heroid\" IS NOT NULL\r\n\r\n    GROUP BY 1\r\n) hero\r\n\r\n    ON q.\"roleid\"\r\n        = hero.\"heroid\"\r\n\r\nORDER BY\r\n    q.\"赛季\",\r\n    q.\"VIP等级\",\r\n    q.\"上阵场次\" DESC,\r\n    q.\"roleid\""
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "2026/09/25 00:00:00@@1",
+          "startToNow": -1,
+          "startTime": "2026-09-25",
+          "paramName": "date1",
+          "endTime": "2026-09-27",
+          "startToYesterday": -1
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 3808,
+  "reportDesc": "",
+  "reportId": 5860,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "【英雄&阵容】各VIP英雄上阵率"
+}

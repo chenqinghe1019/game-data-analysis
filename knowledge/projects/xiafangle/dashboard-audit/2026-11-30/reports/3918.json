@@ -1,0 +1,265 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"CROSS_TABLE\",\"styleForm\":{\"chartStyle\":{\"xGroups\":20000},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":false,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"ff5178b7a3f23d3b558376032e96ea63\",\"name\":\"新增\",\"dataType\":\"number\",\"value\":\"新增@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"753c0e90b0b9abf5bdac736f62bcd48c\",\"name\":\"1-1开始漏斗%\",\"dataType\":\"number\",\"value\":\"1-1开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"5ca8b3b0b1ceb4c393ee97f31cecac72\",\"name\":\"1-1结算漏斗%\",\"dataType\":\"number\",\"value\":\"1-1结算漏斗%@~@2\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"10c502b5675e85bce8b5662a55e97639\",\"name\":\"1-2开始漏斗%\",\"dataType\":\"number\",\"value\":\"1-2开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"80a18dc9c638203d134ce512a4e1bb2a\",\"name\":\"1-2结算漏斗%\",\"dataType\":\"number\",\"value\":\"1-2结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"014fb9d01ded5766d43c6dd103b73f3e\",\"name\":\"1-3开始漏斗%\",\"dataType\":\"number\",\"value\":\"1-3开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"36249cc052a5f1eabf5d5c62f5052e08\",\"name\":\"1-3结算漏斗%\",\"dataType\":\"number\",\"value\":\"1-3结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"ed67bfa52d9be21d7a18d821a80e69fe\",\"name\":\"2-1开始漏斗%\",\"dataType\":\"number\",\"value\":\"2-1开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"644641fb798ac348f6e95b41654ffac2\",\"name\":\"2-1结算漏斗%\",\"dataType\":\"number\",\"value\":\"2-1结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"0c32f325aa7bcbb9a1e650e7ebe700d6\",\"name\":\"2-2开始漏斗%\",\"dataType\":\"number\",\"value\":\"2-2开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"5f9436530bf5d00c20b418f1b7f6e078\",\"name\":\"2-2结算漏斗%\",\"dataType\":\"number\",\"value\":\"2-2结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"a7310167ce72a7e21f38e4000a22e217\",\"name\":\"2-3开始漏斗%\",\"dataType\":\"number\",\"value\":\"2-3开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"41e671e038c3a407fb504c7e1157bd1f\",\"name\":\"2-3结算漏斗%\",\"dataType\":\"number\",\"value\":\"2-3结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"615488cb32f2aaf8dbc516fde0c97428\",\"name\":\"3-1开始漏斗%\",\"dataType\":\"number\",\"value\":\"3-1开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f216f3841c001f27986e47279953fce1\",\"name\":\"3-1结算漏斗%\",\"dataType\":\"number\",\"value\":\"3-1结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"7fbfb6a2860e9962e7ce90496e072413\",\"name\":\"3-2开始漏斗%\",\"dataType\":\"number\",\"value\":\"3-2开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"502e257fa701c87c27992de7b2b38a5e\",\"name\":\"3-2结算漏斗%\",\"dataType\":\"number\",\"value\":\"3-2结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"776df7df933751d8791348947c12a258\",\"name\":\"3-3开始漏斗%\",\"dataType\":\"number\",\"value\":\"3-3开始漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"674bd0458cb2f01b8b9cba40bb04b6f8\",\"name\":\"3-3结算漏斗%\",\"dataType\":\"number\",\"value\":\"3-3结算漏斗%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"e89fd089807317b95524f205b74d1891\",\"name\":\"次留%\",\"dataType\":\"number\",\"value\":\"次留%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"8fea3d431583854b04de401bdd281d3e\",\"name\":\"首日付费\",\"dataType\":\"number\",\"value\":\"首日付费@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"375ec0969f9a02c9c616418b44a7b20f\",\"name\":\"付费率%\",\"dataType\":\"number\",\"value\":\"付费率%@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"311adad0a2698fb44fb9bc9059f13a14\",\"name\":\"新人特惠首充购买率\",\"dataType\":\"number\",\"value\":\"新人特惠首充购买率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"86c491be350304154477b5a3925c2592\",\"name\":\"1-3战斗结算\",\"dataType\":\"number\",\"value\":\"1-3战斗结算@~@1\",\"isQuota\":true,\"isQuotaFilter\":false}]],\"groupFieds\":[[{\"id\":\"5caaf2268455a29acfda4c17d6dece6f\",\"name\":\"新增时间\",\"dataType\":\"datetime\",\"value\":\"新增时间@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"07540879973d2206d1da1b26e11f7975\",\"name\":\"媒体平台\",\"dataType\":\"string\",\"value\":\"媒体平台@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}],[]],\"fieldOprObj\":{\"nameBak\":{},\"order\":{},\"quotaOrder\":{},\"format\":{\"1-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-1结算漏斗%@~@2\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"1-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"付费率%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"次留%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-1结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-1开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-1结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-2开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-3开始漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"3-3结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"新人特惠6元首充付费率%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"2-2结算漏斗%@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"新人特惠首充购买率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"}},\"chartType\":{\"新增@~@1\":\"LINE\",\"1-1开始漏斗%@~@1\":\"LINE\",\"1-1结算漏斗%@~@2\":\"LINE\",\"1-2开始漏斗%@~@1\":\"LINE\",\"1-2结算漏斗%@~@1\":\"LINE\",\"1-3开始漏斗%@~@1\":\"LINE\",\"1-3结算漏斗%@~@1\":\"LINE\",\"付费率%@~@1\":\"LINE\",\"次留%@~@1\":\"LINE\",\"2-1开始漏斗%@~@1\":\"LINE\",\"2-1结算漏斗%@~@1\":\"LINE\",\"2-2开始漏斗%@~@1\":\"LINE\",\"2-3开始漏斗%@~@1\":\"LINE\",\"2-3结算漏斗%@~@1\":\"LINE\",\"3-1开始漏斗%@~@1\":\"LINE\",\"3-1结算漏斗%@~@1\":\"LINE\",\"3-2开始漏斗%@~@1\":\"LINE\",\"3-2结算漏斗%@~@1\":\"LINE\",\"3-3开始漏斗%@~@1\":\"LINE\",\"3-3结算漏斗%@~@1\":\"LINE\",\"2-2结算漏斗%@~@1\":\"LINE\",\"新人特惠6元首充付费率%@~@1\":\"LINE\",\"首日付费@~@1\":\"LINE\",\"1-3新人特惠购买人数@~@1\":\"LINE\",\"1-3战斗结算@~@1\":\"LINE\",\"新人特惠首充购买率@~@1\":\"LINE\"},\"opr\":{\"新增@~@1\":\"sum\",\"1-1开始漏斗%@~@1\":\"sum\",\"1-1结算漏斗%@~@2\":\"sum\",\"1-2开始漏斗%@~@1\":\"sum\",\"1-2结算漏斗%@~@1\":\"sum\",\"1-3开始漏斗%@~@1\":\"sum\",\"1-3结算漏斗%@~@1\":\"sum\",\"付费率%@~@1\":\"sum\",\"次留%@~@1\":\"sum\",\"2-1开始漏斗%@~@1\":\"sum\",\"2-1结算漏斗%@~@1\":\"sum\",\"2-2开始漏斗%@~@1\":\"sum\",\"2-3开始漏斗%@~@1\":\"sum\",\"2-3结算漏斗%@~@1\":\"sum\",\"3-1开始漏斗%@~@1\":\"sum\",\"3-1结算漏斗%@~@1\":\"sum\",\"3-2开始漏斗%@~@1\":\"sum\",\"3-2结算漏斗%@~@1\":\"sum\",\"3-3开始漏斗%@~@1\":\"sum\",\"3-3结算漏斗%@~@1\":\"sum\",\"2-2结算漏斗%@~@1\":\"sum\",\"新人特惠6元首充付费率%@~@1\":\"sum\",\"首日付费@~@1\":\"sum\",\"1-3新人特惠购买人数@~@1\":\"sum\",\"1-3战斗结算@~@1\":\"sum\",\"新人特惠首充购买率@~@1\":\"sum\"},\"normalFilter\":{},\"quotaFilter\":{},\"dragFieldNameBak\":{\"首日付费@~@1\":\"首日付费人数\"}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"新增@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"新增@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-1开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"1-1开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-1结算漏斗%@~@2\":{\"isShowLabel\":false,\"selectedQuota\":\"1-1结算漏斗%@~@2\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-2开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"1-2开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-2结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"1-2结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-3开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"1-3开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-3结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"1-3结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"2-1开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"2-1开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"2-1结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"2-1结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"2-2开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"2-2开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"2-2结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"2-2结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"2-3开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"2-3开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"2-3结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"2-3结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"3-1开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"3-1开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"3-1结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"3-1结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"3-2开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"3-2开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"3-2结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"3-2结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"3-3开始漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"3-3开始漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"3-3结算漏斗%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"3-3结算漏斗%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"次留%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"次留%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"首日付费@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"首日付费@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"付费率%@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"付费率%@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"新人特惠首充购买率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"新人特惠首充购买率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"1-3战斗结算@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"1-3战斗结算@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 743,
+    "graphType": "CROSS_TABLE",
+    "openId": "TG-1bb37f77-751b-4c4d-a0e3-b83c69acbdbd",
+    "projectId": 41,
+    "reportId": 3918,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增时间\",\"fieldOriginalType\":\"date\",\"fieldType\":\"datetime\",\"id\":\"5caaf2268455a29acfda4c17d6dece6f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"媒体平台\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"07540879973d2206d1da1b26e11f7975\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新增\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"ff5178b7a3f23d3b558376032e96ea63\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-1开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"d544de3fe020539ce02f8615d602c207\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-1结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"f0170f4f819eacabcb780cb3940c54bf\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-2开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"f9406afcbff1e8e2c7ad07ad0fe5f984\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-2结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"a86e8cfca32fc4ca2e103718392658cc\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-3开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"cee8587eef24432b4cc8685bc6273911\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-3结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"6fbb44953db17aaf3ae6c6ebe5cfbe96\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"2-1开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"ed67bfa52d9be21d7a18d821a80e69fe\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"2-1结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"644641fb798ac348f6e95b41654ffac2\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"2-2开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"0c32f325aa7bcbb9a1e650e7ebe700d6\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"2-2结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"5f9436530bf5d00c20b418f1b7f6e078\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"2-3开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"a7310167ce72a7e21f38e4000a22e217\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"2-3结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"41e671e038c3a407fb504c7e1157bd1f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"3-1开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"615488cb32f2aaf8dbc516fde0c97428\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"3-1结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"f216f3841c001f27986e47279953fce1\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"3-2开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"7fbfb6a2860e9962e7ce90496e072413\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"3-2结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"502e257fa701c87c27992de7b2b38a5e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"3-3开始漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"776df7df933751d8791348947c12a258\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"3-3结算漏斗%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"674bd0458cb2f01b8b9cba40bb04b6f8\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"次留%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"43ef46f67318a3d58b490265d92025c8\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"首日付费\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"8fea3d431583854b04de401bdd281d3e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"付费率%\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"aa0572aa9d2b6b8b979451f99b42aa9e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"新人特惠首充购买率\",\"fieldOriginalType\":\"decimal(25,4)\",\"fieldType\":\"number\",\"id\":\"6da7469766edda59f4cf325d85ba0ca8\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"1-3战斗结算\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"86c491be350304154477b5a3925c2592\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "新增时间",
+          "columnName": "新增时间"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "媒体平台",
+          "columnName": "媒体平台"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "新增",
+          "columnName": "新增"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "1-1开始漏斗%",
+          "columnName": "1-1开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "1-1结算漏斗%",
+          "columnName": "1-1结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "1-2开始漏斗%",
+          "columnName": "1-2开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "1-2结算漏斗%",
+          "columnName": "1-2结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "1-3开始漏斗%",
+          "columnName": "1-3开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "1-3结算漏斗%",
+          "columnName": "1-3结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "2-1开始漏斗%",
+          "columnName": "2-1开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 8,
+          "analysis": "A103",
+          "columnDesc": "2-1结算漏斗%",
+          "columnName": "2-1结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 9,
+          "analysis": "A103",
+          "columnDesc": "2-2开始漏斗%",
+          "columnName": "2-2开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 10,
+          "analysis": "A103",
+          "columnDesc": "2-2结算漏斗%",
+          "columnName": "2-2结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 11,
+          "analysis": "A103",
+          "columnDesc": "2-3开始漏斗%",
+          "columnName": "2-3开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 12,
+          "analysis": "A103",
+          "columnDesc": "2-3结算漏斗%",
+          "columnName": "2-3结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 13,
+          "analysis": "A103",
+          "columnDesc": "3-1开始漏斗%",
+          "columnName": "3-1开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 14,
+          "analysis": "A103",
+          "columnDesc": "3-1结算漏斗%",
+          "columnName": "3-1结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 15,
+          "analysis": "A103",
+          "columnDesc": "3-2开始漏斗%",
+          "columnName": "3-2开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 16,
+          "analysis": "A103",
+          "columnDesc": "3-2结算漏斗%",
+          "columnName": "3-2结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 17,
+          "analysis": "A103",
+          "columnDesc": "3-3开始漏斗%",
+          "columnName": "3-3开始漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 18,
+          "analysis": "A103",
+          "columnDesc": "3-3结算漏斗%",
+          "columnName": "3-3结算漏斗%"
+        },
+        {
+          "columnType": "number",
+          "index": 19,
+          "analysis": "A103",
+          "columnDesc": "次留%",
+          "columnName": "次留%"
+        },
+        {
+          "columnType": "number",
+          "index": 20,
+          "analysis": "A103",
+          "columnDesc": "首日付费人数",
+          "columnName": "首日付费"
+        },
+        {
+          "columnType": "number",
+          "index": 21,
+          "analysis": "A103",
+          "columnDesc": "付费率%",
+          "columnName": "付费率%"
+        },
+        {
+          "columnType": "number",
+          "index": 22,
+          "analysis": "A103",
+          "columnDesc": "新人特惠首充购买率",
+          "columnName": "新人特惠首充购买率"
+        },
+        {
+          "columnType": "number",
+          "index": 23,
+          "analysis": "A103",
+          "columnDesc": "1-3战斗结算",
+          "columnName": "1-3战斗结算"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "Time",
+          "paramDisplay": "事件时间",
+          "paramRemark": "",
+          "paramName": "time1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Time",
+          "paramDisplay": "账号首次激活时间",
+          "paramRemark": "",
+          "paramName": "time2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Text",
+          "paramDisplay": "媒体",
+          "paramRemark": "",
+          "paramName": "text3",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "SELECT\n    t.reg_date AS \"新增时间\",\n    t.ad_platform AS \"媒体平台\",\n\n    t.\"新增\",\n    t.\"1-1战斗开始\",\n    t.\"1-1战斗结算\",\n    t.\"1-2战斗开始\",\n    t.\"1-2战斗结算\",\n    t.\"1-3战斗开始\",\n    t.\"1-3战斗结算\",\n    t.\"1-3通关人数\",\n\n    t.\"新人特惠首充购买人数\",\n\n    coalesce(\n        round(\n            t.\"新人特惠首充购买人数\" * 1.0000\n            / nullif(t.\"1-3战斗结算\", 0), 4\n        ), 0\n    ) AS \"新人特惠首充购买率\",\n\n    t.\"首日付费\",\n    t.\"次留\",\n\n    coalesce(round(t.\"1-1战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"1-1开始漏斗%\",\n    coalesce(round(t.\"1-1战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"1-1结算漏斗%\",\n\n    coalesce(round(t.\"1-2战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"1-2开始漏斗%\",\n    coalesce(round(t.\"1-2战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"1-2结算漏斗%\",\n\n    coalesce(round(t.\"1-3战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"1-3开始漏斗%\",\n    coalesce(round(t.\"1-3战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"1-3结算漏斗%\",\n\n    coalesce(round(t.\"2-1战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"2-1开始漏斗%\",\n    coalesce(round(t.\"2-1战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"2-1结算漏斗%\",\n\n    coalesce(round(t.\"2-2战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"2-2开始漏斗%\",\n    coalesce(round(t.\"2-2战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"2-2结算漏斗%\",\n\n    coalesce(round(t.\"2-3战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"2-3开始漏斗%\",\n    coalesce(round(t.\"2-3战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"2-3结算漏斗%\",\n\n    coalesce(round(t.\"3-1战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"3-1开始漏斗%\",\n    coalesce(round(t.\"3-1战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"3-1结算漏斗%\",\n\n    coalesce(round(t.\"3-2战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"3-2开始漏斗%\",\n    coalesce(round(t.\"3-2战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"3-2结算漏斗%\",\n\n    coalesce(round(t.\"3-3战斗开始\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"3-3开始漏斗%\",\n    coalesce(round(t.\"3-3战斗结算\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"3-3结算漏斗%\",\n\n    coalesce(round(t.\"首日付费\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"付费率%\",\n    coalesce(round(t.\"次留\" * 1.0000 / nullif(t.\"新增\", 0), 4), 0) AS \"次留%\"\n\nFROM (\n    SELECT\n        reg_date,\n\n        CASE\n            WHEN grouping(ad_platform) = 1\n            THEN '汇总'\n            ELSE ad_platform\n        END AS ad_platform,\n\n        grouping(ad_platform) AS is_total,\n\n        count(DISTINCT CASE WHEN day = 0 AND \"登录次数\" > 0 THEN \"nb_open_id\" END) AS \"新增\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"1-1战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"1-1战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"1-1战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"1-1战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"1-2战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"1-2战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"1-2战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"1-2战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"1-3战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"1-3战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"1-3战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"1-3战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"1-3通关\" > 0 THEN \"nb_open_id\" END) AS \"1-3通关人数\",\n\n        count(\n            DISTINCT CASE\n                WHEN day = 0\n                 AND \"新人特惠6元购买时间\" IS NOT NULL\n                 AND date(\"新人特惠6元购买时间\") = reg_date\n                 AND \"首充前最后主线结算关卡\" = 3\n                 AND coalesce(\"首充前是否进入2-1\", 0) = 0\n                THEN \"nb_open_id\"\n            END\n        ) AS \"新人特惠首充购买人数\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"付费次数\" > 0 THEN \"nb_open_id\" END) AS \"首日付费\",\n        count(DISTINCT CASE WHEN day = 1 AND \"登录次数\" > 0 THEN \"nb_open_id\" END) AS \"次留\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"2-1战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"2-1战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"2-1战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"2-1战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"2-2战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"2-2战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"2-2战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"2-2战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"2-3战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"2-3战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"2-3战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"2-3战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"3-1战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"3-1战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"3-1战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"3-1战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"3-2战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"3-2战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"3-2战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"3-2战斗结算\",\n\n        count(DISTINCT CASE WHEN day = 0 AND \"3-3战斗开始\" > 0 THEN \"nb_open_id\" END) AS \"3-3战斗开始\",\n        count(DISTINCT CASE WHEN day = 0 AND \"3-3战斗结算\" > 0 THEN \"nb_open_id\" END) AS \"3-3战斗结算\"\n\n    FROM (\n        SELECT\n            t_1.\"nb_open_id\",\n            t_1.openid_create_role,\n            date(t_1.openid_create_role) AS reg_date,\n            t_1.active_channel,\n            t_1.ad_platform,\n\n            date_diff(\n                'day',\n                date(t_1.openid_create_role),\n                date(t_2.\"$part_date\")\n            ) AS day,\n\n            t_2.\"登录次数\",\n\n            t_2.\"1-1战斗开始\",\n            t_2.\"1-1战斗结算\",\n            t_2.\"1-2战斗开始\",\n            t_2.\"1-2战斗结算\",\n            t_2.\"1-3战斗开始\",\n            t_2.\"1-3战斗结算\",\n            t_2.\"1-3通关\",\n\n            t_2.\"2-1战斗开始\",\n            t_2.\"2-1战斗结算\",\n            t_2.\"2-2战斗开始\",\n            t_2.\"2-2战斗结算\",\n            t_2.\"2-3战斗开始\",\n            t_2.\"2-3战斗结算\",\n\n            t_2.\"3-1战斗开始\",\n            t_2.\"3-1战斗结算\",\n            t_2.\"3-2战斗开始\",\n            t_2.\"3-2战斗结算\",\n            t_2.\"3-3战斗开始\",\n            t_2.\"3-3战斗结算\",\n\n            t_2.\"付费次数\",\n            t_2.\"付费金额\",\n\n            t_3.\"新人特惠6元购买时间\",\n            t_3.\"首充前最后主线结算关卡\",\n            t_3.\"首充前是否进入2-1\"\n\n        FROM (\n            -- 1. 全历史首次创角及首次媒体归属\n            SELECT\n                cast(\"nb_open_id\" AS varchar) AS \"nb_open_id\",\n\n                min(\"create_role_time\") AS openid_create_role,\n\n                min_by(\n                    coalesce(\n                        nullif(trim(cast(\"channel_id\" AS varchar)), ''),\n                        '2'\n                    ),\n                    \"create_role_time\"\n                ) AS active_channel,\n\n                min_by(\n                    coalesce(\n                        nullif(trim(cast(\"ad_platform\" AS varchar)), ''),\n                        '自然量'\n                    ),\n                    \"create_role_time\"\n                ) AS ad_platform\n\n            FROM ta.v_user_41\n\n            WHERE \"domain\" = 'release'\n              AND \"nb_open_id\" IS NOT NULL\n              AND \"create_role_time\" IS NOT NULL\n\n            GROUP BY 1\n        ) t_1\n\n        LEFT JOIN (\n            -- 2. 玩家每日登录、战斗及付费行为\n            SELECT\n                cast(\"nb_open_id\" AS varchar) AS \"nb_open_id\",\n                \"$part_date\",\n\n                count(\n                    DISTINCT CASE\n                        WHEN \"$part_event\" = 'in_out_log'\n                        THEN \"#event_time\"\n                    END\n                ) AS \"登录次数\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 1 THEN \"#event_time\" END) AS \"1-1战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 1 THEN \"#event_time\" END) AS \"1-1战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 2 THEN \"#event_time\" END) AS \"1-2战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 2 THEN \"#event_time\" END) AS \"1-2战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 3 THEN \"#event_time\" END) AS \"1-3战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 3 THEN \"#event_time\" END) AS \"1-3战斗结算\",\n\n                count(\n                    DISTINCT CASE\n                        WHEN \"$part_event\" = 'battle_result'\n                         AND try_cast(\"map_id\" AS bigint) = 3\n                         AND try_cast(\"result\" AS bigint) IN (1, 2)\n                        THEN \"#event_time\"\n                    END\n                ) AS \"1-3通关\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 4 THEN \"#event_time\" END) AS \"2-1战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 4 THEN \"#event_time\" END) AS \"2-1战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 5 THEN \"#event_time\" END) AS \"2-2战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 5 THEN \"#event_time\" END) AS \"2-2战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 6 THEN \"#event_time\" END) AS \"2-3战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 6 THEN \"#event_time\" END) AS \"2-3战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 7 THEN \"#event_time\" END) AS \"3-1战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 7 THEN \"#event_time\" END) AS \"3-1战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 8 THEN \"#event_time\" END) AS \"3-2战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 8 THEN \"#event_time\" END) AS \"3-2战斗结算\",\n\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_star' AND try_cast(\"map_id\" AS bigint) = 9 THEN \"#event_time\" END) AS \"3-3战斗开始\",\n                count(DISTINCT CASE WHEN \"$part_event\" = 'battle_result' AND try_cast(\"map_id\" AS bigint) = 9 THEN \"#event_time\" END) AS \"3-3战斗结算\",\n\n                count(\n                    DISTINCT CASE\n                        WHEN \"$part_event\" = 'pay_log'\n                         AND coalesce(try_cast(\"payment\" AS double), 0) > 0\n                         AND coalesce(try_cast(\"pay_result\" AS double), 1) = 1\n                        THEN \"#event_time\"\n                    END\n                ) AS \"付费次数\",\n\n                sum(\n                    CASE\n                        WHEN \"$part_event\" = 'pay_log'\n                         AND coalesce(try_cast(\"payment\" AS double), 0) > 0\n                         AND coalesce(try_cast(\"pay_result\" AS double), 1) = 1\n                        THEN try_cast(\"payment\" AS double) / 100.0000\n                        ELSE 0\n                    END\n                ) AS \"付费金额\"\n\n            FROM ta.v_event_41\n\n            WHERE \"$part_event\" IN (\n                    'in_out_log',\n                    'pay_log',\n                    'battle_star',\n                    'battle_result'\n                  )\n\n              AND \"domain\" = 'release'\n              AND \"nb_open_id\" IS NOT NULL\n              AND date(\"$part_date\") ${Time:time1}\n\n              AND (\n                    \"$part_event\" NOT IN (\n                        'battle_star',\n                        'battle_result'\n                    )\n\n                    OR (\n                        try_cast(\"battle_type\" AS double) = 1\n                        AND try_cast(\"map_id\" AS bigint) BETWEEN 1 AND 9\n                    )\n                  )\n\n            GROUP BY 1, 2\n        ) t_2\n\n            ON t_1.\"nb_open_id\" = t_2.\"nb_open_id\"\n\n        LEFT JOIN (\n            -- 3. 新人特惠购买前的关卡进度\n            SELECT\n                p.\"nb_open_id\",\n                p.\"新人特惠6元购买时间\",\n\n                max_by(\n                    try_cast(b.\"map_id\" AS bigint),\n                    b.\"#event_time\"\n                ) FILTER (\n                    WHERE b.\"$part_event\" = 'battle_result'\n                ) AS \"首充前最后主线结算关卡\",\n\n                max(\n                    CASE\n                        WHEN b.\"$part_event\" IN (\n                            'battle_star',\n                            'battle_result'\n                        )\n                         AND try_cast(b.\"map_id\" AS bigint) = 4\n                        THEN 1\n                        ELSE 0\n                    END\n                ) AS \"首充前是否进入2-1\"\n\n            FROM (\n                -- 4. 新人特惠6元首次购买时间\n                SELECT\n                    cast(\"nb_open_id\" AS varchar) AS \"nb_open_id\",\n\n                    min(\n                        \"#event_time\"\n                    ) AS \"新人特惠6元购买时间\"\n\n                FROM ta.v_event_41\n\n                WHERE \"$part_event\" = 'pay_log'\n                  AND \"domain\" = 'release'\n                  AND \"nb_open_id\" IS NOT NULL\n                  AND date(\"$part_date\") ${Time:time1}\n\n                  AND cast(\"product_type\" AS varchar) = '新人特惠'\n                  AND try_cast(\"product_id\" AS bigint) = 1\n                  AND coalesce(try_cast(\"payment\" AS double), 0) > 0\n\n                GROUP BY 1\n            ) p\n\n            LEFT JOIN ta.v_event_41 b\n\n                ON cast(b.\"nb_open_id\" AS varchar) = p.\"nb_open_id\"\n\n               AND b.\"$part_event\" IN (\n                    'battle_star',\n                    'battle_result'\n               )\n\n               AND b.\"domain\" = 'release'\n               AND b.\"nb_open_id\" IS NOT NULL\n               AND date(b.\"$part_date\") ${Time:time1}\n\n               AND b.\"#event_time\" < p.\"新人特惠6元购买时间\"\n\n               AND try_cast(b.\"battle_type\" AS double) = 1\n               AND try_cast(b.\"map_id\" AS bigint) IN (3, 4)\n\n            GROUP BY 1, 2\n        ) t_3\n\n            ON t_1.\"nb_open_id\" = t_3.\"nb_open_id\"\n\n        WHERE date(t_1.openid_create_role) ${Time:time2}\n\n          AND cast(t_1.ad_platform AS varchar) ${Text:text3}\n\n    ) base\n\n    -- 5. 每日媒体明细及每日媒体汇总\n    GROUP BY GROUPING SETS (\n        (reg_date, ad_platform),\n        (reg_date)\n    )\n) t\n\nORDER BY\n    t.reg_date DESC,\n    t.is_total DESC,\n    t.ad_platform"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "1-7",
+          "startToNow": -1,
+          "startTime": "2026-11-18 00:00:00",
+          "paramName": "time1",
+          "endTime": "2026-11-24 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Time",
+          "quota": "C060",
+          "recentDay": "1-7",
+          "startToNow": -1,
+          "startTime": "2026-11-18 00:00:00",
+          "paramName": "time2",
+          "endTime": "2026-11-24 00:00:00",
+          "startToYesterday": -1
+        },
+        {
+          "paramType": "Text",
+          "paramExpress": "",
+          "quota": "C04",
+          "paramName": "text3"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 3693,
+  "reportDesc": "",
+  "reportId": 3918,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "新增前期关键行为转化（nb_open_id）"
+}

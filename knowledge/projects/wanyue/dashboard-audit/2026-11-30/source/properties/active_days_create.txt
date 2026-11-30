@@ -1,0 +1,74 @@
+- link "AE Agent":
+  - /url: /agent?projectId=44
+  - paragraph: AE Agent
+- menu:
+  - menuitem "看板":
+    - link "看板":
+      - /url: "#/panel/panel/-1?currentProjectId=44"
+      - generic: 看板
+  - menuitem "分析":
+    - generic "分析":
+      - text: 分析
+  - menuitem "用户":
+    - generic "用户":
+      - text: 用户
+  - menuitem "数据":
+    - generic "数据":
+      - text: 数据
+  - menuitem "工具":
+    - generic "工具":
+      - text: 工具
+  - menuitem [disabled]:
+    - button [disabled]:
+- superscript
+- generic: 弯
+- generic: 弯月勇者
+- main:
+  - generic: 数据
+  - button:
+  - generic: 数据管理
+  - generic "事件"
+  - generic "事件属性"
+  - generic "用户属性"
+  - generic "数据表"
+  - generic "指标"
+  - generic "汇率换算"
+  - generic: 埋点管理
+  - generic "埋点方案"
+  - generic "数据验收"
+  - generic "上报管理"
+  - generic "实时数据"
+  - generic "Debug 模式"
+  - generic: 数据接入
+  - generic "接入指南"
+  - generic "三方集成"
+  - navigation:
+    - list:
+      - link "事件属性":
+        - /url: "#/data/sourceEvent"
+      - text: /
+      - listitem: 详情页
+  - generic: "#vp@active_days_create"
+  - paragraph: 活跃天数（事件-创角）
+  - generic: 数值
+  - generic: 虚拟事件属性
+  - generic: 实时可用状态
+  - generic: 连接状态
+  - generic: 备注
+  - generic: • 可用
+  - generic: • 已连接
+  - paragraph: "-"
+  - generic: 创建时间
+  - generic: 创建人
+  - generic: 数据状态
+  - generic: 2026-06-02 11:38:17
+  - generic: 王斌
+  - generic: 正常
+  - generic: 前往编辑
+  - tablist:
+    - tab "属性规则" [selected]
+    - tab "关联事件"
+    - tab "影响范围"
+    - tab "变更日志"
+  - tabpanel "属性规则":
+    - generic: date_diff('day',date(from_unixtime(ta_u."create_role_time")),date("#event_time"))
