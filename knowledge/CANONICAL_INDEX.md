@@ -48,6 +48,7 @@ last_verified: 2026-10-08
 - projects/jisuchongci/FACTS.md（极速冲刺：用户已确认 v39，埋点文档已整理）
 - projects/luobo4/FACTS.md
 - [projects/bietuiwodeta/FACTS.md](projects/bietuiwodeta/FACTS.md)：别推我的塔的现金与代金券口径、原生留存及首日付费分层
+- [IAA_Game 共用关卡汇总6085](projects/iaa-game/LEVEL_SUMMARY.md)：2026-12-01新增次日回流、本关重进及成熟窗；基数只作内部计算，含完整SQL/图表配置和验数边界。
 - [不许停手 IAA 看板](projects/buxutingshou/FACTS.md)：IAA_Game 项目 54、空间 827、七张看板及 `game_name = 'buxutingshou'` 默认筛选。
 
 ## 埋点规格（线上待验收）

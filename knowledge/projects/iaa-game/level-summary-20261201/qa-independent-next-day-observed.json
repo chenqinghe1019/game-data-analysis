@@ -1,0 +1,16 @@
+{
+  "queryId": "20261201_031549_08308_fy8pz",
+  "date": "2026-11-29",
+  "mapId": 1,
+  "groups": 4,
+  "independentReturnUsers": 294,
+  "independentSameLevelStarts": 69,
+  "differences": {
+    "returnUsers": 0,
+    "returnRate": 0,
+    "lossRate": 0,
+    "sameLevelStarts": 0,
+    "perUserSameLevelStarts": 0
+  },
+  "source": "UI screenshot read"
+}
