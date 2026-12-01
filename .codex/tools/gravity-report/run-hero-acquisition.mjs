@@ -12,6 +12,7 @@ import {appendConversionHistory} from './hero-conversion-history.mjs';
 import {readWebhook} from './webhook.mjs';
 import {externalDelivery} from './external-retry.mjs';
 import {sendImageBatch} from './wecom-image-batch.mjs';
+import {beijingSlot,periodDirectory,requirePeriod} from './test-periods.mjs';
 
 async function captureGravity(chromium,config,date) {
   const browser=await chromium.launchPersistentContext(path.join(process.env.LOCALAPPDATA,'GravityWeComReport/Chrome'),
@@ -47,13 +48,28 @@ export function gravityMetrics(source,date) {
 }
 
 async function main() {
-  const output=path.resolve(process.argv[2] ?? fileURLToPath(new URL('../../../outputs/gravity-wecom/hero/英雄就是我_小时报_累计.xlsx',import.meta.url)));
-  const directory=path.dirname(output);
-  if(path.extname(output).toLowerCase()!=='.xlsx') throw new Error('输出文件须为xlsx');
-  const runDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+  const root=fileURLToPath(new URL('../../../outputs/gravity-wecom/hero/',import.meta.url));
+  const preview=process.argv.includes('--preview');
+  const activeConfigPath=process.env.GRAVITY_REPORT_CONFIG ?? heroConfigPath;
+  const config=await loadConfig(activeConfigPath,'hero');
+  const currentSlot=beijingSlot();
+  const runDate=currentSlot.slice(0,10);
   const slot=process.env.GRAVITY_REPORT_SLOT;
   if(slot && (!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3])$/.test(slot) || slot.slice(0,10)!==runDate)) throw new Error('定时时点与当前北京时间不符');
-  const clockHour=slot?.slice(11) ?? new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',hourCycle:'h23'}).format(new Date());
+  const period=requirePeriod(config.schedule,slot ?? currentSlot,
+    !preview && Boolean(process.argv.includes('--send') || process.env.GRAVITY_WECOM_WEBHOOK));
+  const official=path.join(periodDirectory(root,period),'英雄就是我_小时报_累计.xlsx');
+  const previewRoot=path.join(root,'previews');
+  let output=path.resolve(period && !preview ? official : process.argv[2] ?? official);
+  if (period && preview) {
+    const relative=path.relative(previewRoot,output);
+    if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
+      output=path.join(previewRoot,String(Date.now()),'预览.xlsx');
+    }
+  }
+  const directory=path.dirname(output);
+  if(path.extname(output).toLowerCase()!=='.xlsx') throw new Error('输出文件须为xlsx');
+  const clockHour=(slot ?? currentSlot).slice(11);
   const date=clockHour==='00' ? new Date(Date.parse(runDate+'T00:00:00Z')-86400000).toISOString().slice(0,10) : runDate;
   const hour=clockHour==='00' ? '24' : clockHour;
   const settingsFile=path.join(directory,'report-settings.json');
@@ -61,9 +77,7 @@ async function main() {
   const deps=process.env.GRAVITY_NODE_MODULES ?? path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
   const require=createRequire(path.join(deps,'package.json'));
   const chromium=require('playwright').chromium;
-  const activeConfigPath=process.env.GRAVITY_REPORT_CONFIG ?? heroConfigPath;
-  const config=await loadConfig(activeConfigPath,'hero');
-  const startDate=process.env.HERO_ACQUISITION_START_DATE ?? config.report.acquisition?.startDate ?? settings.startDate ?? date;
+  const startDate=period?.startDate ?? process.env.HERO_ACQUISITION_START_DATE ?? config.report.acquisition?.startDate ?? settings.startDate ?? date;
   const roiMode=process.env.HERO_ACQUISITION_ROI ?? config.report.acquisition?.roiMode ?? settings.roiMode ?? 'gravity';
   await fs.mkdir(directory,{recursive:true});
   await fs.writeFile(settingsFile,JSON.stringify({startDate,roiMode},null,2));

@@ -9,6 +9,7 @@ import { externalPeriod, externalPushTitle, externalWorkbookName, externalSnapsh
 import { externalDelivery } from './external-retry.mjs';
 import {applyVerifiedGravityMetrics,canValidateProjectRollups,parseProjectRollups,validateGravityRollup} from './gravity-validation.mjs';
 import {queueExternalDocSync} from './wecom-doc-sync.mjs';
+import {beijingSlot,periodDirectory,requirePeriod} from './test-periods.mjs';
 
 const root = '.el-table-v2__root';
 const timeout = 120_000;
@@ -772,29 +773,31 @@ async function main(kind) {
     '.cache','codex-runtimes','codex-primary-runtime','dependencies','node','node_modules');
   const require = createRequire(path.join(deps,'package.json'));
   const {chromium} = require('playwright');
-  const runDay = day();
+  const currentSlot = beijingSlot();
+  const runDay = currentSlot.slice(0,10);
   const slot = backupCli ? undefined : process.env.GRAVITY_REPORT_SLOT;
   if (slot && (!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3])$/.test(slot) || slot.slice(0,10) !== runDay)) {
     throw new Error('定时任务时点与当前报表日期不符');
   }
-  const hour = slot?.slice(11) ?? new Intl.DateTimeFormat('en-GB', {
-    timeZone:'Asia/Shanghai',hour:'2-digit',hourCycle:'h23',
-  }).format(new Date());
-  const fullDay = (Boolean(slot) || appendBackup || (!backupCli && fromMedia)) && hour === '00';
+  const hour = (slot ?? currentSlot).slice(11);
+  const fullDay = (Boolean(slot) || appendBackup || (!backupCli && fromMedia) || config.schedule.testPeriods?.length) && hour === '00';
   const date = fullDay ? previousDay(runDay) : runDay;
   const preview = backupCli ? !appendBackup : process.argv[3] === '--preview';
   const webhook = preview || backupCli ? undefined : process.env.GRAVITY_WECOM_WEBHOOK;
   const cutoffHour = fullDay ? '24' : hour;
   const time = cutoffHour+':00';
-  if (kind === 'external' && !preview && config.schedule.startAt && date+'T'+time < config.schedule.startAt) {
+  const period = requirePeriod(config.schedule,slot ?? currentSlot,Boolean(webhook));
+  const startAt = period ? period.startDate+'T00:00' : config.schedule.startAt;
+  if (kind === 'external' && !preview && startAt && date+'T'+time < startAt) {
     throw new Error('该快照早于外部小时报的正式首报时点');
   }
   const rootOutput = path.join('outputs','gravity-wecom');
-  const externalOutput = path.resolve(rootOutput,'external',externalWorkbookName);
+  const externalDirectory = fileURLToPath(new URL('../../../outputs/gravity-wecom/external/',import.meta.url));
+  const externalOutput = path.join(periodDirectory(externalDirectory,period),externalWorkbookName);
   let outputPath = process.argv[2] ?? (kind === 'external' && !preview ? externalOutput
     : path.join(rootOutput,date+'_'+Date.now()+'.xlsx'));
-  if (appendBackup) {
-    outputPath = fileURLToPath(new URL('../../../outputs/gravity-wecom/external/'+externalWorkbookName,import.meta.url));
+  if (appendBackup || (kind === 'external' && period && !preview)) {
+    outputPath = externalOutput;
   } else if (backupCli) {
     outputPath = process.argv[4] ?? path.join(rootOutput,'external',date+'_'+Date.now()+'_备用小时报.xlsx');
   }
@@ -803,14 +806,15 @@ async function main(kind) {
   if (kind === 'external' && preview && path.basename(output).toLowerCase() === externalWorkbookName.toLowerCase()) {
     throw new Error('请为格式预览使用单独的文件名，避免覆盖累计 Excel');
   }
-  const archive = path.join(path.dirname(file),'hourly-snapshots.sqlite');
-  const delivery=kind === 'external' && slot && webhook
-    ? externalDelivery(path.join(path.dirname(file),'sent-slots'),slot) : undefined;
+  const archive = path.join(periodDirectory(path.dirname(file),period),'hourly-snapshots.sqlite');
+  const deliveryDirectory = path.join(path.dirname(file),'sent-slots');
+  const delivery=kind === 'external' && slot && webhook ? externalDelivery(deliveryDirectory,slot) : undefined;
+  if (delivery) await fs.mkdir(deliveryDirectory,{recursive:true});
   const title=kind === 'external' ? externalPushTitle(report.pushTitleTemplate,project.name,date,cutoffHour) : '';
   if (await delivery?.status('image') === 'sent') {
     console.log('企微截图已有发送确认，本次只处理标题');
     await sendWeComReport(webhook,Buffer.alloc(0),title,delivery);
-    await queueExternalDocSync(file,date,time);
+    await queueExternalDocSync(file,date,time,period);
     return;
   }
   if (appendBackup) {
@@ -872,15 +876,16 @@ async function main(kind) {
       }
       if (fromMedia && !paidTa) console.warn('数数分媒体当日没有非自然量记录，买量注册和付费相关字段留空');
       if (day() !== runDay) throw new Error('取数期间跨过北京时间日期');
-      const period = previewCsv ? '数数导出快照' : externalPeriod(cutoffHour);
-      const snapshot = externalSnapshotForCutoff({date,time,period,ta,gravity:data,projectName:project.name,
+      const periodLabel = previewCsv ? '数数导出快照' : externalPeriod(cutoffHour);
+      const snapshot = externalSnapshotForCutoff({date,time,period:periodLabel,ta,gravity:data,projectName:project.name,
+        ...(period ? {periodStartDate:period.startDate} : {}),
         ...(fromMedia ? {paidTa} : {})});
       const png = preview ? await writeExternalHourly(snapshot,output,deps)
-        : await updateExternalHourly(snapshot,output,deps,archive,config.schedule.startAt,retentions ?? previousRetention);
+        : await updateExternalHourly(snapshot,output,deps,archive,startAt,retentions ?? previousRetention);
       console.log(output);
       if (webhook) {
         await sendWeComReport(webhook,png,title,delivery);
-        await queueExternalDocSync(file,date,time);
+        await queueExternalDocSync(file,date,time,period);
       }
       return;
     }

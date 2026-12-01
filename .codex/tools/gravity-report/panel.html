@@ -13,6 +13,7 @@ p{margin:6px 0;color:#52677a}.card{background:white;border:1px solid #dbe6f1;bor
 .group{margin:10px 0;padding:10px;border:1px solid #dbe6f1;border-radius:8px;background:#f8fbff}
 .project-entry{grid-template-columns:minmax(0,2fr) minmax(95px,1fr) auto;align-items:end;background:white}
 .metric-entry{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(80px,auto) auto;align-items:end}
+.period-entry{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) auto;align-items:end}
 .entry button{padding:7px 9px;white-space:nowrap}
 .hour-picker{position:relative;width:min(100%,380px);margin-top:10px}
 .hour-picker summary{cursor:pointer;border:1px solid #bfcfe0;border-radius:6px;padding:8px 10px;background:#fff}
@@ -20,7 +21,7 @@ p{margin:6px 0;color:#52677a}.card{background:white;border:1px solid #dbe6f1;bor
 .hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .toggle{display:flex;align-items:center;gap:6px}.toggle input{width:auto;accent-color:#2565d4}
 @media(max-width:900px){.config-columns{grid-template-columns:1fr;gap:0}}
-@media(max-width:520px){.grid,.project-entry,.metric-entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.grid,.project-entry,.metric-entry,.period-entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 label{display:grid;gap:4px;font-size:13px;color:#354f65}input,textarea{width:100%;padding:8px 10px;border:1px solid #bfcfe0;border-radius:6px;font:inherit;color:#19324a;background:#fff}textarea{resize:vertical}
 button{padding:8px 13px;border:1px solid #bfd1e6;border-radius:7px;background:#f2f7ff;color:#174777;font:inherit;cursor:pointer}button.primary{background:#2565d4;color:white;border-color:#2565d4}button:disabled{opacity:.48;cursor:default}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.entry{border:1px solid #e1eaf4;border-radius:8px;padding:12px;margin:8px 0}.entry button{justify-self:start}
@@ -31,6 +32,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fc;padding:12px;
 <header><nav><a href="/projects">游戏项目</a> · <a href="/external">外部小时报</a></nav><h1 id="pageTitle">引力引擎企微播报后台</h1><p id="pageDescription">取北京时间「今日」累计，生成 Excel 和企微播报。</p></header>
 <section class="card" id="historySection" hidden><h2>历史记录</h2>
 <p>展开已存档的全部小时记录。每次生成独立的 Excel 查看副本，编辑或关闭副本均不影响定时播报。</p>
+<label>测试周期<select id="historyPeriod"></select></label>
 <button id="openHistory" type="button">打开历史记录副本</button><p id="historyStatus" role="status"></p></section>
 <form id="config" hidden>
 <nav id="heroReports" class="card" hidden><a href="/hero">投放与转化播报</a> · <a href="/hero#taSection">前期转化参数</a></nav>
@@ -80,7 +82,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fc;padding:12px;
 <div class="actions"><label class="toggle"><input id="allHours" type="checkbox">全选</label><button id="clearHours" type="button">清空</button></div>
 <div id="hours" class="hours"></div>
 </div>
-</details></section>
+</details>
+<div id="testPeriodSection" hidden>
+<h3>测试周期</h3>
+<p>开始和结束日期均计入周期。每天按上方所选北京时间发送，00:00 对应前一天 24 点。跨日累计需要每天的 24 点记录。</p>
+<div id="testPeriods"></div>
+<button id="addTestPeriod" type="button">添加测试周期</button>
+</div></section>
 <section class="card"><h2>企微推送</h2>
 <label>群机器人 Webhook <span id="webhookStatus"></span>
 <input id="webhookUrl" type="password" autocomplete="new-password" placeholder="粘贴企微群机器人的 Webhook 地址">
@@ -97,6 +105,7 @@ const get = id => document.getElementById(id);
 const apiPrefix = location.pathname.replace(/\/$/,'');
 const isIaa = apiPrefix === '/iaa';
 const isExternal = apiPrefix === '/external';
+const hasTestPeriods = isExternal || apiPrefix === '/hero';
 const isConversion = apiPrefix === '/hero-conversion';
 const fieldLabels = isConversion ? {} : isExternal
   ? {spend:'累计消耗',impressions:'累计广告曝光',roi:'首日付费 ROI'}
@@ -248,6 +257,46 @@ function values(parent) {
     [field.dataset.key,field.type==='number' ? (field.value==='' ? null : Number(field.value)) : field.value.trim()]));
 }
 
+const beijingDate = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+
+function addTestPeriod(period={name:'',startDate:'',endDate:''}) {
+  const row=document.createElement('div');
+  row.className='grid entry period-entry';
+  input(row,'周期名称（选填）','name',period.name);
+  for (const [key,label] of [['startDate','开始日期'],['endDate','结束日期']]) {
+    input(row,label,key,period[key]);
+    row.querySelector('[data-key="'+key+'"]').type='date';
+  }
+  if (period.startDate && period.startDate<=beijingDate()) {
+    row.querySelector('[data-key="startDate"]').readOnly=true;
+  } else {
+    addButton(row,'移除',()=>{row.remove();updatePeriodFields();});
+  }
+  get('testPeriods').append(row);
+  updatePeriodFields();
+}
+
+function updatePeriodFields() {
+  const configured=get('testPeriods').childElementCount>0;
+  get('scheduleStartField').hidden=!isExternal || configured;
+  if (apiPrefix==='/hero') get('heroAcquisitionReport').querySelector('[data-key="startDate"]').closest('label').hidden=configured;
+}
+
+function showTestPeriods(periods) {
+  const selector=get('historyPeriod');
+  const prior=selector.value;
+  selector.replaceChildren(new Option('原有历史记录',''));
+  get('testPeriods').replaceChildren();
+  for (const period of periods) {
+    addTestPeriod(period);
+    selector.add(new Option((period.name ? period.name+' · ' : '')+period.startDate+' 至 '+period.endDate,period.startDate));
+  }
+  const today=beijingDate();
+  selector.value=prior && periods.some(period=>period.startDate===prior) ? prior
+    : periods.filter(period=>period.startDate<=today).at(-1)?.startDate ?? '';
+  updatePeriodFields();
+}
+
 let discovered = {date:null,projects:[]};
 let discoverySignature;
 
@@ -311,6 +360,7 @@ function formConfig() {
     project:{...values(get('project')),name:projectName,groups},
     schedule:{enabled:get('hourlyEnabled').checked,
       ...(isExternal ? {startAt:get('scheduleStart').value} : {}),
+      ...(hasTestPeriods ? {testPeriods:[...get('testPeriods').children].map(values)} : {}),
       hours:[...get('hours').querySelectorAll('input:checked')].map(input=>Number(input.value))}};
 }
 
@@ -352,7 +402,8 @@ async function saveAndRun(push) {
   buttons();
   get('message').textContent='';
   try {
-    await request('/api/config','PUT',formConfig());
+    const saved=await request('/api/config','PUT',formConfig());
+    if (hasTestPeriods) showTestPeriods(saved.schedule.testPeriods ?? []);
     get('saved').textContent='参数已保存';
     if (push!==null) await request('/api/run','POST',{push});
     await updateJob();
@@ -401,14 +452,16 @@ try {
     input(get('taReport'),'数数看板地址','url',report.conversion?.url??'https://ta-data.feiyu.com/#/panel/panel/44_1752_0');
     input(get('taReport'),'看板卡片名称','title',report.conversion?.title??'激活登录（排除剧情）');
   }
-  if (isExternal || apiPrefix==='/hero') {
+  if (hasTestPeriods) {
     get('historySection').hidden=false;
+    get('testPeriodSection').hidden=false;
+    get('addTestPeriod').onclick=()=>addTestPeriod();
     get('openHistory').onclick=async()=>{
       const button=get('openHistory');
       button.disabled=true;
       get('historyStatus').textContent='正在生成历史记录副本…';
       try {
-        const result=await request('/api/history','POST',{});
+        const result=await request('/api/history','POST',{periodStart:get('historyPeriod').value});
         get('historyStatus').textContent='已打开副本，共 '+result.rows+' 条，截至 '+result.last+'。保存位置：'+result.output;
       } catch(error) { get('historyStatus').textContent=error.message; }
       finally { button.disabled=false; }
@@ -435,7 +488,6 @@ try {
     };
     taFields.addEventListener('input',updateRegistrationSource);
     updateRegistrationSource();
-    get('scheduleStartField').hidden=false;
     get('scheduleStart').value=schedule.startAt??'';
     for (const id of ['groups','addGroup','discovery','discoveryHint']) get(id).hidden=true;
     get('groups').previousElementSibling.hidden=true;
@@ -511,6 +563,7 @@ try {
     }
   }
   if (!isExternal) input(get('project'),'项目名称','name',project.name);
+  if (hasTestPeriods) showTestPeriods(schedule.testPeriods ?? []);
   for(const group of project.groups) groupCard(group);
   get('addGroup').onclick=()=>{groupCard({name:'',projects:[]});renderDiscovery();};
   get('groups').addEventListener('change',renderDiscovery);

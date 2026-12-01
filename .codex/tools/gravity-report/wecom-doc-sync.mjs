@@ -8,7 +8,7 @@ export function docSyncHour(time) {
   return /^(?:1[1-9]|2[0-4]):00$/.test(time);
 }
 
-export async function queueExternalDocSync(configFile,date,time) {
+export async function queueExternalDocSync(configFile,date,time,period) {
   if(!docSyncHour(time)) return;
   const file=path.join(path.dirname(configFile),'wecom-doc-sync.json');
   let log;
@@ -17,7 +17,9 @@ export async function queueExternalDocSync(configFile,date,time) {
     if(!settings?.enabled) return;
     const directory=path.join(path.dirname(file),'wecom-doc-sync');
     await fs.mkdir(directory,{recursive:true});
-    await fs.writeFile(path.join(directory,'request.json'),JSON.stringify({date,time,requestedAt:new Date().toISOString()}));
+    await fs.writeFile(path.join(directory,'request.json'),JSON.stringify({
+      date,time,periodStart:period?.startDate,requestedAt:new Date().toISOString(),
+    }));
     const python=process.env.BEITE_PYTHON ?? path.join(process.env.LOCALAPPDATA,'Python/pythoncore-3.14-64/python.exe');
     await fs.access(python);
     log=await fs.open(path.join(directory,'worker.log'),'a');

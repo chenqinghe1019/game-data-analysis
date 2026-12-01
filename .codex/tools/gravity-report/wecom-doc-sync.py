@@ -281,7 +281,13 @@ def main():
                 request_file=directory/'request.json'
                 request=json.loads(request_file.read_text(encoding='utf-8')) if request_file.exists() else None
                 required_key=(request['date'],request['time']) if request and args.apply else None
-                summary=sync_once(config,args.apply,required_key,deadline)
+                period_start=request.get('periodStart') if request else None
+                active_config=config
+                if period_start is not None:
+                    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',period_start) or period_start>request['date']:
+                        raise SyncError('测试周期存档日期无效')
+                    active_config={**config,'archive':str(config_path.parent/'periods'/period_start/'hourly-snapshots.sqlite')}
+                summary=sync_once(active_config,args.apply,required_key,deadline)
                 summary.update(state='success' if args.apply else 'planned',attempt=attempt+1,at=datetime.now(timezone(timedelta(hours=8))).isoformat())
                 (directory/'status.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
                 print(json.dumps(summary,ensure_ascii=False))

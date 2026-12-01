@@ -10,6 +10,7 @@ import {gameProjects,gravityProject,projectScript} from './game-projects.mjs';
 import {externalWorkbookName} from './external-hourly.mjs';
 import {claimExternalAttempt,externalAttemptTimeout} from './external-retry.mjs';
 import {orderProjects,readScheduleOrder,saveScheduleOrder} from './schedule-order.mjs';
+import {beijingSlot,periodDirectory,periodForSlot,requirePeriod,supportsTestPeriods} from './test-periods.mjs';
 
 const host = '127.0.0.1';
 const port = Number(process.env.GRAVITY_PANEL_PORT ?? 8731);
@@ -37,7 +38,7 @@ async function logEvent(event, details = {}) {
   }
 }
 
-function startJob(project, webhook, slot = null, retry = null) {
+function startJob(project, webhook, slot = null, retry = null, period = undefined) {
   const push = Boolean(webhook);
   const job = {state:'running',log:'',startedAt:new Date().toISOString(),push,slot,scriptId:project.scriptId};
   if (retry) job.attempt=retry.attempt;
@@ -48,9 +49,11 @@ function startJob(project, webhook, slot = null, retry = null) {
   else delete env.GRAVITY_WECOM_WEBHOOK;
   if (slot) env.GRAVITY_REPORT_SLOT = slot;
   else delete env.GRAVITY_REPORT_SLOT;
-  const directory = project === gravityProject ? outputDirectory : path.join(outputDirectory,project.id);
-  const output = path.join(directory,projectScript(project).workbookName ?? (project.id === 'external' ? externalWorkbookName : Date.now()+'.xlsx'));
-  const child = spawn(process.execPath,[projectScript(project).entry,output],{env,windowsHide:true,
+  const root = project === gravityProject ? outputDirectory : path.join(outputDirectory,project.id);
+  const preview = Boolean(period && !push);
+  const directory = preview ? path.join(root,'previews',String(Date.now())) : periodDirectory(root,period);
+  const output = path.join(directory,preview ? '预览.xlsx' : projectScript(project).workbookName ?? (project.id === 'external' ? externalWorkbookName : Date.now()+'.xlsx'));
+  const child = spawn(process.execPath,[projectScript(project).entry,output,...(preview ? ['--preview'] : [])],{env,windowsHide:true,
     timeout:retry ? externalAttemptTimeout : 20*60*1000});
   void logEvent('job-started',{project:project.id,scriptId:project.scriptId,slot,push,startedAt:job.startedAt,...(retry ? {attempt:retry.attempt} : {})});
   const append = message => { job.log = (job.log+message).slice(-10000); };
@@ -83,7 +86,9 @@ async function checkSchedule() {
       try {
         const {schedule} = await loadConfig(project.config,project.id);
         if (!schedule.enabled || !schedule.hours.includes(beijing.getUTCHours())) continue;
-        if (project.id === 'external' && schedule.startAt && slot+':00' < schedule.startAt) continue;
+        const period = periodForSlot(schedule,slot);
+        if (schedule.testPeriods?.length && !period) continue;
+        if (!period && project.id === 'external' && schedule.startAt && slot+':00' < schedule.startAt) continue;
         const webhook = await readWebhook(project.config);
         if (!webhook) continue;
         const directory = path.join(path.dirname(project.config),'sent-slots');
@@ -93,7 +98,7 @@ async function checkSchedule() {
         if (project.id === 'external') {
           if (!retry) continue;
         } else await writeFile(path.join(directory,slot),'started\n',{flag:'wx'});
-        startJob(project,webhook,slot,retry);
+        startJob(project,webhook,slot,retry,period);
         return;
       } catch (error) {
         if (error.code === 'EEXIST') continue;
@@ -182,10 +187,16 @@ const server = createServer(async (request,response) => {
         return json(response,200,{order:saved});
       } finally {saving=false;}
     }
-    if (route === 'POST /api/history' && ['external','hero'].includes(project.id)) {
+    if (route === 'POST /api/history' && supportsTestPeriods(project.id)) {
       if (historyExport) return json(response,409,{error:'正在生成历史副本，请稍候'});
-      const archive=project.id==='hero' ? path.join(outputDirectory,'hero') : path.join(path.dirname(project.config),'hourly-snapshots.sqlite');
-      const directory=path.join(outputDirectory,project.id==='hero' ? 'hero-history' : 'external-history');
+      const {periodStart=''}=await bodyOf(request);
+      const {schedule}=await loadConfig(project.config,project.id);
+      const period=schedule.testPeriods?.find(item=>item.startDate===periodStart);
+      if (periodStart!=='' && !period) return json(response,400,{error:'请选择已保存的测试周期'});
+      if (historyExport) return json(response,409,{error:'正在生成历史副本，请稍候'});
+      const archive=project.id==='hero' ? periodDirectory(path.join(outputDirectory,'hero'),period)
+        : path.join(periodDirectory(path.dirname(project.config),period),'hourly-snapshots.sqlite');
+      const directory=periodDirectory(path.join(outputDirectory,project.id+'-history'),period);
       // Export in a separate process; do not claim a report job or block the scheduler.
       historyExport=new Promise((resolve,reject)=>{
         const worker=spawn(process.execPath,[fileURLToPath(new URL(project.id==='hero' ? './hero-history.mjs' : './external-history.mjs',import.meta.url)),archive,directory],
@@ -234,8 +245,19 @@ const server = createServer(async (request,response) => {
       if (saving || scheduling || isRunning()) return json(response,409,{error:'请等待当前操作完成'});
       saving = true;
       try {
+        const previous = await loadConfig(project.config,project.id);
+        const today = beijingSlot().slice(0,10);
+        if (previous.schedule.testPeriods?.some(period=>period.startDate<=today &&
+            !config.schedule.testPeriods?.some(item=>item.startDate===period.startDate))) {
+          return json(response,400,{error:'已开始的测试周期须保留，以便继续查看历史记录'});
+        }
+        if (previous.schedule.testPeriods?.some(period=>{
+          const updated=config.schedule.testPeriods?.find(item=>item.startDate===period.startDate);
+          const earliestEnd=period.endDate < today ? period.endDate : today;
+          return updated && updated.endDate<earliestEnd;
+        })) return json(response,400,{error:'结束日期不能缩短到已经经过的日期'});
         if (config.schedule.enabled && !(await webhookStatus(project.config)).configured &&
-            !(await loadConfig(project.config,project.id)).schedule.enabled) {
+            !previous.schedule.enabled) {
           return json(response,400,{error:'请先在后台保存企微 Webhook'});
         }
         await mkdir(path.dirname(project.config),{recursive:true});
@@ -253,9 +275,11 @@ const server = createServer(async (request,response) => {
       try {
         const config = await loadConfig(project.config,project.id);
         if (!config.report.url) return json(response,400,{error:'请先保存该项目的报表配置'});
+        const slot = beijingSlot();
+        const period = requirePeriod(config.schedule,slot,push);
         const webhook = push ? await readWebhook(project.config) : null;
         if (push && !webhook) return json(response,400,{error:'请先在后台保存企微 Webhook'});
-        startJob(project,webhook);
+        startJob(project,webhook,period ? slot : null,null,period);
         return json(response,202,jobs.get(project.id));
       } finally { saving = false; }
     }

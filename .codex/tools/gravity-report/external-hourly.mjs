@@ -372,9 +372,10 @@ export function externalTotals(rows,baseline) {
   const daily = row=>[row.ta[0],row.ta[3],row.gravity.paid?.spend ?? (row.gravity.total ? 0 : null)];
   const closed = new Map(rows.filter(row=>row.time === '24:00').map(row=>[row.date,daily(row)]));
   const totals = new Map();
-  if (!baseline) return totals;
+  const startDate = baseline?.date ?? rows[0]?.periodStartDate;
+  if (!startDate) return totals;
   let sum=[0,0,0];
-  let date=baseline.date;
+  let date=startDate;
   for (const row of rows) {
     while (date < row.date) {
       const final=closed.get(date) ?? [];
@@ -418,8 +419,9 @@ export function externalRowValues(row,cumulative) {
   return values;
 }
 
-export function buildExternalWorkbook(Workbook, snapshots, {projectName}, totals) {
+export function buildExternalWorkbook(Workbook, snapshots, {projectName,periodStartDate}, totals) {
   const wb = Workbook.create();
+  const cumulativeSince = periodStartDate ? '自 '+periodStartDate.slice(5).replace('-','月')+' 日累计' : '自 16 日累计';
   const sheet = wb.worksheets.add('外部小时报');
   sheet.showGridLines = false;
   const merged = (address,text) => {
@@ -436,9 +438,9 @@ export function buildExternalWorkbook(Workbook, snapshots, {projectName}, totals
     ['当日累计新进','当日累计活跃','当日累计付费','总累计新进','当日累计收入','当前 ARPU','付费率',
       '新增首日人均\n付费次数','新增首日付费\n金额','总累计收入','累计消耗','累计广告曝光','累计注册转化',
       '人均注册成本','人均付费成本','新增首日付费率','新增首日 ARPPU','总累计消耗','ROI1\n（纯买量）','ROI1\n（含自然量）','实时付费次留','实时注册次留'],
-    ['当日新进人数','当日活跃人数','当日付费人数','自 16 日累计','当日 IAP 收入','收入 ÷ 活跃','付费人数 ÷ 活跃',
-      '新增付费次数 ÷\n新增付费人数','新增用户\n首日付费额','自 16 日累计','当日买量消耗','广告曝光次数','买量注册人数',
-      '消耗 ÷ 买量注册','消耗 ÷ 首日付费人数\n（仅媒体）','买量首日付费人数 ÷\n买量注册人数','买量首日付费金额 ÷\n买量首日付费人数','自 16 日累计',null,null,null,null],
+    ['当日新进人数','当日活跃人数','当日付费人数',cumulativeSince,'当日 IAP 收入','收入 ÷ 活跃','付费人数 ÷ 活跃',
+      '新增付费次数 ÷\n新增付费人数','新增用户\n首日付费额',cumulativeSince,'当日买量消耗','广告曝光次数','买量注册人数',
+      '消耗 ÷ 买量注册','消耗 ÷ 首日付费人数\n（仅媒体）','买量首日付费人数 ÷\n买量注册人数','买量首日付费金额 ÷\n买量首日付费人数',cumulativeSince,null,null,null,null],
   ];
   const last = snapshots.length+4;
   if (snapshots.length) sheet.getRange('A5:X'+last).values = snapshots.map(row=>externalRowValues(row,totals.get(row)));
