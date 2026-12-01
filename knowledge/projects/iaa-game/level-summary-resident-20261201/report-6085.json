@@ -1,0 +1,288 @@
+{
+  "cacheSeconds": 0,
+  "graph": {
+    "configMap": "{\"graphType\":\"TABLE\",\"styleForm\":{\"axisStyle\":{\"0\":{\"isShowTickName\":true,\"tickName\":{\"type\":-1}},\"1\":{\"isShowTickName\":true,\"isAdaption\":false,\"min\":\"\",\"max\":\"\"}},\"quotaStyle\":{\"isShowLabel\":false,\"isShowColorScale\":true,\"isShowColTotal\":false,\"isShowRowTotal\":false,\"isShowMaxAndMin\":false},\"dataStyle\":{},\"chartStyle\":{\"xGroups\":20000}},\"filterFieds\":[],\"quotaFieds\":[[{\"id\":\"f21418ebf934df42529dac3ce18d4978\",\"name\":\"进入人数\",\"dataType\":\"number\",\"value\":\"进入人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"5a175cf13e20f5ce7074077cfd183383\",\"name\":\"进入次数\",\"dataType\":\"number\",\"value\":\"进入次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"99055cddc7d03e53bb51dc90fd2019ab\",\"name\":\"通关人数\",\"dataType\":\"number\",\"value\":\"通关人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"882a639526ace52fe9e9b64e8d39ab9e\",\"name\":\"通关次数\",\"dataType\":\"number\",\"value\":\"通关次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"cb97d9f22cb3031c13862a8024c84097\",\"name\":\"失败人数\",\"dataType\":\"number\",\"value\":\"失败人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"dc20300e9f24cec66ad423b3f33bba77\",\"name\":\"失败次数\",\"dataType\":\"number\",\"value\":\"失败次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"7b91190d33b3cc85c017338ce6cc8ca1\",\"name\":\"人均失败次数\",\"dataType\":\"number\",\"value\":\"人均失败次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"a3531349f5d04ad9ca1a9d9a2d6e311f\",\"name\":\"通关率\",\"dataType\":\"number\",\"value\":\"通关率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"4792aad4a10d8c6d519a93061fc8f542\",\"name\":\"驻留率\",\"dataType\":\"number\",\"value\":\"驻留率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"dcc0f4c1362300f4bd34fdc28b54a375\",\"name\":\"关卡转化率\",\"dataType\":\"number\",\"value\":\"关卡转化率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"79f3b8b78af796f5b8e960b0fd8f94fa\",\"name\":\"总转化率\",\"dataType\":\"number\",\"value\":\"总转化率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"ab20d1abbf019c2f1d0241e3cbc8fb90\",\"name\":\"退出人数\",\"dataType\":\"number\",\"value\":\"退出人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"f9f2ecdbd1fff7bc4038605470e01d57\",\"name\":\"退出次数\",\"dataType\":\"number\",\"value\":\"退出次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"51f850d2f61f42db44c6aa90b1f7e978\",\"name\":\"重玩人数\",\"dataType\":\"number\",\"value\":\"重玩人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"cf1e7c6797a42153dfeb1ba60d81f514\",\"name\":\"重玩次数\",\"dataType\":\"number\",\"value\":\"重玩次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false},{\"id\":\"769e475d99753977d45be95da59ac28d\",\"name\":\"次日回流人数\",\"dataType\":\"number\",\"value\":\"次日回流人数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"d967651d18575009664b28496345e6d0\",\"name\":\"次日回流率\",\"dataType\":\"number\",\"value\":\"次日回流率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"b452df4f27e8e9b5f56d24884e435774\",\"name\":\"驻留流失率\",\"dataType\":\"number\",\"value\":\"驻留流失率@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"f268fbf2d06345db3c65e577af725bc2\",\"name\":\"次日本关进入次数\",\"dataType\":\"number\",\"value\":\"次日本关进入次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false},{\"id\":\"6cb6d8c8eff9cf9e8efceaf9b8e3e600\",\"name\":\"次日人均进入次数\",\"dataType\":\"number\",\"value\":\"次日人均进入次数@~@1\",\"isQuota\":true,\"isQuotaFilter\":false,\"chosen\":false}]],\"groupFieds\":[[{\"id\":\"4ade57a9cc7f972f5442a7411f1e6a50\",\"name\":\"数据日期\",\"dataType\":\"datetime\",\"value\":\"数据日期@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"ebbe0c8f7a6aac981d0a998e3feb59ad\",\"name\":\"玩法名称\",\"dataType\":\"string\",\"value\":\"玩法名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false},{\"id\":\"3c0563dbca93af0864cc4c7e914d9960\",\"name\":\"关卡名称\",\"dataType\":\"number\",\"value\":\"关卡名称@~@1\",\"isQuota\":false,\"isQuotaFilter\":false}]],\"fieldOprObj\":{\"chartType\":{\"重玩次数@~@1\":\"LINE\",\"重玩人数@~@1\":\"LINE\",\"退出次数@~@1\":\"LINE\",\"退出人数@~@1\":\"LINE\",\"转化率基数人数@~@1\":\"LINE\",\"总转化率@~@1\":\"LINE\",\"关卡转化率@~@1\":\"LINE\",\"驻留率@~@1\":\"LINE\",\"通关率@~@1\":\"LINE\",\"人均失败次数@~@1\":\"LINE\",\"失败次数@~@1\":\"LINE\",\"失败人数@~@1\":\"LINE\",\"通关次数@~@1\":\"LINE\",\"通关人数@~@1\":\"LINE\",\"进入次数@~@1\":\"LINE\",\"进入人数@~@1\":\"LINE\",\"次日回流人数@~@1\":\"LINE\",\"次日回流率@~@1\":\"LINE\",\"驻留流失率@~@1\":\"LINE\",\"次日本关进入次数@~@1\":\"LINE\",\"次日人均进入次数@~@1\":\"LINE\"},\"opr\":{\"重玩次数@~@1\":\"sum\",\"重玩人数@~@1\":\"sum\",\"退出次数@~@1\":\"sum\",\"退出人数@~@1\":\"sum\",\"转化率基数人数@~@1\":\"sum\",\"总转化率@~@1\":\"sum\",\"关卡转化率@~@1\":\"sum\",\"驻留率@~@1\":\"sum\",\"通关率@~@1\":\"sum\",\"人均失败次数@~@1\":\"sum\",\"失败次数@~@1\":\"sum\",\"失败人数@~@1\":\"sum\",\"通关次数@~@1\":\"sum\",\"通关人数@~@1\":\"sum\",\"进入次数@~@1\":\"sum\",\"进入人数@~@1\":\"sum\",\"次日回流人数@~@1\":\"sum\",\"次日回流率@~@1\":\"sum\",\"驻留流失率@~@1\":\"sum\",\"次日本关进入次数@~@1\":\"sum\",\"次日人均进入次数@~@1\":\"sum\"},\"format\":{\"通关率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"驻留率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"关卡转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"总转化率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"转化率基数人数@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"次日回流率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"驻留流失率@~@1\":{\"type\":\"format\",\"formatType\":\"percent_2\"},\"次日回流人数@~@1\":{\"type\":\"format\",\"formatType\":\"integet_0\"},\"次日本关进入次数@~@1\":{\"type\":\"format\",\"formatType\":\"integet_0\"},\"次日人均进入次数@~@1\":{\"type\":\"format\",\"formatType\":\"integet_2\"},\"人均失败次数@~@1\":{\"type\":\"format\",\"formatType\":\"integet_2\"}}},\"isClickChangeXAndY\":false,\"selectedQuotaConfig\":{\"进入人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"进入人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"进入次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"进入次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"通关人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"通关人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"通关次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"通关次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"失败人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"失败人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"失败次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"失败次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"人均失败次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"人均失败次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"通关率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"通关率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"驻留率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"驻留率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"关卡转化率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"关卡转化率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"总转化率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"总转化率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"退出人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"退出人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"退出次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"退出次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"重玩人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"重玩人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"重玩次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"重玩次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"次日回流人数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"次日回流人数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"次日回流率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"次日回流率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"驻留流失率@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"驻留流失率@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"次日本关进入次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"次日本关进入次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0},\"次日人均进入次数@~@1\":{\"isShowLabel\":false,\"selectedQuota\":\"次日人均进入次数@~@1\",\"isShowMaxAndMin\":false,\"selectedAxio\":0}},\"dataZoomStartEnd\":\"\",\"isCheckedFullCalc\":false}",
+    "graphId": 1088,
+    "graphType": "TABLE",
+    "openId": "e845f0b2-5dda-4920-82d2-4494ae7f48d1",
+    "projectId": 54,
+    "reportId": 6085,
+    "requisiteColumns": "[{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"数据日期\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"datetime\",\"id\":\"4ade57a9cc7f972f5442a7411f1e6a50\",\"schema\":\"ta\",\"table\":\"v_event_54\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"玩法名称\",\"fieldOriginalType\":\"varchar\",\"fieldType\":\"string\",\"id\":\"ebbe0c8f7a6aac981d0a998e3feb59ad\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"hive\",\"dimAttr\":false,\"fieldName\":\"关卡名称\",\"fieldOriginalType\":\"double\",\"fieldType\":\"number\",\"id\":\"3c0563dbca93af0864cc4c7e914d9960\",\"schema\":\"ta\",\"table\":\"v_event_54\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"进入人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"f21418ebf934df42529dac3ce18d4978\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"进入次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"5a175cf13e20f5ce7074077cfd183383\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"通关人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"99055cddc7d03e53bb51dc90fd2019ab\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"通关次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"882a639526ace52fe9e9b64e8d39ab9e\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"失败人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"cb97d9f22cb3031c13862a8024c84097\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"失败次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"dc20300e9f24cec66ad423b3f33bba77\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"人均失败次数\",\"fieldOriginalType\":\"decimal(18,2)\",\"fieldType\":\"number\",\"id\":\"7b91190d33b3cc85c017338ce6cc8ca1\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"通关率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"a3531349f5d04ad9ca1a9d9a2d6e311f\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"驻留率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"4792aad4a10d8c6d519a93061fc8f542\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"关卡转化率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"dcc0f4c1362300f4bd34fdc28b54a375\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"总转化率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"79f3b8b78af796f5b8e960b0fd8f94fa\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"退出人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"ab20d1abbf019c2f1d0241e3cbc8fb90\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"退出次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"f9f2ecdbd1fff7bc4038605470e01d57\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"重玩人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"51f850d2f61f42db44c6aa90b1f7e978\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"重玩次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"cf1e7c6797a42153dfeb1ba60d81f514\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"次日回流人数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"769e475d99753977d45be95da59ac28d\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"次日回流率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"d967651d18575009664b28496345e6d0\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"驻留流失率\",\"fieldOriginalType\":\"decimal(18,4)\",\"fieldType\":\"number\",\"id\":\"b452df4f27e8e9b5f56d24884e435774\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"次日本关进入次数\",\"fieldOriginalType\":\"bigint\",\"fieldType\":\"number\",\"id\":\"f268fbf2d06345db3c65e577af725bc2\",\"schema\":\"\",\"table\":\"\"},{\"alias\":false,\"catalog\":\"\",\"dimAttr\":false,\"fieldName\":\"次日人均进入次数\",\"fieldOriginalType\":\"decimal(18,2)\",\"fieldType\":\"number\",\"id\":\"6cb6d8c8eff9cf9e8efceaf9b8e3e600\",\"schema\":\"\",\"table\":\"\"}]"
+  },
+  "openQuery": {
+    "visualView": {
+      "groupBys": [
+        {
+          "columnType": "datetime",
+          "columnDesc": "数据日期",
+          "columnName": "数据日期"
+        },
+        {
+          "columnType": "string",
+          "columnDesc": "玩法名称",
+          "columnName": "玩法名称"
+        },
+        {
+          "columnType": "number",
+          "columnDesc": "关卡名称",
+          "columnName": "关卡名称"
+        }
+      ],
+      "aggregates": [
+        {
+          "columnType": "number",
+          "index": 0,
+          "analysis": "A103",
+          "columnDesc": "进入人数",
+          "columnName": "进入人数"
+        },
+        {
+          "columnType": "number",
+          "index": 1,
+          "analysis": "A103",
+          "columnDesc": "进入次数",
+          "columnName": "进入次数"
+        },
+        {
+          "columnType": "number",
+          "index": 2,
+          "analysis": "A103",
+          "columnDesc": "通关人数",
+          "columnName": "通关人数"
+        },
+        {
+          "columnType": "number",
+          "index": 3,
+          "analysis": "A103",
+          "columnDesc": "通关次数",
+          "columnName": "通关次数"
+        },
+        {
+          "columnType": "number",
+          "index": 4,
+          "analysis": "A103",
+          "columnDesc": "失败人数",
+          "columnName": "失败人数"
+        },
+        {
+          "columnType": "number",
+          "index": 5,
+          "analysis": "A103",
+          "columnDesc": "失败次数",
+          "columnName": "失败次数"
+        },
+        {
+          "columnType": "number",
+          "index": 6,
+          "analysis": "A103",
+          "columnDesc": "人均失败次数",
+          "columnName": "人均失败次数"
+        },
+        {
+          "columnType": "number",
+          "index": 7,
+          "analysis": "A103",
+          "columnDesc": "通关率",
+          "columnName": "通关率"
+        },
+        {
+          "columnType": "number",
+          "index": 8,
+          "analysis": "A103",
+          "columnDesc": "驻留率",
+          "columnName": "驻留率"
+        },
+        {
+          "columnType": "number",
+          "index": 9,
+          "analysis": "A103",
+          "columnDesc": "关卡转化率",
+          "columnName": "关卡转化率"
+        },
+        {
+          "columnType": "number",
+          "index": 10,
+          "analysis": "A103",
+          "columnDesc": "总转化率",
+          "columnName": "总转化率"
+        },
+        {
+          "columnType": "number",
+          "index": 11,
+          "analysis": "A103",
+          "columnDesc": "退出人数",
+          "columnName": "退出人数"
+        },
+        {
+          "columnType": "number",
+          "index": 12,
+          "analysis": "A103",
+          "columnDesc": "退出次数",
+          "columnName": "退出次数"
+        },
+        {
+          "columnType": "number",
+          "index": 13,
+          "analysis": "A103",
+          "columnDesc": "重玩人数",
+          "columnName": "重玩人数"
+        },
+        {
+          "columnType": "number",
+          "index": 14,
+          "analysis": "A103",
+          "columnDesc": "重玩次数",
+          "columnName": "重玩次数"
+        },
+        {
+          "columnType": "number",
+          "index": 15,
+          "analysis": "A103",
+          "columnDesc": "次日回流人数",
+          "columnName": "次日回流人数"
+        },
+        {
+          "columnType": "number",
+          "index": 16,
+          "analysis": "A103",
+          "columnDesc": "次日回流率",
+          "columnName": "次日回流率"
+        },
+        {
+          "columnType": "number",
+          "index": 17,
+          "analysis": "A103",
+          "columnDesc": "驻留流失率",
+          "columnName": "驻留流失率"
+        },
+        {
+          "columnType": "number",
+          "index": 18,
+          "analysis": "A103",
+          "columnDesc": "次日本关进入次数",
+          "columnName": "次日本关进入次数"
+        },
+        {
+          "columnType": "number",
+          "index": 19,
+          "analysis": "A103",
+          "columnDesc": "次日人均进入次数",
+          "columnName": "次日人均进入次数"
+        }
+      ],
+      "filters": [],
+      "aggregateFilters": [],
+      "orderBys": []
+    },
+    "events": {
+      "sqlVoParams": [
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "注册日期",
+          "paramRemark": "",
+          "paramName": "date2",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "渠道",
+          "paramRemark": "",
+          "paramName": "selector3",
+          "selectorItems": [
+            {
+              "selectorName": "全部渠道",
+              "selectorValue": "1=1"
+            },
+            {
+              "selectorName": "3059310",
+              "selectorValue": "channel_id='3059310'"
+            },
+            {
+              "selectorName": "未知",
+              "selectorValue": "coalesce(nullif(channel_id,''),'未知')='未知'"
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "PartDate",
+          "paramDisplay": "统计日期",
+          "paramRemark": "",
+          "paramName": "date1",
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Selector",
+          "paramDisplay": "新老用户",
+          "paramRemark": "",
+          "paramName": "selector4",
+          "selectorItems": [
+            {
+              "selectorName": "全部用户",
+              "selectorValue": "1=1"
+            },
+            {
+              "selectorName": "新用户",
+              "selectorValue": "reg_day=date(day)"
+            },
+            {
+              "selectorName": "老用户",
+              "selectorValue": "reg_day<date(day)"
+            }
+          ],
+          "useTimezone": 0
+        },
+        {
+          "paramType": "Variable",
+          "variableType": "Normal",
+          "paramDisplay": "关卡名称",
+          "paramRemark": "",
+          "paramName": "Variable5",
+          "useTimezone": 0
+        }
+      ],
+      "sql": "-- 54_6085：驻留用户=当天进入本关且当天未通关；次日五项统一按驻留人群统计。\r\n-- 当前事件一次聚合，同时生成关卡行和全事件活跃人数基数。\r\nSELECT\r\n    a.day AS \"数据日期\",\r\n    a.battle_type AS \"玩法类型\",\r\n    a.battle_type_name AS \"玩法名称\",\r\n    a.map_id AS \"关卡名称\",\r\n    a.starts AS \"进入次数\",\r\n    a.entry_users AS \"进入人数\",\r\n    a.passes AS \"通关次数\",\r\n    a.pass_users AS \"通关人数\",\r\n    a.failures AS \"失败次数\",\r\n    a.fail_users AS \"失败人数\",\r\n    CAST(ROUND(a.failures * 1.000000000000 / NULLIF(a.fail_users, 0), 2) AS decimal(18,2)) AS \"人均失败次数\",\r\n    a.exits AS \"退出次数\",\r\n    a.exit_users AS \"退出人数\",\r\n    a.replays AS \"重玩次数\",\r\n    a.replay_users AS \"重玩人数\",\r\n    CAST(ROUND(a.pass_users * 1.000000000000 / NULLIF(a.entry_users, 0), 4) AS decimal(18,4)) AS \"通关率\",\r\n    IF(\r\n        a.next_users IS NULL,\r\n        NULL,\r\n        CAST(ROUND((a.entry_users - a.next_users) * 1.000000000000 / NULLIF(a.entry_users, 0), 4) AS decimal(18,4))\r\n    ) AS \"驻留率\",\r\n    CAST(ROUND(a.entry_users * 1.000000000000 / NULLIF(COALESCE(a.prev_users, a.base_users), 0), 4) AS decimal(18,4)) AS \"关卡转化率\",\r\n    CAST(ROUND(a.entry_users * 1.000000000000 / NULLIF(a.base_users, 0), 4) AS decimal(18,4)) AS \"总转化率\",\r\n\r\n    -- 次日必须已完整结束；今天、昨天的新增五项均留空。\r\n    IF(DATE_ADD('day', 1, DATE(a.day)) < CURRENT_DATE, a.return_users, NULL) AS \"次日回流人数\",\r\n    IF(\r\n        DATE_ADD('day', 1, DATE(a.day)) < CURRENT_DATE,\r\n        CAST(ROUND(a.return_users * 1.000000000000 / NULLIF(a.resident_users, 0), 4) AS decimal(18,4)),\r\n        NULL\r\n    ) AS \"次日回流率\",\r\n    IF(\r\n        DATE_ADD('day', 1, DATE(a.day)) < CURRENT_DATE,\r\n        CAST(ROUND(1 - a.return_users * 1.000000000000 / NULLIF(a.resident_users, 0), 4) AS decimal(18,4)),\r\n        NULL\r\n    ) AS \"驻留流失率\",\r\n    IF(DATE_ADD('day', 1, DATE(a.day)) < CURRENT_DATE, a.next_level_starts, NULL) AS \"次日本关进入次数\",\r\n    IF(\r\n        DATE_ADD('day', 1, DATE(a.day)) < CURRENT_DATE,\r\n        CAST(ROUND(a.next_level_starts * 1.000000000000 / NULLIF(a.next_level_users, 0), 2) AS decimal(18,2)),\r\n        NULL\r\n    ) AS \"次日人均进入次数\"\r\nFROM\r\n(\r\n    -- 原有前后关卡窗口：先保留完整关卡集合，最后再套关卡名称参数。\r\n    SELECT\r\n        k.*,\r\n        LAG(entry_users) OVER (\r\n            PARTITION BY day, channel, battle_type, battle_type_name\r\n            ORDER BY map_id NULLS LAST\r\n        ) AS prev_users,\r\n        LEAD(entry_users) OVER (\r\n            PARTITION BY day, channel, battle_type, battle_type_name\r\n            ORDER BY map_id NULLS LAST\r\n        ) AS next_users\r\n    FROM\r\n    (\r\n        SELECT z.*\r\n        FROM\r\n        (\r\n            -- 基数取同一天所有事件的去重玩家；不把分玩法的人数求和。\r\n            SELECT\r\n                g.*,\r\n                MAX(IF(g.is_base = 1, g.all_users, NULL)) OVER (\r\n                    PARTITION BY g.day, g.channel\r\n                ) AS base_users\r\n            FROM\r\n            (\r\n                SELECT\r\n                    c.day,\r\n                    '全部渠道' AS channel,\r\n                    c.battle_type,\r\n                    c.battle_type_name,\r\n                    c.map_id,\r\n                    IF(GROUPING(c.battle_type, c.battle_type_name, c.map_id) = 7, 1, 0) AS is_base,\r\n                    COUNT(DISTINCT c.pid) AS all_users,\r\n                    SUM(c.battle_events) AS battle_events,\r\n                    SUM(c.starts) AS starts,\r\n                    COUNT(DISTINCT IF(c.starts > 0, c.pid, NULL)) AS entry_users,\r\n                    SUM(c.passes) AS passes,\r\n                    COUNT(DISTINCT IF(c.passes > 0, c.pid, NULL)) AS pass_users,\r\n                    SUM(c.failures) AS failures,\r\n                    COUNT(DISTINCT IF(c.failures > 0, c.pid, NULL)) AS fail_users,\r\n                    SUM(c.exits) AS exits,\r\n                    COUNT(DISTINCT IF(c.exits > 0, c.pid, NULL)) AS exit_users,\r\n                    SUM(c.replays) AS replays,\r\n                    COUNT(DISTINCT IF(c.replays > 0, c.pid, NULL)) AS replay_users,\r\n                    -- 驻留必须按玩家逐个判断，不能用进入人数减通关人数代替。\r\n                    COUNT(DISTINCT IF(c.starts > 0 AND c.passes = 0, c.pid, NULL)) AS resident_users,\r\n                    COUNT(DISTINCT IF(c.starts > 0 AND c.passes = 0 AND n.pid IS NOT NULL, c.pid, NULL)) AS return_users,\r\n                    SUM(\r\n                        IF(\r\n                            c.starts > 0 AND c.passes = 0,\r\n                            COALESCE(ELEMENT_AT(n.level_starts, ROW(c.battle_type, c.battle_type_name, COALESCE(CAST(c.map_id AS varchar), '__NULL_MAP_ID__'))), 0),\r\n                            0\r\n                        )\r\n                    ) AS next_level_starts,\r\n                    COUNT(DISTINCT IF(\r\n                        c.starts > 0 AND c.passes = 0\r\n                        AND COALESCE(ELEMENT_AT(n.level_starts, ROW(c.battle_type, c.battle_type_name, COALESCE(CAST(c.map_id AS varchar), '__NULL_MAP_ID__'))), 0) > 0,\r\n                        c.pid,\r\n                        NULL\r\n                    )) AS next_level_users\r\n                FROM\r\n                (\r\n                    -- 第一次聚合仍保留游戏键，避免同一玩家在不同游戏串联。\r\n                    SELECT\r\n                        f.day,\r\n                        f.pid,\r\n                        f.game_name,\r\n                        f.battle_type,\r\n                        f.battle_type_name,\r\n                        f.map_id,\r\n                        COUNT_IF(f.event_name IN ('battle_start', 'battle_result')) AS battle_events,\r\n                        COUNT_IF(f.event_name = 'battle_start') AS starts,\r\n                        COUNT_IF(f.event_name = 'battle_result' AND f.battle_result = 1) AS passes,\r\n                        COUNT_IF(f.event_name = 'battle_result' AND f.battle_result = 2) AS failures,\r\n                        COUNT_IF(f.event_name = 'battle_result' AND f.battle_result = 3) AS exits,\r\n                        COUNT_IF(f.event_name = 'battle_result' AND f.battle_result = 4) AS replays\r\n                    FROM\r\n                    (\r\n                        SELECT *\r\n                        FROM\r\n                        (\r\n                            SELECT\r\n                                e.\"$part_date\" AS day,\r\n                                u.pid,\r\n                                u.reg_day,\r\n                                u.channel_id AS reg_channel,\r\n                                e.game_name,\r\n                                e.\"$part_event\" AS event_name,\r\n                                COALESCE(e.battle_type, '未知模式') AS battle_type,\r\n                                COALESCE(NULLIF(e.battle_type_name, ''), e.battle_type, '未知模式') AS battle_type_name,\r\n                                e.map_id,\r\n                                e.battle_result,\r\n                                e.battle_time,\r\n                                e.remain_screw_num\r\n                            FROM ta.v_event_54 e\r\n                            INNER JOIN\r\n                            (\r\n                                SELECT \"#user_id\", pid, reg_day, channel_id\r\n                                FROM\r\n                                (\r\n                                    SELECT r.*, CAST(reg_day AS varchar) AS \"$part_date\"\r\n                                    FROM\r\n                                    (\r\n                                        -- 身份优先级、首登日期和首次渠道窗口与原报表一致。\r\n                                        SELECT\r\n                                            \"#user_id\",\r\n                                            COALESCE(NULLIF(nb_open_id, ''), NULLIF(\"#account_id\", ''), CAST(\"#user_id\" AS varchar)) AS pid,\r\n                                            DATE(MIN(first_login_time) OVER (\r\n                                                PARTITION BY COALESCE(NULLIF(nb_open_id, ''), NULLIF(\"#account_id\", ''), CAST(\"#user_id\" AS varchar))\r\n                                            )) AS reg_day,\r\n                                            COALESCE(FIRST_VALUE(channel_id) OVER (\r\n                                                PARTITION BY COALESCE(NULLIF(nb_open_id, ''), NULLIF(\"#account_id\", ''), CAST(\"#user_id\" AS varchar))\r\n                                                ORDER BY first_login_time NULLS LAST\r\n                                            ), '未知') AS channel_id\r\n                                        FROM ta.v_user_54\r\n                                    ) r\r\n                                ) registered\r\n                                WHERE ${PartDate:date2}\r\n                                  AND ${Selector:selector3}\r\n                            ) u\r\n                                ON e.\"#user_id\" = u.\"#user_id\"\r\n                            WHERE ${PartDate:date1}\r\n                        ) f\r\n                        WHERE ${Selector:selector4}\r\n                    ) f\r\n                    GROUP BY\r\n                        f.day, f.pid, f.game_name, f.battle_type, f.battle_type_name, f.map_id\r\n                ) c\r\n                LEFT JOIN\r\n                (\r\n                    -- 每个次日、玩家、游戏仅一行：任意关卡回流标记和各本关进入次数字典。\r\n                    SELECT\r\n                        d.event_day,\r\n                        d.pid,\r\n                        d.game_name,\r\n                        MAP_AGG(\r\n                            ROW(d.battle_type, d.battle_type_name, COALESCE(CAST(d.map_id AS varchar), '__NULL_MAP_ID__')),\r\n                            d.starts\r\n                        ) AS level_starts\r\n                    FROM\r\n                    (\r\n                        SELECT\r\n                            shifted.event_day,\r\n                            shifted.pid,\r\n                            shifted.game_name,\r\n                            shifted.battle_type,\r\n                            shifted.battle_type_name,\r\n                            shifted.map_id,\r\n                            COUNT(*) AS starts\r\n                        FROM\r\n                        (\r\n                            -- 将次日分区投影成前一天，让同一统计日期参数覆盖其完整次日。\r\n                            -- 该表达式可能影响原始分区裁剪，需实测查询计划与扫描量。\r\n                            SELECT\r\n                                CAST(DATE_ADD('day', -1, DATE(e.\"$part_date\")) AS varchar) AS \"$part_date\",\r\n                                DATE(e.\"$part_date\") AS event_day,\r\n                                u.pid,\r\n                                e.game_name,\r\n                                COALESCE(e.battle_type, '未知模式') AS battle_type,\r\n                                COALESCE(NULLIF(e.battle_type_name, ''), e.battle_type, '未知模式') AS battle_type_name,\r\n                                e.map_id\r\n                            FROM ta.v_event_54 e\r\n                            INNER JOIN\r\n                            (\r\n                                -- 次日查全量身份映射，不重复施加注册日期、渠道或新老筛选。\r\n                                SELECT\r\n                                    \"#user_id\",\r\n                                    COALESCE(NULLIF(nb_open_id, ''), NULLIF(\"#account_id\", ''), CAST(\"#user_id\" AS varchar)) AS pid\r\n                                FROM ta.v_user_54\r\n                            ) u\r\n                                ON e.\"#user_id\" = u.\"#user_id\"\r\n                            WHERE e.\"$part_event\" = 'battle_start'\r\n                        ) shifted\r\n                        WHERE ${PartDate:date1}\r\n                        GROUP BY\r\n                            shifted.event_day, shifted.pid, shifted.game_name,\r\n                            shifted.battle_type, shifted.battle_type_name, shifted.map_id\r\n                    ) d\r\n                    GROUP BY d.event_day, d.pid, d.game_name\r\n                ) n\r\n                    ON n.event_day = DATE_ADD('day', 1, DATE(c.day))\r\n                   AND n.pid = c.pid\r\n                   AND n.game_name IS NOT DISTINCT FROM c.game_name\r\n                GROUP BY GROUPING SETS (\r\n                    (c.day),\r\n                    (c.day, c.battle_type, c.battle_type_name, c.map_id)\r\n                )\r\n            ) g\r\n        ) z\r\n        -- 基数行参与窗口取值后移除；只有非战斗事件的伪关卡行也移除。\r\n        WHERE z.is_base = 0\r\n          AND z.battle_events > 0\r\n    ) k\r\n) a\r\nWHERE ('${Variable5}' = '全部' OR a.map_id = TRY_CAST('${Variable5}' AS double))\r\nORDER BY a.day DESC, a.channel, a.battle_type, a.map_id\r\n"
+    },
+    "eventView": {
+      "sqlViewParams": [
+        {
+          "paramType": "PartDate",
+          "recentDay": "0-3651",
+          "startTime": "2016-12-03",
+          "paramName": "date2",
+          "endTime": "2026-12-01"
+        },
+        {
+          "paramType": "PartDate",
+          "recentDay": "1-7",
+          "startTime": "2026-11-24",
+          "paramName": "date1",
+          "endTime": "2026-11-30"
+        },
+        {
+          "paramType": "Variable",
+          "paramExpress": "全部",
+          "paramName": "Variable5"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "全部渠道",
+          "paramName": "selector3"
+        },
+        {
+          "paramType": "Selector",
+          "paramExpress": "全部用户",
+          "paramName": "selector4"
+        }
+      ],
+      "requireReferredProjectPrivilege": true,
+      "requiredEvents": []
+    }
+  },
+  "queryDurationMs": 595,
+  "reportDesc": "次日回流人数=当天进入本关但未通关者中，次日有关卡进入行为的人数；次日五项均按该驻留人群统计，回流率分母为驻留人数；未成熟不解读。",
+  "reportId": 6085,
+  "reportModel": 10,
+  "reportModelDesc": "SQL_IDE",
+  "reportName": "关卡汇总"
+}

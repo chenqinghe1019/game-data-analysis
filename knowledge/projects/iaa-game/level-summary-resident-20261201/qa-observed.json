@@ -1,0 +1,24 @@
+{
+  "original": {
+    "queryId": "20261201_083729_27241_fy8pz",
+    "rows": 652,
+    "rowSetDifferences": 0,
+    "oldMetricDifferences": 0
+  },
+  "resident": {
+    "queryId": "20261201_084352_27394_fy8pz",
+    "date": "2026-11-29",
+    "groups": 135,
+    "residentUsersAcrossGroups": 2271,
+    "returnUsersAcrossGroups": 397,
+    "sameLevelStarts": 792,
+    "differences": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "source": "read from UI screenshots; group sums are not cross-level unique people"
+}
