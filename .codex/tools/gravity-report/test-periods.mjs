@@ -86,7 +86,7 @@ export function hourlyScheduleStatus(schedule,kind,{hasReport,canPush,now=new Da
     : !canPush ? '等待配置企业微信机器人'
       : periods.length && !period ? (upcoming ? '等待进入测试周期' : '周期结束，停止推送')
         : nextSendAt ? '定时推送已开启' : '本周期后续没有已选推送整点';
-  return {cycle,state,nextSendAt};
+  return {cycle,state,nextSendAt,cyclePeriod:period ?? upcoming ?? null,cycleActive:Boolean(period)};
 }
 
 export function requirePeriod(schedule,slot,push) {

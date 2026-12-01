@@ -11,7 +11,17 @@ h1{font-size:30px;margin:0 0 20px}
 h2{font-size:20px;margin:0}
 p{margin:0;color:#52677a}
 #projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
-article{display:grid;align-content:start;gap:12px;padding:20px;background:#fff;border:1px solid #dbe6f1;border-radius:12px}
+article{display:grid;align-content:start;gap:8px;padding:14px 16px;background:#fff;border:1px solid #dbe6f1;border-radius:12px;min-width:0}
+.card-head,.card-actions{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.card-head{justify-content:space-between}
+.card-actions{margin-top:2px}
+.card-actions button{padding:4px 8px}
+.schedule-badge{border-radius:999px;background:#edf2f7;padding:2px 8px;color:#42566a;font-size:12px}
+.schedule-badge[data-on="true"]{background:#e5f4ea;color:#195a36}
+.cycle-brief{display:flex;gap:6px;align-items:baseline;font-size:13px;min-width:0}
+.cycle-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cycle-date{white-space:nowrap}
+.next-send,.history-result{font-size:13px}
 a{justify-self:start;color:#174777;text-underline-offset:3px}
 a:focus-visible{outline:2px solid #2565d4;outline-offset:4px}
 .order-card{padding:20px;margin-bottom:20px;background:white;border:1px solid #dbe6f1;border-radius:12px}
@@ -38,6 +48,7 @@ button:disabled{opacity:.45;cursor:default}
 <script type="module">
 const status = document.getElementById('status');
 const list = document.getElementById('projects');
+const shortDate = date => date.slice(5).split('-').map(Number).join('/');
 try {
   const response = await fetch('/api/game-projects');
   if (!response.ok) throw new Error('项目列表读取失败');
@@ -81,34 +92,66 @@ try {
   for (const project of projects) {
     const card = document.createElement('article');
     card.dataset.projectId=project.id;
+    const head = document.createElement('div');
+    head.className='card-head';
     const title = document.createElement('h2');
     title.textContent = project.name;
-    const script = document.createElement('p');
-    script.textContent = project.script ? '播报脚本 · '+project.script : '播报脚本待配置';
-    card.append(title,script);
+    head.append(title);
+    card.append(head);
     if (project.settings) {
-      const schedule = document.createElement('p');
-      schedule.textContent = project.hourlyStatus.state;
-      const cycle = document.createElement('p');
-      cycle.textContent=project.hourlyStatus.cycle;
-      cycle.hidden=!cycle.textContent;
-      const nextSend = document.createElement('p');
-      nextSend.textContent=project.hourlyStatus.nextSendAt ? '下次预计 · 北京时间 '+project.hourlyStatus.nextSendAt.replace('T',' ') : '';
-      nextSend.hidden=!nextSend.textContent;
+      const {state,cycle,cyclePeriod,cycleActive,nextSendAt}=project.hourlyStatus;
+      const schedule = document.createElement('span');
+      schedule.className='schedule-badge';
+      schedule.textContent=({'定时推送已关闭':'定时关闭','定时推送已开启':'定时开启','等待进入测试周期':'待开始','周期结束，停止推送':'已结束','本周期后续没有已选推送整点':'无后续整点'})[state] ?? state;
+      schedule.title=state;
+      schedule.dataset.on=String(state==='定时推送已开启');
+      head.append(schedule);
+      if (cyclePeriod) {
+        const brief=document.createElement('p');
+        brief.className='cycle-brief';
+        brief.title=cycle;
+        const name=document.createElement('span');
+        name.className='cycle-name';
+        name.textContent=(cycleActive ? '本期' : '下期')+(cyclePeriod.name ? ' · '+cyclePeriod.name : '');
+        const dates=document.createElement('span');
+        dates.className='cycle-date';
+        dates.textContent=cyclePeriod.startDate.slice(0,4)===cyclePeriod.endDate.slice(0,4)
+          ? shortDate(cyclePeriod.startDate)+'–'+shortDate(cyclePeriod.endDate)
+          : cyclePeriod.startDate+' 至 '+cyclePeriod.endDate;
+        brief.append(name,dates);
+        card.append(brief);
+      } else if (cycle==='测试周期已全部结束') {
+        const brief=document.createElement('p');
+        brief.className='cycle-brief';
+        brief.textContent='周期已结束';
+        card.append(brief);
+      }
+      if (nextSendAt) {
+        const nextSend=document.createElement('p');
+        nextSend.className='next-send';
+        nextSend.textContent='下次预计 '+shortDate(nextSendAt.slice(0,10))+' '+nextSendAt.slice(11);
+        nextSend.title='北京时间 '+nextSendAt.replace('T',' ');
+        card.append(nextSend);
+      }
+      const actions=document.createElement('div');
+      actions.className='card-actions';
       const link = document.createElement('a');
       link.href = project.settings;
-      link.textContent = '打开播报配置';
-      card.append(schedule,cycle,nextSend,link);
+      link.textContent = '播报配置';
+      link.title=project.script ?? '';
+      actions.append(link);
+      card.append(actions);
       if (['external','hero'].includes(project.id)) {
         const history=document.createElement('button');
         history.type='button';
-        history.textContent='打开历史记录副本';
-        history.style.cssText='justify-self:start;border:1px solid #bfd1e6;border-radius:7px;padding:8px 13px;background:#f2f7ff;color:#174777;font:inherit;cursor:pointer';
+        history.textContent='历史副本';
         const hint=document.createElement('p');
-        hint.textContent='独立 Excel 副本，查看不影响播报';
+        hint.className='history-result';
+        hint.hidden=true;
         hint.setAttribute('role','status');
         history.onclick=async()=>{
           history.disabled=true;
+          hint.hidden=false;
           hint.textContent='正在生成历史记录副本…';
           try {
             const response=await fetch(project.settings+'/api/history',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
@@ -118,7 +161,8 @@ try {
           } catch(error) { hint.textContent=error.message; }
           finally { history.disabled=false; }
         };
-        card.append(history,hint);
+        actions.append(history);
+        card.append(hint);
       }
     }
     list.append(card);
