@@ -86,6 +86,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fc;padding:12px;
 <div id="testPeriodSection" hidden>
 <h3>测试周期</h3>
 <p>开始和结束日期均计入周期。每天按上方所选北京时间发送，00:00 对应前一天 24 点。跨日累计需要每天的 24 点记录。</p>
+<p>每期的累计消耗自动从本周期开始日期起算。</p>
 <div id="testPeriods"></div>
 <button id="addTestPeriod" type="button">添加测试周期</button>
 </div></section>
@@ -444,7 +445,7 @@ try {
     input(get('heroAcquisitionReport'),'数数投放看板','url',acq.url??'https://ta-data.feiyu.com/#/panel/panel/44_1749_0',{wide:true});
     input(get('heroAcquisitionReport'),'分媒体卡片名称','mediaCard',acq.mediaCard??'投放数据');
     input(get('heroAcquisitionReport'),'含自然量汇总卡片','totalCard',acq.totalCard??'【汇总】投放数据');
-    input(get('heroAcquisitionReport'),'累计消耗起算日期','startDate',acq.startDate??'2026-11-20');
+    input(get('heroAcquisitionReport'),'累计消耗起算日期（未配置测试周期时）','startDate',acq.startDate??'2026-11-20');
     get('heroAcquisitionReport').querySelector('[data-key="startDate"]').type='date';
     get('taSection').hidden=false;
     get('taTitle').textContent='前期转化参数';
