@@ -125,6 +125,19 @@ export function validateConfig(config, kind = 'gravity') {
   const productAppId = report.productAppId ?? '';
   if ((external || kind === 'tower') && !draft && !/^\d+$/.test(productAppId)) throw new Error('请填写引力产品 APPID');
   if (productAppId && !/^\d+$/.test(productAppId)) throw new Error('引力产品 APPID 须为数字');
+  if (kind==='hero') {
+    for (const item of entries) {
+      for (const key of ['taAcquisitionUrl','taConversionUrl']) {
+        if (item[key] === undefined || item[key] === '') continue;
+        try {
+          validateConversionConfig({project:{name:project.name},schedule:{enabled:false,hours:[]},
+            report:{url:item[key],title:report.title,timeoutSeconds,retries}});
+        } catch (error) {
+          throw new Error('APPID '+item.id+'：'+error.message);
+        }
+      }
+    }
+  }
   const taUrl = report.taUrl ?? '';
   const taPanelUrl = external ? report.taPanelUrl ?? '' : '';
   if (taPanelUrl) {
@@ -158,7 +171,9 @@ export function validateConfig(config, kind = 'gravity') {
     ...(external ? {pushTitleTemplate,...(taPanelUrl ? {taPanelUrl,taTotalCard,taMediaCard} : {taUrl,taMediaUrl})} : {}),
     ...(metrics ? {metrics,layout} : {})},
     project:{name:project.name,groups:project.groups.map(group=>({name:group.name,
-      projects:group.projects.map(({name,id})=>({name,id})),
+      projects:group.projects.map(({name,id,taAcquisitionUrl,taConversionUrl})=>({
+        name,id,...(kind==='hero' ? {taAcquisitionUrl:taAcquisitionUrl ?? '',taConversionUrl:taConversionUrl ?? ''} : {}),
+      })),
     }))},schedule:{...schedule,...(external ? {startAt} : {}),...(testPeriods ? {testPeriods} : {})}};
 }
 

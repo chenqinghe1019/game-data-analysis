@@ -218,7 +218,7 @@ export async function refreshReport(page, expectedDay, wait = timeout, product =
     const pagination = count === 0 ? /^共\s*0\s*条$/ : /^共\s*[1-9]\d*\s*条$/;
     await page.getByText(pagination).waitFor({timeout:remaining()});
     if (count > 0 && !Number.isFinite(data.total?.ap_cost)) throw new Error('引力原始项目汇总缺少消耗');
-    source = {kind:'external',count,spend:data.total?.ap_cost};
+    source = {kind:'external',count,spend:data.total?.ap_cost,revenue:data.total?.standard_1day_pay_amount};
   } else if (layout !== 'daily' && layout !== 'flat') {
     const query=response.request().postDataJSON();
     if (canValidateProjectRollups(query)) source=parseProjectRollups(query,await response.json(),expectedDay);
@@ -229,16 +229,16 @@ export async function refreshReport(page, expectedDay, wait = timeout, product =
   return source;
 }
 
-export async function selectReportProduct(page, {product,productAppId,timeoutSeconds}) {
+export async function selectReportProduct(page, {product,productAppId,timeoutSeconds}, exactId = false) {
   const timeout = timeoutSeconds*1000;
   const selected = page.locator('.el-select__selected-item .label-text').filter({visible:true});
   await selected.waitFor({timeout});
-  if ((await selected.innerText()).trim() === product) return;
+  if (!exactId && (await selected.innerText()).trim() === product) return;
   await selected.click({timeout});
   const search = page.getByRole('textbox',{name:/搜索应用名称/});
   await search.fill(productAppId,{timeout});
   const picker = page.getByRole('tooltip').filter({has:search});
-  const option = picker.getByText(product,{exact:true});
+  const option = picker.getByText(exactId ? productAppId : product,{exact:true});
   await option.click({timeout});
   await selected.and(page.getByText(product,{exact:true})).waitFor({timeout});
 }
@@ -439,6 +439,9 @@ export async function collect(page, {report,project} = defaults, expectedDay = d
         Math.abs(data.roi-base.total.roi) > 0.000051) {
       throw new Error('引力项目行与本次完整项目汇总的消耗或 ROI 不一致');
     }
+    if (Number.isFinite(source.revenue) && report.fields.revenue === defaults.report.fields.revenue) {
+      data.revenue=source.revenue;
+    }
   }
   for (const [id,app] of base.apps) {
     if (!external && app.data.spend === 0) continue;
@@ -494,6 +497,9 @@ export async function collect(page, {report,project} = defaults, expectedDay = d
         throw new Error('引力非自然量汇总未通过校验');
       }
       paidTotal = filtered.total;
+      if (report.fields.revenue === defaults.report.fields.revenue) {
+        paidTotal.revenue=paid.reduce((sum,[,item])=>sum+item.revenue,0);
+      }
     }
     if (!paidTotal) return {total,paid:null};
     if (!report.fields.registrations) return {total,paid:paidTotal};
@@ -857,6 +863,10 @@ async function main(kind) {
         if (error instanceof GravityLoginPending || attempt===report.retries || day()!==runDay) throw new Error(reason);
         console.warn(reason+'。重新加载报表后重试。');
       }
+    }
+    if (data.total===null || data.total?.spend===0) {
+      console.log('本次无投放消耗，已跳过播报和数数取数。');
+      return;
     }
     if (kind === 'external') {
       const previewCsv = preview && !backupCli && !dashboard ? process.argv[4] : undefined;

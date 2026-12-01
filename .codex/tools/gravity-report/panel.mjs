@@ -10,7 +10,7 @@ import {gameProjects,gravityProject,projectScript} from './game-projects.mjs';
 import {externalWorkbookName} from './external-hourly.mjs';
 import {claimExternalAttempt,externalAttemptTimeout} from './external-retry.mjs';
 import {orderProjects,readScheduleOrder,saveScheduleOrder} from './schedule-order.mjs';
-import {beijingSlot,periodDirectory,periodForSlot,requirePeriod,supportsTestPeriods} from './test-periods.mjs';
+import {beijingSlot,canScheduleSlot,hourlyScheduleStatus,periodDirectory,periodForSlot,requirePeriod,supportsTestPeriods} from './test-periods.mjs';
 
 const host = '127.0.0.1';
 const port = Number(process.env.GRAVITY_PANEL_PORT ?? 8731);
@@ -64,9 +64,10 @@ function startJob(project, webhook, slot = null, retry = null, period = undefine
       try { await retry.finish(code === 0); }
       catch (error) { append('无法保存重试状态：'+error.message+'\n'); }
     }
-    job.state = code === 0 ? 'success' : 'failed';
+    const skipped = code === 0 && job.log.includes('本次无投放消耗，已跳过播报和数数取数。');
+    job.state = code !== 0 ? 'failed' : skipped ? 'skipped' : 'success';
     job.finishedAt = new Date().toISOString();
-    if (code === 0) job.output = output;
+    if (job.state === 'success') job.output = output;
     if (signal) append('播报进程已终止（'+signal+'）');
     void logEvent('job-finished',{project:project.id,...job,code,signal,log:job.log.replace(/https?:\/\/[^\s"'<>]+/g,'[URL]')});
   });
@@ -85,10 +86,8 @@ async function checkSchedule() {
       // report's query/retry cannot make later reports expire after five minutes.
       try {
         const {schedule} = await loadConfig(project.config,project.id);
-        if (!schedule.enabled || !schedule.hours.includes(beijing.getUTCHours())) continue;
+        if (!canScheduleSlot(schedule,slot,project.id)) continue;
         const period = periodForSlot(schedule,slot);
-        if (schedule.testPeriods?.length && !period) continue;
-        if (!period && project.id === 'external' && schedule.startAt && slot+':00' < schedule.startAt) continue;
         const webhook = await readWebhook(project.config);
         if (!webhook) continue;
         const directory = path.join(path.dirname(project.config),'sent-slots');
@@ -150,8 +149,10 @@ const server = createServer(async (request,response) => {
       const ordered=orderProjects(gameProjects,await readScheduleOrder(scheduleOrderFile,gameProjects));
       return json(response,200,await Promise.all(ordered.map(async (item,index)=>{
         const config = await loadConfig(item.config,item.id);
+        const canPush=(await webhookStatus(item.config)).configured;
         return {id:item.id,name:config.project.name || item.name || '引力投放项目',
           script:projectScript(item).name,settings:item.settings,
+          hourlyStatus:hourlyScheduleStatus(config.schedule,item.id,{hasReport:Boolean(config.report.url),canPush}),
           configured:Boolean(config.report.url),scheduleEnabled:config.schedule.enabled,executionPosition:index+1};
       })));
     }
@@ -168,10 +169,14 @@ const server = createServer(async (request,response) => {
       }
       return json(response,200,{date:null,projects:[]});
     }
-    if (route === 'GET /api/job') return json(response,200,{
-      ...(jobs.get(project.id) ?? {state:'idle',log:''}),busy:isRunning(),
-      canPush:(await webhookStatus(project.config)).configured,
-    });
+    if (route === 'GET /api/job') {
+      const config=await loadConfig(project.config,project.id);
+      const canPush=(await webhookStatus(project.config)).configured;
+      return json(response,200,{
+        ...(jobs.get(project.id) ?? {state:'idle',log:''}),busy:isRunning(),canPush,
+        hourlyStatus:hourlyScheduleStatus(config.schedule,project.id,{hasReport:Boolean(config.report.url),canPush}),
+      });
+    }
     if (route === 'GET /api/login') return json(response,200,await loginStatus());
     if (route === 'GET /api/webhook') return json(response,200,await webhookStatus(project.config));
     if (request.headers.origin !== origin || !request.headers['content-type']?.startsWith('application/json')) {

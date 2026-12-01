@@ -41,6 +41,54 @@ export function periodForSlot(schedule,slot) {
   return schedule.testPeriods?.find(period=>period.startDate <= date && date <= period.endDate);
 }
 
+export function canScheduleSlot(schedule,slot,kind) {
+  if (!schedule.enabled || !schedule.hours.includes(reportSlot(slot).hour)) return false;
+  if (schedule.testPeriods?.length) return Boolean(periodForSlot(schedule,slot));
+  return kind !== 'external' || !schedule.startAt || slot+':00' >= schedule.startAt;
+}
+
+function nextDay(date) {
+  return new Date(Date.parse(date+'T00:00:00Z')+86400_000).toISOString().slice(0,10);
+}
+
+export function nextScheduleSlot(schedule,slot,kind) {
+  if (!schedule.enabled || !schedule.hours.length) return null;
+  const periods=schedule.testPeriods?.length ? schedule.testPeriods : [null];
+  const hours=[...schedule.hours].sort((a,b)=>(a || 24)-(b || 24));
+  const cutoff=!schedule.testPeriods?.length && kind==='external' ? schedule.startAt : '';
+  const earliest=reportSlot(cutoff && cutoff.slice(0,13)>slot ? cutoff.slice(0,13) : slot).date;
+  for (const period of periods) {
+    const first=period && period.startDate>earliest ? period.startDate : earliest;
+    // At most the first eligible business date can have all its selected hours in the past.
+    for (const date of [first,nextDay(first)]) {
+      if (period && date>period.endDate) break;
+      for (const hour of hours) {
+        const candidate=hour ? date+'T'+String(hour).padStart(2,'0') : nextDay(date)+'T00';
+        if (candidate>slot && canScheduleSlot(schedule,candidate,kind)) return candidate+':00';
+      }
+    }
+  }
+  return null;
+}
+
+export function hourlyScheduleStatus(schedule,kind,{hasReport,canPush,now=new Date()}) {
+  const slot=beijingSlot(now);
+  const periods=schedule.testPeriods ?? [];
+  const period=periodForSlot(schedule,slot);
+  const upcoming=periods.find(item=>item.startDate>reportSlot(slot).date);
+  const cycle=!supportsTestPeriods(kind) ? '' : period
+    ? '周期已生效 · '+(period.name ? period.name+' · ' : '')+period.startDate+' 至 '+period.endDate
+    : !periods.length ? '未配置测试周期' : upcoming
+      ? '当前不在测试周期内 · 下期 '+(upcoming.name ? upcoming.name+' · ' : '')+upcoming.startDate
+      : '测试周期已全部结束';
+  const nextSendAt=hasReport && canPush ? nextScheduleSlot(schedule,slot,kind) : null;
+  const state=!schedule.enabled ? '定时推送已关闭' : !hasReport ? '等待配置报表'
+    : !canPush ? '等待配置企业微信机器人'
+      : periods.length && !period ? (upcoming ? '等待进入测试周期' : '周期结束，停止推送')
+        : nextSendAt ? '定时推送已开启' : '本周期后续没有已选推送整点';
+  return {cycle,state,nextSendAt};
+}
+
 export function requirePeriod(schedule,slot,push) {
   if (!schedule.testPeriods?.length) return undefined;
   const period = periodForSlot(schedule,slot);

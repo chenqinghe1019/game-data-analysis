@@ -72,6 +72,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fc;padding:12px;
 </div>
 </div>
 <section class="card"><h2>小时发送</h2>
+<div aria-live="polite"><p id="hourlyState"></p><p id="cycleState"></p><p id="nextSendAt"></p></div>
 <label class="toggle"><input id="hourlyEnabled" type="checkbox">开启小时发送</label>
 <label id="scheduleStartField" hidden>首报时点（北京时间）<input id="scheduleStart" type="datetime-local" step="3600"></label>
 <p>选择每天自动推送的北京时间整点。保存后生效，运行时请保持后台在线。</p>
@@ -116,7 +117,7 @@ const fieldLabels = isConversion ? {} : isExternal
 const reportLabels = isConversion
   ? {url:'数数看板地址',title:'看板卡片名称',timeoutSeconds:'查询超时（秒）',retries:'失败重试次数'}
   : {url:'引力报表链接',title:'报表标题',product:'产品筛选名称',timeoutSeconds:'查询超时（秒）',retries:'失败重试次数'};
-if (apiPrefix === '/tower' || apiPrefix === '/hero' || isExternal) reportLabels.productAppId='引力产品 APPID';
+if (apiPrefix === '/tower' || isExternal) reportLabels.productAppId='引力产品 APPID';
 let busy = false;
 let canPush = false;
 let action = false;
@@ -233,6 +234,10 @@ function entry(parent,item) {
   input(box,'项目名称','name',item.name);
   input(box,'APPID','id',item.id);
   addButton(box,'移除项目',()=>box.remove());
+  if (apiPrefix==='/hero') {
+    input(box,'数数投放看板地址','taAcquisitionUrl',item.taAcquisitionUrl??'',{wide:true});
+    input(box,'数数前期转化看板地址','taConversionUrl',item.taConversionUrl??'',{wide:true});
+  }
   parent.append(box);
 }
 
@@ -380,9 +385,13 @@ function buttons() {
 
 async function updateJob() {
   const job=await request('/api/job');
+  const hourly=job.hourlyStatus;
+  get('hourlyState').textContent=hourly.state;
+  get('cycleState').textContent=hourly.cycle;
+  get('nextSendAt').textContent=hourly.nextSendAt ? '下一次预计推送 · 北京时间 '+hourly.nextSendAt.replace('T',' ') : '';
   busy=job.busy ?? job.state==='running';
   canPush=job.canPush;
-  get('status').textContent={idle:'就绪 · 首次运行时可在 Chrome 窗口登录',running:'运行中 · 请留意 Chrome 登录窗口',success:'运行完成',failed:'运行失败 · 请查看日志'}[job.state];
+  get('status').textContent={idle:'就绪 · 首次运行时可在 Chrome 窗口登录',running:'运行中 · 请留意 Chrome 登录窗口',success:'运行完成',skipped:'本次无消耗，已跳过',failed:'运行失败 · 请查看日志'}[job.state];
   if (busy && job.state!=='running') get('status').textContent += ' · 另一个项目正在取数';
   if (job.slot) get('status').textContent += ' · 定时 '+job.slot.replace('T',' ')+':00';
   if (job.attempt>1) get('status').textContent += ' · 重试 '+(job.attempt-1)+'/2';
@@ -439,10 +448,10 @@ try {
     get('run').textContent='生成双 sheet Excel 和两张预览图';
     get('historySection').querySelector('p').textContent='另生成一份包含买量小时报、前期转化两个 sheet 的历史副本，编辑副本不影响播报。';
     const heroProjectSection=get('project').closest('section');
-    for(const child of heroProjectSection.children) if(child!==get('project') && child.tagName!=='H2') child.hidden=true;
+    heroProjectSection.querySelector('h3+p').textContent='按分组添加 APPID 和各自的数数看板。只为有引力消耗的 APP 拉取数数数据。';
     get('heroAcquisitionSection').hidden=false;
     const acq=report.acquisition??{};
-    input(get('heroAcquisitionReport'),'数数投放看板','url',acq.url??'https://ta-data.feiyu.com/#/panel/panel/44_1749_0',{wide:true});
+    input(get('heroAcquisitionReport'),'原单 APP 数数投放看板','url',acq.url??'https://ta-data.feiyu.com/#/panel/panel/44_1749_0',{wide:true});
     input(get('heroAcquisitionReport'),'分媒体卡片名称','mediaCard',acq.mediaCard??'投放数据');
     input(get('heroAcquisitionReport'),'含自然量汇总卡片','totalCard',acq.totalCard??'【汇总】投放数据');
     input(get('heroAcquisitionReport'),'累计消耗起算日期（未配置测试周期时）','startDate',acq.startDate??'2026-11-20');
@@ -450,7 +459,7 @@ try {
     get('taSection').hidden=false;
     get('taTitle').textContent='前期转化参数';
     for(const note of get('taSection').querySelectorAll(':scope > p')) note.remove();
-    input(get('taReport'),'数数看板地址','url',report.conversion?.url??'https://ta-data.feiyu.com/#/panel/panel/44_1752_0');
+    input(get('taReport'),'原单 APP 数数前期转化看板','url',report.conversion?.url??'https://ta-data.feiyu.com/#/panel/panel/44_1752_0');
     input(get('taReport'),'看板卡片名称','title',report.conversion?.title??'激活登录（排除剧情）');
   }
   if (hasTestPeriods) {

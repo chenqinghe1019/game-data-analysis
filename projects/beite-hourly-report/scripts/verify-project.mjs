@@ -7,7 +7,8 @@ import {externalTotals,externalSnapshotForCutoff} from '../../../.codex/tools/gr
 import {aggregateAcquisition,acquisitionView} from '../../../.codex/tools/gravity-report/hero-acquisition.mjs';
 import {imageBatchMessages,sendImageBatch} from '../../../.codex/tools/gravity-report/wecom-image-batch.mjs';
 import {docSyncHour} from '../../../.codex/tools/gravity-report/wecom-doc-sync.mjs';
-import {beijingSlot,periodDirectory,periodForSlot,requirePeriod,validateTestPeriods} from '../../../.codex/tools/gravity-report/test-periods.mjs';
+import {beijingSlot,hourlyScheduleStatus,nextScheduleSlot,periodDirectory,periodForSlot,requirePeriod,validateTestPeriods} from '../../../.codex/tools/gravity-report/test-periods.mjs';
+import {activeHeroProjects,gravityMetrics} from '../../../.codex/tools/gravity-report/run-hero-acquisition.mjs';
 const decemberFirst={name:'第一期',startDate:'2026-12-01',endDate:'2026-12-02'};
 const decemberSecond={name:'第二期',startDate:'2026-12-03',endDate:'2026-12-04'};
 const periodSchedule={testPeriods:validateTestPeriods([decemberSecond,decemberFirst]),hours:[0,11]};
@@ -19,6 +20,29 @@ assert.throws(()=>requirePeriod(periodSchedule,'2026-12-03T12',true),/小时/);
 assert.throws(()=>requirePeriod(periodSchedule,'2026-12-05T11',true),/测试周期/);
 assert.notEqual(periodDirectory('history',decemberFirst),periodDirectory('history',decemberSecond));
 assert.equal(periodDirectory('history'), 'history');
+const planned={...periodSchedule,enabled:true};
+assert.equal(nextScheduleSlot(planned,'2026-12-02T23','hero'),'2026-12-03T00:00');
+assert.equal(nextScheduleSlot(planned,'2026-12-05T00','hero'),null);
+assert.equal(nextScheduleSlot({...planned,testPeriods:[decemberSecond]},'2026-12-01T16','hero'),'2026-12-03T11:00');
+assert.equal(nextScheduleSlot({enabled:true,hours:[0],startAt:'2026-12-04T00:00'},'2026-12-01T12','external'),'2026-12-04T00:00');
+const status=hourlyScheduleStatus({...planned,enabled:false},'hero',
+  {hasReport:true,canPush:true,now:new Date('2026-12-01T04:00:00Z')});
+assert.match(status.cycle,/周期已生效/);
+assert.equal(status.state,'定时推送已关闭');
+assert.equal(status.nextSendAt,null);
+const gravity={date:'2026-12-01',project:'英雄就是我',apps:[
+  {id:'1',paid:{spend:100,revenue:10,roi:0.10},total:{spend:100,revenue:40,roi:0.40}},
+  {id:'2',paid:{spend:300,revenue:90,roi:0.30},total:{spend:300,revenue:120,roi:0.40}},
+  {id:'3',paid:null,total:null},
+  {id:'4',paid:null,total:{spend:0,revenue:100,roi:0}},
+]};
+assert.deepEqual(gravityMetrics(gravity,gravity.date),{spend:400,paidRoi:0.25,totalRoi:0.4});
+assert.throws(()=>gravityMetrics({...gravity,apps:[gravity.apps[0],gravity.apps[0]]},gravity.date),/重复/);
+const heroConfig={project:{groups:[
+  {name:'第一组',projects:[{id:'1'},{id:'2'}]}, {name:'无投放组',projects:[{id:'3'},{id:'4'}]},
+]}};
+assert.deepEqual(activeHeroProjects(heroConfig,gravity).map(app=>app.id),['1','2']);
+assert.throws(()=>activeHeroProjects(heroConfig,{...gravity,apps:gravity.apps.slice(0,3)}),/配置不一致/);
 const code=new URL('../../../.codex/tools/gravity-report/',import.meta.url);
 assert.equal(docSyncHour('10:00'),false);
 assert.equal(docSyncHour('00:00'),false);

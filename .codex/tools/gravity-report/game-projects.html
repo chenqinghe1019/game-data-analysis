@@ -88,11 +88,17 @@ try {
     card.append(title,script);
     if (project.settings) {
       const schedule = document.createElement('p');
-      schedule.textContent = !project.configured ? '待填写报表配置' : project.scheduleEnabled ? '定时发送已开启' : '定时发送已关闭';
+      schedule.textContent = project.hourlyStatus.state;
+      const cycle = document.createElement('p');
+      cycle.textContent=project.hourlyStatus.cycle;
+      cycle.hidden=!cycle.textContent;
+      const nextSend = document.createElement('p');
+      nextSend.textContent=project.hourlyStatus.nextSendAt ? '下次预计 · 北京时间 '+project.hourlyStatus.nextSendAt.replace('T',' ') : '';
+      nextSend.hidden=!nextSend.textContent;
       const link = document.createElement('a');
       link.href = project.settings;
       link.textContent = '打开播报配置';
-      card.append(schedule,link);
+      card.append(schedule,cycle,nextSend,link);
       if (['external','hero'].includes(project.id)) {
         const history=document.createElement('button');
         history.type='button';
