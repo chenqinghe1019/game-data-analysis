@@ -13,17 +13,17 @@ export const conversionNodes=[
   ['war_start_first','战斗开始'],
   ['story_show_first','剧情文案出现'],
   ['turret_show','炮台出现'],
-  ['cutscene_show','过场动画'],
+  ['cutscene_show','千抽弹窗'],
   ['turret_overload','炮台过热'],
-  ['welfare_show','千抽弹窗'],
+  ['welfare_show','过场动画'],
   ['cutscene_over','过场动画结束'],
   ['war_end_first','战斗结束'],
   ['enter_home_first','进入大厅'],
 ];
 
-// Workbook columns follow the current business labels. Older rows used the other event ID.
+// Keep workbook labels and column order stable. Only the source event changes at the cutoff.
 export function conversionEventId(id,date) {
-  if (date >= '2026-12-01') return id;
+  if (date < '2026-12-01') return id;
   if (id === 'cutscene_show') return 'welfare_show';
   if (id === 'welfare_show') return 'cutscene_show';
   return id;
