@@ -13,13 +13,21 @@ export const conversionNodes=[
   ['war_start_first','战斗开始'],
   ['story_show_first','剧情文案出现'],
   ['turret_show','炮台出现'],
-  ['cutscene_show','千抽弹窗'],
+  ['cutscene_show','过场动画'],
   ['turret_overload','炮台过热'],
-  ['welfare_show','过场动画'],
+  ['welfare_show','千抽弹窗'],
   ['cutscene_over','过场动画结束'],
   ['war_end_first','战斗结束'],
   ['enter_home_first','进入大厅'],
 ];
+
+// Workbook columns follow the current business labels. Older rows used the other event ID.
+export function conversionEventId(id,date) {
+  if (date >= '2026-12-01') return id;
+  if (id === 'cutscene_show') return 'welfare_show';
+  if (id === 'welfare_show') return 'cutscene_show';
+  return id;
+}
 
 export function conversionDefaults() {
   return {project:{name:'英雄就是我',groups:[]},report:{
@@ -93,7 +101,8 @@ export function parseConversion(csv,date) {
   for (const [node,{count,sourceRate}] of devices) {
     if (count>launch || !Number.isFinite(sourceRate) || Math.abs(sourceRate-count/launch)>0.000051) throw new Error('节点设备数与原报表启动转化率不一致：'+node);
   }
-  const selected=conversionNodes.map(([id,label])=>{
+  const selected=conversionNodes.map(([columnId,label])=>{
+    const id=conversionEventId(columnId,date);
     const count=devices.get(id)?.count;
     if (count!==undefined && id!=='launch_scene_start' && count>start) throw new Error('节点设备数超过加载开始，需核对漏报或设备口径：'+id);
     return {id,label,devices:count ?? null,rate:id==='launch_scene_start' || count===undefined ? null : count/start};

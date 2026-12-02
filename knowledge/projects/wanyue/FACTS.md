@@ -13,6 +13,12 @@ last_verified: 2026-10-08
 - 旧 v46 记录属于历史口径，不作为当前默认。
 - payment 单位未在当前 Canonical 中统一验证时，不自行 /100。
 
+## 激活登录埋点（2026-12-01 起）
+
+- 用户于 2026-12-02 确认：按报表业务日期从 2026-12-01（含）起，`cutscene_show` 对应「过场动画」，`welfare_show` 对应「千抽弹窗」。
+- 跨日期分析应先按业务日期将 `node_id` 映射到行为，再按行为比较。播报在 2026-12-01 之前沿用已确认的旧映射（`cutscene_show` 为「千抽弹窗」，`welfare_show` 为「过场动画」）。
+- 对应配置出处：[数数44/4722 激活登录（排除剧情）](dashboard-audit/2026-11-30/reports/4722.md)。原报表输出原始 `node_id`。
+
 ## 主线关卡统计（2026-11-26 用户提供 SQL）
 - 标准参考原文：[前7日主线关卡、首日付费分层 SQL](../../../sql/wanyue_mainline_stage_first_day_pay_d7_v44_20261126.sql)。来源：2026-11-26 用户上传的 370 行 SQL；用户要求作为后续主线分析参考，已归档原文。本节优先于历史文档中与之冲突的 battle_result 数值枚举和单一开始事件口径。
 - 新增：本参考报表按正式服角色 `#account_id`，`ta.v_user_44.domain='release'`，`DATE(FROM_UNIXTIME(TRY_CAST(create_role_time AS double)))` 为创角日，先构造 `"$part_date"` 再用 `${PartDate:date1}` 圈选。事件按角色关联，不额外要求事件表 domain。本角色维度是该报表口径；跨账号专题仍按各自明确的 nb_open_id 规则。

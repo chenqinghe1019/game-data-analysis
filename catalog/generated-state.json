@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "7a9676b562f55e1f9753027f63e2f01c6f6dda9865e06d8a6278f807911be03b",
+  "sourceFingerprint": "8fb1402174163e3d62f617bbb98b44c48cf99cd7f56d9a4c77345077c484eaac",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -13,7 +13,7 @@
     ".codex/skills/beite-hourly-report/references/architecture.md": "041ff3fc5397867ddf46d4c8c9853210dece899e7f7d4780fdc54866e761d101",
     ".codex/skills/beite-hourly-report/references/archive.md": "70d1d2b7eece34c34355695c2ccf251211afbf134483e6dca023ec60f601a629",
     ".codex/skills/beite-hourly-report/references/decisions.md": "336496ec4f308a08123e484492f5cbc44df1b49b2f71c9442f6d6706bbe713d8",
-    ".codex/skills/beite-hourly-report/references/metrics.md": "e4328bea25f9639dd8ca051f7b9fe7668cee684bf6faddcfbf2c9fd3d3ab7606",
+    ".codex/skills/beite-hourly-report/references/metrics.md": "17efbe1530423e2709176a5b058b3ade2b9c7e5e67bdb4a9fd435411e8a43638",
     ".codex/skills/beite-hourly-report/references/operations.md": "8171569d4d677e1862097946cf04d7ae855b3839d5f97145c3503851593255f9",
     ".codex/skills/beite-hourly-report/references/wecom-doc-sync.md": "95798d136931955229acbf20b6e0314f3be06ce448d6db300481d8765362be50",
     ".codex/skills/daily-report-screenshot/SKILL.md": "eba7bc2a718bc90cc2f2d8437b732445940d960a84bd91a58d6789cfa129f4c7",
@@ -60,7 +60,7 @@
     "projects/beite-hourly-report/docs/architecture.md": "041ff3fc5397867ddf46d4c8c9853210dece899e7f7d4780fdc54866e761d101",
     "projects/beite-hourly-report/docs/archive.md": "70d1d2b7eece34c34355695c2ccf251211afbf134483e6dca023ec60f601a629",
     "projects/beite-hourly-report/docs/decisions.md": "336496ec4f308a08123e484492f5cbc44df1b49b2f71c9442f6d6706bbe713d8",
-    "projects/beite-hourly-report/docs/metrics.md": "e4328bea25f9639dd8ca051f7b9fe7668cee684bf6faddcfbf2c9fd3d3ab7606",
+    "projects/beite-hourly-report/docs/metrics.md": "17efbe1530423e2709176a5b058b3ade2b9c7e5e67bdb4a9fd435411e8a43638",
     "projects/beite-hourly-report/docs/operations.md": "8171569d4d677e1862097946cf04d7ae855b3839d5f97145c3503851593255f9",
     "projects/beite-hourly-report/docs/wecom-doc-sync.md": "95798d136931955229acbf20b6e0314f3be06ce448d6db300481d8765362be50",
     "projects/beite-hourly-report/gpt/INSTRUCTIONS.md": "fd4325f0b80cdcaa5995e14b01f9318a324b3766713bf8bcebff27037371d3fe",
@@ -85,7 +85,7 @@
     {
       "source": "projects/beite-hourly-report/docs/metrics.md",
       "target": ".codex/skills/beite-hourly-report/references/metrics.md",
-      "sha256": "e4328bea25f9639dd8ca051f7b9fe7668cee684bf6faddcfbf2c9fd3d3ab7606"
+      "sha256": "17efbe1530423e2709176a5b058b3ade2b9c7e5e67bdb4a9fd435411e8a43638"
     },
     {
       "source": "projects/beite-hourly-report/docs/operations.md",
@@ -132,27 +132,27 @@
   "packages": [
     {
       "path": "projects/beite-hourly-report/packages/beite-hourly-report-codex-skill.zip",
-      "sha256": "a9ef5d32ddad13eb85b4c509525b1d07ea7543de8b7ff2068b90664ca4d5cba7",
+      "sha256": "fba5049bc2a17b989452ec8f07405d079a61b014ce3626e041f1492452af846b",
       "files": 8,
-      "bytes": 33785
+      "bytes": 33874
     },
     {
       "path": "projects/beite-hourly-report/packages/beite-hourly-report-gpt-knowledge.zip",
-      "sha256": "81a5c2abc4b54057ec9ee5de4d2768b3df51c57c6cf2e49e98fea77239af548c",
+      "sha256": "8e45106836bf40e56258010d04b006e6bbc01cc4f0cb775fc9935b616132aa60",
       "files": 7,
-      "bytes": 31366
+      "bytes": 31455
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "e3f8ef2bc9bc0ade460d3bf008f1885252940bf8acbf73ec498a697f68287c4b",
+      "sha256": "6b4896047c32185f675fbc0078dd5863a9717cda07263c8eb2ba592c9a0b32f0",
       "files": 35,
-      "bytes": 140368
+      "bytes": 140457
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "8509396c0bb6bfc5ee3c127deeebbd9038534c5f70ce86f60d34a91a46b1b096",
+      "sha256": "782b0df983852fc913dad721f2d2d890c3d4a64170126324698c3f062ff0ae26",
       "files": 17,
-      "bytes": 79691
+      "bytes": 79780
     }
   ]
 }

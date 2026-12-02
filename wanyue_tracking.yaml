@@ -34,6 +34,12 @@ project:
     event_property_count: 224
     user_property_count: 41
     common_event_property_count: 13
+  activation_login_node_changes:
+    - effective_date: '2026-12-01'
+      confirmed_by_user_on: '2026-12-02'
+      node_labels:
+        cutscene_show: '过场动画'
+        welfare_show: '千抽弹窗'
   critical_notes:
     - 'v44 is 弯月勇者; v46 is 方块也疯狂. Never mix them.'
     - '弯月勇者肉鸽技能弹出事件使用 rogue_skill_show（2026-10-28 用户确认修正）；battle_star 拼写仍按已记录口径核对。'

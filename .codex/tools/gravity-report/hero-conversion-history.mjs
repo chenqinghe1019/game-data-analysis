@@ -4,7 +4,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
-import {conversionNodes} from './hero-conversion.mjs';
+import {conversionEventId,conversionNodes} from './hero-conversion.mjs';
 
 export function conversionHistoryView(rows) {
   if(!rows.length) throw new Error('没有前期转化存档');
@@ -63,7 +63,7 @@ export async function buildConversionWorkbook(rows,deps,{workbook,history=false,
     const nodes=new Map(row.nodes.map(node=>[node.id,node]));
     sheet.getRange('A'+first+':'+lastColumn+first).values=[
       [row.date,'截至北京时间 '+Number(row.time.slice(0,2))+' 点','设备数',...conversionNodes.map(([id])=>
-        id==='launch_scene_start' ? nodes.get(id)?.devices ?? '-' : nodes.get(id)?.rate ?? '-')],
+        id==='launch_scene_start' ? nodes.get(id)?.devices ?? '-' : nodes.get(conversionEventId(id,row.date))?.rate ?? '-')],
     ];
     sheet.getRange('D'+first).setNumberFormat('#,##0');
     sheet.getRange('E'+first+':'+lastColumn+first).setNumberFormat('0.00%');
