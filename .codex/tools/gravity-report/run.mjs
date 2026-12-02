@@ -25,6 +25,8 @@ const previousDay = date => new Date(Date.parse(date+'T00:00:00Z')-86_400_000).t
 
 class GravityLoginPending extends Error {}
 
+export class GravityRollupMismatch extends Error {}
+
 async function waitForReportTotals(page, trigger, timeout, endpoint = rollupEndpoint, matches = () => true) {
   // Ignore responses from requests already in flight before this refresh or expansion.
   const requests = new Set();
@@ -437,7 +439,10 @@ export async function collect(page, {report,project} = defaults, expectedDay = d
     const {data} = base.apps.get(report.productAppId);
     if (Math.abs(data.spend-source.spend) > 0.01 || Math.abs(data.spend-base.total.spend) > 0.01 ||
         Math.abs(data.roi-base.total.roi) > 0.000051) {
-      throw new Error('引力项目行与本次完整项目汇总的消耗或 ROI 不一致');
+      throw new GravityRollupMismatch(
+        '引力项目行与本次完整项目汇总的消耗或 ROI 不一致（项目消耗 '+data.spend+
+        '，页面汇总消耗 '+base.total.spend+'，响应消耗 '+source.spend+
+        '；项目 ROI '+data.roi+'，页面汇总 ROI '+base.total.roi+'）');
     }
     if (Number.isFinite(source.revenue) && report.fields.revenue === defaults.report.fields.revenue) {
       data.revenue=source.revenue;

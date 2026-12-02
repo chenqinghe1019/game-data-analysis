@@ -2,8 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {setTimeout as delay} from 'node:timers/promises';
 import {loadConfig,heroConfigPath} from './config.mjs';
-import {openReport,selectReportProduct,refreshReport,collect} from './run.mjs';
+import {GravityRollupMismatch,openReport,selectReportProduct,refreshReport,collect} from './run.mjs';
 import {readAcquisitionCards} from './hero-acquisition-source.mjs';
 import {aggregateAcquisition,appendAcquisition} from './hero-acquisition.mjs';
 import {readConversionDashboard} from './hero-conversion-source.mjs';
@@ -24,7 +25,8 @@ export async function captureGravity(chromium,config,date) {
     for (const id of ids) {
       const report={...config.report,productAppId:id};
       let rollups;
-      for (let attempt=0;attempt<=report.retries;attempt++) {
+      let retries=report.retries;
+      for (let attempt=0;attempt<=retries;attempt++) {
         try {
           await openReport(page,report,'hero',attempt>0 || apps.length>0);
           await selectReportProduct(page,report,true);
@@ -32,8 +34,13 @@ export async function captureGravity(chromium,config,date) {
           rollups=await collect(page,{...config,report},date,source);
           break;
         } catch(error) {
-          if (attempt===report.retries) throw new Error('APPID '+id+' 引力取数失败：'+error.message.split('\n')[0],{cause:error});
-          console.warn('APPID '+id+' 引力重新加载后重试：'+error.message.split('\n')[0]);
+          const mismatch=error instanceof GravityRollupMismatch;
+          if (mismatch && report.retries>0) retries=Math.max(retries,2);
+          const reason=error.message.split('\n')[0];
+          if (attempt===retries) throw new Error('APPID '+id+' 引力取数失败：'+reason,{cause:error});
+          const pause=mismatch ? (attempt===0 ? 12 : 30) : 0;
+          console.warn('APPID '+id+' 引力'+(pause ? '等待 '+pause+' 秒再' : '')+'重新加载后重试：'+reason);
+          if (pause) await delay(pause*1000);
         }
       }
       apps.push({id,...rollups});
