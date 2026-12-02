@@ -9,6 +9,13 @@ import {imageBatchMessages,sendImageBatch} from '../../../.codex/tools/gravity-r
 import {docSyncHour} from '../../../.codex/tools/gravity-report/wecom-doc-sync.mjs';
 import {beijingSlot,hourlyScheduleStatus,nextScheduleSlot,periodDirectory,periodForSlot,requirePeriod,validateTestPeriods} from '../../../.codex/tools/gravity-report/test-periods.mjs';
 import {activeHeroProjects,gravityMetrics} from '../../../.codex/tools/gravity-report/run-hero-acquisition.mjs';
+import {GravityRollupMismatch,validateExternalProjectRollup} from '../../../.codex/tools/gravity-report/run.mjs';
+const originalProject={spend:40344.9899,roi:0.0696};
+const verifiedTotal={spend:40344.9899,revenue:3275,roi:0.0812};
+assert.equal(validateExternalProjectRollup(originalProject,verifiedTotal,verifiedTotal,true).roi,0.0812);
+assert.throws(()=>validateExternalProjectRollup(originalProject,verifiedTotal,verifiedTotal),GravityRollupMismatch);
+assert.throws(()=>validateExternalProjectRollup(originalProject,{...verifiedTotal,roi:0.0696},verifiedTotal,true),GravityRollupMismatch);
+assert.throws(()=>validateExternalProjectRollup(originalProject,verifiedTotal,{...verifiedTotal,revenue:2808},true),GravityRollupMismatch);
 const decemberFirst={name:'第一期',startDate:'2026-12-01',endDate:'2026-12-02'};
 const decemberSecond={name:'第二期',startDate:'2026-12-03',endDate:'2026-12-04'};
 const periodSchedule={testPeriods:validateTestPeriods([decemberSecond,decemberFirst]),hours:[0,11]};

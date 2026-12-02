@@ -220,7 +220,8 @@ export async function refreshReport(page, expectedDay, wait = timeout, product =
     const pagination = count === 0 ? /^共\s*0\s*条$/ : /^共\s*[1-9]\d*\s*条$/;
     await page.getByText(pagination).waitFor({timeout:remaining()});
     if (count > 0 && !Number.isFinite(data.total?.ap_cost)) throw new Error('引力原始项目汇总缺少消耗');
-    source = {kind:'external',count,spend:data.total?.ap_cost,revenue:data.total?.standard_1day_pay_amount};
+    source = {kind:'external',count,spend:data.total?.ap_cost,revenue:data.total?.standard_1day_pay_amount,
+      roi:data.total?.standard_1day_pay_amount_roi};
   } else if (layout !== 'daily' && layout !== 'flat') {
     const query=response.request().postDataJSON();
     if (canValidateProjectRollups(query)) source=parseProjectRollups(query,await response.json(),expectedDay);
@@ -389,7 +390,26 @@ async function readAppGroupTotal(page, ids, report, timeout, expectedDay) {
   return filtered.total;
 }
 
-export async function collect(page, {report,project} = defaults, expectedDay = day(), source) {
+export function validateExternalProjectRollup(data, total, source, useSourceRoi = false) {
+  const spendMatches = [data.spend,total.spend,source.spend].every(Number.isFinite) &&
+    Math.abs(data.spend-source.spend)<=0.01 && Math.abs(data.spend-total.spend)<=0.01;
+  // The selected project's virtual row can retain paid-only ROI after switching APPID.
+  // For Hero, use the original unfiltered response only after confirming the full aggregation.
+  const rawRoiMatches = [source.revenue,source.roi,total.roi].every(Number.isFinite) &&
+    source.revenue>=0 && source.roi>=0 && Math.abs(source.roi-total.roi)<=0.000051 &&
+    Math.abs(source.roi-(source.spend>0 ? source.revenue/source.spend : 0))<=0.000051;
+  const roiMatches = useSourceRoi ? rawRoiMatches : Math.abs(data.roi-total.roi)<=0.000051;
+  if (!spendMatches || !roiMatches) {
+    throw new GravityRollupMismatch(
+      '引力项目行与本次完整项目汇总的消耗或 ROI 不一致（项目消耗 '+data.spend+
+      '，页面汇总消耗 '+total.spend+'，响应消耗 '+source.spend+
+      '；项目 ROI '+data.roi+'，页面汇总 ROI '+total.roi+'，响应 ROI '+source.roi+'）');
+  }
+  if (useSourceRoi) return {...data,spend:source.spend,revenue:source.revenue,roi:source.roi};
+  return data;
+}
+
+export async function collect(page, {report,project} = defaults, expectedDay = day(), source, {useSourceRoi = false} = {}) {
   const timeout = report.timeoutSeconds * 1000;
   const external = source?.kind === 'external';
   const grid = page.locator(root);
@@ -436,17 +456,12 @@ export async function collect(page, {report,project} = defaults, expectedDay = d
     throw new Error('报表项目与配置的引力 APPID 不一致');
   }
   if (external) {
-    const {data} = base.apps.get(report.productAppId);
-    if (Math.abs(data.spend-source.spend) > 0.01 || Math.abs(data.spend-base.total.spend) > 0.01 ||
-        Math.abs(data.roi-base.total.roi) > 0.000051) {
-      throw new GravityRollupMismatch(
-        '引力项目行与本次完整项目汇总的消耗或 ROI 不一致（项目消耗 '+data.spend+
-        '，页面汇总消耗 '+base.total.spend+'，响应消耗 '+source.spend+
-        '；项目 ROI '+data.roi+'，页面汇总 ROI '+base.total.roi+'）');
-    }
+    const app=base.apps.get(report.productAppId);
+    const data=validateExternalProjectRollup(app.data,base.total,source,useSourceRoi);
     if (Number.isFinite(source.revenue) && report.fields.revenue === defaults.report.fields.revenue) {
       data.revenue=source.revenue;
     }
+    app.data=data;
   }
   for (const [id,app] of base.apps) {
     if (!external && app.data.spend === 0) continue;

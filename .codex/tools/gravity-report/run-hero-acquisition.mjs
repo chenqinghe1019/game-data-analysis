@@ -31,7 +31,7 @@ export async function captureGravity(chromium,config,date) {
           await openReport(page,report,'hero',attempt>0 || apps.length>0);
           await selectReportProduct(page,report,true);
           const source=await refreshReport(page,date,report.timeoutSeconds*1000,report.product,'external',id);
-          rollups=await collect(page,{...config,report},date,source);
+          rollups=await collect(page,{...config,report},date,source,{useSourceRoi:true});
           break;
         } catch(error) {
           const mismatch=error instanceof GravityRollupMismatch;
