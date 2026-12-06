@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "92bf230562eb2819885937eb3811fcafb2c66cb0164f9af5a13c6ffee32e329d",
+  "sourceFingerprint": "a80f55d151ac7c12e980da10f2ec8d13205e294c78b47aadf32f598577d39d23",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -38,7 +38,7 @@
     ".codex/skills/tracking-yaml/references/yaml-schema.md": "6148264dc4e6f97b5a7e0f0a58ef8ff7d9f87ead6a67987e8b3207f27eaac719",
     ".codex/skills/tracking-yaml/scripts/extract-tracking-tables.ps1": "0631e1ffe377e17bd70e46c494acc44d09890428119905c25c12cefe4f6c2fef",
     ".codex/skills/tracking-yaml/scripts/watch-tracking-inputs.ps1": "1fe95e4d6420227f15a52b8e53d72d1ed705004f42d69028d956a7b4a5122223",
-    "PROJECT_WORKING_RULES.md": "efd50115a439f766820af641fd57a9cbeec7d221fbba7c6341760e804c000377",
+    "PROJECT_WORKING_RULES.md": "fe44f9a27f14af08bec02c82eee18cb7ea202b17eadf5a797f5f36946aa00eda",
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "96e99012457c8e26f90755971a1f7f21d44643c118ed2148a7ce99f30c13bde3",
     "knowledge/CANONICAL_INDEX.md": "2b2d9b286f241e4db199115988de0395323ec15c547c5b10dd0f3cad16c33ac6",
@@ -150,9 +150,9 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "69e05535d148e28876cc885e367449ee171e997fba1c2862e89980051c4a05cd",
+      "sha256": "2b4e9934314ccb5696a59135a48fc0792c458f18fb4ad054180372c210e6bdd6",
       "files": 17,
-      "bytes": 80666
+      "bytes": 80753
     }
   ]
 }
