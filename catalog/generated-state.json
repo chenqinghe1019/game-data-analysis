@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "a80f55d151ac7c12e980da10f2ec8d13205e294c78b47aadf32f598577d39d23",
+  "sourceFingerprint": "7b899505cf05f9cb56b98553d81e1c886f577993513f765a04669758e4c26e10",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -24,7 +24,7 @@
     ".codex/skills/game-data-analysis-analyst/agents/openai.yaml": "c9e5e5bdee270f36ebe522c726025e51b7afe111a10466b17b31ad0e646f3f09",
     ".codex/skills/game-data-analysis-analyst/references/analysis-lessons.md": "4478659ae633e0b758866ef10dad3d9d41b8a62005c74445ea2872511cd6a822",
     ".codex/skills/game-data-analysis-analyst/references/analysis-review-checklist.md": "db3761afb4668a97b946be68d233e176f7cc4c188206e9e5bee145d1db60f80a",
-    ".codex/skills/game-data-sql-analyst/SKILL.md": "fd87d04b8daecb3fd580fc3c8fd26b60c30b4b21a662aadff466f5134dd7b212",
+    ".codex/skills/game-data-sql-analyst/SKILL.md": "b2fe7fa535b086ccdbaf2fafb762b686bf244f106029f6a11efc56206fdc870b",
     ".codex/skills/game-data-sql-analyst/agents/openai.yaml": "29ad64848b1a2727533665a73f031b8a6b546b39c7e0b9458fdf1a56b4c47948",
     ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "798d9063799b26f90cb94fd1b1ad7d302520c618dde485f9644e3197075fecb8",
     ".codex/skills/thinkingdata-analysis/SKILL.md": "ca0d036f48dc4c1556d7216c3848dac71228ab5378257be9414ee88020c374ed",
@@ -38,7 +38,7 @@
     ".codex/skills/tracking-yaml/references/yaml-schema.md": "6148264dc4e6f97b5a7e0f0a58ef8ff7d9f87ead6a67987e8b3207f27eaac719",
     ".codex/skills/tracking-yaml/scripts/extract-tracking-tables.ps1": "0631e1ffe377e17bd70e46c494acc44d09890428119905c25c12cefe4f6c2fef",
     ".codex/skills/tracking-yaml/scripts/watch-tracking-inputs.ps1": "1fe95e4d6420227f15a52b8e53d72d1ed705004f42d69028d956a7b4a5122223",
-    "PROJECT_WORKING_RULES.md": "fe44f9a27f14af08bec02c82eee18cb7ea202b17eadf5a797f5f36946aa00eda",
+    "PROJECT_WORKING_RULES.md": "8631f0f4f72c30ccb29fc2eac5b64e531e36550168e87da5876e89f7dedb1ff2",
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "96e99012457c8e26f90755971a1f7f21d44643c118ed2148a7ce99f30c13bde3",
     "knowledge/CANONICAL_INDEX.md": "2b2d9b286f241e4db199115988de0395323ec15c547c5b10dd0f3cad16c33ac6",
@@ -144,15 +144,15 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "d3431f57b9103d9e76809546a76b97be3ecfcd66e1fb3ac9d563a3120af11dbf",
+      "sha256": "d97de7f908719051746736ee2a7827a8026be3ddd5433d61fd6a853d1ca9142e",
       "files": 35,
-      "bytes": 141059
+      "bytes": 141335
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "2b4e9934314ccb5696a59135a48fc0792c458f18fb4ad054180372c210e6bdd6",
+      "sha256": "7230b8e2296e4e6cf163e38d25f320c35105ee5e7b2fd0be0c2161a2e1d283e0",
       "files": 17,
-      "bytes": 80753
+      "bytes": 81007
     }
   ]
 }
