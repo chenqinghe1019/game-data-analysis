@@ -158,7 +158,7 @@ Run the checklist in `references/sql-review-checklist.md` before answering. At m
 Default response order:
 
 1. A short note naming the important logic change(s), only when useful.
-2. The final full runnable SQL.
+2. Save the final full runnable SQL to a `.sql` text file (e.g., under `output/`) and provide a clickable file link so the user can open and copy it directly without scrolling long chat blocks. For long SQL queries, do not repeat the entire SQL block in chat unless the user explicitly asks for inline code.
 3. A concise `改动点` summary when the SQL was modified/debugged.
 
 Do not require the user to ask again for “最终版”.
