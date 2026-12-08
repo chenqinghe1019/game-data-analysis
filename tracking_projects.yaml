@@ -31,6 +31,12 @@ global_tracking_rules:
       - 复用属性时沿用已有的数据类型、枚举和结构；如需扩展，在备注中说明兼容口径。
 
 tracking_projects:
+  - project: "别推我的塔"
+    project_code: "bietuiwodeta"
+    status: "documented_unverified_online"
+    yaml: "bietuiwodeta_tracking.yaml"
+    updated_at: "2026-12-08"
+    notes: "数数项目51；用户上传最新埋点说明文档，保留原始字段、类型、划线及重复定义，未验证线上。幻境协战设计稿不自动并入。"
   - project: "代号T"
     project_code: "code_t"
     status: "documented_unverified_online"
