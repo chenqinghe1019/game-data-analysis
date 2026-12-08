@@ -272,7 +272,8 @@ Canonical 读取顺序：
 6. 明确 cohort、日期、成熟、当日/累计、分子、分母、金额单位、用户身份和统计粒度。
 7. SQL 任务执行 SQL review checklist；分析任务执行 `analysis-review-checklist.md`，并按需查阅 `analysis-lessons.md`。
 8. 默认交付完整 SQL 或带数据证据的分析结论，具体按任务类型执行。
-9. 用户确认了长期有效的新规则或纠正后，同步回 GitHub 对应 Canonical、项目事实或 Skill reference；必要时同步更新本文件摘要。
+9. 若本机已配置 `wecom-cli`，需要读取企业微信在线表格时可直接通过 `wecom-cli` 获取（凭据仅留本机，不进仓库）。
+10. 用户确认了长期有效的新规则或纠正后，同步回 GitHub 对应 Canonical、项目事实或 Skill reference；必要时同步更新本文件摘要。
 
 ---
 
