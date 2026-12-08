@@ -32,6 +32,7 @@ projects:
   - 保留源表大小写、类型及枚举；source_marks 保存可检测划线；空白不猜测。
   - 原工作簿图片和样式未复制，单元格文字和合并范围保留。
   - 幻境协战提案不自动合并。
+  - 2026-12-08 用户确认 battle_result 事件的 battle_result 属性为 varchar，取值胜利/失败；规范化定义已更正，source_sheets 保留原始文档快照。
   events:
   - event_name: ta_app_install
     source_name: ta_app_install
@@ -1328,10 +1329,10 @@ projects:
     - name: battle_result
       source_name: battle_result
       display_name: 战斗结果
-      type: double
+      type: varchar
       required: null
-      description: 成功/失败/跳过
-      notes: null
+      description: 胜利/失败
+      notes: 2026-12-08 用户确认实际字段为字符串，枚举为胜利、失败；覆盖原表错误定义，原始单元格快照保留。
       source_row: 131
     - name: is_skip
       source_name: is_skip
