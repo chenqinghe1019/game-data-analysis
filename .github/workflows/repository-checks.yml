@@ -33,6 +33,10 @@ jobs:
         run: python scripts/test_repo_maintenance.py
       - name: Document fill-only planning invariants
         run: python .codex/tools/gravity-report/wecom-doc-sync.test.py
+      - name: Native export and new-sheet publisher offline checks
+        run: |
+          python .codex/skills/thinkingdata-analysis/scripts/test_ta_export.py
+          python .codex/skills/thinkingdata-analysis/scripts/test_wecom_publish.py
       - name: Hourly report offline business invariants
         env:
           LOCALAPPDATA: ${{ runner.temp }}

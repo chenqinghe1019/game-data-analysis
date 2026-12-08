@@ -150,6 +150,8 @@ def generated_files(registry):
     handoff = [(p.relative_to(ROOT).as_posix(),p.name) for p in sorted((ROOT/'projects/auto-project').glob('*.md'))]
     for path in ['PROJECT_WORKING_RULES.md','project_memory.yaml','knowledge/CANONICAL_INDEX.md',
                  'knowledge/global/metric_definitions.md','knowledge/global/payment_policy.md','knowledge/global/analysis_method.md',
+                 'knowledge/global/ta_wecom_exports.md','knowledge/projects/xiafangle/PAYMENT_ITEMS.md',
+                 'knowledge/projects/luobo4/P1_ACQUISITION.md','projects/auto-project/sessions/2026-12-08-ta-wecom-reuse.md',
                  'projects/beite-hourly-report/docs/metrics.md','projects/beite-hourly-report/docs/archive.md','projects/beite-hourly-report/docs/operations.md']:
         handoff.append((path,path))
     package('projects/auto-project/packages/auto-project-chatgpt-knowledge.zip',handoff)

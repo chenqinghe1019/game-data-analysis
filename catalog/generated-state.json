@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "20599d08e34c7ca5d13f21506ee9a4cfae56ffcb81151e47e2ef431a28a75fe1",
+  "sourceFingerprint": "504ebd8df4e79c6553ed88471c55d9b2dbe1e59dc827a5fd66b7d509bcc4038a",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
     ".codex/skills/auto-project-handoff/references/ACCEPTANCE.md": "8a3437a23d10d027c7e300b751de322b91c4350086a6baac637e1f5a80c3f561",
     ".codex/skills/auto-project-handoff/references/ACCOUNT_HANDOFF.md": "a76290cbf7951e48cac0cd71fde7d20995c11c9b5bd069d843cda93fecad6b28",
-    ".codex/skills/auto-project-handoff/references/STATUS.md": "8b891045f1e3e968f343aea34716eea96fea4e24e1f3522ef5fddf1cfad74b26",
+    ".codex/skills/auto-project-handoff/references/STATUS.md": "87c7b79a415f4df0adaf2448fe8daffa4a4bf6f4addc5e2db273f64d39d2285f",
     ".codex/skills/beite-hourly-report/SKILL.md": "c8481cc6362bc933fd336eb8d054b7ec9cbfaa41ef727f45b72a1082fe1c62b8",
     ".codex/skills/beite-hourly-report/agents/openai.yaml": "79d4e92cdd4c5bbf5aeda21ecdd0fe12a45d48cd3a54cd9fe1c2e06b06e715a3",
     ".codex/skills/beite-hourly-report/references/architecture.md": "041ff3fc5397867ddf46d4c8c9853210dece899e7f7d4780fdc54866e761d101",
@@ -27,12 +27,17 @@
     ".codex/skills/game-data-sql-analyst/SKILL.md": "b2fe7fa535b086ccdbaf2fafb762b686bf244f106029f6a11efc56206fdc870b",
     ".codex/skills/game-data-sql-analyst/agents/openai.yaml": "29ad64848b1a2727533665a73f031b8a6b546b39c7e0b9458fdf1a56b4c47948",
     ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "798d9063799b26f90cb94fd1b1ad7d302520c618dde485f9644e3197075fecb8",
-    ".codex/skills/thinkingdata-analysis/SKILL.md": "ca0d036f48dc4c1556d7216c3848dac71228ab5378257be9414ee88020c374ed",
+    ".codex/skills/thinkingdata-analysis/SKILL.md": "78c588e0315a691ee5ea1623c08cdbf2c2643b665e443c445aef765a320bbfb6",
+    ".codex/skills/thinkingdata-analysis/references/export-tools.md": "56c35000c1af0f808bd6411e8f53bd021972c76bd40a8204023d6a794e5ca195",
     ".codex/skills/thinkingdata-analysis/references/retention.md": "218c41fc9e3596902414d1414b81c63c0b603f30640a210acd10006e630fd424",
     ".codex/skills/thinkingdata-analysis/references/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     ".codex/skills/thinkingdata-analysis/references/ta_data_menu.md": "77313a926b61dd9e51e9cd6ac0567d6ad01ba8814cf2b167ec788db6e69a5dfe",
     ".codex/skills/thinkingdata-analysis/references/ta_funnel_distribution.md": "f7828efe3b6b839ca134dc7c2706be534e2f4cbbd597a38d999a2881f03604ba",
     ".codex/skills/thinkingdata-analysis/references/xiafangle-payment-rate.md": "2ea7e116660e15afabfd88d1b9e05a2ff59c26ce0f542ece0c4f095be642b9ef",
+    ".codex/skills/thinkingdata-analysis/scripts/ta_export.py": "d9b6582b53ca12c71983e3fec81de36ac6c3e6ca0c241456dcf43373483d531e",
+    ".codex/skills/thinkingdata-analysis/scripts/test_ta_export.py": "bbc608d4bf7fb21efb14550ff5983fe317094175ecebf3a3eaee0e3a26279cfb",
+    ".codex/skills/thinkingdata-analysis/scripts/test_wecom_publish.py": "81ab12ca563e14cb875a8f2cff0421b92ef83c24ae0865799fd41b00c401c51d",
+    ".codex/skills/thinkingdata-analysis/scripts/wecom_publish.py": "a11ab9a21114eb30c459d5ece0f20ca016f2bdba372df9382996c0e71417901e",
     ".codex/skills/tracking-yaml/SKILL.md": "53340a1f69511a5bceadf6b6a1e5de7ae091363501a33c31b70d1121752446ab",
     ".codex/skills/tracking-yaml/agents/openai.yaml": "8adf14242af02d2cfff8611179b71c25b2327ca8f70ca7fec8229e83a5dbfc42",
     ".codex/skills/tracking-yaml/references/yaml-schema.md": "6148264dc4e6f97b5a7e0f0a58ef8ff7d9f87ead6a67987e8b3207f27eaac719",
@@ -40,14 +45,17 @@
     ".codex/skills/tracking-yaml/scripts/watch-tracking-inputs.ps1": "1fe95e4d6420227f15a52b8e53d72d1ed705004f42d69028d956a7b4a5122223",
     "PROJECT_WORKING_RULES.md": "c52cbfcaacdf1193a52d7b24647f8f4e9acc1f3ea29a694ab577f2d3348c116f",
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
-    "catalog/project-registry.json": "96e99012457c8e26f90755971a1f7f21d44643c118ed2148a7ce99f30c13bde3",
-    "knowledge/CANONICAL_INDEX.md": "2b2d9b286f241e4db199115988de0395323ec15c547c5b10dd0f3cad16c33ac6",
+    "catalog/project-registry.json": "7e1afab499f11f8f2dcf5a12bf9fcc4cfc659d86260389a75d9362fbf0590557",
+    "knowledge/CANONICAL_INDEX.md": "d5eea26b9b9e251c564be74970ec74480b0dbec5842b7843dc2bbb05f4673260",
     "knowledge/global/analysis_method.md": "6b32a84d915bf69121d628886439d29fe82ec1853342fdb8dea13a2792115c1d",
     "knowledge/global/metric_definitions.md": "a413bf39038bb274469bb049b8a9b1a1a938370422c82d2701e30af2c98575d3",
     "knowledge/global/payment_policy.md": "2d65aa7ca7d7bd62b96d0628cb632ab28cc6415225162ae87ddc7d9c8f221f61",
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     "knowledge/global/ta_data_menu.md": "97f37b0f5b8b2609bbc0e6c44b694af3d771317ea730c8394c0c06c3bda1b615",
     "knowledge/global/ta_funnel_distribution.md": "f7828efe3b6b839ca134dc7c2706be534e2f4cbbd597a38d999a2881f03604ba",
+    "knowledge/global/ta_wecom_exports.md": "b69dda5dd614606ee45402e6d60bb22069949b909d7cff9383da05b83c30e2dc",
+    "knowledge/projects/luobo4/P1_ACQUISITION.md": "7a62fc5fcf3c1d013f98dfd4309e53bba6add95824b4be8274346acc7df35c3f",
+    "knowledge/projects/xiafangle/PAYMENT_ITEMS.md": "4454e1e3bd81a2c1ef74c613b249861aba1cee3936d381d5d1f3b1edba3782e2",
     "project_memory.yaml": "bc662a73f157200e7475f5fccd3558e9d3d4c1518501add05fd6c28d2ac6b548",
     "projects/auto-project/ACCEPTANCE.md": "8a3437a23d10d027c7e300b751de322b91c4350086a6baac637e1f5a80c3f561",
     "projects/auto-project/ACCOUNT_HANDOFF.md": "a76290cbf7951e48cac0cd71fde7d20995c11c9b5bd069d843cda93fecad6b28",
@@ -56,7 +64,8 @@
     "projects/auto-project/SKILLS_AND_CONFIG.md": "50e6d4133d5823c16a66b15947cfd46f5d6581f29000d0c84953805e843bd50d",
     "projects/auto-project/SLG_CASE.md": "e0d935e1ac6deef8b71980c322aa10f80b31bcf4d79b6544257c5b6ba13100c8",
     "projects/auto-project/START_HERE.md": "459273e1867ce7fcd897a16cf8a4f8d844542498c354308235d961e29110e01c",
-    "projects/auto-project/STATUS.md": "8b891045f1e3e968f343aea34716eea96fea4e24e1f3522ef5fddf1cfad74b26",
+    "projects/auto-project/STATUS.md": "87c7b79a415f4df0adaf2448fe8daffa4a4bf6f4addc5e2db273f64d39d2285f",
+    "projects/auto-project/sessions/2026-12-08-ta-wecom-reuse.md": "6fbd5118ef055c6f1b4e03af5f2a4175d3ef6129b9354d048ac668934fdeda82",
     "projects/beite-hourly-report/docs/architecture.md": "041ff3fc5397867ddf46d4c8c9853210dece899e7f7d4780fdc54866e761d101",
     "projects/beite-hourly-report/docs/archive.md": "70d1d2b7eece34c34355695c2ccf251211afbf134483e6dca023ec60f601a629",
     "projects/beite-hourly-report/docs/decisions.md": "336496ec4f308a08123e484492f5cbc44df1b49b2f71c9442f6d6706bbe713d8",
@@ -64,7 +73,7 @@
     "projects/beite-hourly-report/docs/operations.md": "125cef57607317c4894a5ac78888c5444bbce38b8c964da3c9ec5c2d90066c10",
     "projects/beite-hourly-report/docs/wecom-doc-sync.md": "95798d136931955229acbf20b6e0314f3be06ce448d6db300481d8765362be50",
     "projects/beite-hourly-report/gpt/INSTRUCTIONS.md": "fd4325f0b80cdcaa5995e14b01f9318a324b3766713bf8bcebff27037371d3fe",
-    "scripts/repo-maintenance.py": "17d59dd82bf91c5d74d644710109af7fe24038a48df7759238ea55d0bf9b3bf5"
+    "scripts/repo-maintenance.py": "f9756043ceef60ef781b3859a6c36ef3a57c117b1b307f466b1d6e586a2bc030"
   },
   "references": [
     {
@@ -100,7 +109,7 @@
     {
       "source": "projects/auto-project/STATUS.md",
       "target": ".codex/skills/auto-project-handoff/references/STATUS.md",
-      "sha256": "8b891045f1e3e968f343aea34716eea96fea4e24e1f3522ef5fddf1cfad74b26"
+      "sha256": "87c7b79a415f4df0adaf2448fe8daffa4a4bf6f4addc5e2db273f64d39d2285f"
     },
     {
       "source": "projects/auto-project/ACCOUNT_HANDOFF.md",
@@ -144,15 +153,15 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "d97de7f908719051746736ee2a7827a8026be3ddd5433d61fd6a853d1ca9142e",
-      "files": 35,
-      "bytes": 141335
+      "sha256": "16c29e6933476cb52ba9d51c0d39dfe9734a6dfafc1e53a38c0c20efca139035",
+      "files": 40,
+      "bytes": 203896
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "2fe59cbbd1fd42dc7b4e9557da5eda0dc1e4df4b476f973488a09f775648f558",
-      "files": 17,
-      "bytes": 81160
+      "sha256": "c34b3b7c15701317110474973de28458aae299cad669da8c91710f3ecb4bef38",
+      "files": 21,
+      "bytes": 102188
     }
   ]
 }

@@ -25,6 +25,7 @@ last_verified: 2026-10-08
 - [三项目空间与报表现状（2026-11-30）](global/ta_project_dashboard_catalog.md)：下方了41、别推我的塔51、弯月勇者44；空间—看板—报表、完整SQL/原生配置、筛选、依赖与待核差异。现状快照不覆盖业务已确认规则。
 
 ## 全局 Canonical
+- [global/ta_wecom_exports.md](global/ta_wecom_exports.md)：数数原生全量导出、留存成熟、企微新表保护与可复用工具。
 - global/metric_definitions.md：统一指标字典
 - global/sql_rules.md：SQL 编写/参数/输出规范
 - global/lifecycle_maturity.md：D1-Dn、成熟、历史快照
@@ -41,6 +42,7 @@ last_verified: 2026-10-08
 ## 项目 Canonical
 - [时光鸡客服空间](projects/shiguangji/FACTS.md)：项目 36 的客服玩家查询、时间及支付字段适配、空间查看权限。
 - projects/xiafangle/FACTS.md
+  - [礼包项与原生留存导出](projects/xiafangle/PAYMENT_ITEMS.md)：5107主体、创角日龄、首次渠道标签与含代币隐藏分支。
   - [SLG 活跃付费与回访口径](projects/xiafangle/SLG_REVIEW.md)：项目 41 的上线前后对比、礼包映射、VIP 分层和回访观察窗。
 - projects/wanyue/FACTS.md
 - projects/bubu/FACTS.md
