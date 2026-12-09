@@ -59,11 +59,29 @@ CLI 默认在 `%LOCALAPPDATA%/GravityWeComReport/wecom-cli/node_modules/@wecom/c
 
 相同命令可续写已知检查点，但会先核对已写前缀；出现目标被他人修改、同名表无本工具检查点、计划摘要变化或上次写入结果不明时停止。先核对真实线上状态和检查点，不能清空 journal 后盲目重试。工具不自动删除创建的表、不回滚其他人的修改。
 
-## 4. 离线检查
+## 4. 既有子表插列补数（增量补留存列）
+
+当需要在已有企微留存页签中插入中间列（例如补齐 `15留`～`20留`、`22留`～`29留`、`31留`～`44留`）时，使用 `wecom_insert_cols.py`：
+
+```powershell
+python "$tool/wecom_insert_cols.py" `
+  --docid '<目标docid>' --sheet '<sheet_id>' `
+  --src-csv "$run/export.csv" `
+  --cols '22留,23留,24留,25留,26留,27留,28留,29留' `
+  --insert-before Y --key-range 'C{s}:C{e}' --src-key-cols 0 `
+  --header-row 21 --end-row 263 --copy-style-from X --dry-run
+```
+
+- 默认将 `"12.34%"` 转为浮点小数 `0.1234` 写入，避免 `SUMPRODUCT` 把文本百分比按 `0` 计算；配合 `--copy-style-from` 自动同步相邻列的百分比格式。
+- 支持复合键（如分首日 R 表传 `--key-range 'A{s}:B{e}' --src-key-cols 0,1`），并自动处理日期格式差异及 `850005` 限流退避。
+- 去掉 `--dry-run` 才会执行线上插列与写入；若顶部存在依赖前一列的衰减公式，插列后需额外向右延展 1 列执行 `ranges autofill` 修复右移列分母。
+
+## 5. 离线检查
 
 ```powershell
 python "$tool/test_ta_export.py"
 python "$tool/test_wecom_publish.py"
+python "$tool/test_wecom_insert_cols.py"
 ```
 
 这些检查不登录业务系统、不发线上请求；首次使用仍需按文档确认当前 CLI schema 和线上权限。

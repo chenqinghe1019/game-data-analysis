@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "b4a2fa3d42bf606d4005128f4dc832cfb73fc26008ff0f91477d3d8b7477c106",
+  "sourceFingerprint": "9a16f2bd7b63fdcefa888a9f7eb8a31f3fe9263ce48bcf0118cf2c7a6976a22f",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -28,7 +28,7 @@
     ".codex/skills/game-data-sql-analyst/agents/openai.yaml": "29ad64848b1a2727533665a73f031b8a6b546b39c7e0b9458fdf1a56b4c47948",
     ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "798d9063799b26f90cb94fd1b1ad7d302520c618dde485f9644e3197075fecb8",
     ".codex/skills/thinkingdata-analysis/SKILL.md": "78c588e0315a691ee5ea1623c08cdbf2c2643b665e443c445aef765a320bbfb6",
-    ".codex/skills/thinkingdata-analysis/references/export-tools.md": "56c35000c1af0f808bd6411e8f53bd021972c76bd40a8204023d6a794e5ca195",
+    ".codex/skills/thinkingdata-analysis/references/export-tools.md": "538bed967b8a4f96867ea9adef7ad256b44658f3328a17a748b46b36b4778d99",
     ".codex/skills/thinkingdata-analysis/references/retention.md": "218c41fc9e3596902414d1414b81c63c0b603f30640a210acd10006e630fd424",
     ".codex/skills/thinkingdata-analysis/references/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     ".codex/skills/thinkingdata-analysis/references/ta_data_menu.md": "77313a926b61dd9e51e9cd6ac0567d6ad01ba8814cf2b167ec788db6e69a5dfe",
@@ -36,7 +36,9 @@
     ".codex/skills/thinkingdata-analysis/references/xiafangle-payment-rate.md": "2ea7e116660e15afabfd88d1b9e05a2ff59c26ce0f542ece0c4f095be642b9ef",
     ".codex/skills/thinkingdata-analysis/scripts/ta_export.py": "d9b6582b53ca12c71983e3fec81de36ac6c3e6ca0c241456dcf43373483d531e",
     ".codex/skills/thinkingdata-analysis/scripts/test_ta_export.py": "bbc608d4bf7fb21efb14550ff5983fe317094175ecebf3a3eaee0e3a26279cfb",
+    ".codex/skills/thinkingdata-analysis/scripts/test_wecom_insert_cols.py": "c9cdcac479f8124ee9da0ad64c70ff5ee42d3f52ed44a35e55f4b6ae9490168a",
     ".codex/skills/thinkingdata-analysis/scripts/test_wecom_publish.py": "81ab12ca563e14cb875a8f2cff0421b92ef83c24ae0865799fd41b00c401c51d",
+    ".codex/skills/thinkingdata-analysis/scripts/wecom_insert_cols.py": "5207d0f7c29c65df9cf56e22ce4d7d6cdbe167cb5ad3f636f062e971bcc79458",
     ".codex/skills/thinkingdata-analysis/scripts/wecom_publish.py": "a11ab9a21114eb30c459d5ece0f20ca016f2bdba372df9382996c0e71417901e",
     ".codex/skills/tracking-yaml/SKILL.md": "53340a1f69511a5bceadf6b6a1e5de7ae091363501a33c31b70d1121752446ab",
     ".codex/skills/tracking-yaml/agents/openai.yaml": "8adf14242af02d2cfff8611179b71c25b2327ca8f70ca7fec8229e83a5dbfc42",
@@ -53,7 +55,7 @@
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     "knowledge/global/ta_data_menu.md": "97f37b0f5b8b2609bbc0e6c44b694af3d771317ea730c8394c0c06c3bda1b615",
     "knowledge/global/ta_funnel_distribution.md": "f7828efe3b6b839ca134dc7c2706be534e2f4cbbd597a38d999a2881f03604ba",
-    "knowledge/global/ta_wecom_exports.md": "b69dda5dd614606ee45402e6d60bb22069949b909d7cff9383da05b83c30e2dc",
+    "knowledge/global/ta_wecom_exports.md": "01e4b706cf06fa3d77caf197eef2e458613e40c218df53f5b91cc32b2e16336d",
     "knowledge/projects/luobo4/P1_ACQUISITION.md": "7a62fc5fcf3c1d013f98dfd4309e53bba6add95824b4be8274346acc7df35c3f",
     "knowledge/projects/xiafangle/PAYMENT_ITEMS.md": "4454e1e3bd81a2c1ef74c613b249861aba1cee3936d381d5d1f3b1edba3782e2",
     "project_memory.yaml": "bc662a73f157200e7475f5fccd3558e9d3d4c1518501add05fd6c28d2ac6b548",
@@ -153,15 +155,15 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "16c29e6933476cb52ba9d51c0d39dfe9734a6dfafc1e53a38c0c20efca139035",
-      "files": 40,
-      "bytes": 203896
+      "sha256": "0b673c37d05ad2fd00b36adbb4bf75cc29e105eb227c52b6d16c6d20fba9275d",
+      "files": 42,
+      "bytes": 218419
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "a93b241698df03e092689dac2e05b5c7c39ca87e392c1a092a3162eb77e75348",
+      "sha256": "057278514a34db954ec56734c8c429c6c9995de5946e1a111036e540ac42d2e3",
       "files": 21,
-      "bytes": 102445
+      "bytes": 104228
     }
   ]
 }
