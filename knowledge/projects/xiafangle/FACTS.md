@@ -30,6 +30,7 @@ last_verified: 2026-12-08
 - 结算事件：battle_result
 - 正常通关：result=1 且 duration<>0；duration IS NULL 也按正常通关
 - 跳关：result=2，或 result=1 且 duration=0
+- `battle_result` 字段类型陷阱（2026-12-09 核实）：`ta.v_event_41` 中 `battle_result` 实际存储为数值型双精度（导出为 `'1.0'` 胜利、`'0.0'` 失败），SQL 判胜负时优先使用 `TRY_CAST(battle_result AS double) = 1.0` / `= 0.0`，避免直接用字符串 `IN ('1', '0')` 漏匹配。
 - 合作试炼：battle_type=8
 - 海岛/海盗探险：battle_type=3
 

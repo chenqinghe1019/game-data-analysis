@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "9a16f2bd7b63fdcefa888a9f7eb8a31f3fe9263ce48bcf0118cf2c7a6976a22f",
+  "sourceFingerprint": "30ee54f142303f38a25dbb72218721ccbbed8b9ca0b7328c7a36f0e2b4b90921",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -49,7 +49,7 @@
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "7e1afab499f11f8f2dcf5a12bf9fcc4cfc659d86260389a75d9362fbf0590557",
     "knowledge/CANONICAL_INDEX.md": "8504cce1aaa565852d06f9b3ac66608d123e991720f70c1ed776e5745399bdae",
-    "knowledge/global/analysis_method.md": "6b32a84d915bf69121d628886439d29fe82ec1853342fdb8dea13a2792115c1d",
+    "knowledge/global/analysis_method.md": "840ad481e792cd995901831cd4f64f012b60ee4fd938fd07bcd9c792faebf355",
     "knowledge/global/metric_definitions.md": "a413bf39038bb274469bb049b8a9b1a1a938370422c82d2701e30af2c98575d3",
     "knowledge/global/payment_policy.md": "2d65aa7ca7d7bd62b96d0628cb632ab28cc6415225162ae87ddc7d9c8f221f61",
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
@@ -161,9 +161,9 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "057278514a34db954ec56734c8c429c6c9995de5946e1a111036e540ac42d2e3",
+      "sha256": "6de47fdb3122134d788fd6c5df44588693eb49eaab29fa09f0056e9fc6e0d26c",
       "files": 21,
-      "bytes": 104228
+      "bytes": 107138
     }
   ]
 }
