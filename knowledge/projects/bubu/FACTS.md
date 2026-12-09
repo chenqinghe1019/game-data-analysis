@@ -12,6 +12,13 @@ last_verified: 2026-10-08
 - 活跃事件：log_in_out
 - 旧 v21/v2 口径不作为当前默认。
 
+## 主线关卡与下方了对比（2026-12-09）
+
+- 来源：ChatGPT「生成SQL查询」中用户提供的步步实际 SQL（北京时间 15:25），并与仓库现有[两项目关卡核心指标 SQL](../../../sql/bubu_xiafangle_stage_core_metrics.sql)及 [v22 SQL 口径](../../../sql/bubu_v22_sql_notes.md)核对。
+- 本报表用正式服角色 `#account_id`，创角时间由 `FROM_UNIXTIME(create_role_time)` 转换。主线开始事件 `battle_log`、结算 `battle_result`，`CAST(battle_type AS varchar) IN ('1','BattleSection')`，关卡 `map_id > 101`。比较时保留原始章节编码。
+- 日龄：用户参考 SQL 的 `active_days` 创角日为 0；对比 SQL 用 `DATE_DIFF('day', create_date, event_date) + 1` 输出新增第 N 天（D1 为创角日）。按角色、生命周期日计算 `pay_log.payment / 100`（分转元）后累计分层，历史用户属性 `total_payment` 已是元，沿用其独立口径。
+- 此对比 SQL 将结算结果 1 归为正常通关、2 归为跳关。通关率含跳关，正常通关时长取有效正值 `battle_time`。下方了使用不同开始事件及跳关条件，详见[跨项目 SQL 规则](../../global/sql_rules.md)。以上开始事件、主线筛选与日龄来自用户 SQL；归档对比 SQL 已静态核对，未重新执行线上查询。
+
 ## 活动日期
 厨神小当家：
 - 授权：2025-05-16~2025-07-15
