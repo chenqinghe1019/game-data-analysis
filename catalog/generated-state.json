@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
+<<<<<<< HEAD
   "sourceFingerprint": "dd5d4e5c270a8367d2dc78740f34d78c37246bff736af8387711ce3d047344f8",
+=======
+  "sourceFingerprint": "457313e56578526d8e199a02ec13d732563783a8f0ceeda58aad756578bce696",
+>>>>>>> e8529a3 (docs(luobo4): add level retention/pay canonical rules, archived SQLs, and reusable SQL generator)
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -28,7 +32,7 @@
     ".codex/skills/game-data-sql-analyst/agents/openai.yaml": "29ad64848b1a2727533665a73f031b8a6b546b39c7e0b9458fdf1a56b4c47948",
     ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "798d9063799b26f90cb94fd1b1ad7d302520c618dde485f9644e3197075fecb8",
     ".codex/skills/thinkingdata-analysis/SKILL.md": "78c588e0315a691ee5ea1623c08cdbf2c2643b665e443c445aef765a320bbfb6",
-    ".codex/skills/thinkingdata-analysis/references/export-tools.md": "56c35000c1af0f808bd6411e8f53bd021972c76bd40a8204023d6a794e5ca195",
+    ".codex/skills/thinkingdata-analysis/references/export-tools.md": "538bed967b8a4f96867ea9adef7ad256b44658f3328a17a748b46b36b4778d99",
     ".codex/skills/thinkingdata-analysis/references/retention.md": "218c41fc9e3596902414d1414b81c63c0b603f30640a210acd10006e630fd424",
     ".codex/skills/thinkingdata-analysis/references/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     ".codex/skills/thinkingdata-analysis/references/ta_data_menu.md": "77313a926b61dd9e51e9cd6ac0567d6ad01ba8814cf2b167ec788db6e69a5dfe",
@@ -36,7 +40,9 @@
     ".codex/skills/thinkingdata-analysis/references/xiafangle-payment-rate.md": "2ea7e116660e15afabfd88d1b9e05a2ff59c26ce0f542ece0c4f095be642b9ef",
     ".codex/skills/thinkingdata-analysis/scripts/ta_export.py": "d9b6582b53ca12c71983e3fec81de36ac6c3e6ca0c241456dcf43373483d531e",
     ".codex/skills/thinkingdata-analysis/scripts/test_ta_export.py": "bbc608d4bf7fb21efb14550ff5983fe317094175ecebf3a3eaee0e3a26279cfb",
+    ".codex/skills/thinkingdata-analysis/scripts/test_wecom_insert_cols.py": "c9cdcac479f8124ee9da0ad64c70ff5ee42d3f52ed44a35e55f4b6ae9490168a",
     ".codex/skills/thinkingdata-analysis/scripts/test_wecom_publish.py": "81ab12ca563e14cb875a8f2cff0421b92ef83c24ae0865799fd41b00c401c51d",
+    ".codex/skills/thinkingdata-analysis/scripts/wecom_insert_cols.py": "5207d0f7c29c65df9cf56e22ce4d7d6cdbe167cb5ad3f636f062e971bcc79458",
     ".codex/skills/thinkingdata-analysis/scripts/wecom_publish.py": "a11ab9a21114eb30c459d5ece0f20ca016f2bdba372df9382996c0e71417901e",
     ".codex/skills/tracking-yaml/SKILL.md": "53340a1f69511a5bceadf6b6a1e5de7ae091363501a33c31b70d1121752446ab",
     ".codex/skills/tracking-yaml/agents/openai.yaml": "8adf14242af02d2cfff8611179b71c25b2327ca8f70ca7fec8229e83a5dbfc42",
@@ -46,14 +52,18 @@
     "PROJECT_WORKING_RULES.md": "c52cbfcaacdf1193a52d7b24647f8f4e9acc1f3ea29a694ab577f2d3348c116f",
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "7e1afab499f11f8f2dcf5a12bf9fcc4cfc659d86260389a75d9362fbf0590557",
+<<<<<<< HEAD
     "knowledge/CANONICAL_INDEX.md": "b83a729047b7976a5998522112a397a2a92f950354800654c1984192749ab0ab",
+=======
+    "knowledge/CANONICAL_INDEX.md": "a0afcfda4e3324e485a9d3aca875633c5ed3592bf41030524e18178d1c461eae",
+>>>>>>> e8529a3 (docs(luobo4): add level retention/pay canonical rules, archived SQLs, and reusable SQL generator)
     "knowledge/global/analysis_method.md": "6b32a84d915bf69121d628886439d29fe82ec1853342fdb8dea13a2792115c1d",
     "knowledge/global/metric_definitions.md": "a413bf39038bb274469bb049b8a9b1a1a938370422c82d2701e30af2c98575d3",
     "knowledge/global/payment_policy.md": "2d65aa7ca7d7bd62b96d0628cb632ab28cc6415225162ae87ddc7d9c8f221f61",
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     "knowledge/global/ta_data_menu.md": "97f37b0f5b8b2609bbc0e6c44b694af3d771317ea730c8394c0c06c3bda1b615",
     "knowledge/global/ta_funnel_distribution.md": "f7828efe3b6b839ca134dc7c2706be534e2f4cbbd597a38d999a2881f03604ba",
-    "knowledge/global/ta_wecom_exports.md": "b69dda5dd614606ee45402e6d60bb22069949b909d7cff9383da05b83c30e2dc",
+    "knowledge/global/ta_wecom_exports.md": "01e4b706cf06fa3d77caf197eef2e458613e40c218df53f5b91cc32b2e16336d",
     "knowledge/projects/luobo4/P1_ACQUISITION.md": "7a62fc5fcf3c1d013f98dfd4309e53bba6add95824b4be8274346acc7df35c3f",
     "knowledge/projects/xiafangle/PAYMENT_ITEMS.md": "4454e1e3bd81a2c1ef74c613b249861aba1cee3936d381d5d1f3b1edba3782e2",
     "project_memory.yaml": "bc662a73f157200e7475f5fccd3558e9d3d4c1518501add05fd6c28d2ac6b548",
@@ -153,15 +163,21 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "16c29e6933476cb52ba9d51c0d39dfe9734a6dfafc1e53a38c0c20efca139035",
-      "files": 40,
-      "bytes": 203896
+      "sha256": "0b673c37d05ad2fd00b36adbb4bf75cc29e105eb227c52b6d16c6d20fba9275d",
+      "files": 42,
+      "bytes": 218419
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
+<<<<<<< HEAD
       "sha256": "8c3e8cf4b194cc72e79c45c718ab7c2f5f6d2ac66cdc307de2d9f31bc788a657",
       "files": 21,
       "bytes": 102224
+=======
+      "sha256": "9dc032ae43804110b584792cb5ad93945d9ae69c881f49bf51aca29b3f72679a",
+      "files": 21,
+      "bytes": 104192
+>>>>>>> e8529a3 (docs(luobo4): add level retention/pay canonical rules, archived SQLs, and reusable SQL generator)
     }
   ]
 }

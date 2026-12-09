@@ -49,7 +49,12 @@ last_verified: 2026-10-08
 - projects/baodanfeshe/FACTS.md
 - projects/jisuchongci/FACTS.md（极速冲刺：用户已确认 v39，埋点文档已整理）
 - projects/luobo4/FACTS.md
+<<<<<<< HEAD
 - [projects/bietuiwodeta/FACTS.md](projects/bietuiwodeta/FACTS.md)：别推我的塔的埋点字典、幻境协战设计、现金与代金券口径、原生留存及首日付费分层
+=======
+  - [关卡汇总驻留回流与付费指标（37_5662/37_6399）](projects/luobo4/LEVEL_SUMMARY.md)：2026-12-08 新增最后关卡驻留、次日回流成熟窗与付费前最后关卡归因 8 列指标及归档 SQL。
+- [projects/bietuiwodeta/FACTS.md](projects/bietuiwodeta/FACTS.md)：别推我的塔的现金与代金券口径、原生留存及首日付费分层
+>>>>>>> e8529a3 (docs(luobo4): add level retention/pay canonical rules, archived SQLs, and reusable SQL generator)
 - [IAA_Game 共用关卡汇总6085](projects/iaa-game/LEVEL_SUMMARY.md)：2026-12-01新增次日回流、本关重进及成熟窗；基数只作内部计算，含完整SQL/图表配置和验数边界。
 - [不许停手 IAA 看板](projects/buxutingshou/FACTS.md)：IAA_Game 项目 54、空间 827、七张看板及 `game_name = 'buxutingshou'` 默认筛选。
 
