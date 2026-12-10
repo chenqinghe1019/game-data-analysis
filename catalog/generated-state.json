@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "30ee54f142303f38a25dbb72218721ccbbed8b9ca0b7328c7a36f0e2b4b90921",
+  "sourceFingerprint": "2cfbd215b60080f80ebabc97abb1897512f28aca04faaa76673bb6d76bd994d4",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -45,11 +45,11 @@
     ".codex/skills/tracking-yaml/references/yaml-schema.md": "6148264dc4e6f97b5a7e0f0a58ef8ff7d9f87ead6a67987e8b3207f27eaac719",
     ".codex/skills/tracking-yaml/scripts/extract-tracking-tables.ps1": "0631e1ffe377e17bd70e46c494acc44d09890428119905c25c12cefe4f6c2fef",
     ".codex/skills/tracking-yaml/scripts/watch-tracking-inputs.ps1": "1fe95e4d6420227f15a52b8e53d72d1ed705004f42d69028d956a7b4a5122223",
-    "PROJECT_WORKING_RULES.md": "c52cbfcaacdf1193a52d7b24647f8f4e9acc1f3ea29a694ab577f2d3348c116f",
+    "PROJECT_WORKING_RULES.md": "23beaf8d8b06c05a985b968a204f1f32267251fa876660e5c4cb3509ee9fdada",
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "7e1afab499f11f8f2dcf5a12bf9fcc4cfc659d86260389a75d9362fbf0590557",
     "knowledge/CANONICAL_INDEX.md": "8504cce1aaa565852d06f9b3ac66608d123e991720f70c1ed776e5745399bdae",
-    "knowledge/global/analysis_method.md": "840ad481e792cd995901831cd4f64f012b60ee4fd938fd07bcd9c792faebf355",
+    "knowledge/global/analysis_method.md": "80914dc5c60d3748ef88f1d099ce7617d84821e2ed87f08581d0a0b8107422ba",
     "knowledge/global/metric_definitions.md": "a413bf39038bb274469bb049b8a9b1a1a938370422c82d2701e30af2c98575d3",
     "knowledge/global/payment_policy.md": "2d65aa7ca7d7bd62b96d0628cb632ab28cc6415225162ae87ddc7d9c8f221f61",
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
@@ -161,9 +161,9 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "6de47fdb3122134d788fd6c5df44588693eb49eaab29fa09f0056e9fc6e0d26c",
+      "sha256": "3d61d5640759f5f648bb3fcc41da56bd5d23c14fad7afd91cfed1c4c0943321a",
       "files": 21,
-      "bytes": 107138
+      "bytes": 110437
     }
   ]
 }
