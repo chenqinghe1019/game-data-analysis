@@ -1,6 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "author": {
+    "email": "nziyi047@gmail.com",
     "name": "ni ziyi"
   },
   "description": "沉淀游戏运营的取数口径、专项分析、埋点看板、活动复盘与 Excel 交付习惯。",
@@ -33,5 +34,5 @@
     "复盘"
   ],
   "name": "game-data-analysis-journey",
-  "version": "1.1.2"
+  "version": "1.1.3"
 }

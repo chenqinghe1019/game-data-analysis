@@ -5,29 +5,30 @@
     ],
     "category": "Productivity",
     "defaultPrompt": [
-      "按我的习惯复盘这次活动，先给结论，再给前后对比、分层和 Excel 明细。",
-      "复用 TA 原看板，拆解 SLG 第二批区服的活跃、流水和次日回访。",
-      "参考现有看板，根据埋点文档整理 IAA 广告和玩法指标。"
+      "\u6309\u6211\u7684\u4e60\u60ef\u590d\u76d8\u8fd9\u6b21\u6d3b\u52a8\uff0c\u5148\u7ed9\u7ed3\u8bba\uff0c\u518d\u7ed9\u524d\u540e\u5bf9\u6bd4\u3001\u5206\u5c42\u548c Excel \u660e\u7ec6\u3002",
+      "\u590d\u7528 TA \u539f\u770b\u677f\uff0c\u62c6\u89e3 SLG \u7b2c\u4e8c\u6279\u533a\u670d\u7684\u6d3b\u8dc3\u3001\u6d41\u6c34\u548c\u6b21\u65e5\u56de\u8bbf\u3002",
+      "\u53c2\u8003\u73b0\u6709\u770b\u677f\uff0c\u6839\u636e\u57cb\u70b9\u6587\u6863\u6574\u7406 IAA \u5e7f\u544a\u548c\u73a9\u6cd5\u6307\u6807\u3002"
     ],
     "developerName": "ni ziyi",
-    "displayName": "游戏数据分析之旅",
-    "longDescription": "复用个人游戏运营数据分析习惯，覆盖数数 TA、AppLogger、SLG 区服与商品分析、保卫萝卜 4 三端对比、IAA 与企微埋点看板、活动复盘和 Excel 交付。",
-    "shortDescription": "游戏取数、指标口径、看板与活动复盘"
+    "displayName": "\u6e38\u620f\u6570\u636e\u5206\u6790\u4e4b\u65c5",
+    "longDescription": "\u590d\u7528\u4e2a\u4eba\u6e38\u620f\u8fd0\u8425\u6570\u636e\u5206\u6790\u4e60\u60ef\uff0c\u8986\u76d6\u6570\u6570 TA\u3001AppLogger\u3001SLG \u533a\u670d\u4e0e\u5546\u54c1\u5206\u6790\u3001\u4fdd\u536b\u841d\u535c 4 \u4e09\u7aef\u5bf9\u6bd4\u3001IAA \u4e0e\u4f01\u5fae\u57cb\u70b9\u770b\u677f\u3001\u6d3b\u52a8\u590d\u76d8\u548c Excel \u4ea4\u4ed8\u3002",
+    "shortDescription": "\u6e38\u620f\u53d6\u6570\u3001\u6307\u6807\u53e3\u5f84\u3001\u770b\u677f\u4e0e\u6d3b\u52a8\u590d\u76d8"
   },
   "name": "game-data-analysis-journey",
-  "version": "1.1.2",
-  "description": "沉淀游戏运营的取数口径、专项分析、埋点看板、活动复盘与 Excel 交付习惯。",
+  "version": "1.1.3",
+  "description": "\u6c89\u6dc0\u6e38\u620f\u8fd0\u8425\u7684\u53d6\u6570\u53e3\u5f84\u3001\u4e13\u9879\u5206\u6790\u3001\u57cb\u70b9\u770b\u677f\u3001\u6d3b\u52a8\u590d\u76d8\u4e0e Excel \u4ea4\u4ed8\u4e60\u60ef\u3002",
   "author": {
-    "name": "ni ziyi"
+    "name": "ni ziyi",
+    "email": "nziyi047@gmail.com"
   },
   "keywords": [
-    "游戏运营",
-    "数数 TA",
+    "\u6e38\u620f\u8fd0\u8425",
+    "\u6570\u6570 TA",
     "AppLogger",
     "SLG",
     "IAA",
-    "埋点",
-    "复盘"
+    "\u57cb\u70b9",
+    "\u590d\u76d8"
   ],
   "skills": "./skills"
 }
