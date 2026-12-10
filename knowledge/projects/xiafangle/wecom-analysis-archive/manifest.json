@@ -1,0 +1,2156 @@
+{
+  "exported_at": "2026-12-10 10:57:50",
+  "source_query": "下方了 (creator=user)",
+  "total_exported_docs": 46,
+  "total_other_body_matched_docs": 20,
+  "docs": [
+    {
+      "index": 1,
+      "docid": "m4_ATAAJgZqAKwCN9gaoziqHRyyGLhZf",
+      "doc_type": "mind",
+      "doc_name": "下方了",
+      "create_time": "2026-06-04 15:44:53",
+      "modify_time": "2026-06-04 16:09:18",
+      "open_time": "2026-06-04 16:08:49",
+      "url": "https://doc.weixin.qq.com/mind/m4_ATAAJgZqAKwCN9gaoziqHRyyGLhZf?scode=AAcAGwdDAA8nY8QKt6ATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/01_下方了.md"
+      ],
+      "sheets": [],
+      "notes": []
+    },
+    {
+      "index": 2,
+      "docid": "e3_ATAAJgZqAKwCNpCIsxsdkTECHwnEO",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】外挂治理",
+      "create_time": "2026-07-24 11:23:39",
+      "modify_time": "2026-12-09 18:01:12",
+      "open_time": "2026-12-09 09:26:27",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNpCIsxsdkTECHwnEO?scode=AAcAGwdDAA8DEUkYlBATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/02_【下方了】外挂治理/README.md",
+        "docs/02_【下方了】外挂治理/01_防治标准.csv",
+        "docs/02_【下方了】外挂治理/02_封禁记录.csv",
+        "docs/02_【下方了】外挂治理/03_城墙生命值倍率统计.csv",
+        "docs/02_【下方了】外挂治理/04_怪物生命值倍率统计.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "25khyz",
+          "title": "防治标准",
+          "row_count": 198,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/02_【下方了】外挂治理/01_防治标准.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "vbiafc",
+          "title": "封禁记录",
+          "row_count": 1293,
+          "column_count": 32,
+          "is_hidden": false,
+          "file": "docs/02_【下方了】外挂治理/02_封禁记录.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "BB08J2",
+          "title": "城墙生命值倍率统计",
+          "row_count": 196,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/02_【下方了】外挂治理/03_城墙生命值倍率统计.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "exa1wh",
+          "title": "怪物生命值倍率统计",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/02_【下方了】外挂治理/04_怪物生命值倍率统计.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 3,
+      "docid": "e3_ATAAJgZqAKwCNyA5q7aaeQtinMra6",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】7月测试分析",
+      "create_time": "2026-07-10 14:59:45",
+      "modify_time": "2026-11-04 10:15:02",
+      "open_time": "2026-11-25 17:29:59",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNyA5q7aaeQtinMra6?scode=AAcAGwdDAA8v2jGhtuATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/03_【下方了】7月测试分析/README.md",
+        "docs/03_【下方了】7月测试分析/01_结论页.csv",
+        "docs/03_【下方了】7月测试分析/02_投放数据.csv",
+        "docs/03_【下方了】7月测试分析/03_基础数据.csv",
+        "docs/03_【下方了】7月测试分析/04_分R级.csv",
+        "docs/03_【下方了】7月测试分析/05_分R级-分日.csv",
+        "docs/03_【下方了】7月测试分析/06_礼包类型.csv",
+        "docs/03_【下方了】7月测试分析/07_礼包付费.csv",
+        "docs/03_【下方了】7月测试分析/08_礼包付费D8-D14.csv",
+        "docs/03_【下方了】7月测试分析/09_礼包付费_更新至7.22.csv",
+        "docs/03_【下方了】7月测试分析/10_首日关卡_更新至7.22.csv",
+        "docs/03_【下方了】7月测试分析/11_首日任务_更新至7.22.csv",
+        "docs/03_【下方了】7月测试分析/12_分层结构对比_更新至7.22.csv",
+        "docs/03_【下方了】7月测试分析/13_关卡渗透.csv",
+        "docs/03_【下方了】7月测试分析/14_战力增长.csv",
+        "docs/03_【下方了】7月测试分析/15_关卡映射.csv",
+        "docs/03_【下方了】7月测试分析/16_关卡渗透-后续是否付费.csv",
+        "docs/03_【下方了】7月测试分析/17_关卡渗透-拆分持续付费.csv",
+        "docs/03_【下方了】7月测试分析/18_资源存量.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "bman93",
+          "title": "结论页",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/01_结论页.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "261y2r",
+          "title": "投放数据",
+          "row_count": 196,
+          "column_count": 45,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/02_投放数据.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "BB08J2",
+          "title": "基础数据",
+          "row_count": 216,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/03_基础数据.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "vzgl0p",
+          "title": "分R级",
+          "row_count": 206,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/04_分R级.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "dj330w",
+          "title": "分R级-分日",
+          "row_count": 202,
+          "column_count": 29,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/05_分R级-分日.csv",
+          "note": ""
+        },
+        {
+          "index": 6,
+          "sheet_id": "dv0fdu",
+          "title": "礼包类型",
+          "row_count": 210,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/06_礼包类型.csv",
+          "note": ""
+        },
+        {
+          "index": 7,
+          "sheet_id": "2uu1qj",
+          "title": "礼包付费",
+          "row_count": 731,
+          "column_count": 27,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/07_礼包付费.csv",
+          "note": ""
+        },
+        {
+          "index": 8,
+          "sheet_id": "3ew420",
+          "title": "礼包付费D8-D14",
+          "row_count": 731,
+          "column_count": 34,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/08_礼包付费D8-D14.csv",
+          "note": ""
+        },
+        {
+          "index": 9,
+          "sheet_id": "idajmo",
+          "title": "礼包付费_更新至7.22",
+          "row_count": 737,
+          "column_count": 92,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/09_礼包付费_更新至7.22.csv",
+          "note": ""
+        },
+        {
+          "index": 10,
+          "sheet_id": "95ci3j",
+          "title": "首日关卡_更新至7.22",
+          "row_count": 489,
+          "column_count": 39,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/10_首日关卡_更新至7.22.csv",
+          "note": ""
+        },
+        {
+          "index": 11,
+          "sheet_id": "19lbto",
+          "title": "首日任务_更新至7.22",
+          "row_count": 1003,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/11_首日任务_更新至7.22.csv",
+          "note": ""
+        },
+        {
+          "index": 12,
+          "sheet_id": "wcyxmo",
+          "title": "分层结构对比_更新至7.22",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/12_分层结构对比_更新至7.22.csv",
+          "note": ""
+        },
+        {
+          "index": 13,
+          "sheet_id": "hql7al",
+          "title": "关卡渗透",
+          "row_count": 4728,
+          "column_count": 27,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/13_关卡渗透.csv",
+          "note": ""
+        },
+        {
+          "index": 14,
+          "sheet_id": "cc2itc",
+          "title": "战力增长",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/14_战力增长.csv",
+          "note": ""
+        },
+        {
+          "index": 15,
+          "sheet_id": "4icyee",
+          "title": "关卡映射",
+          "row_count": 600,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/15_关卡映射.csv",
+          "note": ""
+        },
+        {
+          "index": 16,
+          "sheet_id": "v6dyx0",
+          "title": "关卡渗透-后续是否付费",
+          "row_count": 3183,
+          "column_count": 43,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/16_关卡渗透-后续是否付费.csv",
+          "note": ""
+        },
+        {
+          "index": 17,
+          "sheet_id": "7gzbon",
+          "title": "关卡渗透-拆分持续付费",
+          "row_count": 3183,
+          "column_count": 43,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/17_关卡渗透-拆分持续付费.csv",
+          "note": ""
+        },
+        {
+          "index": 18,
+          "sheet_id": "ausij6",
+          "title": "资源存量",
+          "row_count": 200,
+          "column_count": 31,
+          "is_hidden": false,
+          "file": "docs/03_【下方了】7月测试分析/18_资源存量.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 4,
+      "docid": "e3_ATAAJgZqAKwCNDPMPdGPdTbewNsBD",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】历史LTV、留存",
+      "create_time": "2026-12-04 18:07:53",
+      "modify_time": "2026-12-08 18:09:57",
+      "open_time": "2026-12-09 10:32:59",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNDPMPdGPdTbewNsBD?scode=AAcAGwdDAA8Am1kOtTATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/04_【下方了】历史LTV、留存/README.md",
+        "docs/04_【下方了】历史LTV、留存/01_【微小】LTV.csv",
+        "docs/04_【下方了】历史LTV、留存/02_【抖小】LTV.csv",
+        "docs/04_【下方了】历史LTV、留存/03_【微小】付费留存.csv",
+        "docs/04_【下方了】历史LTV、留存/04_【抖小】付费留存.csv",
+        "docs/04_【下方了】历史LTV、留存/05_【微小】注册留存.csv",
+        "docs/04_【下方了】历史LTV、留存/06_【抖小】注册留存.csv",
+        "docs/04_【下方了】历史LTV、留存/07_30日付费渗透.csv",
+        "docs/04_【下方了】历史LTV、留存/08_【抖小】分首日R新增首日付费留存.csv",
+        "docs/04_【下方了】历史LTV、留存/09_【微小】分首日R新增首日付费留存.csv",
+        "docs/04_【下方了】历史LTV、留存/10_【抖小】新增首日付费留存.csv",
+        "docs/04_【下方了】历史LTV、留存/11_【微小】新增首日付费留存.csv",
+        "docs/04_【下方了】历史LTV、留存/12_调整明细.csv",
+        "docs/04_【下方了】历史LTV、留存/13_开放节点.csv",
+        "docs/04_【下方了】历史LTV、留存/14_【抖小】10-11月创角付费项.csv",
+        "docs/04_【下方了】历史LTV、留存/15_【微小】10-11月创角付费项.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "l3tp46",
+          "title": "【微小】LTV",
+          "row_count": 268,
+          "column_count": 59,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/01_【微小】LTV.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "bb5y3a",
+          "title": "【抖小】LTV",
+          "row_count": 221,
+          "column_count": 59,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/02_【抖小】LTV.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "gvlad7",
+          "title": "【微小】付费留存",
+          "row_count": 266,
+          "column_count": 62,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/03_【微小】付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "7y5bko",
+          "title": "【抖小】付费留存",
+          "row_count": 264,
+          "column_count": 62,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/04_【抖小】付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "r46cy9",
+          "title": "【微小】注册留存",
+          "row_count": 270,
+          "column_count": 62,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/05_【微小】注册留存.csv",
+          "note": ""
+        },
+        {
+          "index": 6,
+          "sheet_id": "poyt6k",
+          "title": "【抖小】注册留存",
+          "row_count": 285,
+          "column_count": 62,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/06_【抖小】注册留存.csv",
+          "note": ""
+        },
+        {
+          "index": 7,
+          "sheet_id": "9ebn2i",
+          "title": "30日付费渗透",
+          "row_count": 352,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/07_30日付费渗透.csv",
+          "note": ""
+        },
+        {
+          "index": 8,
+          "sheet_id": "kVkKvf",
+          "title": "【抖小】分首日R新增首日付费留存",
+          "row_count": 602,
+          "column_count": 56,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/08_【抖小】分首日R新增首日付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 9,
+          "sheet_id": "hLAw4W",
+          "title": "【微小】分首日R新增首日付费留存",
+          "row_count": 1591,
+          "column_count": 56,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/09_【微小】分首日R新增首日付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 10,
+          "sheet_id": "LXGycq",
+          "title": "【抖小】新增首日付费留存",
+          "row_count": 80,
+          "column_count": 60,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/10_【抖小】新增首日付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 11,
+          "sheet_id": "D0f8c5",
+          "title": "【微小】新增首日付费留存",
+          "row_count": 263,
+          "column_count": 76,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/11_【微小】新增首日付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 12,
+          "sheet_id": "jv01ai",
+          "title": "调整明细",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/12_调整明细.csv",
+          "note": ""
+        },
+        {
+          "index": 13,
+          "sheet_id": "tsxr4w",
+          "title": "开放节点",
+          "row_count": 196,
+          "column_count": 35,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/13_开放节点.csv",
+          "note": ""
+        },
+        {
+          "index": 14,
+          "sheet_id": "88yFtz",
+          "title": "【抖小】10-11月创角付费项",
+          "row_count": 254,
+          "column_count": 31,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/14_【抖小】10-11月创角付费项.csv",
+          "note": ""
+        },
+        {
+          "index": 15,
+          "sheet_id": "N3TWRR",
+          "title": "【微小】10-11月创角付费项",
+          "row_count": 255,
+          "column_count": 31,
+          "is_hidden": false,
+          "file": "docs/04_【下方了】历史LTV、留存/15_【微小】10-11月创角付费项.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 5,
+      "docid": "e3_ATAAJgZqAKwCNF5InEiqjRGOGfy0U",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】LTV增长定位",
+      "create_time": "2026-10-19 16:19:19",
+      "modify_time": "2026-11-25 17:08:18",
+      "open_time": "2026-12-02 16:43:08",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNF5InEiqjRGOGfy0U?scode=AAcAGwdDAA88hhwndSATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/05_【下方了】LTV增长定位/README.md",
+        "docs/05_【下方了】LTV增长定位/01_核心数据汇总.csv",
+        "docs/05_【下方了】LTV增长定位/02_LTV.csv",
+        "docs/05_【下方了】LTV增长定位/03_区服增长.csv",
+        "docs/05_【下方了】LTV增长定位/04_阶段基础情况.csv",
+        "docs/05_【下方了】LTV增长定位/05_工作表1.csv",
+        "docs/05_【下方了】LTV增长定位/06_LT_活跃ARPU.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "q9f526",
+          "title": "核心数据汇总",
+          "row_count": 198,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/05_【下方了】LTV增长定位/01_核心数据汇总.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "BB08J2",
+          "title": "LTV",
+          "row_count": 202,
+          "column_count": 24,
+          "is_hidden": false,
+          "file": "docs/05_【下方了】LTV增长定位/02_LTV.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "n6wg11",
+          "title": "区服增长",
+          "row_count": 204,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/05_【下方了】LTV增长定位/03_区服增长.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "t0bcfu",
+          "title": "阶段基础情况",
+          "row_count": 216,
+          "column_count": 24,
+          "is_hidden": false,
+          "file": "docs/05_【下方了】LTV增长定位/04_阶段基础情况.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "a7x2a2",
+          "title": "工作表1",
+          "row_count": 460,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/05_【下方了】LTV增长定位/05_工作表1.csv",
+          "note": ""
+        },
+        {
+          "index": 6,
+          "sheet_id": "m2b2rz",
+          "title": "LT_活跃ARPU",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/05_【下方了】LTV增长定位/06_LT_活跃ARPU.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 6,
+      "docid": "e3_ATAAJgZqAKwCNHgjge2e6TvCBfjVm",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】8.11数据整理",
+      "create_time": "2026-08-11 09:37:39",
+      "modify_time": "2026-11-04 10:21:51",
+      "open_time": "2026-11-17 13:58:47",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNHgjge2e6TvCBfjVm?scode=AAcAGwdDAA8k1v7vQwATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/06_【下方了】8.11数据整理/README.md",
+        "docs/06_【下方了】8.11数据整理/01_主要议题.csv",
+        "docs/06_【下方了】8.11数据整理/02_投放数据.csv",
+        "docs/06_【下方了】8.11数据整理/03_LTV.csv",
+        "docs/06_【下方了】8.11数据整理/04_留存.csv",
+        "docs/06_【下方了】8.11数据整理/05_付费率&ARPPU.csv",
+        "docs/06_【下方了】8.11数据整理/06_远古精魄投产.csv",
+        "docs/06_【下方了】8.11数据整理/07_付费项目.csv",
+        "docs/06_【下方了】8.11数据整理/08_倍率对比（7月初对比7.22后）.csv",
+        "docs/06_【下方了】8.11数据整理/09_7.1-7.8付费项.csv",
+        "docs/06_【下方了】8.11数据整理/10_抽卡进度.csv",
+        "docs/06_【下方了】8.11数据整理/11_抽卡等级.csv",
+        "docs/06_【下方了】8.11数据整理/12_保底.csv",
+        "docs/06_【下方了】8.11数据整理/13_卡顿发言.csv",
+        "docs/06_【下方了】8.11数据整理/14_醒狮少女.csv",
+        "docs/06_【下方了】8.11数据整理/15_升星计划（玩家付费升星明细）.csv",
+        "docs/06_【下方了】8.11数据整理/16_大R流失定位.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "0nebuv",
+          "title": "主要议题",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/01_主要议题.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "6zgpce",
+          "title": "投放数据",
+          "row_count": 409,
+          "column_count": 45,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/02_投放数据.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "BB08J2",
+          "title": "LTV",
+          "row_count": 199,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/03_LTV.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "uq1upl",
+          "title": "留存",
+          "row_count": 198,
+          "column_count": 30,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/04_留存.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "kzx0nt",
+          "title": "付费率&ARPPU",
+          "row_count": 202,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/05_付费率&ARPPU.csv",
+          "note": ""
+        },
+        {
+          "index": 6,
+          "sheet_id": "xdqq9b",
+          "title": "远古精魄投产",
+          "row_count": 204,
+          "column_count": 24,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/06_远古精魄投产.csv",
+          "note": ""
+        },
+        {
+          "index": 7,
+          "sheet_id": "ecl594",
+          "title": "付费项目",
+          "row_count": 1677,
+          "column_count": 13,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/07_付费项目.csv",
+          "note": ""
+        },
+        {
+          "index": 8,
+          "sheet_id": "2f8684",
+          "title": "倍率对比（7月初对比7.22后）",
+          "row_count": 202,
+          "column_count": 32,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/08_倍率对比（7月初对比7.22后）.csv",
+          "note": ""
+        },
+        {
+          "index": 9,
+          "sheet_id": "uba8f7",
+          "title": "7.1-7.8付费项",
+          "row_count": 368,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/09_7.1-7.8付费项.csv",
+          "note": ""
+        },
+        {
+          "index": 10,
+          "sheet_id": "rs1orw",
+          "title": "抽卡进度",
+          "row_count": 200,
+          "column_count": 27,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/10_抽卡进度.csv",
+          "note": ""
+        },
+        {
+          "index": 11,
+          "sheet_id": "1lj05j",
+          "title": "抽卡等级",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/11_抽卡等级.csv",
+          "note": ""
+        },
+        {
+          "index": 12,
+          "sheet_id": "dyeqio",
+          "title": "保底",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/12_保底.csv",
+          "note": ""
+        },
+        {
+          "index": 13,
+          "sheet_id": "2f8685",
+          "title": "卡顿发言",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/13_卡顿发言.csv",
+          "note": ""
+        },
+        {
+          "index": 14,
+          "sheet_id": "7tttwu",
+          "title": "醒狮少女",
+          "row_count": 1633,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/14_醒狮少女.csv",
+          "note": ""
+        },
+        {
+          "index": 15,
+          "sheet_id": "8q6ad0",
+          "title": "升星计划（玩家付费升星明细）",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/15_升星计划（玩家付费升星明细）.csv",
+          "note": ""
+        },
+        {
+          "index": 16,
+          "sheet_id": "e5vz3f",
+          "title": "大R流失定位",
+          "row_count": 200,
+          "column_count": 48,
+          "is_hidden": false,
+          "file": "docs/06_【下方了】8.11数据整理/16_大R流失定位.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 7,
+      "docid": "w3_ATAAJgZqAKwCN6yF4tCRpRpKJFmGf",
+      "doc_type": "doc",
+      "doc_name": "【下方了】私域标签SQL",
+      "create_time": "2026-09-20 11:39:29",
+      "modify_time": "2026-09-20 14:58:48",
+      "open_time": "2026-09-20 14:58:31",
+      "url": "https://doc.weixin.qq.com/doc/w3_ATAAJgZqAKwCN6yF4tCRpRpKJFmGf?scode=AAcAGwdDAA88a00nAsATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/07_【下方了】私域标签SQL.md"
+      ],
+      "sheets": [],
+      "notes": []
+    },
+    {
+      "index": 8,
+      "docid": "e3_ATAAJgZqAKwCNfQGVUrCYSbGTg1bL",
+      "doc_type": "sheet",
+      "doc_name": "产品体验-下方了&一步两步",
+      "create_time": "2026-06-04 15:39:48",
+      "modify_time": "2026-06-29 14:24:41",
+      "open_time": "2026-07-07 11:28:22",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNfQGVUrCYSbGTg1bL?scode=AAcAGwdDAA81OkkMjnATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/08_产品体验-下方了&一步两步/README.md",
+        "docs/08_产品体验-下方了&一步两步/01_下方了系统解锁.csv",
+        "docs/08_产品体验-下方了&一步两步/02_下方了活动排期.csv",
+        "docs/08_产品体验-下方了&一步两步/03_整体对比.csv",
+        "docs/08_产品体验-下方了&一步两步/04_任务对比.csv",
+        "docs/08_产品体验-下方了&一步两步/05_养成对比.csv",
+        "docs/08_产品体验-下方了&一步两步/06_活动对比.csv",
+        "docs/08_产品体验-下方了&一步两步/07_商业化对比.csv",
+        "docs/08_产品体验-下方了&一步两步/08_进游体验对比.csv",
+        "docs/08_产品体验-下方了&一步两步/09_城主细节体验记录.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "下方了系统解锁",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/01_下方了系统解锁.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "dcfgbc",
+          "title": "下方了活动排期",
+          "row_count": 200,
+          "column_count": 30,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/02_下方了活动排期.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "3c729z",
+          "title": "整体对比",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/03_整体对比.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "lojm0q",
+          "title": "任务对比",
+          "row_count": 665,
+          "column_count": 28,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/04_任务对比.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "s2xaf2",
+          "title": "养成对比",
+          "row_count": 201,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/05_养成对比.csv",
+          "note": ""
+        },
+        {
+          "index": 6,
+          "sheet_id": "dhzgrs",
+          "title": "活动对比",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/06_活动对比.csv",
+          "note": ""
+        },
+        {
+          "index": 7,
+          "sheet_id": "hdwui3",
+          "title": "商业化对比",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/07_商业化对比.csv",
+          "note": ""
+        },
+        {
+          "index": 8,
+          "sheet_id": "dbxo4p",
+          "title": "进游体验对比",
+          "row_count": 202,
+          "column_count": 27,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/08_进游体验对比.csv",
+          "note": ""
+        },
+        {
+          "index": 9,
+          "sheet_id": "uqt7jw",
+          "title": "城主细节体验记录",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/08_产品体验-下方了&一步两步/09_城主细节体验记录.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 9,
+      "docid": "e3_ATAAJgZqAKwCN2DdCxq3lSeeBClPe",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】10.30复盘",
+      "create_time": "2026-10-30 09:37:50",
+      "modify_time": "2026-10-30 17:37:38",
+      "open_time": "2026-11-03 13:47:27",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN2DdCxq3lSeeBClPe?scode=AAcAGwdDAA8lrYQ5mEATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/09_【下方了】10.30复盘/README.md",
+        "docs/09_【下方了】10.30复盘/01_双战令表现.csv",
+        "docs/09_【下方了】10.30复盘/02_合服数据.csv",
+        "docs/09_【下方了】10.30复盘/03_长线对比.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "双战令表现",
+          "row_count": 400,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/09_【下方了】10.30复盘/01_双战令表现.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "nj11hb",
+          "title": "合服数据",
+          "row_count": 2579,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/09_【下方了】10.30复盘/02_合服数据.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "vbspdm",
+          "title": "长线对比",
+          "row_count": 223,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/09_【下方了】10.30复盘/03_长线对比.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 10,
+      "docid": "e3_ATAAJgZqAKwCNzwTvgExrRr24kTuW",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】小R前期体验",
+      "create_time": "2026-12-09 10:35:03",
+      "modify_time": "2026-12-10 10:14:10",
+      "open_time": "2026-12-10 10:32:57",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNzwTvgExrRr24kTuW?scode=AAcAGwdDAA8wKwhM0hATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870734301703767548230)\"   } }"
+      ]
+    },
+    {
+      "index": 11,
+      "docid": "e3_ATAAJgZqAKwCNyB0PKE6pTzuXW1aE",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】10.10复盘会数据",
+      "create_time": "2026-10-09 18:13:46",
+      "modify_time": "2026-11-19 13:41:27",
+      "open_time": "2026-11-17 13:32:26",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNyB0PKE6pTzuXW1aE?scode=AAcAGwdDAA8q7YSw9WATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870760301700535703133)\"   } }"
+      ]
+    },
+    {
+      "index": 12,
+      "docid": "e3_ATAAJgZqAKwCNi24AdJIvRPuqOtko",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】公会对决BUG玩家战力变化",
+      "create_time": "2026-07-27 10:58:56",
+      "modify_time": "2026-07-27 11:42:14",
+      "open_time": "2026-08-01 15:58:08",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNi24AdJIvRPuqOtko?scode=AAcAGwdDAA87b2q3J1ATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870785301703529771932)\"   } }"
+      ]
+    },
+    {
+      "index": 13,
+      "docid": "e3_ATAAJgZqAKwCN1rnD0Nc2Rp6wBO5i",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】7日倍率变化情况分析",
+      "create_time": "2026-12-02 11:59:28",
+      "modify_time": "2026-12-09 15:02:53",
+      "open_time": "2026-12-10 10:26:36",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN1rnD0Nc2Rp6wBO5i?scode=AAcAGwdDAA8Cm1clrTATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870811301702545985173)\"   } }"
+      ]
+    },
+    {
+      "index": 14,
+      "docid": "e3_ATAAJgZqAKwCNjM6jaXohQgmiuBW0",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】测试数据复盘分析0706（角色维度）",
+      "create_time": "2026-07-06 11:39:57",
+      "modify_time": "2026-09-03 11:34:58",
+      "open_time": "2026-11-25 17:29:29",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNjM6jaXohQgmiuBW0?scode=AAcAGwdDAA8oLH3I3BATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/README.md",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/01_结论汇总.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/02_数据汇总.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/03_版本记录.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/04_分层留存（角色）.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/05_分层LTV（角色）.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/06_后续付费强度.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/07_玩家时长&推关对比.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/08_每日礼包大类购买.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/09_每日礼包购买(汇总).csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/10_每日礼包购买(分层).csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/11_战力增长.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/12_分天上阵变化.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/13_抽卡信息.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/14_分R抽卡进度.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/15_各档位流失抽卡次数分布.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/16_小R流失阵容定位.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/17_滚服大R行为.csv",
+        "docs/14_【下方了】测试数据复盘分析0706（角色维度）/18_分R关卡行为.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "u6mpaw",
+          "title": "结论汇总",
+          "row_count": 222,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/01_结论汇总.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "8b0frv",
+          "title": "数据汇总",
+          "row_count": 225,
+          "column_count": 34,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/02_数据汇总.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "uggemz",
+          "title": "版本记录",
+          "row_count": 209,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/03_版本记录.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "BB08J2",
+          "title": "分层留存（角色）",
+          "row_count": 244,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/04_分层留存（角色）.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "25hipu",
+          "title": "分层LTV（角色）",
+          "row_count": 215,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/05_分层LTV（角色）.csv",
+          "note": ""
+        },
+        {
+          "index": 6,
+          "sheet_id": "7crmd5",
+          "title": "后续付费强度",
+          "row_count": 237,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/06_后续付费强度.csv",
+          "note": ""
+        },
+        {
+          "index": 7,
+          "sheet_id": "dxk10o",
+          "title": "玩家时长&推关对比",
+          "row_count": 3429,
+          "column_count": 22,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/07_玩家时长&推关对比.csv",
+          "note": ""
+        },
+        {
+          "index": 8,
+          "sheet_id": "7vdgty",
+          "title": "每日礼包大类购买",
+          "row_count": 251,
+          "column_count": 33,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/08_每日礼包大类购买.csv",
+          "note": ""
+        },
+        {
+          "index": 9,
+          "sheet_id": "t6j6gt",
+          "title": "每日礼包购买(汇总)",
+          "row_count": 434,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/09_每日礼包购买(汇总).csv",
+          "note": ""
+        },
+        {
+          "index": 10,
+          "sheet_id": "yq658p",
+          "title": "每日礼包购买(分层)",
+          "row_count": 475,
+          "column_count": 33,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/10_每日礼包购买(分层).csv",
+          "note": ""
+        },
+        {
+          "index": 11,
+          "sheet_id": "t4wsjz",
+          "title": "战力增长",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/11_战力增长.csv",
+          "note": ""
+        },
+        {
+          "index": 12,
+          "sheet_id": "24oiem",
+          "title": "分天上阵变化",
+          "row_count": 258,
+          "column_count": 34,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/12_分天上阵变化.csv",
+          "note": ""
+        },
+        {
+          "index": 13,
+          "sheet_id": "xhd22w",
+          "title": "抽卡信息",
+          "row_count": 201,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/13_抽卡信息.csv",
+          "note": ""
+        },
+        {
+          "index": 14,
+          "sheet_id": "pa6wn6",
+          "title": "分R抽卡进度",
+          "row_count": 330,
+          "column_count": 48,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/14_分R抽卡进度.csv",
+          "note": ""
+        },
+        {
+          "index": 15,
+          "sheet_id": "sxl8am",
+          "title": "各档位流失抽卡次数分布",
+          "row_count": 287,
+          "column_count": 34,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/15_各档位流失抽卡次数分布.csv",
+          "note": ""
+        },
+        {
+          "index": 16,
+          "sheet_id": "831vl6",
+          "title": "小R流失阵容定位",
+          "row_count": 1607,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/16_小R流失阵容定位.csv",
+          "note": ""
+        },
+        {
+          "index": 17,
+          "sheet_id": "tunlyd",
+          "title": "滚服大R行为",
+          "row_count": 202,
+          "column_count": 31,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/17_滚服大R行为.csv",
+          "note": ""
+        },
+        {
+          "index": 18,
+          "sheet_id": "17j3p6",
+          "title": "分R关卡行为",
+          "row_count": 42,
+          "column_count": 27,
+          "is_hidden": false,
+          "file": "docs/14_【下方了】测试数据复盘分析0706（角色维度）/18_分R关卡行为.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 15,
+      "docid": "e3_ATAAJgZqAKwCNp0sUALgxSUywpR8d",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】",
+      "create_time": "2026-07-27 11:48:18",
+      "modify_time": "2026-07-27 11:48:34",
+      "open_time": "2026-07-27 11:49:21",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNp0sUALgxSUywpR8d?scode=AAcAGwdDAA8ytdk183ATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/15_【下方了】/README.md",
+        "docs/15_【下方了】/01_工作表1.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/15_【下方了】/01_工作表1.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 16,
+      "docid": "e3_ATAAJgZqAKwCN5TUsu9VhRq03bHOx",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】2026.07.06",
+      "create_time": "2026-07-06 10:18:15",
+      "modify_time": "2026-07-06 10:28:04",
+      "open_time": "2026-11-04 10:08:25",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN5TUsu9VhRq03bHOx?scode=AAcAGwdDAA8PF9S4hZATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/16_【下方了】2026.07.06/README.md",
+        "docs/16_【下方了】2026.07.06/01_工作表1.csv",
+        "docs/16_【下方了】2026.07.06/02_新增后抽卡.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/16_【下方了】2026.07.06/01_工作表1.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "wlkdyy",
+          "title": "新增后抽卡",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/16_【下方了】2026.07.06/02_新增后抽卡.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 17,
+      "docid": "e3_ATAAJgZqAKwCNGrdNeQQETBOwA1Vs",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】活动补偿",
+      "create_time": "2026-09-18 20:52:14",
+      "modify_time": "2026-10-20 10:57:24",
+      "open_time": "2026-09-20 16:34:39",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNGrdNeQQETBOwA1Vs?scode=AAcAGwdDAA8ab2gByZATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"errcode\": 850005,   \"errmsg\": \"aibot exceed tool call limit, hint: [1796870878301701498921111], from ip: 218.85.126.226, more info at https://open.work.wei"
+      ]
+    },
+    {
+      "index": 18,
+      "docid": "e3_ATAAJgZqAKwCNzeku837hQGq2izP9",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】商业化简化",
+      "create_time": "2026-09-11 09:54:37",
+      "modify_time": "2026-09-15 15:13:48",
+      "open_time": "2026-09-18 14:28:04",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNzeku837hQGq2izP9?scode=AAcAGwdDAA8GRx01sRATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870903301701448857078)\"   } }"
+      ]
+    },
+    {
+      "index": 19,
+      "docid": "e3_ATAAJgZqAKwCNTLycxNK8RRyWnNjv",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】预估模型",
+      "create_time": "2026-08-19 16:10:00",
+      "modify_time": "2026-08-19 16:10:21",
+      "open_time": "2026-08-19 17:37:19",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNTLycxNK8RRyWnNjv?scode=AAcAGwdDAA8BNtJ52gATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870928301703336395248)\"   } }"
+      ]
+    },
+    {
+      "index": 20,
+      "docid": "e3_ATAAJgZqAKwCN7XXkjM8SS0ueYIs6",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】活动数据",
+      "create_time": "2026-07-23 17:56:03",
+      "modify_time": "2026-07-24 18:47:46",
+      "open_time": "2026-07-29 11:05:48",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN7XXkjM8SS0ueYIs6?scode=AAcAGwdDAA8SB2OYgVATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870954301703395716957)\"   } }"
+      ]
+    },
+    {
+      "index": 21,
+      "docid": "e3_ATAAJgZqAKwCNZW083Ge1RouZCHsN",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】SLG基本数据",
+      "create_time": "2026-11-17 14:33:16",
+      "modify_time": "2026-11-19 15:37:07",
+      "open_time": "2026-11-19 15:18:19",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNZW083Ge1RouZCHsN?scode=AAcAGwdDAA8skM4xJOATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796870980301704065649066)\"   } }"
+      ]
+    },
+    {
+      "index": 22,
+      "docid": "e3_ATAAJgZqAKwCNwyhzu54PRpGBpo7e",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】核心资源整理",
+      "create_time": "2026-07-10 09:25:53",
+      "modify_time": "2026-07-10 09:35:59",
+      "open_time": "2026-07-13 16:46:24",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNwyhzu54PRpGBpo7e?scode=AAcAGwdDAA8KoUBhpnATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871006301703186746075)\"   } }"
+      ]
+    },
+    {
+      "index": 23,
+      "docid": "e3_ATAAJgZqAKwCNHb0Aq5CiRwuld0rc",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】9.1数据整理",
+      "create_time": "2026-09-01 10:11:01",
+      "modify_time": "2026-09-08 10:37:19",
+      "open_time": "2026-11-17 16:50:07",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNHb0Aq5CiRwuld0rc?scode=AAcAGwdDAA8EkjDdQiATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871031301704284484814)\"   } }"
+      ]
+    },
+    {
+      "index": 24,
+      "docid": "e3_ATAAJgZqAKwCNuGwY9dhORlGXd5Hv",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】支付宝考试数据对比",
+      "create_time": "2026-12-07 16:54:33",
+      "modify_time": "2026-12-08 14:30:40",
+      "open_time": "2026-12-08 14:55:33",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNuGwY9dhORlGXd5Hv?scode=AAcAGwdDAA8qRSqSyeATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871056301702770138215)\"   } }"
+      ]
+    },
+    {
+      "index": 25,
+      "docid": "e3_ATAAJgZqAKwCNX0JN8I1xT6Co4xgU",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】关卡、生态调整数据",
+      "create_time": "2026-08-03 13:55:57",
+      "modify_time": "2026-08-10 18:17:59",
+      "open_time": "2026-08-25 10:28:46",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNX0JN8I1xT6Co4xgU?scode=AAcAGwdDAA83mqCtNOATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871082301702291796329)\"   } }"
+      ]
+    },
+    {
+      "index": 26,
+      "docid": "e3_ATAAJgZqAKwCNxgzRpoPxSTy4AYk9",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】合服LTV增长",
+      "create_time": "2026-12-09 09:27:52",
+      "modify_time": "2026-12-09 10:34:15",
+      "open_time": "2026-12-09 10:35:27",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNxgzRpoPxSTy4AYk9?scode=AAcAGwdDAA8E80EyknATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/26_【下方了】合服LTV增长/README.md",
+        "docs/26_【下方了】合服LTV增长/01_工作表1.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 201,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/26_【下方了】合服LTV增长/01_工作表1.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 27,
+      "docid": "e3_ATAAJgZqAKwCNgEBiX1wrSlq1QxGt",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】2026.07.01次日流失",
+      "create_time": "2026-07-02 10:14:16",
+      "modify_time": "2026-07-14 10:13:01",
+      "open_time": "2026-11-04 10:08:09",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNgEBiX1wrSlq1QxGt?scode=AAcAGwdDAA8EZe0lnpATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871112301703985840289)\"   } }"
+      ]
+    },
+    {
+      "index": 28,
+      "docid": "e3_ATAAJgZqAKwCNIwu1k8a4SDaSx48e",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】活动数据整理",
+      "create_time": "2026-08-18 10:34:41",
+      "modify_time": "2026-10-10 15:49:53",
+      "open_time": "2026-11-17 13:32:25",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNIwu1k8a4SDaSx48e?scode=AAcAGwdDAA8TQhfiDeATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871138301702203374711)\"   } }"
+      ]
+    },
+    {
+      "index": 29,
+      "docid": "e3_ATAAJgZqAKwCNtcfL3ieERjacDfee",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】首日调整影响",
+      "create_time": "2026-07-24 17:33:34",
+      "modify_time": "2026-07-24 18:14:31",
+      "open_time": "2026-07-29 09:58:33",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNtcfL3ieERjacDfee?scode=AAcAGwdDAA8H8FRtzsATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871163301704240982106)\"   } }"
+      ]
+    },
+    {
+      "index": 30,
+      "docid": "e3_ATAAJgZqAKwCNzok10oRKSb6EDx73",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】万圣节活动数据统计",
+      "create_time": "2026-11-06 15:10:22",
+      "modify_time": "2026-11-11 18:38:51",
+      "open_time": "2026-11-17 13:32:26",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNzok10oRKSb6EDx73?scode=AAcAGwdDAA8xtMwLPmATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871189301700093390510)\"   } }"
+      ]
+    },
+    {
+      "index": 31,
+      "docid": "e3_ATAAJgZqAKwCNKiV8XCGoRBCjZmPP",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】抽卡数据整理",
+      "create_time": "2026-08-26 10:04:06",
+      "modify_time": "2026-11-14 16:17:00",
+      "open_time": "2026-10-26 10:20:48",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNKiV8XCGoRBCjZmPP?scode=AAcAGwdDAA8cVKhfyzATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871215301701253565658)\"   } }"
+      ]
+    },
+    {
+      "index": 32,
+      "docid": "e3_ATAAJgZqAKwCNFyvBmloFSSS2knYi",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】支付宝考试LTV拆解",
+      "create_time": "2026-11-27 09:29:02",
+      "modify_time": "2026-11-27 16:14:51",
+      "open_time": "2026-11-28 09:06:36",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNFyvBmloFSSS2knYi?scode=AAcAGwdDAA8HQlxIcZATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871240301701246239268)\"   } }"
+      ]
+    },
+    {
+      "index": 33,
+      "docid": "e3_ATAAJgZqAKwCNBxqaU1hORMu2QmVb",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】冷启动与正常投放对比",
+      "create_time": "2026-08-17 09:38:17",
+      "modify_time": "2026-08-17 10:44:54",
+      "open_time": "2026-09-02 18:10:50",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNBxqaU1hORMu2QmVb?scode=AAcAGwdDAA8ZlrdI28ATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871266301703062792985)\"   } }"
+      ]
+    },
+    {
+      "index": 34,
+      "docid": "e3_ATAAJgZqAKwCNRUMTVb0sSyuz6cUc",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】海岛资源获取定位",
+      "create_time": "2026-08-07 18:18:23",
+      "modify_time": "2026-08-10 11:07:44",
+      "open_time": "2026-08-24 10:09:44",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNRUMTVb0sSyuz6cUc?scode=AAcAGwdDAA82gRgeztATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871291301701959427644)\"   } }"
+      ]
+    },
+    {
+      "index": 35,
+      "docid": "e3_ATAAJgZqAKwCNX8YOYP05RpKQvySv",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】7月31日关卡调整",
+      "create_time": "2026-08-01 15:58:11",
+      "modify_time": "2026-08-01 16:26:53",
+      "open_time": "2026-08-06 14:40:13",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNX8YOYP05RpKQvySv?scode=AAcAGwdDAA8b5pGwH0ATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871317301701109468822)\"   } }"
+      ]
+    },
+    {
+      "index": 36,
+      "docid": "e3_ATAAJgZqAKwCN8FnGOe0EQlyP13qW",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】商业化LTV贡献模型",
+      "create_time": "2026-09-22 13:39:22",
+      "modify_time": "2026-11-25 17:22:18",
+      "open_time": "2026-11-27 13:30:26",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN8FnGOe0EQlyP13qW?scode=AAcAGwdDAA8BqauIlCATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871343301703444673969)\"   } }"
+      ]
+    },
+    {
+      "index": 37,
+      "docid": "e3_ATAAJgZqAKwCNhZiTBtfiTQKqJFCN",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】大R流失状态",
+      "create_time": "2026-07-16 17:57:23",
+      "modify_time": "2026-07-31 18:25:12",
+      "open_time": "2026-08-25 10:26:27",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNhZiTBtfiTQKqJFCN?scode=AAcAGwdDAA8rlTByUoATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871368301700438292439)\"   } }"
+      ]
+    },
+    {
+      "index": 38,
+      "docid": "e3_ATAAJgZqAKwCNU6wzI9wyTYOQHm4I",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】夏日海滩活动数据",
+      "create_time": "2026-09-28 10:13:01",
+      "modify_time": "2026-09-28 10:13:17",
+      "open_time": "2026-09-29 14:48:14",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNU6wzI9wyTYOQHm4I?scode=AAcAGwdDAA8RqrHbiQATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871394301703689916187)\"   } }"
+      ]
+    },
+    {
+      "index": 39,
+      "docid": "e3_ATAAJgZqAKwCNWOdCMu2BRFu1fWIR",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】大R流失监控",
+      "create_time": "2026-08-06 10:47:23",
+      "modify_time": "2026-08-06 10:47:42",
+      "open_time": "2026-08-06 11:50:19",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNWOdCMu2BRFu1fWIR?scode=AAcAGwdDAA8z57EqOjATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/39_【下方了】大R流失监控/README.md",
+        "docs/39_【下方了】大R流失监控/01_工作表1.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/39_【下方了】大R流失监控/01_工作表1.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 40,
+      "docid": "e3_ATAAJgZqAKwCN7Tcp1XFtT0WrCZTt",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】活动缩短周期影响评估",
+      "create_time": "2026-10-20 18:58:38",
+      "modify_time": "2026-10-20 19:23:45",
+      "open_time": "2026-11-12 17:08:50",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN7Tcp1XFtT0WrCZTt?scode=AAcAGwdDAA82FbwuvOATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/40_【下方了】活动缩短周期影响评估/README.md",
+        "docs/40_【下方了】活动缩短周期影响评估/01_工作表1.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 200,
+          "column_count": 33,
+          "is_hidden": false,
+          "file": "docs/40_【下方了】活动缩短周期影响评估/01_工作表1.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 41,
+      "docid": "e3_ATAAJgZqAKwCNvVFtjoorRA2YXupx",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】推送氪外影响评估",
+      "create_time": "2026-11-16 14:37:14",
+      "modify_time": "2026-12-02 16:59:34",
+      "open_time": "2026-12-07 10:21:38",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNvVFtjoorRA2YXupx?scode=AAcAGwdDAA8P9k6bBaATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/41_【下方了】推送氪外影响评估/README.md",
+        "docs/41_【下方了】推送氪外影响评估/01_分析汇总.csv",
+        "docs/41_【下方了】推送氪外影响评估/02_推送礼包付费影响整理.csv",
+        "docs/41_【下方了】推送氪外影响评估/03_推送礼包购买明细.csv",
+        "docs/41_【下方了】推送氪外影响评估/04_付费留存.csv",
+        "docs/41_【下方了】推送氪外影响评估/05_ltv.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "30ol0a",
+          "title": "分析汇总",
+          "row_count": 123,
+          "column_count": 23,
+          "is_hidden": false,
+          "file": "docs/41_【下方了】推送氪外影响评估/01_分析汇总.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "4xxqoe",
+          "title": "推送礼包付费影响整理",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/41_【下方了】推送氪外影响评估/02_推送礼包付费影响整理.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "fmj70f",
+          "title": "推送礼包购买明细",
+          "row_count": 391,
+          "column_count": 44,
+          "is_hidden": false,
+          "file": "docs/41_【下方了】推送氪外影响评估/03_推送礼包购买明细.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "c2pusf",
+          "title": "付费留存",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/41_【下方了】推送氪外影响评估/04_付费留存.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "q07iae",
+          "title": "ltv",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/41_【下方了】推送氪外影响评估/05_ltv.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 42,
+      "docid": "e3_ATAAJgZqAKwCNTaQyK65VRKaAw2eC",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】诡宝战力提升粗估",
+      "create_time": "2026-07-15 15:05:26",
+      "modify_time": "2026-07-20 15:58:45",
+      "open_time": "2026-07-16 11:21:53",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNTaQyK65VRKaAw2eC?scode=AAcAGwdDAA8ZULSPJQATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/42_【下方了】诡宝战力提升粗估/README.md",
+        "docs/42_【下方了】诡宝战力提升粗估/01_工作表1.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 200,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/42_【下方了】诡宝战力提升粗估/01_工作表1.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 43,
+      "docid": "e3_ATAAJgZqAKwCN03W6K0sCSS2qq0XT",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】前30日英雄升星分布",
+      "create_time": "2026-09-09 17:11:05",
+      "modify_time": "2026-09-09 18:22:04",
+      "open_time": "2026-09-10 17:54:59",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN03W6K0sCSS2qq0XT?scode=AAcAGwdDAA8nntTwB0ATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/43_【下方了】前30日英雄升星分布/README.md",
+        "docs/43_【下方了】前30日英雄升星分布/01_工作表1.csv",
+        "docs/43_【下方了】前30日英雄升星分布/02_工作表2.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "工作表1",
+          "row_count": 2403,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/43_【下方了】前30日英雄升星分布/01_工作表1.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "hy9ehm",
+          "title": "工作表2",
+          "row_count": 200,
+          "column_count": 27,
+          "is_hidden": false,
+          "file": "docs/43_【下方了】前30日英雄升星分布/02_工作表2.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 44,
+      "docid": "e3_ATAAJgZqAKwCNCj9TxymxQ8yB06Dl",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】进阶签到&光暗延长效果",
+      "create_time": "2026-10-23 09:36:43",
+      "modify_time": "2026-10-23 14:45:50",
+      "open_time": "2026-11-17 13:32:25",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNCj9TxymxQ8yB06Dl?scode=AAcAGwdDAA8tnwVuMGATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/44_【下方了】进阶签到&光暗延长效果/README.md",
+        "docs/44_【下方了】进阶签到&光暗延长效果/01_分日购买表.csv",
+        "docs/44_【下方了】进阶签到&光暗延长效果/02_光暗升星计划.csv",
+        "docs/44_【下方了】进阶签到&光暗延长效果/03_角色留存.csv",
+        "docs/44_【下方了】进阶签到&光暗延长效果/04_角色LTV情况.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "分日购买表",
+          "row_count": 1726,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/44_【下方了】进阶签到&光暗延长效果/01_分日购买表.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "5s56ot",
+          "title": "光暗升星计划",
+          "row_count": 151,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/44_【下方了】进阶签到&光暗延长效果/02_光暗升星计划.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "0rwqx3",
+          "title": "角色留存",
+          "row_count": 199,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/44_【下方了】进阶签到&光暗延长效果/03_角色留存.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "8n38f8",
+          "title": "角色LTV情况",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/44_【下方了】进阶签到&光暗延长效果/04_角色LTV情况.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 45,
+      "docid": "e3_ATAAJgZqAKwCN1GQwjiQXRGCYxy15",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】9.21周-调整效果复盘",
+      "create_time": "2026-09-22 17:05:41",
+      "modify_time": "2026-10-23 13:44:32",
+      "open_time": "2026-11-12 17:15:30",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN1GQwjiQXRGCYxy15?scode=AAcAGwdDAA8MHT2B1kATAAJgZqAKw",
+      "status": "ok",
+      "files": [
+        "docs/45_【下方了】9.21周-调整效果复盘/README.md",
+        "docs/45_【下方了】9.21周-调整效果复盘/01_活动效果.csv",
+        "docs/45_【下方了】9.21周-调整效果复盘/02_三系_光暗升星计划.csv",
+        "docs/45_【下方了】9.21周-调整效果复盘/03_广点通倍率差距.csv",
+        "docs/45_【下方了】9.21周-调整效果复盘/04_外挂影响.csv",
+        "docs/45_【下方了】9.21周-调整效果复盘/05_工作表1.csv"
+      ],
+      "sheets": [
+        {
+          "index": 1,
+          "sheet_id": "BB08J2",
+          "title": "活动效果",
+          "row_count": 191,
+          "column_count": 28,
+          "is_hidden": false,
+          "file": "docs/45_【下方了】9.21周-调整效果复盘/01_活动效果.csv",
+          "note": ""
+        },
+        {
+          "index": 2,
+          "sheet_id": "lzurv7",
+          "title": "三系_光暗升星计划",
+          "row_count": 204,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/45_【下方了】9.21周-调整效果复盘/02_三系_光暗升星计划.csv",
+          "note": ""
+        },
+        {
+          "index": 3,
+          "sheet_id": "f1f8i1",
+          "title": "广点通倍率差距",
+          "row_count": 200,
+          "column_count": 25,
+          "is_hidden": false,
+          "file": "docs/45_【下方了】9.21周-调整效果复盘/03_广点通倍率差距.csv",
+          "note": ""
+        },
+        {
+          "index": 4,
+          "sheet_id": "bua5m7",
+          "title": "外挂影响",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/45_【下方了】9.21周-调整效果复盘/04_外挂影响.csv",
+          "note": ""
+        },
+        {
+          "index": 5,
+          "sheet_id": "dywv4w",
+          "title": "工作表1",
+          "row_count": 200,
+          "column_count": 26,
+          "is_hidden": false,
+          "file": "docs/45_【下方了】9.21周-调整效果复盘/05_工作表1.csv",
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "index": 46,
+      "docid": "e3_ATAAJgZqAKwCNjiYcLvF9T1yKD44C",
+      "doc_type": "sheet",
+      "doc_name": "【下方了】前7日新人特惠挡位分布",
+      "create_time": "2026-10-15 17:30:50",
+      "modify_time": "2026-10-15 17:56:42",
+      "open_time": "2026-11-12 17:17:03",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNjiYcLvF9T1yKD44C?scode=AAcAGwdDAA82FWV1k1ATAAJgZqAKw",
+      "status": "error",
+      "files": [],
+      "sheets": [],
+      "notes": [
+        "sheet get errcode=-1 errmsg=rc=1 {   \"error\": {     \"code\": 640459,     \"message\": \"当前用户通过机器人获取文档内容已超过当日最大次数限制 (callid: 1796871470301702105169013)\"   } }"
+      ]
+    }
+  ],
+  "other_body_matched_docs": [
+    {
+      "docid": "e3_ATAAJgZqAKwCNI00OQtliRSmjV0Ax",
+      "doc_type": "sheet",
+      "doc_name": "【暴弹飞射】战力主线海岛数据",
+      "create_time": "2026-09-20 15:26:11",
+      "modify_time": "2026-09-21 12:02:48",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNI00OQtliRSmjV0Ax?scode=AAcAGwdDAA8KApmaKXATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNFwxruwP1QZmliitF",
+      "doc_type": "sheet",
+      "doc_name": "【数据分析】流程-倍特",
+      "create_time": "2026-08-04 10:09:47",
+      "modify_time": "2026-12-07 10:21:29",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNFwxruwP1QZmliitF?scode=AAcAGwdDAA8O19Vjq1ATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNJGygbIDyS4uZ1lGz",
+      "doc_type": "sheet",
+      "doc_name": "全游戏配置映射",
+      "create_time": "2026-07-24 14:18:08",
+      "modify_time": "2026-12-04 17:36:01",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNJGygbIDyS4uZ1lGz?scode=AAcAGwdDAA8egdaGhhATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNW5CmhISPRBGJi0Nw",
+      "doc_type": "sheet",
+      "doc_name": "【倍特】礼包分类维护",
+      "create_time": "2026-07-13 17:52:40",
+      "modify_time": "2026-07-29 12:48:11",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNW5CmhISPRBGJi0Nw?scode=AAcAGwdDAA8lMdskjUATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNfzsMkg1UT804CO0v",
+      "doc_type": "sheet",
+      "doc_name": "【私域需求】网易AI标签SQL",
+      "create_time": "2026-09-20 11:38:25",
+      "modify_time": "2026-09-20 11:39:05",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNfzsMkg1UT804CO0v?scode=AAcAGwdDAA8rEtlYqYATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNHW1vwrfDRzWWurg0",
+      "doc_type": "sheet",
+      "doc_name": "【别推我的塔】首测数据总结",
+      "create_time": "2026-11-27 13:30:57",
+      "modify_time": "2026-11-30 18:19:27",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNHW1vwrfDRzWWurg0?scode=AAcAGwdDAA83AH5dLOATAAJgZqAKw"
+    },
+    {
+      "docid": "w3_ATAAJgZqAKwCNr0gHpkjfSXKfrHJt",
+      "doc_type": "doc",
+      "doc_name": "【别推我的塔】数据结论草稿",
+      "create_time": "2026-11-28 09:40:44",
+      "modify_time": "2026-11-30 15:41:59",
+      "url": "https://doc.weixin.qq.com/doc/w3_ATAAJgZqAKwCNr0gHpkjfSXKfrHJt?scode=AAcAGwdDAA8eFp1AHYATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNvfOJ8EyvSzK8cMPg",
+      "doc_type": "sheet",
+      "doc_name": "【暴弹飞射】8.24测试",
+      "create_time": "2026-08-27 11:52:38",
+      "modify_time": "2026-10-06 23:54:53",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNvfOJ8EyvSzK8cMPg?scode=AAcAGwdDAA8vp17H31ATAAJgZqAKw"
+    },
+    {
+      "docid": "w3_ATAAJgZqAKwCNsbV01fwDRnyN5Wom",
+      "doc_type": "doc",
+      "doc_name": "【步步】私域标签SQL",
+      "create_time": "2026-09-20 11:41:37",
+      "modify_time": "2026-09-20 14:59:14",
+      "url": "https://doc.weixin.qq.com/doc/w3_ATAAJgZqAKwCNsbV01fwDRnyN5Wom?scode=AAcAGwdDAA8VYyZs6PATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNfJCVcctMSoWILDva",
+      "doc_type": "sheet",
+      "doc_name": "【暴弹飞射】主线重复挑战情况",
+      "create_time": "2026-09-09 22:25:23",
+      "modify_time": "2026-09-09 22:30:01",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNfJCVcctMSoWILDva?scode=AAcAGwdDAA8tPdcjv3ATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCN0wJZO6waQ0uXy9Qa",
+      "doc_type": "sheet",
+      "doc_name": "APP数据",
+      "create_time": "2026-10-15 18:06:23",
+      "modify_time": "2026-10-15 18:34:54",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN0wJZO6waQ0uXy9Qa?scode=AAcAGwdDAA8zS3v225ATAAJgZqAKw"
+    },
+    {
+      "docid": "w3_ATAAJgZqAKwCN25CJpqqqQkanGauv",
+      "doc_type": "doc",
+      "doc_name": "无标题文档",
+      "create_time": "2026-06-12 10:46:23",
+      "modify_time": "2026-06-12 10:48:37",
+      "url": "https://doc.weixin.qq.com/doc/w3_ATAAJgZqAKwCN25CJpqqqQkanGauv?scode=AAcAGwdDAA8ryZIpT2ATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCN9rkLhQ9tTgSdTE1U",
+      "doc_type": "sheet",
+      "doc_name": "数数用量预估",
+      "create_time": "2026-09-16 10:41:03",
+      "modify_time": "2026-09-16 15:34:29",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCN9rkLhQ9tTgSdTE1U?scode=AAcAGwdDAA8Nz1Htc3ATAAJgZqAKw"
+    },
+    {
+      "docid": "c2_AAcAGwdDAA8AKUAuwZ8APwCN041xMUmLj_fork_ans_1",
+      "doc_type": null,
+      "doc_name": "王斌的倍特周报(07-13)",
+      "create_time": "2026-07-13 18:10:59",
+      "modify_time": "2026-07-13 18:11:35",
+      "url": "https://doc.weixin.qq.com/forms/j/AAcAGwdDAA8AKUAuwZ8APwCN041xMUmLj_fork?page=5&_cef_tabid_=e0f0d6f1780e65d8c8f518ee2b6cc377#/journal-answer/1?journaluuid=MQsV3fxqoxrhkX6GWLGy5WqDFhM7LUwsytf6Z3YHcjheAxpJQHbtya43yYYzrbo5e"
+    },
+    {
+      "docid": "c2_AAcAGwdDAA8AKUAuwZ8APwCNseAuHWEHj_fork_ans_4",
+      "doc_type": null,
+      "doc_name": "王斌的倍特周报(07-08)",
+      "create_time": "2026-07-08 16:03:37",
+      "modify_time": "2026-07-08 16:03:37",
+      "url": "https://doc.weixin.qq.com/forms/j/AAcAGwdDAA8AKUAuwZ8APwCNseAuHWEHj_fork?page=5&_cef_tabid_=d2a13e726c31318c759cf604d3202afb#/journal-answer/4?journaluuid=MQsV3fxqoxrhkX6GWLGy5aPPaQxT1gzbFtrL1fxyxKz859CdZHPSX8CDJoAXznfpm"
+    },
+    {
+      "docid": "c2_AAcAGwdDAA8AKUAuwZ8APwCNVIT9yAAYj_fork_ans_3",
+      "doc_type": null,
+      "doc_name": "王斌的倍特周报(06-29)",
+      "create_time": "2026-06-29 16:01:02",
+      "modify_time": "2026-06-29 16:01:02",
+      "url": "https://doc.weixin.qq.com/forms/j/AAcAGwdDAA8AKUAuwZ8APwCNVIT9yAAYj_fork?page=5&_cef_tabid_=ae425c9de746cc737eb9a24a374b9515#/journal-answer/3?journaluuid=MQsV3fxqoxrhkX6GWLGy5dLeDB3JJ8ShKcJyvNhwyWxkJTRPSgfjYoWBqB7YQzEWW"
+    },
+    {
+      "docid": "c2_AAcAGwdDAA8AKUAuwZ8APwCNEIAzVSlVj_fork_ans_12",
+      "doc_type": null,
+      "doc_name": "王斌的倍特周报(06-06)",
+      "create_time": "2026-06-06 12:58:12",
+      "modify_time": "2026-06-06 12:58:12",
+      "url": "https://doc.weixin.qq.com/forms/j/AAcAGwdDAA8AKUAuwZ8APwCNEIAzVSlVj_fork?page=5&_cef_tabid_=314c83a7f55b7cd47bf1e5719c1e769a#/journal-answer/12?journaluuid=MQsV3fxqoxrhkX6GWLGy5cB5gGcdygA4GPHFQnT3PHcr9ViMC7V1V5e5z5wZ7avFt"
+    },
+    {
+      "docid": "w3_ATAAJgZqAKwCNLeDziBBdRi2oEJP0",
+      "doc_type": "doc",
+      "doc_name": "试用期OKR",
+      "create_time": "2026-06-01 15:51:34",
+      "modify_time": "2026-06-01 16:22:11",
+      "url": "https://doc.weixin.qq.com/doc/w3_ATAAJgZqAKwCNLeDziBBdRi2oEJP0?scode=AAcAGwdDAA8WpYLbgMATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNKgap9bUTTRusF0W0",
+      "doc_type": "sheet",
+      "doc_name": "【弯月勇者】关卡数据整理参考",
+      "create_time": "2026-10-29 17:11:19",
+      "modify_time": "2026-10-29 17:49:16",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNKgap9bUTTRusF0W0?scode=AAcAGwdDAA82ARvxznATAAJgZqAKw"
+    },
+    {
+      "docid": "e3_ATAAJgZqAKwCNy12SzdSCRRGJSIP0",
+      "doc_type": "sheet",
+      "doc_name": "【暴弹飞射】7月测试数据",
+      "create_time": "2026-07-22 17:33:12",
+      "modify_time": "2026-09-15 14:57:59",
+      "url": "https://doc.weixin.qq.com/sheet/e3_ATAAJgZqAKwCNy12SzdSCRRGJSIP0?scode=AAcAGwdDAA8VuQTX1fATAAJgZqAKw"
+    }
+  ]
+}
