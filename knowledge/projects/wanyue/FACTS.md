@@ -24,6 +24,9 @@ last_verified: 2026-12-14
 | 5测 | 2026-12-01 ~ 2026-12-04 | 抖音小游戏 | `bytedance` | `3057315` |
 
 - 说明：前 4 次测试均为微信小游戏（`channel_id='3057310'`），第 5 次测试为抖音小游戏（`channel_id='3057315'`），五次测试的投放媒体均为 `ad_platform='bytedance'`。
+- **内充与付费项口径（2026-12-14 用户确认）**：
+  - 现金充值（`pay_log.payment > 0`）无内充号，内充仅走代币（`token_payment`）。
+  - 付费项目/礼包分析默认关联商品维表 `ta_ext.product_id_44`（字段：`product_id`、`product_name`、`price`、`limit_type`、`limit_num`、`product_type_one`、`product_type_two`），**剔除代金券**（`product_type_two <> '代金券'`），并采用**现金优先 + 代币实际消费**口径（`payment > 0` 取 `payment/100`，否则 `token_payment > 0` 取 `token_payment/100`）。
 - 参考分析 SQL：[1测~5测开服 D1~D14 分层 LTV/留存/滚服 SQL](../../../sql/wanyue_test1_to_5_open_day_d14_ltv_retention_roll_v44.sql)。
 
 ## 激活登录埋点（2026-12-01 起）
