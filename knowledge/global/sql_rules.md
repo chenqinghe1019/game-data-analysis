@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-12-09
+last_verified: 2026-12-15
 
 ## 基础
 - 方言：TrinoSQL。
@@ -64,3 +64,9 @@ last_verified: 2026-12-09
 - **合服区间不加权标记**：按区服批次分组看 S2/S3 合服影响时，不用“加权平均合服天数”只标单个 15 天窗口（会掩盖跨区间的受影响区服）；应保留 `S2/S3合服天数范围`（如 `D88~D101`），并对**所有包含合服区服的 15 天节点**均打上 `S2合服区间` / `S3合服区间` / `S2&S3合服区间` 标记。
 - **剩余活跃付费人数口径**：节点当天有 `in_out_log` 登录，且截至当天（含当天）历史累计有过 `pay_log`（`payment > 0`）的去重人数。
 - **未到来节点活跃为 0 的口径**：为展示未成熟累计 LTV 将最大观察节点向上取整到 15 的倍数（`CEIL(已开服天数 / 15.0) * 15`）时，尚未到达的终点当天留存与剩余活跃付费人数为 `0` 属正常现象，解读时结合 `成熟情况` 区分。可复用 SQL 见 `sql/xiafangle_s2_s3_merge_ltv_retention.sql`。
+
+## 流失与分段回流 SQL 通用模式（2026-12-15）
+- **固定流失资格窗，避免终生累计流失接近 100% 不可比**：按首次登录周/日统计流失与回流时，若按“全历史任意时刻连续 7 天未登录”定义流失，数学上等价于 `1 - 长期留存率`，老周必然接近 `98%~99.9%` 且不同周龄不可横向对比；应按业务约定锁定固定流失窗口（如“新增 D1~D30 内流失”，`login_date <= date_add('day', 29, first_login_date)`）作为统一分母。
+- **区分“流失后 N 天内回流”与“断登满 N 天后回流”**：若业务要看 30~59 日 / 60 日以上回流，须直接按相邻登录间隔 `date_diff('day', login_date, next_login_date)` 分段（`BETWEEN 30 AND 59` / `>= 60`），避免把仅断登 8~29 天就回归的玩家误算为 30 日回流；在 D1~D30 窗口内，同一玩家至多只能触发一次 `>= 30` 天断登（因 `D1 + 30 = D31 > D30`），用同分区窗口 `min(login_date) OVER (PARTITION BY 玩家)` 与 `lead(login_date)` 即可保证三类状态互斥且严格加总。
+- **整周成熟门槛**：按自然周（`date_trunc('week', first_login_date)`）汇总时，必须以该周最后一天（`week_start + 6`）叠加目标窗口判断整周成熟（例如 D30 + 7 天流失确认用 `week_start + 42 <= 昨日`，D30 + 59 天回流成熟用 `week_start + 94 <= 昨日`），未成熟周对应列输出 `NULL`，防止末尾半截周出现 `11.9%` / `0%` 的假低值。
+- **单次扫描多口径对照核查**：当流失/留存比例疑似异常时，可在同一次事件表扫描中按事件/字段打标，并用 `min(CASE WHEN 标记 = 1 THEN login_date END) OVER (PARTITION BY 玩家 ORDER BY login_date ASC ROWS BETWEEN 1 FOLLOWING AND UNBOUNDED FOLLOWING)` 求各口径的下一登录日，一次查询同时对比数据源漏报与口径差异。参考模板：`sql/check_xiafangle_7d_churn_anomaly_v41.sql`。

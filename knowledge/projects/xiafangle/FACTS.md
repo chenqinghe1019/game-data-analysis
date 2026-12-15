@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-12-08
+last_verified: 2026-12-15
 
 ## 基础
 - 项目：下方了
@@ -91,6 +91,16 @@ active_channel 本身在端包池且行为渠道在端包池 → 端包用户。
 - 流失：距今 >=3 天未登录。
 - 介入门槛：总付费 >=5000。
 - 大R专题：累充 >=100000。
+
+## 新增 30 日内流失及 30~59 日 / 60 日以上回流口径（2026-12-15）
+- **适用范围**：项目 41 微信小游戏（关联去重后的 `ta_ext.channel_id_41`，`channel_name = '微信小游戏'` / `3056211`）买量归因人群（`ad_platform` 非空且非空字符串，排除 `natural` / `自然量`；`active_channel` 与 `ad_platform` 均取同一 `nb_open_id` 最早创角角色的用户表属性），按 `nb_open_id` 全局首次登录自然周（周一至周日）统计。
+- **线上核验结论（2026-12-15）**：`ta.v_event_41` 的 `in_out_log` 不存在 `domain IS NULL` 漏数，与不限事件 `domain` 及三事件并集（`ta_mg_show` / `active_log` / `in_out_log`）结果基本一致，可直接用 `in_out_log`（`domain = 'release'`）判活跃与首登。
+- **目标群体与互斥加总**：固定以新增后 30 日内（`D1~D30`，即 `login_date <= first_login_date + 29`）流失掉的玩家为总群体，剔除 8~29 天短期断登被误算为回流，严格满足 `新增30日内流失人数 = 流失后再没登录人数 + 30至59日回流人数 + 60日以上回流人数`：
+  - `30至59日回流`：D1~D30 内末次登录后，间隔 `30~59` 天再次登录；
+  - `60日以上回流`：D1~D30 内末次登录后，间隔 `>= 60` 天再次登录；
+  - `流失后再没登录`：未发生上述 D1~D30 内 `>= 30` 天断登回流，且全局最后一次登录落在 D1~D30 内并连续满 7 天（`last_login_date + 7 <= 昨日`）再未登录。
+- **整周成熟门槛**：以周日 `week_end = week_start + 6` 的 D30（`week_start + 35`）为基准：`week_start + 42 <= 昨日` 才输出新增 30 日内流失人数与占比；`week_start + 94 <= 昨日` 才输出 `30至59日回流占比`；`week_start + 95 <= 昨日` 才输出 `60日以上回流占比` 与 `30日及以上回流总占比`；未成熟周输出 `NULL`。
+- **可复用 SQL**：主脚本 [xiafangle_wx_ad_nb_openid_d30_churn_30_60_return_weekly_v41.sql](../../../sql/xiafangle_wx_ad_nb_openid_d30_churn_30_60_return_weekly_v41.sql)；多口径单扫核查模板 [check_xiafangle_7d_churn_anomaly_v41.sql](../../../sql/check_xiafangle_7d_churn_anomaly_v41.sql)。
 
 ## 前期流失行为排查与滚服对比口径（2026-12-04 / 2026-12-08）
 - **支付宝小游戏关联**：`channel_id = '3056220'`；渠道关联前先标准化去小数（避免 `3056220` vs `3056220.0` 匹配失败），用户维度按 `#account_id` 关联。
