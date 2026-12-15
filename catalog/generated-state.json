@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "d7d51884470cd8be19312e675c75c507812d01a019f5dec5e2aa5edb7e8973b6",
+  "sourceFingerprint": "308c23bf7c0f15c1a23799721a1e484f3487bb6ac1ce5818f481d3be45df87d5",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -22,11 +22,11 @@
     ".codex/skills/daily-report-screenshot/references/rendering.md": "2bf90143e9e8829b9b44bf8cf7356a32e714236013807ca8d3847929e43d60bd",
     ".codex/skills/game-data-analysis-analyst/SKILL.md": "3967817f7b4c348190d16eb02ba5d373d971e758d60caee304fef85e62ff3c31",
     ".codex/skills/game-data-analysis-analyst/agents/openai.yaml": "c9e5e5bdee270f36ebe522c726025e51b7afe111a10466b17b31ad0e646f3f09",
-    ".codex/skills/game-data-analysis-analyst/references/analysis-lessons.md": "aa616c7e25128129ca8039f25e51589b9fe602d33384a09fc713b13f6daddeb2",
-    ".codex/skills/game-data-analysis-analyst/references/analysis-review-checklist.md": "db3761afb4668a97b946be68d233e176f7cc4c188206e9e5bee145d1db60f80a",
+    ".codex/skills/game-data-analysis-analyst/references/analysis-lessons.md": "02a53b2bf95b3356c174ecfa1e859bba53289333659f176a844c10f3cd903669",
+    ".codex/skills/game-data-analysis-analyst/references/analysis-review-checklist.md": "6078999974d1b3ba9bec0803b19b2f9fec60b656cd0704ad36e947d658a3cd7f",
     ".codex/skills/game-data-sql-analyst/SKILL.md": "b2fe7fa535b086ccdbaf2fafb762b686bf244f106029f6a11efc56206fdc870b",
     ".codex/skills/game-data-sql-analyst/agents/openai.yaml": "29ad64848b1a2727533665a73f031b8a6b546b39c7e0b9458fdf1a56b4c47948",
-    ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "e9e79f8864ee55a449385a53201be8892b99e3a05c51fbee31464776533cb28a",
+    ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "ea40eb54319207f70bb5c05eaaa009d29759121d07234de25a92ff4ba02dc7a6",
     ".codex/skills/thinkingdata-analysis/SKILL.md": "78c588e0315a691ee5ea1623c08cdbf2c2643b665e443c445aef765a320bbfb6",
     ".codex/skills/thinkingdata-analysis/references/export-tools.md": "538bed967b8a4f96867ea9adef7ad256b44658f3328a17a748b46b36b4778d99",
     ".codex/skills/thinkingdata-analysis/references/retention.md": "218c41fc9e3596902414d1414b81c63c0b603f30640a210acd10006e630fd424",
@@ -49,7 +49,7 @@
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "7e1afab499f11f8f2dcf5a12bf9fcc4cfc659d86260389a75d9362fbf0590557",
     "knowledge/CANONICAL_INDEX.md": "8504cce1aaa565852d06f9b3ac66608d123e991720f70c1ed776e5745399bdae",
-    "knowledge/global/analysis_method.md": "ae5c1f81bba5cf66b282be8402caa9cc4e36baa9696fd3581d0c8fc61d56983c",
+    "knowledge/global/analysis_method.md": "25655ef06965f97d3a5ec4a96eb4e793981c9bacc2d454b2dc77a6a7ea38fa21",
     "knowledge/global/metric_definitions.md": "a413bf39038bb274469bb049b8a9b1a1a938370422c82d2701e30af2c98575d3",
     "knowledge/global/payment_policy.md": "2d65aa7ca7d7bd62b96d0628cb632ab28cc6415225162ae87ddc7d9c8f221f61",
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
@@ -155,15 +155,15 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "25b7a54235184704f7c9dc16ac23648e4d1b76f19b40ab8984fd6cb4cb71bb5c",
+      "sha256": "1477c34283b40cddc63d55bebbe4801ac2c3b960662cf2af9717d3e9fa58712e",
       "files": 42,
-      "bytes": 220063
+      "bytes": 223933
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "ed0a35cd9b299c9fa66ba053905efb505a76f28b89f571124dbd64bbc9d52c8a",
+      "sha256": "8b2487f8f68f8dbc1b9647e3bbfb2f5fb9237cfa6524c050edca647d296e8d5b",
       "files": 21,
-      "bytes": 111602
+      "bytes": 113672
     }
   ]
 }

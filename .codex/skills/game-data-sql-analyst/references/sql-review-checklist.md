@@ -35,6 +35,7 @@ Use this checklist before returning any final SQL from `game-data-sql-analyst`.
 - [ ] Payment tier boundaries match the current project/topic rule.
 - [ ] Retention, participation, purchase rate, pass rate, ARPU, ARPPU, LTV, and share metrics use the intended population.
 - [ ] Churn & return queries distinguish fixed-window churn (e.g., D1–D30 churn) from lifetime cumulative churn, and confirm whether 30d/60d return means absence gap `30–59d / 60d+` (excluding 8–29d short returns) with mutually exclusive additive buckets.
+- [ ] Cross-project LTV comparisons align payment scope (pure cash `payment > 0` vs token-inclusive consumption) and explicitly separate D30 vs D60 mature denominators.
 
 ## 5. Payments and units
 
@@ -51,6 +52,7 @@ Use this checklist before returning any final SQL from `game-data-sql-analyst`.
 - [ ] Current cluster tables and historical tag tables use the correct identifier rule.
 - [ ] `LEFT JOIN` vs `INNER JOIN` does not unintentionally change the denominator.
 - [ ] Join multiplicity will not duplicate payment or player counts.
+- [ ] Hero ownership/star reconstruction matches both Chinese `heroname` and numeric `heroid` against `role_id` via project hero dim table, and excludes internal test clusters when analyzing lineup or growth.
 
 ## 7. Trino / ThinkingData correctness
 

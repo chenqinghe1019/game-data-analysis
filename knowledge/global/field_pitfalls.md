@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-10-08
+last_verified: 2026-12-15
 
 ## 高频易错
 - 下方了主线开始：battle_star，不是 battle_start。
@@ -16,6 +16,8 @@ last_verified: 2026-10-08
 - 文本缺失统一“未获取”，不要混用“未知”“未填写”。
 - COALESCE 不能混 varchar 与 integer。
 - role_id 不等于英雄名/英雄ID。
+- 下方了英雄事件（`role_obtain_log` / `role_upstar_log` / `role_back_star_log` / `role_lost_log`）中的 `role_id` 既可能存英雄中文名也可能存数字 `heroid`，关联 `ta_ext.heroid_41` 时需同时兼容名称与数字 ID。
+- 下方了 `battle_star` 不自带 `season` 字段，按赛季拆解上阵时不可直接取 `battle_star.season`，需由 `pay_log.season` 按开服日定位 S2/S3 切换日期后再按事件日切分。
 - battle_uid 需要与账号联合去重时，使用 #account_id + battle_uid。
 - 在线时长需按项目指定事件；不能跨项目默认使用同一字段。
 - invite_log.success 的业务含义按项目已确认规则使用，不按字段名直觉解释。

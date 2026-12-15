@@ -102,6 +102,24 @@ active_channel 本身在端包池且行为渠道在端包池 → 端包用户。
 - **整周成熟门槛**：以周日 `week_end = week_start + 6` 的 D30（`week_start + 35`）为基准：`week_start + 42 <= 昨日` 才输出新增 30 日内流失人数与占比；`week_start + 94 <= 昨日` 才输出 `30至59日回流占比`；`week_start + 95 <= 昨日` 才输出 `60日以上回流占比` 与 `30日及以上回流总占比`；未成熟周输出 `NULL`。
 - **可复用 SQL**：主脚本 [xiafangle_wx_ad_nb_openid_d30_churn_30_60_return_weekly_v41.sql](../../../sql/xiafangle_wx_ad_nb_openid_d30_churn_30_60_return_weekly_v41.sql)；多口径单扫核查模板 [check_xiafangle_7d_churn_anomaly_v41.sql](../../../sql/check_xiafangle_7d_churn_anomaly_v41.sql)。
 
+## 英雄持有星级、上阵率与赛季排期对标口径（2026-12-15）
+- **英雄维表与实例星级还原**：
+  - 英雄配置表：`ta_ext.heroid_41`（`heroid`、`heroname`、`star` 初始星级；已确认赛季英雄 ID：萱萱 `5031`、雅典娜 `4031`；光暗传说+ 满星上限 `14` 星）。
+  - 真实持有与窗口最高星级：基于 `role_obtain_log`（`init_star`）、`role_upstar_log`（`nstar`）、`role_back_star_log`（`nstar`）与 `role_lost_log` 按实例 `ins_id` 回溯；事件表 `role_id` 可能存中文名或数字 `heroid`，须同时兼容 `TRIM(CAST(role_id AS VARCHAR)) = heroname` 与 `TRY_CAST(role_id AS BIGINT) = heroid`。
+  - 阵容与养成统计默认按 `#user_id` 剔除内充用户分群 `ta.user_result_cluster_41`（`cluster_name = 'cohort_20260705_114557'`）。
+- **赛季切分与上阵率分母**：
+  - `battle_star` 不自带 `season` 字段，按开服日（`DATE(server_open_time)`）划分赛季时，可由 `pay_log` 中 `TRY_CAST(season AS DOUBLE) IN (2.0, 3.0)` 的最早事件日定位各开服日进入 S2/S3 的切换日期，再解析 `battle_array` 取上阵英雄及星级。
+  - 角色维度英雄上阵率 = 该赛季至少上阵过该英雄的去重角色数 ÷ 该赛季战斗活跃角色总数；分母包含未付费获取该英雄的玩家，低上阵率需结合同期付费率/拥有率拆清“获取意愿/门槛”与“星级养成深度”，不能直接归因为“上阵意愿不足”。
+- **纯现金 vs 消费双口径边界与排期节奏**：
+  - 跨项目对标《一步两步》（项目 22）计算 LTV 阶梯倍率与中大 R ARPU 时，采用两边一致的**纯现金充值口径**（`pay_log.payment > 0`，`/100` 转元，不含 `token_payment`、不剔除代金券充值）；其中下方了「遗迹探秘」对应一步两步第 7 天起的「遗迹探宝」。
+  - 分析下方了内部排期活动/英雄对各生命周期节点阶梯倍率的真实贡献时，采用**消费口径**（剔除 `product_type_two = '代金券'`，现金优先否则取 `token_payment / 100`），按目标节点互斥汇总使每段全部小类贡献之和 = `100.0%`，且英雄本体后续窗口的升星/补星包（如 `萱萱升星`、`萱萱补星包`）需单拆对账。
+  - 排期节奏参照：`2026-09-19` 起开服由 6 天轮 / 32~42 天进 S2（**前置前**）切为 5 天轮 / 25~31 天进 S2（**S2前置后**）；`2026-10-19` 起新 5 天排期轮次为 `抓小诡(D6-10)` → `遗迹探秘(D11-15)` → `萱萱(D15-21)+诡市寻宝(D16-20)` → `诡橱秘宝(D21-25)` → `灵异海鲜(D26-30)` 衔接 S2 雅典娜。
+- **可复用 SQL**：
+  - 跨项目纯现金 D1~D60 LTV 与倍率对标：[xiafangle_vs_bubu_ltv_ladder_d1_d60_cash_v41_v22.sql](../../../sql/xiafangle_vs_bubu_ltv_ladder_d1_d60_cash_v41_v22.sql)
+  - 排期活动分阶段阶梯倍率贡献拆解：[xiafangle_schedule_event_stage_ltv_contrib_v41.sql](../../../sql/xiafangle_schedule_event_stage_ltv_contrib_v41.sql)
+  - 英雄窗口持有最高星级 VIP 分位（P25~P95）与满星饱和度：[xiafangle_hero_window_star_percentile_by_vip_v41.sql](../../../sql/xiafangle_hero_window_star_percentile_by_vip_v41.sql)
+  - 跨项目中大 R（D1>100）纯现金 D1~D30 ARPU 与付费项拆解：[bubu_vs_xiafangle_mid_high_r_d1_d30_cash_v41_v22.sql](../../../sql/bubu_vs_xiafangle_mid_high_r_d1_d30_cash_v41_v22.sql)
+
 ## 前期流失行为排查与滚服对比口径（2026-12-04 / 2026-12-08）
 - **支付宝小游戏关联**：`channel_id = '3056220'`；渠道关联前先标准化去小数（避免 `3056220` vs `3056220.0` 匹配失败），用户维度按 `#account_id` 关联。
 - **流失行为事件过滤与明细提取**：
