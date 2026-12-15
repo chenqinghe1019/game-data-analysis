@@ -11,6 +11,11 @@ Features (stdlib + openpyxl only, no pandas required):
    table (100% node sum assertions + raw CSV appendix).
 5. build_hero_percentile_sheet(): side-by-side 2-hero VIP raw-level star percentile
    (P25/P50/P75/P90) and max-star saturation comparison sheet + raw CSV appendix.
+6. build_timeline_gantt_sheet(): View 1 ("LTV&活动") unified day-axis timeline
+   aligning retention decay diff + LTV/multiplier/step-multiplier diff + Gantt schedule.
+7. build_mirrored_stage_matrix_sheet(): View 2 mirrored benchmark-vs-target stage
+   payment heatmap anchored by step/cum multipliers & revenue, supporting 4 metric modes
+   (share / ltv_delta / mult_delta / cum_mult_delta) + focus-stage sort & black box.
 
 CLI usage:
     python scripts/xlsx_diagnosis_kit.py --self-test
@@ -20,6 +25,10 @@ CLI usage:
     python scripts/xlsx_diagnosis_kit.py node-contrib \\
         --csv stage_contrib.csv --config nodes.json --xlsx report.xlsx \\
         --sheet "6_排期活动倍率贡献拆解"
+    python scripts/xlsx_diagnosis_kit.py timeline-gantt \\
+        --config timeline.json --xlsx report.xlsx --sheet "LTV&活动"
+    python scripts/xlsx_diagnosis_kit.py stage-matrix \\
+        --config matrix.json --xlsx report.xlsx --sheet "步步VS下方了" --mode share
 """
 
 from __future__ import annotations
@@ -561,6 +570,602 @@ def build_hero_percentile_sheet(
     return ws
 
 
+def _blend_hex(target_hex: str, ratio: float, base_hex: str = "FFFFFF") -> str:
+    """Linearly blend base_hex toward target_hex by ratio in [0, 1]."""
+    t = max(0.0, min(1.0, float(ratio)))
+    if t <= 0.0:
+        return base_hex
+    b_r, b_g, b_b = int(base_hex[0:2], 16), int(base_hex[2:4], 16), int(base_hex[4:6], 16)
+    t_r, t_g, t_b = int(target_hex[0:2], 16), int(target_hex[2:4], 16), int(target_hex[4:6], 16)
+    r = round(b_r + (t_r - b_r) * t)
+    g = round(b_g + (t_g - b_g) * t)
+    b = round(b_b + (t_b - b_b) * t)
+    return f"{r:02X}{g:02X}{b:02X}"
+
+
+def _diverging_style(val: float | None, max_abs: float) -> tuple[PatternFill, Font]:
+    """Return solid red (negative) or blue (positive) diverging fill and legible font."""
+    T = DiagnosisTheme
+    if val is None or abs(val) < 1e-9 or max_abs <= 0:
+        return T.WHITE_FILL, T.F_DATA
+    intensity = min(1.0, abs(val) / max_abs)
+    if val < 0:
+        color = _blend_hex("E06666", 0.20 + 0.70 * intensity)
+        font = Font(name=T.FONT_NAME, size=9, bold=intensity >= 0.45, color="7F0000" if intensity < 0.75 else "FFFFFF")
+    else:
+        color = _blend_hex("4472C4", 0.18 + 0.67 * intensity)
+        font = Font(name=T.FONT_NAME, size=9, bold=intensity >= 0.45, color="1F4E79" if intensity < 0.75 else "FFFFFF")
+    return PatternFill("solid", fgColor=color), font
+
+
+def _normalize_day_map(raw: dict[Any, float]) -> dict[int, float]:
+    """Convert JSON string keys or int keys into int day indices."""
+    return {int(k): float(v) for k, v in raw.items() if v is not None}
+
+
+def build_timeline_gantt_sheet(
+    wb: openpyxl.Workbook,
+    sheet_name: str,
+    days: int,
+    retention_blocks: Sequence[dict[str, Any]] = (),
+    retention_diff: dict[str, str] | None = None,
+    ltv_groups: Sequence[dict[str, Any]] = (),
+    ltv_step_diff: dict[str, str] | None = None,
+    day_headers: dict[int | str, str] | None = None,
+    callouts: Sequence[dict[str, Any]] = (),
+    gantt_rows: Sequence[dict[str, Any]] = (),
+    sheet_index: int | None = None,
+) -> Worksheet:
+    """Build View 1 ('LTV&活动'): unified day-axis timeline aligning retention, LTV, and Gantt events.
+
+    Structure (Columns C..{2+days} = Day 1..N):
+      - Rows 1-2: Dark header bar (Day numbers + '第1天' / custom season labels like 'S2第1天').
+      - Retention section: each cohort's paid retention & auto-formula daily decay + diverging diff row.
+      - LTV section: per side (benchmark & target), 3 aligned blocks:
+          LTV (absolute) -> LTV倍数 (=day/D1) -> LTV阶梯倍率 (=day/prev_day) + diverging step-diff row.
+      - Callout row: concise 1-line notes placed right below anomalous day columns.
+      - Gantt schedule section: color bars merged across exact start..end day columns.
+    """
+    T = DiagnosisTheme
+    if sheet_name in wb.sheetnames:
+        if sheet_index is None:
+            sheet_index = wb.sheetnames.index(sheet_name)
+        del wb[sheet_name]
+    ws = wb.create_sheet(sheet_name, sheet_index)
+    ws.views.sheetView[0].showGridLines = True
+
+    dark_hdr = PatternFill("solid", fgColor="1F2937")
+    ref_fill = PatternFill("solid", fgColor="EDF4FC")
+    f_hdr_s = Font(name=T.FONT_NAME, size=9, bold=True, color="FFFFFF")
+    f_lbl_s = Font(name=T.FONT_NAME, size=9, bold=True, color="1F2937")
+    f_sub_s = Font(name=T.FONT_NAME, size=9, bold=False, color="333333")
+    f_num_s = Font(name=T.FONT_NAME, size=9, bold=False, color="000000")
+    f_step_s = Font(name=T.FONT_NAME, size=9, bold=True, color="000000")
+    f_note_s = Font(name=T.FONT_NAME, size=9, bold=False, color="1F2937")
+
+    norm_day_headers = {int(k): str(v) for k, v in (day_headers or {}).items()}
+
+    # Rows 1-2: Unified day axis header
+    ws.row_dimensions[1].height = 19
+    ws.row_dimensions[2].height = 20
+    for rr in (1, 2):
+        for ci in (1, 2):
+            c = ws.cell(rr, ci, "首日充值" if (rr == 2 and ci == 2) else None)
+            c.fill = dark_hdr; c.font = f_hdr_s; c.border = T.BDR
+            c.alignment = Alignment(horizontal="center", vertical="center")
+    for d in range(1, days + 1):
+        ci = 2 + d
+        c1 = ws.cell(1, ci, d)
+        c1.fill = dark_hdr; c1.font = f_hdr_s; c1.border = T.BDR
+        c1.alignment = Alignment(horizontal="center", vertical="center")
+        c2 = ws.cell(2, ci, norm_day_headers.get(d, f"第{d}天"))
+        c2.fill = dark_hdr; c2.font = f_hdr_s; c2.border = T.BDR
+        c2.alignment = Alignment(horizontal="center", vertical="center")
+
+    r = 3
+
+    # ================= Block 1: Retention & Daily Decay =================
+    decay_row_by_label: dict[str, tuple[int, dict[int, float]]] = {}
+    if retention_blocks:
+        # Group by side (is_ref) so each side renders retention rows then decay rows cleanly
+        ret_sides: list[tuple[bool, list[dict[str, Any]]]] = []
+        for blk in retention_blocks:
+            is_ref = bool(blk.get("is_ref", False))
+            if not ret_sides or ret_sides[-1][0] != is_ref:
+                ret_sides.append((is_ref, [blk]))
+            else:
+                ret_sides[-1][1].append(blk)
+
+        for is_ref, side_blks in ret_sides:
+            fill_row = ref_fill if is_ref else T.WHITE_FILL
+            ret_rows: list[tuple[dict[str, Any], int, dict[int, float]]] = []
+            ret_start = r
+            for blk in side_blks:
+                vals = _normalize_day_map(blk.get("values", {}))
+                ws.row_dimensions[r].height = 19
+                c1 = ws.cell(r, 1, blk.get("group", "付费留存"))
+                c1.font = f_lbl_s; c1.fill = fill_row; c1.border = T.BDR; c1.alignment = Alignment(horizontal="left", vertical="center")
+                c2 = ws.cell(r, 2, blk["label"])
+                c2.font = f_sub_s; c2.fill = fill_row; c2.border = T.BDR; c2.alignment = Alignment(horizontal="center", vertical="center")
+                for d in range(1, days + 1):
+                    c = ws.cell(r, 2 + d, vals.get(d))
+                    c.font = f_num_s; c.fill = fill_row; c.border = T.BDR
+                    c.alignment = Alignment(horizontal="right", vertical="center")
+                    if d in vals:
+                        c.number_format = "0.00%"
+                ret_rows.append((blk, r, vals))
+                r += 1
+            if len(ret_rows) > 1:
+                ws.merge_cells(start_row=ret_start, start_column=1, end_row=r - 1, end_column=1)
+
+            decay_blks = [(blk, rr, vals) for blk, rr, vals in ret_rows if blk.get("show_decay", True)]
+            if decay_blks:
+                dec_start = r
+                for blk, src_r, vals in decay_blks:
+                    ws.row_dimensions[r].height = 19
+                    dec_name = blk.get("decay_group", f"{blk.get('group', '付费留存')}衰减")
+                    c1 = ws.cell(r, 1, dec_name)
+                    c1.font = f_lbl_s; c1.fill = fill_row; c1.border = T.BDR; c1.alignment = Alignment(horizontal="left", vertical="center")
+                    c2 = ws.cell(r, 2, blk["label"])
+                    c2.font = f_sub_s; c2.fill = fill_row; c2.border = T.BDR; c2.alignment = Alignment(horizontal="center", vertical="center")
+                    decay_vals: dict[int, float] = {}
+                    prev_d: int | None = None
+                    for d in range(1, days + 1):
+                        c = ws.cell(r, 2 + d)
+                        c.font = f_num_s; c.fill = fill_row; c.border = T.BDR
+                        c.alignment = Alignment(horizontal="right", vertical="center")
+                        if d in vals:
+                            if prev_d is not None:
+                                col_cur = get_column_letter(2 + d)
+                                col_prev = get_column_letter(2 + prev_d)
+                                c.value = f"={col_cur}{src_r}-{col_prev}{src_r}"
+                                c.number_format = "0.00%"
+                                decay_vals[d] = vals[d] - vals[prev_d]
+                            prev_d = d
+                    decay_row_by_label[blk["label"]] = (r, decay_vals)
+                    r += 1
+                if len(decay_blks) > 1:
+                    ws.merge_cells(start_row=dec_start, start_column=1, end_row=r - 1, end_column=1)
+
+        if retention_diff and retention_diff["main"] in decay_row_by_label and retention_diff["ref"] in decay_row_by_label:
+            m_r, m_vals = decay_row_by_label[retention_diff["main"]]
+            ref_r, ref_vals = decay_row_by_label[retention_diff["ref"]]
+            diffs = {d: m_vals[d] - ref_vals[d] for d in range(1, days + 1) if d in m_vals and d in ref_vals}
+            max_abs = max((abs(v) for v in diffs.values()), default=0.05) or 0.05
+            ws.row_dimensions[r].height = 19
+            c1 = ws.cell(r, 1, retention_diff.get("title", "留存衰减差"))
+            c1.font = f_lbl_s; c1.fill = T.WHITE_FILL; c1.border = T.BDR_SUB; c1.alignment = Alignment(horizontal="left", vertical="center")
+            c2 = ws.cell(r, 2, f"{retention_diff['main']}-{retention_diff['ref']}")
+            c2.font = T.F_GRAY; c2.fill = T.WHITE_FILL; c2.border = T.BDR_SUB; c2.alignment = Alignment(horizontal="center", vertical="center")
+            for d in range(1, days + 1):
+                col_l = get_column_letter(2 + d)
+                c = ws.cell(r, 2 + d)
+                c.border = T.BDR_SUB; c.alignment = Alignment(horizontal="right", vertical="center")
+                if d in diffs:
+                    c.value = f"={col_l}{m_r}-{col_l}{ref_r}"
+                    c.number_format = "+0.00;-0.00;0.00"
+                    fill_d, font_d = _diverging_style(diffs[d], max_abs)
+                    c.fill = fill_d; c.font = font_d
+                else:
+                    c.fill = T.WHITE_FILL; c.font = f_num_s
+            r += 1
+
+    # ================= Block 2: LTV / Cumulative Mult / Step Mult =================
+    step_row_by_label: dict[str, tuple[int, dict[int, float]]] = {}
+    for grp in ltv_groups:
+        side = grp.get("side", "")
+        is_ref = bool(grp.get("is_ref", False))
+        fill_row = ref_fill if is_ref else T.WHITE_FILL
+        series_list = grp.get("series", [])
+        if not series_list:
+            continue
+
+        ltv_meta: list[tuple[str, int, dict[int, float]]] = []
+        # 2a. Absolute LTV
+        ltv_start = r
+        for s in series_list:
+            vals = _normalize_day_map(s.get("values", {}))
+            ws.row_dimensions[r].height = 19
+            c1 = ws.cell(r, 1, f"LTV-{side}" if is_ref and side else "LTV")
+            c1.font = f_lbl_s; c1.fill = fill_row; c1.border = T.BDR; c1.alignment = Alignment(horizontal="left", vertical="center")
+            c2 = ws.cell(r, 2, s["label"])
+            c2.font = f_sub_s; c2.fill = fill_row; c2.border = T.BDR; c2.alignment = Alignment(horizontal="center", vertical="center")
+            for d in range(1, days + 1):
+                c = ws.cell(r, 2 + d, vals.get(d))
+                c.font = f_num_s; c.fill = fill_row; c.border = T.BDR
+                c.alignment = Alignment(horizontal="right", vertical="center")
+                if d in vals:
+                    c.number_format = "0.00"
+            ltv_meta.append((s["label"], r, vals))
+            r += 1
+        if len(ltv_meta) > 1:
+            ws.merge_cells(start_row=ltv_start, start_column=1, end_row=r - 1, end_column=1)
+
+        # 2b. Cumulative Multiplier (Dn / D1)
+        mult_start = r
+        for label, src_r, vals in ltv_meta:
+            ws.row_dimensions[r].height = 19
+            c1 = ws.cell(r, 1, f"LTV倍数-{side}" if is_ref and side else "LTV倍数")
+            c1.font = f_lbl_s; c1.fill = fill_row; c1.border = T.BDR; c1.alignment = Alignment(horizontal="left", vertical="center")
+            c2 = ws.cell(r, 2, label)
+            c2.font = f_sub_s; c2.fill = fill_row; c2.border = T.BDR; c2.alignment = Alignment(horizontal="center", vertical="center")
+            has_d1 = 1 in vals and vals[1] > 0
+            for d in range(1, days + 1):
+                col_l = get_column_letter(2 + d)
+                c = ws.cell(r, 2 + d)
+                c.font = f_num_s; c.fill = fill_row; c.border = T.BDR
+                c.alignment = Alignment(horizontal="right", vertical="center")
+                if has_d1 and d in vals:
+                    c.value = f"={col_l}{src_r}/$C{src_r}"
+                    c.number_format = "0.00"
+            r += 1
+        if len(ltv_meta) > 1:
+            ws.merge_cells(start_row=mult_start, start_column=1, end_row=r - 1, end_column=1)
+
+        # 2c. Step Multiplier (1.xx = Dn / D_{n-1})
+        step_start = r
+        for label, src_r, vals in ltv_meta:
+            ws.row_dimensions[r].height = 19
+            c1 = ws.cell(r, 1, f"LTV阶梯倍率-{side}" if is_ref and side else "LTV阶梯倍率")
+            c1.font = f_lbl_s; c1.fill = fill_row; c1.border = T.BDR; c1.alignment = Alignment(horizontal="left", vertical="center")
+            c2 = ws.cell(r, 2, label)
+            c2.font = f_sub_s; c2.fill = fill_row; c2.border = T.BDR; c2.alignment = Alignment(horizontal="center", vertical="center")
+            step_vals: dict[int, float] = {}
+            for d in range(1, days + 1):
+                c = ws.cell(r, 2 + d)
+                c.font = f_step_s; c.fill = fill_row; c.border = T.BDR
+                c.alignment = Alignment(horizontal="right", vertical="center")
+                if d >= 2 and d in vals and (d - 1) in vals and vals[d - 1] > 0:
+                    col_cur = get_column_letter(2 + d)
+                    col_prev = get_column_letter(2 + d - 1)
+                    c.value = f"={col_cur}{src_r}/{col_prev}{src_r}"
+                    c.number_format = "0.00"
+                    step_vals[d] = vals[d] / vals[d - 1]
+            step_row_by_label[label] = (r, step_vals)
+            r += 1
+        if len(ltv_meta) > 1:
+            ws.merge_cells(start_row=step_start, start_column=1, end_row=r - 1, end_column=1)
+
+    if ltv_step_diff and ltv_step_diff["main"] in step_row_by_label and ltv_step_diff["ref"] in step_row_by_label:
+        m_r, m_vals = step_row_by_label[ltv_step_diff["main"]]
+        ref_r, ref_vals = step_row_by_label[ltv_step_diff["ref"]]
+        diffs = {d: m_vals[d] - ref_vals[d] for d in range(2, days + 1) if d in m_vals and d in ref_vals}
+        max_abs = max((abs(v) for v in diffs.values()), default=0.05) or 0.05
+        ws.row_dimensions[r].height = 20
+        c1 = ws.cell(r, 1, ltv_step_diff.get("title", "阶梯倍率差"))
+        c1.font = f_lbl_s; c1.fill = T.WHITE_FILL; c1.border = T.BDR_SUB; c1.alignment = Alignment(horizontal="left", vertical="center")
+        c2 = ws.cell(r, 2, f"{ltv_step_diff['main']}-{ltv_step_diff['ref']}")
+        c2.font = T.F_GRAY; c2.fill = T.WHITE_FILL; c2.border = T.BDR_SUB; c2.alignment = Alignment(horizontal="center", vertical="center")
+        for d in range(1, days + 1):
+            col_l = get_column_letter(2 + d)
+            c = ws.cell(r, 2 + d)
+            c.border = T.BDR_SUB; c.alignment = Alignment(horizontal="right", vertical="center")
+            if d in diffs:
+                c.value = f"={col_l}{m_r}-{col_l}{ref_r}"
+                c.number_format = "+0.00;-0.00;0.00"
+                fill_d, font_d = _diverging_style(diffs[d], max_abs)
+                c.fill = fill_d; c.font = font_d
+            else:
+                c.fill = T.WHITE_FILL; c.font = f_num_s
+        r += 1
+
+    # ================= Inline Milestone Callouts =================
+    if callouts:
+        ws.row_dimensions[r].height = 20
+        ws.cell(r, 1, "拐点批注").font = T.F_GRAY
+        ws.cell(r, 1).alignment = Alignment(horizontal="left", vertical="center")
+        tone_fills = {
+            "good": PatternFill("solid", fgColor="E2EFDA"),
+            "bad": PatternFill("solid", fgColor="FCE4D6"),
+            "neutral": PatternFill("solid", fgColor="F2F6FC"),
+        }
+        for note in callouts:
+            s_d = max(1, min(days, int(note["start_day"])))
+            e_d = max(s_d, min(days, int(note["end_day"])))
+            c_start, c_end = 2 + s_d, 2 + e_d
+            if c_end > c_start:
+                ws.merge_cells(start_row=r, start_column=c_start, end_row=r, end_column=c_end)
+            fill_n = tone_fills.get(note.get("tone", "neutral"), tone_fills["neutral"])
+            for ci in range(c_start, c_end + 1):
+                cell = ws.cell(r, ci, note["text"] if ci == c_start else None)
+                cell.fill = fill_n; cell.font = f_note_s; cell.border = T.BDR
+                cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=False)
+        r += 1
+
+    # ================= Block 3: Aligned Activity Gantt Schedule =================
+    if gantt_rows:
+        gantt_start = r
+        cat_spans: list[tuple[str, int, int]] = []
+        for g_row in gantt_rows:
+            ws.row_dimensions[r].height = 19
+            cat = str(g_row.get("category", ""))
+            if cat_spans and cat_spans[-1][0] == cat:
+                cat_spans[-1] = (cat, cat_spans[-1][1], r)
+            else:
+                cat_spans.append((cat, r, r))
+
+            c1 = ws.cell(r, 1, "活动")
+            c1.font = f_lbl_s; c1.fill = T.WHITE_FILL; c1.border = T.BDR; c1.alignment = Alignment(horizontal="center", vertical="center")
+            c2 = ws.cell(r, 2, cat)
+            c2.font = f_sub_s; c2.fill = T.WHITE_FILL; c2.border = T.BDR; c2.alignment = Alignment(horizontal="center", vertical="center")
+            for d in range(1, days + 1):
+                c = ws.cell(r, 2 + d)
+                c.fill = T.WHITE_FILL; c.border = T.BDR
+
+            for bar in g_row.get("bars", []):
+                s_d = max(1, min(days, int(bar["start"])))
+                e_d = max(s_d, min(days, int(bar["end"])))
+                c_start, c_end = 2 + s_d, 2 + e_d
+                if c_end > c_start:
+                    ws.merge_cells(start_row=r, start_column=c_start, end_row=r, end_column=c_end)
+                bar_fill = PatternFill("solid", fgColor=str(bar.get("color", "BDD7EE")).lstrip("#"))
+                bar_font = Font(name=T.FONT_NAME, size=9, bold=bool(bar.get("bold", False)), color="1F2937")
+                for ci in range(c_start, c_end + 1):
+                    cell = ws.cell(r, ci, bar["name"] if ci == c_start else None)
+                    cell.fill = bar_fill; cell.font = bar_font; cell.border = T.BDR
+                    cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=False)
+            r += 1
+
+        if r - 1 > gantt_start:
+            ws.merge_cells(start_row=gantt_start, start_column=1, end_row=r - 1, end_column=1)
+        for cat, s_r, e_r in cat_spans:
+            if cat and e_r > s_r:
+                ws.merge_cells(start_row=s_r, start_column=2, end_row=e_r, end_column=2)
+
+    ws.column_dimensions["A"].width = 16
+    ws.column_dimensions["B"].width = 12
+    for d in range(1, days + 1):
+        ws.column_dimensions[get_column_letter(2 + d)].width = 8.2
+    ws.freeze_panes = "C3"
+    return ws
+
+
+def build_mirrored_stage_matrix_sheet(
+    wb: openpyxl.Workbook,
+    sheet_name: str,
+    stages: Sequence[str],
+    left_side: dict[str, Any],
+    right_side: dict[str, Any],
+    focus_stage: str | None = None,
+    metric_mode: str = "share",
+    sheet_index: int | None = None,
+) -> Worksheet:
+    """Build View 2: mirrored benchmark-vs-target stage payment heatmap matrix.
+
+    Top 3 macro anchor rows on BOTH sides:
+      - Row 4 '倍率' (stage step multiplier 1.xx, live Excel formula)
+      - Row 5 '倍数' (cumulative multiplier Dn/D1, live Excel formula)
+      - Row 6 '总计' (stage total revenue #,##0)
+    Rows 7+: payment items sorted descending by focus_stage (boxed with dark frame).
+
+    metric_mode choices (all computed cleanly from raw stage revenue dicts):
+      - 'share'          : 付费金额占比 (item_amt / stage_total, 0.00%)
+      - 'ltv_delta'      : LTV增量(元) (item_amt / cohort_users, 0.00)
+      - 'mult_delta'     : LTV倍率增量(阶梯) (stage j>=1: item_amt / prev_cum_total; stage 0: item_amt / d1_total)
+      - 'cum_mult_delta' : LTV累计倍数增量 (item_amt / d1_total, sums vertically to stage cumulative delta)
+    """
+    T = DiagnosisTheme
+    mode_meta = {
+        "share": ("付费金额占比", "0.00%"),
+        "ltv_delta": ("LTV增量(元)", "0.00"),
+        "mult_delta": ("LTV倍率增量(阶梯)", "+0.000;-0.000;0.000"),
+        "cum_mult_delta": ("LTV累计倍数增量", "+0.000;-0.000;0.000"),
+    }
+    if metric_mode not in mode_meta:
+        raise ValueError(f"Unsupported metric_mode: {metric_mode}. Choose from {list(mode_meta)}")
+    mode_title, val_fmt = mode_meta[metric_mode]
+
+    if sheet_name in wb.sheetnames:
+        if sheet_index is None:
+            sheet_index = wb.sheetnames.index(sheet_name)
+        del wb[sheet_name]
+    ws = wb.create_sheet(sheet_name, sheet_index)
+    ws.views.sheetView[0].showGridLines = True
+
+    n_stages = len(stages)
+    if n_stages == 0:
+        raise ValueError("stages must be non-empty")
+    focus_idx = stages.index(focus_stage) if focus_stage in stages else n_stages - 1
+
+    f_blk = Font(name=T.FONT_NAME, size=10, bold=True, color="1F2937")
+    f_hdr = Font(name=T.FONT_NAME, size=9, bold=True, color="1F2937")
+    f_num = Font(name=T.FONT_NAME, size=9, bold=False, color="000000")
+    f_bold = Font(name=T.FONT_NAME, size=9, bold=True, color="000000")
+    f_red = Font(name=T.FONT_NAME, size=9, bold=True, color="C00000")
+
+    box_side = Side(border_style="medium", color="262626")
+    left_hdr_fill = PatternFill("solid", fgColor="D9E1F2")
+    right_hdr_fill = PatternFill("solid", fgColor="FCE4D6")
+    top_band_fill = PatternFill("solid", fgColor="F8FAFC")
+
+    ws.row_dimensions[1].height = 22
+    ws.row_dimensions[2].height = 19
+    ws.row_dimensions[3].height = 20
+    ws.row_dimensions[4].height = 19
+    ws.row_dimensions[5].height = 19
+    ws.row_dimensions[6].height = 20
+
+    def _render_side(side_cfg: dict[str, Any], col_offset: int, stage_hex: str, sum_hex: str, title_fill: PatternFill) -> int:
+        name = str(side_cfg["name"])
+        notes: dict[str, str] = side_cfg.get("stage_notes", {})
+        items_raw: dict[str, dict[str, float]] = side_cfg.get("items", {})
+        cohort_users = float(side_cfg.get("cohort_users", 0) or 0)
+        if metric_mode == "ltv_delta" and cohort_users <= 0:
+            raise ValueError(f"cohort_users > 0 required for metric_mode='ltv_delta' on side '{name}'")
+
+        stage_totals = [sum(float(m.get(st, 0.0)) for m in items_raw.values()) for st in stages]
+        grand_total = sum(stage_totals)
+        d1_total = stage_totals[0] if stage_totals else 0.0
+        cum_totals: list[float] = []
+        running = 0.0
+        for st_tot in stage_totals:
+            running += st_tot
+            cum_totals.append(running)
+
+        lbl_col = col_offset
+        first_st_col = col_offset + 1
+        last_st_col = col_offset + n_stages
+        sum_col = col_offset + n_stages + 1
+        focus_col = first_st_col + focus_idx
+
+        # Row 1: Side title & metric title banner
+        c_name = ws.cell(1, lbl_col, f"【{name}】")
+        c_name.font = f_blk; c_name.fill = title_fill; c_name.border = T.BDR
+        c_name.alignment = Alignment(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=1, start_column=first_st_col, end_row=1, end_column=sum_col)
+        for ci in range(first_st_col, sum_col + 1):
+            c = ws.cell(1, ci, mode_title if ci == first_st_col else None)
+            c.font = f_blk; c.fill = title_fill; c.border = T.BDR
+            c.alignment = Alignment(horizontal="center", vertical="center")
+
+        # Row 2: Notes
+        c_n = ws.cell(2, lbl_col, "备注")
+        c_n.font = f_hdr; c_n.fill = top_band_fill; c_n.border = T.BDR; c_n.alignment = Alignment(horizontal="left", vertical="center")
+        for idx_s, st in enumerate(stages):
+            c = ws.cell(2, first_st_col + idx_s, notes.get(st, ""))
+            c.font = f_hdr; c.fill = top_band_fill; c.border = T.BDR; c.alignment = Alignment(horizontal="center", vertical="center")
+        ws.cell(2, sum_col, "").fill = top_band_fill; ws.cell(2, sum_col).border = T.BDR
+
+        # Row 3: Stage headers
+        c_t = ws.cell(3, lbl_col, "类型")
+        c_t.font = f_hdr; c_t.fill = top_band_fill; c_t.border = T.BDR; c_t.alignment = Alignment(horizontal="left", vertical="center")
+        for idx_s, st in enumerate(stages):
+            c = ws.cell(3, first_st_col + idx_s, st)
+            c.font = f_hdr; c.fill = top_band_fill; c.border = T.BDR; c.alignment = Alignment(horizontal="center", vertical="center")
+        c_sh = ws.cell(3, sum_col, "汇总")
+        c_sh.font = f_hdr; c_sh.fill = top_band_fill; c_sh.border = T.BDR; c_sh.alignment = Alignment(horizontal="center", vertical="center")
+
+        # Row 4: 倍率 (step multiplier 1.xx), Row 5: 倍数 (cum multiplier Dn/D1), Row 6: 总计 (stage revenue)
+        first_l = get_column_letter(first_st_col)
+        last_l = get_column_letter(last_st_col)
+        for rr, lbl in [(4, "倍率"), (5, "倍数"), (6, "总计")]:
+            c = ws.cell(rr, lbl_col, lbl)
+            c.font = f_bold; c.fill = top_band_fill if rr < 6 else T.SUB_FILL
+            c.border = T.BDR_SUB if rr == 6 else T.BDR
+            c.alignment = Alignment(horizontal="left", vertical="center")
+
+        for idx_s, st_tot in enumerate(stage_totals):
+            ci = first_st_col + idx_s
+            col_l = get_column_letter(ci)
+            prev_l = get_column_letter(ci - 1)
+
+            # Row 4: step multiplier
+            c4 = ws.cell(4, ci)
+            c4.fill = top_band_fill; c4.border = T.BDR; c4.alignment = Alignment(horizontal="right", vertical="center")
+            if idx_s >= 1 and cum_totals[idx_s - 1] > 0:
+                c4.value = f"=SUM(${first_l}$6:{col_l}6)/SUM(${first_l}$6:{prev_l}6)"
+                c4.number_format = "0.00"
+                c4.font = f_red if idx_s == focus_idx else f_bold
+            else:
+                c4.font = f_num
+
+            # Row 5: cumulative multiplier
+            c5 = ws.cell(5, ci)
+            c5.fill = top_band_fill; c5.border = T.BDR; c5.alignment = Alignment(horizontal="right", vertical="center")
+            if d1_total > 0:
+                c5.value = f"=SUM(${first_l}$6:{col_l}6)/${first_l}$6"
+                c5.number_format = "0.00"
+                c5.font = f_red if idx_s == focus_idx else f_bold
+            else:
+                c5.font = f_num
+
+            # Row 6: stage total revenue
+            c6 = ws.cell(6, ci, st_tot)
+            c6.fill = T.SUB_FILL; c6.font = f_bold; c6.number_format = "#,##0"
+            c6.border = T.BDR_SUB; c6.alignment = Alignment(horizontal="right", vertical="center")
+
+        # Summary column on Rows 4-6
+        for rr in (4, 5):
+            ws.cell(rr, sum_col, "").fill = top_band_fill; ws.cell(rr, sum_col).border = T.BDR
+        c6_sum = ws.cell(6, sum_col, f"=SUM({first_l}6:{last_l}6)")
+        c6_sum.fill = T.SUB_FILL; c6_sum.font = f_bold; c6_sum.number_format = "#,##0"
+        c6_sum.border = T.BDR_SUB; c6_sum.alignment = Alignment(horizontal="right", vertical="center")
+
+        # Compute display values for all items
+        computed_rows: list[tuple[str, list[float], float]] = []
+        for item_name, st_map in items_raw.items():
+            raw_amts = [float(st_map.get(st, 0.0)) for st in stages]
+            item_tot = sum(raw_amts)
+            if metric_mode == "share":
+                vals = [raw_amts[i] / stage_totals[i] if stage_totals[i] > 0 else 0.0 for i in range(n_stages)]
+                s_val = item_tot / grand_total if grand_total > 0 else 0.0
+            elif metric_mode == "ltv_delta":
+                vals = [raw_amts[i] / cohort_users for i in range(n_stages)]
+                s_val = item_tot / cohort_users
+            elif metric_mode == "mult_delta":
+                vals = [
+                    (raw_amts[0] / d1_total if d1_total > 0 else 0.0)
+                    if i == 0
+                    else (raw_amts[i] / cum_totals[i - 1] if cum_totals[i - 1] > 0 else 0.0)
+                    for i in range(n_stages)
+                ]
+                s_val = item_tot / d1_total if d1_total > 0 else 0.0
+            else:  # cum_mult_delta
+                vals = [raw_amts[i] / d1_total if d1_total > 0 else 0.0 for i in range(n_stages)]
+                s_val = item_tot / d1_total if d1_total > 0 else 0.0
+            computed_rows.append((item_name, vals, s_val))
+
+        # Sort descending by focus_stage value, then summary value
+        computed_rows.sort(key=lambda x: (x[1][focus_idx], x[2]), reverse=True)
+
+        max_stage_val = max((v for _, vals, _ in computed_rows for v in vals), default=1.0) or 1.0
+        max_sum_val = max((sv for _, _, sv in computed_rows), default=1.0) or 1.0
+
+        last_r = 6
+        for idx_r, (item_name, vals, s_val) in enumerate(computed_rows, start=7):
+            last_r = idx_r
+            ws.row_dimensions[idx_r].height = 19
+            c_lbl = ws.cell(idx_r, lbl_col, item_name)
+            c_lbl.font = f_bold if s_val >= max_sum_val * 0.5 else f_num
+            c_lbl.fill = T.WHITE_FILL; c_lbl.border = T.BDR
+            c_lbl.alignment = Alignment(horizontal="left", vertical="center")
+
+            for idx_s, v in enumerate(vals):
+                ci = first_st_col + idx_s
+                c = ws.cell(idx_r, ci, v)
+                c.number_format = val_fmt
+                c.alignment = Alignment(horizontal="right", vertical="center")
+                c.border = T.BDR
+                ratio = (v / max_stage_val) if v > 0 else 0.0
+                c.fill = PatternFill("solid", fgColor=_blend_hex(stage_hex, 0.12 + 0.88 * ratio if ratio > 0 else 0.0))
+                c.font = f_bold if ratio >= 0.45 else f_num
+
+            c_sv = ws.cell(idx_r, sum_col)
+            if metric_mode in {"ltv_delta", "cum_mult_delta"}:
+                c_sv.value = f"=SUM({first_l}{idx_r}:{last_l}{idx_r})"
+            else:
+                c_sv.value = s_val
+            c_sv.number_format = val_fmt
+            c_sv.alignment = Alignment(horizontal="right", vertical="center")
+            c_sv.border = T.BDR
+            s_ratio = (s_val / max_sum_val) if s_val > 0 else 0.0
+            c_sv.fill = PatternFill("solid", fgColor=_blend_hex(sum_hex, 0.12 + 0.85 * s_ratio if s_ratio > 0 else 0.0))
+            c_sv.font = f_bold if s_ratio >= 0.45 else f_num
+
+        # Draw crisp black box frame around focus_stage column (Row 6..last_r)
+        for rr in range(6, last_r + 1):
+            cell = ws.cell(rr, focus_col)
+            cell.border = Border(
+                left=box_side,
+                right=box_side,
+                top=box_side if rr == 6 else cell.border.top,
+                bottom=box_side if rr == last_r else cell.border.bottom,
+            )
+
+        ws.column_dimensions[get_column_letter(lbl_col)].width = 16
+        for ci in range(first_st_col, sum_col + 1):
+            ws.column_dimensions[get_column_letter(ci)].width = 10.0
+        return last_r
+
+    _render_side(left_side, col_offset=1, stage_hex="63BE7B", sum_hex="5B9BD5", title_fill=left_hdr_fill)
+    spacer_col = n_stages + 3
+    ws.column_dimensions[get_column_letter(spacer_col)].width = 3.5
+    _render_side(right_side, col_offset=spacer_col + 1, stage_hex="E67C73", sum_hex="F4B183", title_fill=right_hdr_fill)
+
+    ws.freeze_panes = "A7"
+    return ws
+
+
 def _self_test() -> None:
     """Offline synthetic smoke test verifying all helpers and formula integrity."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -624,10 +1229,71 @@ def _self_test() -> None:
         )
         assert ws_h.cell(10, 17).value == "=P10-I10"
 
+        # 4. Test View 1: unified day-axis timeline + Gantt schedule
+        ws_t = build_timeline_gantt_sheet(
+            wb=wb,
+            sheet_name="LTV&活动",
+            days=6,
+            day_headers={5: "S2第1天", 6: "第2天"},
+            retention_blocks=[
+                {"group": "付费留存-步步", "label": "2024-11", "values": {2: 0.82, 3: 0.68, 4: 0.63, 5: 0.58}, "is_ref": True},
+                {"group": "付费留存", "label": "2026-11", "values": {2: 0.78, 3: 0.62, 4: 0.54, 5: 0.48}, "is_ref": False},
+            ],
+            retention_diff={"main": "2026-11", "ref": "2024-11"},
+            ltv_groups=[
+                {"side": "步步", "is_ref": True, "series": [{"label": "2024-11", "values": {1: 1.5, 2: 2.9, 3: 4.1, 4: 5.2, 5: 6.0, 6: 7.0}}]},
+                {"side": "下方了", "is_ref": False, "series": [{"label": "2026-11", "values": {1: 1.6, 2: 3.1, 3: 4.3, 4: 5.4, 5: 6.1, 6: 6.7}}]},
+            ],
+            ltv_step_diff={"main": "2026-11", "ref": "2024-11"},
+            callouts=[{"start_day": 5, "end_day": 6, "text": "S2开启后增速放缓", "tone": "bad"}],
+            gantt_rows=[
+                {"category": "开服比拼", "bars": [{"name": "图鉴比拼", "start": 2, "end": 3, "color": "BDD7EE"}, {"name": "S2赛季", "start": 5, "end": 6, "color": "F8CBAD"}]},
+                {"category": "开服比拼", "bars": [{"name": "调整项", "start": 3, "end": 4, "color": "FFFF00", "bold": True}]},
+            ],
+        )
+        assert ws_t.cell(2, 7).value == "S2第1天"
+        assert ws_t.freeze_panes == "C3"
+
+        # 5. Test View 2: mirrored stage payment heatmap matrix across share / ltv_delta / mult_delta
+        stages = ["D1", "D2-7", "D8-14", "D25~38"]
+        left_cfg = {
+            "name": "步步",
+            "cohort_users": 10000,
+            "stage_notes": {"D25~38": "S2妮妮"},
+            "items": {
+                "赛季英雄": {"D1": 0, "D2-7": 100, "D8-14": 0, "D25~38": 4200},
+                "探宝": {"D1": 0, "D2-7": 300, "D8-14": 2400, "D25~38": 300},
+                "新人特惠": {"D1": 1800, "D2-7": 400, "D8-14": 100, "D25~38": 20},
+            },
+        }
+        right_cfg = {
+            "name": "下方了",
+            "cohort_users": 10000,
+            "stage_notes": {"D25~38": "S2雅典娜&萱萱"},
+            "items": {
+                "赛季英雄雅典娜": {"D1": 0, "D2-7": 0, "D8-14": 0, "D25~38": 3400},
+                "新人特惠": {"D1": 4600, "D2-7": 3200, "D8-14": 980, "D25~38": 200},
+                "抓小诡": {"D1": 0, "D2-7": 400, "D8-14": 1600, "D25~38": 50},
+            },
+        }
+        ws_m_share = build_mirrored_stage_matrix_sheet(wb, "矩阵_占比", stages, left_cfg, right_cfg, focus_stage="D25~38", metric_mode="share")
+        assert ws_m_share.cell(7, 1).value == "赛季英雄"
+        assert ws_m_share.cell(7, 8).value == "赛季英雄雅典娜"
+        assert ws_m_share.cell(4, 3).value == "=SUM($B$6:C6)/SUM($B$6:B6)"
+        ws_m_ltv = build_mirrored_stage_matrix_sheet(wb, "矩阵_LTV增量", stages, left_cfg, right_cfg, focus_stage="D25~38", metric_mode="ltv_delta")
+        assert ws_m_ltv.cell(7, 6).value == "=SUM(B7:E7)"
+        ws_m_mult = build_mirrored_stage_matrix_sheet(wb, "矩阵_倍率增量", stages, left_cfg, right_cfg, focus_stage="D25~38", metric_mode="mult_delta")
+        # Verify stage D25~38 mult_delta column sums cleanly to (step_mult - 1)
+        left_d25_mult_sum = sum(ws_m_mult.cell(r_i, 5).value for r_i in range(7, 10))
+        expected_step_inc = (4200 + 300 + 20) / (1800 + 800 + 2500)
+        assert abs(left_d25_mult_sum - expected_step_inc) < 1e-9
+
         out_path = tmp_dir / "out.xlsx"
         wb.save(out_path)
         reloaded = openpyxl.load_workbook(out_path, rich_text=True)
-        assert set(reloaded.sheetnames) == {"6_测试节点拆解", "7_测试英雄对比"}
+        assert set(reloaded.sheetnames) == {
+            "6_测试节点拆解", "7_测试英雄对比", "LTV&活动", "矩阵_占比", "矩阵_LTV增量", "矩阵_倍率增量"
+        }
     print("xlsx_diagnosis_kit self-test PASSED")
 
 
@@ -653,6 +1319,18 @@ def main(argv: Sequence[str] | None = None) -> None:
     p_node.add_argument("--sheet", required=True)
     p_node.add_argument("--title", default="各目标节点对应排期活动付费效果拆解")
     p_node.add_argument("--meta", default="分析主体：角色维度（#user_id） | 消费口径（现金+代金券消费，剔除买代金券）")
+
+    p_tl = sub.add_parser("timeline-gantt", help="Build View 1: unified day-axis retention/LTV/Gantt sheet")
+    p_tl.add_argument("--config", required=True, help="JSON file defining timeline/Gantt series")
+    p_tl.add_argument("--xlsx", required=True)
+    p_tl.add_argument("--sheet", default="LTV&活动")
+
+    p_sm = sub.add_parser("stage-matrix", help="Build View 2: mirrored stage payment heatmap matrix")
+    p_sm.add_argument("--config", required=True, help="JSON file defining stages, left_side, right_side")
+    p_sm.add_argument("--xlsx", required=True)
+    p_sm.add_argument("--sheet", required=True)
+    p_sm.add_argument("--mode", choices=["share", "ltv_delta", "mult_delta", "cum_mult_delta"], default="share")
+    p_sm.add_argument("--focus-stage", default=None)
 
     args = parser.parse_args(argv)
     if args.self_test:
@@ -689,6 +1367,37 @@ def main(argv: Sequence[str] | None = None) -> None:
         )
         wb.save(args.xlsx)
         print(f"Saved node contribution sheet '{args.sheet}' to {args.xlsx}")
+    elif args.cmd == "timeline-gantt":
+        cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        wb = load_or_create_workbook(args.xlsx)
+        build_timeline_gantt_sheet(
+            wb=wb,
+            sheet_name=args.sheet,
+            days=int(cfg["days"]),
+            retention_blocks=cfg.get("retention_blocks", ()),
+            retention_diff=cfg.get("retention_diff"),
+            ltv_groups=cfg.get("ltv_groups", ()),
+            ltv_step_diff=cfg.get("ltv_step_diff"),
+            day_headers=cfg.get("day_headers"),
+            callouts=cfg.get("callouts", ()),
+            gantt_rows=cfg.get("gantt_rows", ()),
+        )
+        wb.save(args.xlsx)
+        print(f"Saved timeline-gantt sheet '{args.sheet}' to {args.xlsx}")
+    elif args.cmd == "stage-matrix":
+        cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        wb = load_or_create_workbook(args.xlsx)
+        build_mirrored_stage_matrix_sheet(
+            wb=wb,
+            sheet_name=args.sheet,
+            stages=cfg["stages"],
+            left_side=cfg["left_side"],
+            right_side=cfg["right_side"],
+            focus_stage=args.focus_stage or cfg.get("focus_stage"),
+            metric_mode=args.mode,
+        )
+        wb.save(args.xlsx)
+        print(f"Saved stage-matrix sheet '{args.sheet}' ({args.mode}) to {args.xlsx}")
     else:
         parser.print_help()
 
