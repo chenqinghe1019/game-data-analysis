@@ -7,9 +7,10 @@ last_verified: 2026-10-08
 ## 基础
 - 项目：步步 / 一步两步
 - 用户表：ta.v_user_22
-- 事件表：ta.v_event_22
+- 事件表：ta.v_event_22（赛季字段为 `season_id`，double；用户表当前赛季为 `season`）
 - 表后缀：22
 - 活跃事件：log_in_out
+- 英雄映射表：[bubu_hero_mapping.csv](heroes/bubu_hero_mapping.csv)（含英雄ID、英雄名称、属性、品质、品质名、卡分类，2026-12-16 用户提供）
 - 旧 v21/v2 口径不作为当前默认。
 
 ## 主线关卡与下方了对比（2026-12-09）
