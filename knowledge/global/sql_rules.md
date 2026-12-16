@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-12-15
+last_verified: 2026-12-16
 
 ## 基础
 - 方言：TrinoSQL。
@@ -75,3 +75,8 @@ last_verified: 2026-12-15
 - **英雄窗口最高星级与 VIP 原值分位（`APPROX_PERCENTILE`）**：基于 `role_obtain_log` / `role_upstar_log` / `role_back_star_log` / `role_lost_log` 按实例 `ins_id` 还原窗口前保有状态（`MAX_BY(...) FILTER (WHERE event_time < window_start)`）与窗口内最高星级，匹配英雄维表时同时兼容 `heroname` 与数字 `heroid`，按原值 VIP（`V0~Vn` + `GROUPING SETS` 汇总行）同步输出拥有率、满星率及已拥有/全活跃 `P25/P50/P75/P90/P95`。参考模板：`sql/xiafangle_hero_window_star_percentile_by_vip_v41.sql`。
 - **排期活动分阶段阶梯倍率贡献**：在单次 `pay_log` 扫描中同时汇总各前置节点累计盘子（如 `D5/D14/D21/D30`）与各付费小类分阶段消费（`D6~14/D15~21/D22~30/D31~60`），用 `本段小类金额 / 上节点累计盘子` 计算单活动阶梯贡献，保证同一节点内全部小类之和严格等于本段总阶梯增量。参考模板：`sql/xiafangle_schedule_event_stage_ltv_contrib_v41.sql`。
 - **跨项目纯现金 LTV 阶梯对标**：含代币消费项目（如下方了 v41）与无代币映射项目（如一步两步 v22）对标时，统一用 `payment > 0` 纯现金口径，分别取满 `D30` 与满 `D60` 成熟样本，同时输出 LTV 绝对值与累计倍率，并在表头注明各自分析主体。参考模板：`sql/xiafangle_vs_bubu_ltv_ladder_d1_d60_cash_v41_v22.sql`、`sql/bubu_vs_xiafangle_mid_high_r_d1_d30_cash_v41_v22.sql`。
+
+## 跨项目双边含券消费对标、全量排漏与同秒发奖反查模式（2026-12-16）
+- **跨项目双边对称含券消费 SQL**：在商品/模块粒度对比步步（v22）与下方了（v41）真实消费时，步步剔除 `product_type = 'PayStoreVoucher'` 购买，并用 `product_id` 同期历史现金单价中位数（`APPROX_PERCENTILE`）+ 唯一单价 `product_name`（`MIN = MAX`）兜底还原 `change_reason = 5` 金券消耗；下方了剔除 `代金券` 购买并取现金优先/`token_payment` 消费。单条 SQL 内通过 `GROUPING SETS` 同时输出大盘 LTV、模块汇总与单品明细，避免拆表漂移。参考模板：`sql/bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql`。
+- **白名单/类目补集排漏核查**：完成模块或白名单分析后，应对未入选的全部同类候选（如 v22 其余 `PayStorePopUp`、v41 其余 `事件礼包` 与 `UNMAPPED` 项）跑一次补集分组汇总，确认零漏算与边界归属。
+- **礼包实发内容同秒反查法**：当原配置表不在本地但需核实某商品到底发放什么道具时，可取历史 `pay_log` 样本单，按同一 `#account_id` 关联 `ABS(DATE_DIFF('second', p."#event_time", g."#event_time")) <= 2` 的 `item_log` / `money_log`，取 `dt_sec = 0` 精确还原道具 ID、名称与数量。

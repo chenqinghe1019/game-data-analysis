@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-12-15
+last_verified: 2026-12-16
 
 ## 高频易错
 - 下方了主线开始：battle_star，不是 battle_start。
@@ -22,6 +22,9 @@ last_verified: 2026-12-15
 - 在线时长需按项目指定事件；不能跨项目默认使用同一字段。
 - invite_log.success 的业务含义按项目已确认规则使用，不按字段名直觉解释。
 - 生命周期 cohort 日期参数不能截断后续事件窗口。
+- 一步两步（v22）推送礼包原始 `product_type` 为 `PayStorePopUp`（非中文 `'推送'`）；买金券为 `product_type = 'PayStoreVoucher'`，金券消耗为 `pay_log.change_reason = 5` 且 `payment = 0`，统计商品级实际消费须剔除买金券并按 `product_id` 历史现金中位单价还原 `change_reason = 5` 金额。
+- 下方了（v41）`ta_ext.product_id_name_41` 中 `古墓礼包 2~8` 静态 `price` 存在错位，单价带统计须优先用订单实付 `ROUND(pay_amt, 2)`。
+- 不可仅凭商品维表中文名或二级分类断定礼包道具内容（如下方了 `1101~1108` `乐园优惠/钜惠/放送/豪华包` 虽归入 `事件礼包/乐园补给`，同秒 `item_log` 实发为「恐惧乐园」飞刀/彩球，并非源晶）；缺原配置表时应以 `pay_log` 关联同秒 `item_log`/`money_log` 验证实发内容。
 
 ## 需要先核查再写
 - 支付单位

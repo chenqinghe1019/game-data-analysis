@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-12-15
+last_verified: 2026-12-16
 
 ## 基础
 - 项目：下方了
@@ -150,6 +150,26 @@ active_channel 本身在端包池且行为渠道在端包池 → 端包用户。
 ## 关联
 - 当前分群：ta.user_result_cluster_41，#account_id 转 varchar 关联 #varchar_id。
 - 历史标签：ta.history_tag_41，用户标签 #user_id -> #long_id。
+
+## 长端 LTV 付费小类 / 付费项按天逐日拆解监控看板（2026-12-16）
+- **看板入口**：[下方了长端LTV付费小类按天拆解监控（41_2328）](https://ta-data.feiyu.com/#/panel/panel/41_2328_0)（个人空间 -> 未分组），挂载 4 张长期滚动监控报表（近 90 天已结束新增日，未满对应天数自动置 `NULL`）：
+  - 报表 1（付费小类 LTV 绝对值）：[41_6571](https://ta-data.feiyu.com/#/tga/ide/41_6571) | SQL：[xiafangle_daily_pay_subcat_ltv_abs_monitor_v41.sql](../../../output/xiafangle_daily_pay_subcat_ltv_abs_monitor_v41.sql)
+  - 报表 2（付费小类 LTV 倍率贡献）：[41_6572](https://ta-data.feiyu.com/#/tga/ide/41_6572) | SQL：[xiafangle_daily_pay_subcat_ltv_mult_monitor_v41.sql](../../../output/xiafangle_daily_pay_subcat_ltv_mult_monitor_v41.sql)
+  - 报表 3（明确付费项 LTV 绝对值）：[41_6573](https://ta-data.feiyu.com/#/tga/ide/41_6573) | SQL：[xiafangle_daily_pay_item_ltv_abs_monitor_v41.sql](../../../output/xiafangle_daily_pay_item_ltv_abs_monitor_v41.sql)
+  - 报表 4（明确付费项 LTV 倍率贡献）：[41_6574](https://ta-data.feiyu.com/#/tga/ide/41_6574) | SQL：[xiafangle_daily_pay_item_ltv_mult_monitor_v41.sql](../../../output/xiafangle_daily_pay_item_ltv_mult_monitor_v41.sql)
+- **统一口径**：正式服 `domain = 'release'`、全渠道、角色维度（`#account_id`）、实际消费口径（现金优先 `payment/100`，否则 `token_payment/100`，剔除 `product_type_two = '代金券'` 及非钻石直充），关联 `ta_ext.product_id_name_41` 拆解 `product_type_one / product_type_two / product_name`，内置「大盘汇总」行。
+- **时间节点结构**：进入 S2 之前（`D1 ~ D24`）逐日不间断展开（`D2增量 ~ D24增量`），进入 S2 后保留长端分段（`D25_30 / D31_45 / D46_60`）及累计关键节点（`D1/D5/D10/D15/D20/D24/D30/D45/D60`）。
+- **排期对照源**：企微在线排期表 `docid = e3_ATgAOwbhADgCNlySKuNNzTkWPSVtb`（`S1: ux9c1h`、`S2: zl79oi`，优先通过本机 `wecom-cli` 读取）；10.19 改版后 S1 核心养成与循环活动节奏：`D1` 基础养成、`D3` 护符、`D5` 诡宝、`D6~D10` 抓小诡、`D8` 城墙/洗练、`D11~D15` 古墓摸金、`D15` 宝石、`D16~D20` 诡市寻宝、`D21~D25` 诡橱秘宝（`D24` 进 S2 诡灵）、`D26~D30` 海鲜/S2神像。
+- **专项分析归档（一次性结论，非永久口径）**：[2026-12-16 循环馈礼与神器/诡宝 D3–D7 增量评估](2026-12-16-chain-gift-and-artifact-guibao-eval.md)。
+
+## 推送礼包口径、同系统归组与维表陷阱（2026-12-16 线上核验）
+- **配置表与推送范围**：配置表归档于 [xiafangle_popup_gifts.csv](../../../游戏项目/下方了/配置/礼包/xiafangle_popup_gifts.csv)（合并 `t_s_gift_event` 182 条与 `t_s_gumu_mysterious_gift` 9 条）。数数口径下 **`product_type_one = '事件礼包'` 基本均为推送礼包**；跨项目对标步步推送体系时默认**剔除 `英雄推送礼包`**（保留在大盘总 LTV 中）、**纳入 `古墓探秘`**（`product_type_two = '古墓探秘'` / 原始 `product_type = '古墓探秘礼包'`，对标步步 `冰川礼包 1~9`）。`升星计划 / 诡宝升星 / 萱萱升星` 归属 `活动礼包 / 升星计划`，非事件推送类。
+- **同玩法系统归组原则**：`车站层数推送礼包`（通关惊喜包，≤45 元）与 `车站失败推送礼包`（车站鼓励包 1~9，6~648 元）同属车站/海岛系统；`冒险层数推送礼包` 与 `冒险失败推送礼包`（冒险鼓励包 1~9）同属主线冒险系统；跨项目配置/倍率对标时须同系统合并对齐步步 `海岛/冒险终身限购`，避免把失败鼓励包拆散后误判主玩法缺失 68~648 元档。
+- **已核实的商品维表与命名陷阱**：
+  - **`古墓礼包 2~8` 维表价格错位**：`ta_ext.product_id_name_41` 中 `古墓礼包 2~8` 静态 `price` 整体上移一档，单价带统计须取实付金额 `ROUND(pay_amt, 2)`（实价 `6/18/30/68/98/128/198/328/648` 元）。
+  - **`乐园优惠/钜惠/放送/豪华包`（ID `1101~1108`）非大本营源晶补给**：虽在 `ta_ext.product_id_name_41` 挂在 `事件礼包 / 乐园补给`，但经 2026-04~09 正式服实购同秒 `item_log`（`change_reason = 2051`）反查，实发道具为 `马戏飞刀 + 小丑彩球`（原「恐惧乐园」活动包，原始 `product_type = 普通礼包`），并非大本营 `源晶` 或 `乐园币` 补给；推送表 `t_s_gift_event` 中产出 `源晶` 的仅 `101001~101004`（最高 30 元打包），0 条产出 `乐园币/营地币`。
+  - **表内配置结构特征**：`冒险失败推送礼包`（`10001~10009`）与 `招募补给推送礼包`（`20001~20009`）9 档奖励完全一致；4 条常态 9 档线均无 `198` 元档；`招募推送`（`7001~7003`）与 `英雄推送`（`7004~7007`）存在 `param=9999999` 废弃配置。
+- **跨项目推送礼包可复用 SQL**：[bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql](../../../sql/bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql)（数数已存报表 [41_6570](https://ta-data.feiyu.com/#/tga/ide/41_6570)）。
 
 ## 2026-11-30 数数空间与报表现状核查
 

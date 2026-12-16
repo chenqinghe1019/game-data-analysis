@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-10-08
+last_verified: 2026-12-16
 
 ## 基础
 - 项目：步步 / 一步两步
@@ -13,6 +13,12 @@ last_verified: 2026-10-08
 - 英雄映射表：[bubu_hero_mapping.csv](heroes/bubu_hero_mapping.csv)（含英雄ID、英雄名称、属性、品质、品质名、卡分类，2026-12-16 用户提供）；`battle_log.hero_id` 为 `double`（字符串化带 `.0`），关联映射前需做 `DOUBLE -> BIGINT -> VARCHAR` 去 `.0`。
 - 赛季前中后期英雄上阵率排行 SQL：[season_stage_last_day_hero_usage_rank_v22_20261216.sql](../../../sql/bubu/season_stage_last_day_hero_usage_rank_v22_20261216.sql)（按区服×赛季活跃天数三等分取各阶段最后一天，全 `battle_type`，去重上阵人数 / 当天有战斗上阵记录总人数）。
 - 旧 v21/v2 口径不作为当前默认。
+
+## 推送礼包与代金券消耗口径（2026-12-16 线上核验）
+- **配置表归档**：全量商店配置见 [bubu_all_gifts.csv](../../../游戏项目/步步/配置/礼包/bubu_all_gifts.csv)（1,547 条），推送专项配置见 [bubu_popup_gifts.csv](../../../游戏项目/步步/配置/礼包/bubu_popup_gifts.csv)（`StoreType = PopUp`，216 条）；另储备 4 个在 24.11 期未产流水的 `PopUp` 系列（`钜惠替身卡包`、`活动限时推送`、`治疗/训练触发礼包`）。
+- **原始事件类型与结构**：`ta.v_event_22` 的 `pay_log` 中推送礼包原始 `product_type` 为 **`PayStorePopUp`**（非中文 `'推送'`）；24.11 期线上 `PayStorePopUp` 全部落在 12 大在售系列（`冒险/海岛终身限购` 5 阶、`冰川礼包 1~9` 及 9 条「6 阶×3 槽动态滑窗」18 SKU 资源补给线）。
+- **金券/代金券实际消费口径**：`v_event_22` `pay_log` 同时存在购买金券（`product_type = 'PayStoreVoucher'`，`payment > 0`）与金券消耗（`change_reason = 5` 且 `payment = 0`）两类记录；计算商品级实际消费（跨项目双边含券对标）时须**剔除 `product_type = 'PayStoreVoucher'`** 避免重复计价，现金直购取 `payment / 100`，`change_reason = 5` 消耗单优先按 `product_id` 关联同期正式服历史现金单价中位数（`APPROX_PERCENTILE(payment / 100.0, 0.5)`），未命中时仅对历史单价唯一（`MIN = MAX`）的 `product_name` 兜底，避免同名多档串价。
+- **跨项目推送礼包可复用 SQL**：[bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql](../../../sql/bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql)（数数已存报表 `41_6570`）。
 
 ## 主线关卡与下方了对比（2026-12-09）
 

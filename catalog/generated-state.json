@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "e3c7af2e5402f270284cfb2a2b4eb044b2d01680a2d5518ed5054d5652531512",
+  "sourceFingerprint": "87b5b754c81317840713b3e957ddb04eb6e4b6999d35b11ff19a89c28d2d0099",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -20,13 +20,13 @@
     ".codex/skills/daily-report-screenshot/agents/openai.yaml": "053b177d94542e59d1dbee6fb1014f8ae226a3ba316edfe07473aed52da008ec",
     ".codex/skills/daily-report-screenshot/references/input-and-quality.md": "0d48edacd9d31e6cf51cdd164b85d74cce40cf414571f0eefb7c0d8337dabf08",
     ".codex/skills/daily-report-screenshot/references/rendering.md": "2bf90143e9e8829b9b44bf8cf7356a32e714236013807ca8d3847929e43d60bd",
-    ".codex/skills/game-data-analysis-analyst/SKILL.md": "3fe7412987be05113eca5c6e064a73fd528566ce11e23dbf5392dff0c9307248",
+    ".codex/skills/game-data-analysis-analyst/SKILL.md": "ef541c8757951fb8d717c9c593f5db078d0d1ba2108d7b96aec669810adec820",
     ".codex/skills/game-data-analysis-analyst/agents/openai.yaml": "c9e5e5bdee270f36ebe522c726025e51b7afe111a10466b17b31ad0e646f3f09",
-    ".codex/skills/game-data-analysis-analyst/references/analysis-lessons.md": "02a53b2bf95b3356c174ecfa1e859bba53289333659f176a844c10f3cd903669",
-    ".codex/skills/game-data-analysis-analyst/references/analysis-review-checklist.md": "6078999974d1b3ba9bec0803b19b2f9fec60b656cd0704ad36e947d658a3cd7f",
+    ".codex/skills/game-data-analysis-analyst/references/analysis-lessons.md": "32b507469a4510d6eecad6fa4f24940e2a8ba7ea46726a7106229b0e21bb6d45",
+    ".codex/skills/game-data-analysis-analyst/references/analysis-review-checklist.md": "64b71eb5b0d7842762ecac5b72622f2c5488f961632d132ccd21753fe1714f36",
     ".codex/skills/game-data-sql-analyst/SKILL.md": "b2fe7fa535b086ccdbaf2fafb762b686bf244f106029f6a11efc56206fdc870b",
     ".codex/skills/game-data-sql-analyst/agents/openai.yaml": "29ad64848b1a2727533665a73f031b8a6b546b39c7e0b9458fdf1a56b4c47948",
-    ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "ea40eb54319207f70bb5c05eaaa009d29759121d07234de25a92ff4ba02dc7a6",
+    ".codex/skills/game-data-sql-analyst/references/sql-review-checklist.md": "52454c71f8daa9858d84c45c3c5c458d0b13689ca75bb1aa13b207549ab68fe2",
     ".codex/skills/thinkingdata-analysis/SKILL.md": "78c588e0315a691ee5ea1623c08cdbf2c2643b665e443c445aef765a320bbfb6",
     ".codex/skills/thinkingdata-analysis/references/export-tools.md": "538bed967b8a4f96867ea9adef7ad256b44658f3328a17a748b46b36b4778d99",
     ".codex/skills/thinkingdata-analysis/references/retention.md": "218c41fc9e3596902414d1414b81c63c0b603f30640a210acd10006e630fd424",
@@ -49,7 +49,7 @@
     "catalog/legacy-artifacts.json": "6a4182b6022fce8e385f6dde9a2897ba4762bd5b2c3133c54eb3494d75135a90",
     "catalog/project-registry.json": "7e1afab499f11f8f2dcf5a12bf9fcc4cfc659d86260389a75d9362fbf0590557",
     "knowledge/CANONICAL_INDEX.md": "8504cce1aaa565852d06f9b3ac66608d123e991720f70c1ed776e5745399bdae",
-    "knowledge/global/analysis_method.md": "f88aea205f2797168d5109209ec97d7ac372cadeb6680780cc48583e0d2a6df6",
+    "knowledge/global/analysis_method.md": "14f52509f89a542c7fdfe4c22b6333b188ed3b4953c60a6a9fb6bf75696e3293",
     "knowledge/global/metric_definitions.md": "a413bf39038bb274469bb049b8a9b1a1a938370422c82d2701e30af2c98575d3",
     "knowledge/global/payment_policy.md": "2d65aa7ca7d7bd62b96d0628cb632ab28cc6415225162ae87ddc7d9c8f221f61",
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
@@ -155,15 +155,15 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-codex-skills.zip",
-      "sha256": "79c48336f75b74b3f3df8f806be10c3c73ae51217d44660c3e75518c3e2ccb4b",
+      "sha256": "b0dd6d1e93f6a8afc3e7f6a2a87f1bd0cb8ad58c69bc0887c6aecd5a2705ed5f",
       "files": 42,
-      "bytes": 224496
+      "bytes": 228426
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "d47b88cf0ae3f41389541b0ca548acbfd0331f29274530a3c1127c8ddd343f7f",
+      "sha256": "d7ffc58fb9774da4abe782786e33425609dfc46d33072233da06daee5382de1e",
       "files": 21,
-      "bytes": 116357
+      "bytes": 117898
     }
   ]
 }

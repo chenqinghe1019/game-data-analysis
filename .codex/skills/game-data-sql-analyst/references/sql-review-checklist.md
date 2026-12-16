@@ -36,6 +36,8 @@ Use this checklist before returning any final SQL from `game-data-sql-analyst`.
 - [ ] Retention, participation, purchase rate, pass rate, ARPU, ARPPU, LTV, and share metrics use the intended population.
 - [ ] Churn & return queries distinguish fixed-window churn (e.g., D1–D30 churn) from lifetime cumulative churn, and confirm whether 30d/60d return means absence gap `30–59d / 60d+` (excluding 8–29d short returns) with mutually exclusive additive buckets.
 - [ ] Cross-project LTV comparisons align payment scope (pure cash `payment > 0` vs token-inclusive consumption) and explicitly separate D30 vs D60 mature denominators.
+- [ ] For cross-project push/popup pack attribution, verified raw `product_type` (e.g., Bubu `PayStorePopUp` vs Xiafangle `事件礼包`) and ran a complement-set omission check on excluded/unmapped categories.
+- [ ] For Bubu v22 voucher-inclusive consumption, excluded `PayStoreVoucher` purchases and priced `change_reason = 5` orders via `product_id` historical median cash price (with unique-price `product_name` fallback); for Xiafangle v41 price bands, used actual paid price when dim table `price` is misaligned (e.g., `古墓礼包2~8`).
 
 ## 5. Payments and units
 
