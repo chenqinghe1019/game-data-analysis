@@ -10,7 +10,8 @@ last_verified: 2026-10-08
 - 事件表：ta.v_event_22（赛季字段为 `season_id`，double；用户表当前赛季为 `season`）
 - 表后缀：22
 - 活跃事件：log_in_out
-- 英雄映射表：[bubu_hero_mapping.csv](heroes/bubu_hero_mapping.csv)（含英雄ID、英雄名称、属性、品质、品质名、卡分类，2026-12-16 用户提供）
+- 英雄映射表：[bubu_hero_mapping.csv](heroes/bubu_hero_mapping.csv)（含英雄ID、英雄名称、属性、品质、品质名、卡分类，2026-12-16 用户提供）；`battle_log.hero_id` 为 `double`（字符串化带 `.0`），关联映射前需做 `DOUBLE -> BIGINT -> VARCHAR` 去 `.0`。
+- 赛季前中后期英雄上阵率排行 SQL：[season_stage_last_day_hero_usage_rank_v22_20261216.sql](../../../sql/bubu/season_stage_last_day_hero_usage_rank_v22_20261216.sql)（按区服×赛季活跃天数三等分取各阶段最后一天，全 `battle_type`，去重上阵人数 / 当天有战斗上阵记录总人数）。
 - 旧 v21/v2 口径不作为当前默认。
 
 ## 主线关卡与下方了对比（2026-12-09）
