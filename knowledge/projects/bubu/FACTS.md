@@ -19,6 +19,7 @@ last_verified: 2026-12-16
 - **原始事件类型与结构**：`ta.v_event_22` 的 `pay_log` 中推送礼包原始 `product_type` 为 **`PayStorePopUp`**（非中文 `'推送'`）；24.11 期线上 `PayStorePopUp` 全部落在 12 大在售系列（`冒险/海岛终身限购` 5 阶、`冰川礼包 1~9` 及 9 条「6 阶×3 槽动态滑窗」18 SKU 资源补给线）。
 - **金券/代金券实际消费口径**：`v_event_22` `pay_log` 同时存在购买金券（`product_type = 'PayStoreVoucher'`，`payment > 0`）与金券消耗（`change_reason = 5` 且 `payment = 0`）两类记录；计算商品级实际消费（跨项目双边含券对标）时须**剔除 `product_type = 'PayStoreVoucher'`** 避免重复计价，现金直购取 `payment / 100`，`change_reason = 5` 消耗单优先按 `product_id` 关联同期正式服历史现金单价中位数（`APPROX_PERCENTILE(payment / 100.0, 0.5)`），未命中时仅对历史单价唯一（`MIN = MAX`）的 `product_name` 兜底，避免同名多档串价。
 - **跨项目推送礼包可复用 SQL**：[bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql](../../../sql/bubu_vs_xiafangle_d1_d30_push_pack_ex_hero_inc_tomb_v22_v41.sql)（数数已存报表 `41_6570`）。
+- **报表 `41_6570` 的复用边界（2026-12-17 源码核对）**：步步 v22 分支以 20 个精确礼包名或原始 `product_type` 含「推送」归类。原始类型为 `PayStorePopUp` 且未命中名单的记录不会计入推送子项。换期或新增礼包时，先用同期 `PayStorePopUp` 实购记录核对名单覆盖，再复用推送子项结果。两项目的分子和分母均只纳入已满 D30 的正式服角色，D1 为创角自然日，D30 为创角日加 29 天，且 D30 最晚为查询日的前一天。
 
 ## 主线关卡与下方了对比（2026-12-09）
 
