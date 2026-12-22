@@ -19,7 +19,7 @@ scope: 下方了（数数 41，`2026-11-23 ~ 2026-12-03` 满 D14 新增）vs 一
 | 肉鸽配置表英雄集中度与 6 级大招 | `41_6590` | https://ta-data.feiyu.com/#/tga/ide/41_6590 | [step6_xiafangle_rogue_config_deep_v41.sql](../../../sql/xiafangle_early_exp_20261217/step6_xiafangle_rogue_config_deep_v41.sql) |
 | 分关卡段 Top10 英雄肉鸽点选与大招 | `41_6594` | https://ta-data.feiyu.com/#/tga/ide/41_6594 | [step6b_xiafangle_stage_hero_rogue_v41.sql](../../../sql/xiafangle_early_exp_20261217/step6b_xiafangle_stage_hero_rogue_v41.sql) |
 | 验证 1：同 R 档推图深度 vs 跳关手打摩擦 | `41_6603` | https://ta-data.feiyu.com/#/tga/ide/41_6603 | [verify_q1_push_depth_vs_skip_v41_v22.sql](../../../sql/xiafangle_early_exp_20261217/verify_q1_push_depth_vs_skip_v41_v22.sql) |
-| 验证 2：核心光暗 C 获取对留存与复购拉动 | `41_6604` | https://ta-data.feiyu.com/#/tga/ide/41_6604 | [verify_q2_ld_carry_retention_v41_v22.sql](../../../sql/xiafangle_early_exp_20261217/verify_q2_ld_carry_retention_v41_v22.sql) |
+| 验证 2：按核心光暗 C 获取状态对照留存与后续付费 | `41_6604` | https://ta-data.feiyu.com/#/tga/ide/41_6604 | [verify_q2_ld_carry_retention_v41_v22.sql](../../../sql/xiafangle_early_exp_20261217/verify_q2_ld_carry_retention_v41_v22.sql) |
 
 ## 2. 核心诊断结论摘要
 
