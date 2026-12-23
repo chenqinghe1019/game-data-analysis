@@ -22,7 +22,12 @@ description: >-
    - Output clean comparison tables (green/red deltas when comparing seasons or versions) and verify totals match raw `pay_log`.
 3. **Document findings objectively**: Keep schedule observations separate from permanent business口径; cite exact cohorts and sample sizes (especially small whale samples).
 
+## S1–S3 activity recharge Top 10 (下方了, v41)
+
+- On 2026-12-23, the user requested recharge amount detail for the Top 10 of each activity in S1, S2, and S3. The scope is confirmed. Ranking identity, cross-server aggregation, activity-instance boundaries, payment basis, and tie handling still need confirmation for this request.
+- The leaderboard threshold workflow above is a separate use case. For this request, confirm the reporting grain and payment basis before ranking or reusing a draft. The ChatGPT draft was reported as not run in ThinkingData. Its complete SQL is not available in the repository.
+
 ## Reference Assets
-- `output/xiafangle_daily_pay_subcat_ltv_mult_monitor_v41.sql` (`41_6572`)
-- `output/xiafangle_s1_s2_s3_activity_top10_pay_detail_v41.sql`
+- [下方了 project facts](../../../knowledge/projects/xiafangle/FACTS.md) links to the long-term LTV monitoring reports and records their SQL archive status.
+- The referenced `xiafangle_s1_s2_s3_activity_top10_pay_detail_v41.sql` remains pending archive and verification.
 - Historical scripts: `build_s2_rhythm_change_diagnosis.py`, `build_rank_threshold_excel.py` (sessions `cec1fa6e`, `32b0f59b`).
