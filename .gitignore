@@ -41,5 +41,4 @@
 !/docs/version-tuning-monitor-playbook.md
 !/.agents/
 !/.agents/skills/
-!/.agents/skills/version-tuning-monitor/
-!/.agents/skills/version-tuning-monitor/SKILL.md
+!/.agents/skills/**
