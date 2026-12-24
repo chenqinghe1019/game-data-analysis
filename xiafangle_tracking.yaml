@@ -11,9 +11,14 @@ projects:
     - open_id
     - nb_open_id
   source_files:
+  - wecom_doc_id: e3_ARwABQZ6ALcCNuNsNzGjFQjO0OHqO
+    wecom_url: https://doc.weixin.qq.com/sheet/e3_ARwABQZ6ALcCNuNsNzGjFQjO0OHqO?tab=2klimh
+    title: 【下方了】埋点说明文档
+    synced_at: '2026-12-24'
   - uploaded_name: 81d08515-bed9-41df-b053-0343d87fbb11.xlsx
     local_sandbox_path: /mnt/data/81d08515-bed9-41df-b053-0343d87fbb11.xlsx
-  updated_at: '2026-08-05'
+    synced_at: '2026-08-05'
+  updated_at: '2026-12-24'
   notes:
   - 本文件由用户上传的最新版《下方了》埋点方案 Excel 更新。
   - 下方了项目固定使用 ta.v_user_41 / ta.v_event_41；不要误用 v44，v44 为弯月勇者。
@@ -35,65 +40,106 @@ projects:
   - 按新增后第N日累计付费或 ROI 时，累计天数必须按 pay_log 的 pay_days 计算，不能使用登录事件的 login_days 代替。
   - 通用活动排行榜最终日榜统一使用 activity_rank_log：每天排名冻结后，每名上榜玩家按活动、期次和榜单类型上报1条；rank_log仅用于小时级或过程排名。旧拼写acitivity_rank_log作废，不得继续使用。
   source_workbook_sheets:
-  - name: 接入必知
-    range: A1:K40
-  - name: 事件属性
-    range: A1:J436
-  - name: 用户属性
-    range: A1:H47
-  - name: 公共事件属性
-    range: A1:E18
-  - name: 公共事件属性设置方式
-    range: A1:G47
-  - name: 数据类型设计原则
-    range: A1:E9
-  - name: 多端接入注意点
-    range: A1:B6
-  - name: 多用户id体系的埋点建议
-    range: A1:F25
+  - name: '7.17孟婆、宝石、公会对决、寻宝埋点 (hidden)'
+    sheet_id: 'p4kuie'
+    range: 'A1:Z208'
+  - name: '接入必知'
+    sheet_id: 'wu1p7s'
+    range: 'A1:Y196'
+  - name: '事件属性'
+    sheet_id: '2klimh'
+    range: 'A1:J813'
+  - name: '用户属性'
+    sheet_id: '2d5l2s'
+    range: 'A1:H52'
+  - name: '公共事件属性'
+    sheet_id: 'BB08J2'
+    range: 'A1:E19'
+  - name: '公共事件属性设置方式'
+    sheet_id: '1058t5'
+    range: 'A1:Z199'
+  - name: '多端接入注意点'
+    sheet_id: 'r2uaab'
+    range: 'A1:Z200'
+  - name: '数据类型设计原则'
+    sheet_id: 'g5zm1c'
+    range: 'A1:Z200'
+  - name: '多用户id体系的埋点建议'
+    sheet_id: 'hlzf0m'
+    range: 'A1:Z200'
   - name: '#用户ID体系'
-    range: A1:E5
-  - name: 世界-合作试炼
-    range: A1:I60
-  - name: 外挂治理相关
-    range: A1:I27
-  - name: 诡都邮局
-    range: A1:J71
-  - name: 发行ios支付渠道需求
-    range: A1:J20
+    sheet_id: 'rdrr07'
+    range: 'A1:Z200'
+  - name: '道具快照'
+    sheet_id: 'dudtxe'
+    range: 'A1:Z195'
+  - name: '养成快照'
+    sheet_id: 'fjzrqj'
+    range: 'A1:Z200'
+  - name: '礼包弹窗'
+    sheet_id: 'ol03s9'
+    range: 'A1:Z200'
+  - name: '捉小鬼、古墓探宝补充 (hidden)'
+    sheet_id: 'dbrhwx'
+    range: 'A1:Z119'
+  - name: '公会同名活动 (hidden)'
+    sheet_id: 'fnx64x'
+    range: 'A1:Z193'
+  - name: '跨服分组情况 (hidden)'
+    sheet_id: 'aq1cek'
+    range: 'A1:Z191'
+  - name: '2048、诡厨秘、海鲜换礼埋点 (hidden)'
+    sheet_id: 'hpwjmh'
+    range: 'A1:Z190'
+  - name: '世界-合作试炼 (hidden)'
+    sheet_id: 'rg2sf5'
+    range: 'A1:Z237'
+  - name: '外挂治理相关 (hidden)'
+    sheet_id: '5gv3sr'
+    range: 'A1:Z198'
+  - name: '诡都邮局 (hidden)'
+    sheet_id: '7mqvpc'
+    range: 'A1:Z191'
+  - name: '发行ios支付渠道需求 (hidden)'
+    sheet_id: '7tiu8v'
+    range: 'A1:Z203'
   summary:
-    event_count: 84
-    user_property_count: 43
-    common_event_property_count: 16
+    event_count: 122
+    unique_event_count: 116
+    standalone_tab_event_count: 2
+    user_property_count: 45
+    common_event_property_count: 17
   common_event_properties:
   - '#user_id | 用户在系统中的唯一用户标识 | bigint | '
   - '#distinct_id | 访客ID | varchar | 同设备ID'
-  - '#account_id | 角色ID | varchar | '
-  - nb_open_id | 聚合openID | varchar | 星云聚合openid【项目唯一标识】
-  - open_id | 微信open_id | varchar | 微信登录验证成功时记录
-  - channel_id | 渠道ID | varchar | 星云channel_id
+  - '#account_id | 角色ID | varchar | 账号ID（角色id） *支付宝有前缀标识'
+  - 'nb_open_id | 聚合openID | varchar | 星云聚合openid【项目唯一标识】'
+  - 'open_id | 微信open_id | varchar | 微信登录验证成功时记录'
+  - 'channel_id | 渠道ID | varchar | 星云channel_id'
   - 'system | 操作系统 | varchar | '
   - 'create_role_time | 创角时间 | timestamp | '
   - 'server_open_time | 开服时间 | timestamp | '
-  - total_payment | 历史累计充值金额 | double | 历史累充金额（含代金券）
-  - total_payment_rmb | 历史累计充值金额（RMB） | double | 历史累充金额（纯RMB）
-  - domain | 测试服或正式服 | varchar | dev代表测试服，release代表正式服
-  - region_id | 区服ID | double | 区服ID
-  - clan_uid | 部落ID | varchar | 玩家部落id
-  - power | 战力 | double | 发生行为时的战力
+  - 'total_payment | 历史累计充值金额 | double | 历史累充金额（含代金券）'
+  - 'total_payment_rmb | 历史累计充值金额（RMB） | double | 历史累充金额（纯RMB）'
+  - 'domain | 测试服或正式服 | varchar | dev代表测试服，release代表正式服'
+  - 'region_id | 区服ID | double | 服务器id   *支付宝服务器ID+100000'
+  - 'zone_id | 战区ID | double | 战区ID'
+  - 'clan_uid | 部落ID | varchar | 玩家部落id'
+  - 'power | 战力 | double | 发生行为时的战力'
   - 'season | 赛季 | double | '
   user_properties:
   - '#user_id | 用户在系统中的唯一用户标识 | bigint | user_setOnce | 基本信息类 |  | '
   - '#distinct_id | 访客ID | varchar | user_setOnce | 基本信息类 | 首次打开app，激活SDK，客户端记录设备ID | '
-  - '#account_id | 账号ID（角色id） | varchar | user_setOnce | 基本信息类 | 创建角色时记录 | 服务端传成角色ID'
+  - '#account_id | 账号ID（角色id） *支付宝有前缀标识 | varchar | user_setOnce | 基本信息类 | 创建角色时记录 | 服务端传成角色ID'
   - '#active_time | 激活时间 | timestamp | user_setOnce | 时间类 | 激活时 | '
   - '#reg_time | 注册时间 | timestamp | user_setOnce | 时间类 | 创建角色时记录 | '
-  - open_id | 渠道账号id | varchar | user_setOnce | 基本信息类 | 微信登录验证成功时记录 | 是小游戏的openid
+  - 'open_id | 渠道账号id | varchar | user_setOnce | 基本信息类 | 微信登录验证成功时记录 | 是小游戏的openid'
   - 'nb_open_id | 聚合openID | varchar | user_setOnce | 基本信息类 | 星云聚合openid【项目唯一标识】 | '
   - 'channel_id | 渠道ID | varchar | user_setOnce | 基本信息类 |  | '
-  - wx_scene | 微小场景来源 | varchar | user_setOnce | 基本信息类 | 首次注册时微小场景来源 | 首次打开app，激活SDK
+  - 'wx_scene | 微小场景来源 | varchar | user_setOnce | 基本信息类 | 首次注册时微小场景来源 | 首次打开app，激活SDK'
   - 'code_id | 包体ID | varchar | user_setOnce | 基本信息类 |  | '
-  - 'region_id | 服务器id | varchar | user_setOnce | 基本信息类 | 创建角色时记录 | '
+  - 'region_id | 服务器id   *支付宝服务器ID+100000 | varchar | user_setOnce | 基本信息类 | 创建角色时记录 | '
+  - 'zone_id | 战区ID | varchar | user_setOnce |  |  | '
   - 'server_open_time | 开服时间 | timestamp | user_setOnce | 基本信息类 | 开服时 | '
   - 'clan_uid | 部落ID | double | user_set | 基本信息类 | 每次登出时 | '
   - 'domain | 环境 | varchar | user_setOnce | 基本信息类 | dev开发；release正式 | '
@@ -105,6 +151,7 @@ projects:
   - 'nick_name | 角色名称 | varchar | user_set | 基本信息类 | 每次登出时 | '
   - 'gold | 金币 | double | user_set | 进度类 | 每次登出时 | '
   - 'fighting_power | 战力 | double | user_set | 进度类 | 每次登出时 | '
+  - 'power_max | 最高战力 | double | user_set | 进度类 | 每次登出时 | '
   - 'total_payment | 历史累计充值金额 | double | user_set | 进度类 | 每次登出时 | '
   - 'total_payment_rmb | 历史累计充值金额（*纯RMB） | double | user_set | 进度类 | 每次登出时 | '
   - 'gravity_client_id | 用户 client_id |  | user_set | 基本信息类 |  | '
@@ -132,82 +179,125 @@ projects:
   - 'ta_app_crash | app崩溃 | 客户端 |  | 开启客户端自动采集后自动上报 | '
   - 'ta_app_end | app关闭 | 客户端 |  | 开启客户端自动采集后自动上报 | #duration'
   - 'active_log | 激活 | 客户端 |  | 玩家每进入一个登录节点时 | #device_id,#country,#province,#city,#fps,#device_model,#device_type,#os,#network_type,#app_version,#ip,node_id,node_name'
-  - in_out_log | 登录登出日志 | 服务端 |  | 玩家登录/登出服务器时 | change_reason,online_time
-  - online_log | 服务器在线人数采集 | 服务端 |  | 1分钟上报一条在线人数 | online_count,channel_id
-  - vip_change_log | vip变更 | 服务端 |  | vip等级发生变化时 | before,after
-  - name_change_log | 改名 | 服务端 |  | 改名时 | before_name,after_name
-  - rank_log | 排行榜 | 服务端 |  | 每小时更新一次（过程排名） | rtype,rname,rank
-  - activity_rank_log | 活动排行榜 | 服务端 | 排行榜 | 每日最终名次冻结后，每名上榜玩家上报1条 | activity_id,activity_name,activity_round,rnum,rtype,rname,rank
-  - mail_log | 邮件 | 服务端 |  |  | mail_id,mail_content,change_reason
-  - exchange_log | 兑换码 | 服务端 |  | 兑换时 | ecode,erewards
-  - pay_log | 付费日志 | 服务端 | 付费模块 | RMB充值付费时记录 | change_reason,order_id,system,pay_result,product_type,product_id,product_name,payment,payment_method
-  - guide_log | 新手引导 | 客户端 | 新手引导 | 新手引到触发时 | node_id,node_name
-  - battle_star | 战斗开始 | 客户端 | 战斗 | 战斗开始时 | battle_uid,battle_type,map_id,battle_array
-  - rougue_skill_show | 弹出肉鸽技能 | 客户端 | 战斗 | 肉鸽技能弹出时 | battle_uid,battle_type,map_id,skill_source,skill_options
-  - rougue_skill | 肉鸽技能选择 | 客户端 | 战斗 | 肉鸽技能选择时 | battle_uid,battle_type,map_id,skill_source,is_refresh,skill_options,skill_chosen
-  - magicbox_skill_show | 魔盒弹出肉鸽技能 | 客户端 | 战斗 | 肉鸽技能弹出时 | battle_uid,battle_type,map_id,coin_result,coin_consume
-  - magicbox_skill_select | 魔盒肉鸽技能选择 | 客户端 | 战斗 | 肉鸽技能选择时 | battle_uid,battle_type,map_id,skill_source,is_refresh,skill_options,skill_chosen
-  - battle_result | 战斗结算 | 客户端 | 战斗 | 战斗结束 | battle_uid,battle_type,map_id,battle_array,destroy_time,duration
-  - camp_build_log | 营地资源建筑 | 服务端 | 营地 |  | cbtype,cblv
-  - camp_academy_log | 研究院 | 服务端 | 营地 |  | aid,alv,begin_time,finish_time,help_time,goods_time
-  - camp_academy_help_log | 交流中心 | 服务端 | 营地 |  | pid,aid,alv
-  - camp_alter_unlock_log | 共鸣祭坛（解锁流水） | 服务端 | 营地 |  | unlock_pos,finish_time
-  - camp_alter_role_log | 共鸣祭坛（英雄流水） | 服务端 | 营地 |  | pos,role_id,fm
-  - role_obtain_log | 英雄获得 | 服务端 | 英雄 |  | ins_id,role_id,init_star,init_quality,init_lv,op_type
-  - role_lost_log | 英雄扣除 | 服务端 | 英雄 |  | ins_id,role_id,op_type
-  - role_uplv_log | 英雄升级 | 服务端 | 英雄 |  | ins_id,role_id,olv,nlv,cost_thing
-  - role_upadv_log | 英雄升阶 | 服务端 | 英雄 |  | ins_id,role_id,oadvance,nadvance,cost_thing
-  - role_upstar_log | 英雄星级 | 服务端 | 英雄 |  | ins_id,role_id,ostar,nstar,cost_thing
-  - role_upguru_log | 英雄大师 | 服务端 | 英雄 |  | otype,advance
-  - role_reborn_lv_log | 英雄等级重生 | 服务端 | 英雄 |  | ins_id,role_id,lv,advance,backs
-  - role_back_star_log | 英雄星级回退 | 服务端 | 英雄 |  | ins_id,role_id,ostar,nstar,backs,back_roles
-  - role_equip_change_log | 英雄装备流水 | 服务端 | 装备 |  | change_reason,ins_id,change_ins_id,eid,onum,num
-  - role_equip_forge_log | 装备升级（锻造） | 服务端 | 装备 |  | change_reason,ins_id,change_ins_id,eid,exp,star,fexp
-  - role_equip_upgrade_log | 装备升品 | 服务端 | 装备 |  | change_reason,ins_id,change_ins_id,oeid,neid,ostar,nstar
-  - role_equip_upguru_log | 装备大师 | 服务端 | 装备 |  | otype,advance
-  - role_art_uplv_log | 神器升级 | 服务端 | 神器 |  | ins_id,role_id,olv,nlv
-  - role_art_upstar_log | 神器升星 | 服务端 | 神器 |  | ins_id,role_id,ostar,nstar
-  - role_art_upguru_log | 神器大师 | 服务端 | 神器 |  | otype,advance
-  - role_art_reborn_lv_log | 神器等级重生 | 服务端 | 神器 |  | ins_id,role_id,lv
-  - role_art_back_star_log | 神器星级回退 | 服务端 | 神器 |  | ins_id,role_id,star
-  - change_power_log | 战力 | 服务端 | 道具物资 | 战力变化时 | before,after,num,result,change_reason
-  - money_log | 货币 | 服务端 | 道具物资 | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason
-  - voucher_log | 代金券 | 服务端 | 发生物资变动时 | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason,product_type,product_id,product_name
-  - item_log | 背包道具 | 服务端 | 道具物资 | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason
-  - gift_log | 礼包道具 | 服务端 |  | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason
-  - pieces_log | 碎片道具 | 服务端 |  | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason
-  - recruit_log | 招募 | 服务端 | 抽卡 | 抽卡结束 | gacha_type,award_ting
-  - mission_finish_log | 任务完成 | 服务端 | 任务 | 任务完成时 | task_id,task_type,task_name
-  - mission_reward_log | 任务领取 | 服务端 | 任务 | 任务领取时 | task_id,task_type,task_name,award
-  - guild_red_envelope_log | 公会红包 | 服务端 | 公会 |  | red_id,send_type
-  - guild_bargain_log | 砍价夺宝 | 服务端 | 公会 |  | id,bargain,price
-  - guild_sign_log | 公会签到 | 服务端 | 公会 |  | sign_time,sign_type
-  - boss_battle_report | 部落BOSS战报 | 客户端 | 战斗 | 战斗结束 | battle_uid,battle_type,map_id,battle_value,battle_time,rank_before,rank_after,wall_array,battle_array
-  - ad_log | 激励广告 | 客户端 | 激励广告 | 激励广告位状态发生变化时 | change_reason,location_name,location_id
-  - shop_flush_log | 杂货铺（刷新） | 服务端 | 杂货铺 |  | shop_id,num,res_id
-  - shop_buy_log | 杂货铺（购买） | 服务端 | 杂货铺 |  | shop_id,goods_id,num,res_id,res_num,res_count,discount,items
-  - daily_sign_log | 每日签到 | 服务端 | 活动 | 领取签到奖励后上报 | sign_name,sign_day,sign_count,adward
-  - pvp_log | PVP战报 | 服务端 | PVP战斗 | pvp结束时 | battle_uid,battle_type,score,opponent_pid,opponent_score,my_lineup,my_attr_bonus,opponent_lineup,opponent_attr_bonus,winner_pid,score_delta
-  - ring_put_log | 戒指穿戴 | 服务端 | 戒指 |  | ring_id,ring_uid,ring_name,hero_id,hero_name
-  - ring_put_off_log | 戒指脱下 | 服务端 | 戒指 |  | ring_id,ring_uid,ring_name,hero_id,hero_name
-  - ring_log | 戒指获得 | 服务端 | 戒指 | 道具资源产出/消耗 | ring_id,ring_uid,ring_name,ring_num,ring_quality,ring_result,change_reason
-  - ring_compose_log | 戒指合成 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,cost_item
-  - ring_decompose_log | 戒指分解 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,skills
-  - ring_purify_log | 戒指洗炼 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,before_skills,after_skills,cost_item
-  - ring_purify_ok_log | 戒指洗炼保存 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,before_skills,after_skills
-  - mining_log | 矿脉争夺战 | 服务端 | 矿脉 | 矿脉战斗结束时 | change_reason,mine_key,pid,result
-  - wall_uplv_log | 城墙升级 | 服务端 | 城墙 | 养成完成时 | level_before,level_after,cost_thing,change_value
-  - wall_upadvance_log | 城墙升阶 | 服务端 | 城墙 | 养成完成时 | advance_before,advance_after,cost_thing,change_value
-  - wall_upstar_log | 城墙升星 | 服务端 | 城墙 | 养成完成时 | wall_id,star_before,star_after,cost_thing,change_value
-  - gumu_log | 古墓探秘 | 服务端 | 副本PVE |  | gumu_lv,gumu_layer,gumu_pos,gumu_id,gumu_param,gumu_ename
-  - guibao_upstar_log | 诡宝升星 | 服务端 | 诡宝 |  | guibao_id,guibao_name,star_before,star_after,cost_thing,change_value
-  - guibao_upadvance_log | 诡宝升阶 | 服务端 | 诡宝 |  | guibao_id,guibao_name,advance_before,advance_after,cost_thing,change_value
-  - round_mission_reward_log | 诡契追缉 | 服务端 | 任务 | 任务领取时 | task_id,task_round,task_name,award
-  - battle_star | 战斗开始 | 客户端 | 战斗（合作试炼复用） | 战斗开始时 | battle_uid,battle_type,map_id,battle_array,opponent_id,opponent_battle_array
-  - battle_result | 战斗结算 | 客户端 | 战斗 | 战斗结束 | battle_uid,battle_type,map_id,battle_array,opponent_battle_array,opponent_id,destroy_time,duration,round,result
-  - battle_check | 战斗数据校验 | 服务端+客户端 | battle_uid | 校验战斗数据 | 战斗唯一id,战斗类型,关卡id,我方阵容信息,城墙破坏时间,战斗时长(秒),城墙血量（客户端）,城墙血量（服务端）,修改刷卡次数,怪物生命（客户端）,怪物生命（服务端）
-  - boss_battle_result | 部落战斗数据校验 | 服务端+客户端 | battle_uid |  | 战斗唯一id,战斗类型,BOSS_ID,战斗结果,战斗时间(秒),之前排名,之后排名,城墙上阵信息,英雄阵容信息,城墙血量（客户端）,城墙血量（服务端）,修改刷卡次数,玩家本次部落boss伤害,后一名玩家部落boss伤害,后一名次
-  - post_office_carriage_refresh_log | 诡都邮局马车刷新 | 服务端 | 押镖玩法 | 马车刷新结果生成时 | refresh_type,refresh_cost_type,refresh_cost_num,diamond_result,refresh_times_today,refresh_slot_num,carriage_list
-  - post_office_escort_log | 诡都邮局押镖 | 服务端 | 押镖玩法 | 押镖开始/领奖时 | change_reason,escort_uid,carriage_id,carriage_quality,team_id,battle_array,duration,cost_item,rob_loss_item,award,is_robbed
-  - post_office_rob_record_log | 诡都邮局劫镖记录 | 服务端 | 押镖玩法 | 劫镖战斗结束后生成记录时 | record_type,battle_uid,escort_uid,carriage_id,carriage_quality,opponent_id,award,rob_loss_item,record_time
-  - pvp_log |  | 服务端 | 劫镖PVP战斗结束时 | pvp战斗结算 | escort_uid,carriage_id,carriage_quality,list_type,rob_times_left,battle_uid,battle_type,score,opponent_pid,opponent_score,my_lineup,my_attr_bonus,opponent_lineup,opponent_attr_bonus,winner_pid,score_delta
+  - 'in_out_log | 登录登出日志 | 服务端 |  | 玩家登录/登出服务器时 | change_reason,online_time'
+  - 'online_log | 服务器在线人数采集 | 服务端 |  | 1分钟上报一条在线人数 | online_count,channel_id'
+  - 'vip_change_log | vip变更 | 服务端 |  | vip等级发生变化时 | before,after'
+  - 'name_change_log | 改名 | 服务端 |  | 改名时 | before_name,after_name'
+  - 'rank_log | 排行榜 | 服务端 |  | 每小时更新一次 | rtype,rname,rank'
+  - 'mail_log | 邮件 | 服务端 |  |  | mail_id,mail_content,change_reason'
+  - 'exchange_log | 兑换码 | 服务端 |  | 兑换时 | ecode,erewards'
+  - 'pay_log | 付费日志 | 服务端 | 付费模块 | RMB充值付费时记录 | change_reason,order_id,system,pay_result,product_type,product_id,product_name,payment,token_payment,payment_method'
+  - 'guide_log | 新手引导 | 客户端 | 新手引导 | 新手引到触发时 | node_id,node_name'
+  - 'battle_star | 战斗开始 | 客户端 | 战斗 | 战斗开始时 | battle_uid,battle_type,map_id,battle_array'
+  - 'rougue_skill_show | 弹出肉鸽技能 | 客户端 | 战斗 | 肉鸽技能弹出时 | battle_uid,battle_type,map_id,skill_source,skill_options'
+  - 'rougue_skill | 肉鸽技能选择 | 客户端 | 战斗 | 肉鸽技能选择时 | battle_uid,battle_type,map_id,skill_source,is_refresh,skill_options,skill_chosen'
+  - 'magicbox_skill_show | 魔盒弹出肉鸽技能 | 客户端 | 战斗 | 肉鸽技能弹出时 | battle_uid,battle_type,map_id,coin_result,coin_consume'
+  - 'magicbox_skill_select | 魔盒肉鸽技能选择 | 客户端 | 战斗 | 肉鸽技能选择时 | battle_uid,battle_type,map_id,skill_source,is_refresh,skill_options,skill_chosen'
+  - 'battle_result | 战斗结算 | 客户端 | 战斗 | 战斗结束 | battle_uid,battle_type,map_id,battle_array,battle_result,destroy_time,duration'
+  - 'camp_build_log | 营地资源建筑 | 服务端 | 营地 |  | cbtype,cblv'
+  - 'camp_academy_log | 研究院 | 服务端 | 营地 |  | aid,alv,begin_time,finish_time,help_time,goods_time'
+  - 'camp_academy_help_log | 交流中心 | 服务端 | 营地 |  | pid,aid,alv'
+  - 'camp_alter_unlock_log | 共鸣祭坛（解锁流水） | 服务端 | 营地 |  | unlock_pos,finish_time'
+  - 'camp_alter_role_log | 共鸣祭坛（英雄流水） | 服务端 | 营地 |  | pos,role_id,fm'
+  - 'role_obtain_log | 英雄获得 | 服务端 | 英雄 |  | ins_id,role_id,init_star,init_quality,init_lv,op_type'
+  - 'role_lost_log | 英雄扣除 | 服务端 | 英雄 |  | ins_id,role_id,op_type'
+  - 'role_uplv_log | 英雄升级 | 服务端 | 英雄 |  | ins_id,role_id,olv,nlv,cost_thing'
+  - 'role_upadv_log | 英雄升阶 | 服务端 | 英雄 |  | ins_id,role_id,oadvance,nadvance,cost_thing'
+  - 'role_upstar_log | 英雄星级 | 服务端 | 英雄 |  | ins_id,role_id,ostar,nstar,cost_thing'
+  - 'role_upguru_log | 英雄大师 | 服务端 | 英雄 |  | otype,advance'
+  - 'role_reborn_lv_log | 英雄等级重生 | 服务端 | 英雄 |  | ins_id,role_id,lv,advance,backs'
+  - 'role_back_star_log | 英雄星级回退 | 服务端 | 英雄 |  | ins_id,role_id,ostar,nstar,backs,back_roles'
+  - 'role_equip_change_log | 英雄装备流水 | 服务端 | 装备 |  | change_reason,ins_id,change_ins_id,eid,onum,num'
+  - 'role_equip_forge_log | 装备升级（锻造） | 服务端 | 装备 |  | change_reason,ins_id,change_ins_id,eid,exp,star,fexp'
+  - 'role_equip_upgrade_log | 装备升品 | 服务端 | 装备 |  | change_reason,ins_id,change_ins_id,oeid,neid,ostar,nstar'
+  - 'role_equip_upguru_log | 装备大师 | 服务端 | 装备 |  | otype,advance'
+  - 'role_art_uplv_log | 神器升级 | 服务端 | 神器 |  | ins_id,role_id,olv,nlv'
+  - 'role_art_upstar_log | 神器升星 | 服务端 | 神器 |  | ins_id,role_id,ostar,nstar'
+  - 'role_art_upguru_log | 神器大师 | 服务端 | 神器 |  | otype,advance'
+  - 'role_art_reborn_lv_log | 神器等级重生 | 服务端 | 神器 |  | ins_id,role_id,lv'
+  - 'role_art_back_star_log | 神器星级回退 | 服务端 | 神器 |  | ins_id,role_id,star'
+  - 'change_power_log | 战力 | 服务端 | 道具物资 | 战力变化时 | before,after,num,result,change_reason'
+  - 'money_log | 货币 | 服务端 | 道具物资 | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason'
+  - 'voucher_log | 代金券 | 服务端 | 发生物资变动时 | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason,product_type,product_id,product_name'
+  - 'item_log | 背包道具 | 服务端 | 道具物资 | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason'
+  - 'gift_log | 礼包道具 | 服务端 |  | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason'
+  - 'pieces_log | 碎片道具 | 服务端 |  | 发生物资变动时 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_reason'
+  - 'recruit_log | 招募 | 服务端 | 抽卡 | 抽卡结束 | gacha_type,gacha_num,award_ting'
+  - 'mission_finish_log | 任务完成 | 服务端 | 任务 | 任务完成时 | task_id,task_type,task_name'
+  - 'mission_reward_log | 任务领取 | 服务端 | 任务 | 任务领取时 | task_id,task_type,task_name,award'
+  - 'guild_red_envelope_log | 公会红包 | 服务端 | 公会 |  | red_id,send_type'
+  - 'guild_bargain_log | 砍价夺宝 | 服务端 | 公会 |  | id,bargain,price'
+  - 'guild_sign_log | 公会签到 | 服务端 | 公会 |  | sign_time,sign_type'
+  - 'boss_battle_report | 部落BOSS战报 | 客户端 | 战斗 | 战斗结束 | battle_uid,battle_type,map_id,battle_value,battle_time,rank_before,rank_after,wall_array,battle_array'
+  - 'ad_log | 激励广告 | 客户端 | 激励广告 | 激励广告位状态发生变化时 | change_reason,location_name,location_id'
+  - 'shop_flush_log | 杂货铺（刷新） | 服务端 | 杂货铺 |  | shop_id,num,res_id'
+  - 'shop_buy_log | 杂货铺（购买） | 服务端 | 杂货铺 |  | shop_id,goods_id,num,res_id,res_num,res_count,discount,items'
+  - 'daily_sign_log | 每日签到 | 服务端 | 活动 | 领取签到奖励后上报 | sign_name,sign_day,sign_count,adward'
+  - 'pvp_log | PVP战报 | 服务端 | PVP战斗 | pvp结束时 | battle_uid,battle_type,score,opponent_pid,opponent_score,my_lineup,my_attr_bonus,opponent_lineup,opponent_attr_bonus,winner_pid,score_delta'
+  - 'ring_put_log | 戒指穿戴 | 服务端 | 戒指 |  | ring_id,ring_uid,ring_name,hero_id,hero_name'
+  - 'ring_put_off_log | 戒指脱下 | 服务端 | 戒指 |  | ring_id,ring_uid,ring_name,hero_id,hero_name'
+  - 'ring_log | 戒指获得 | 服务端 | 戒指 | 道具资源产出/消耗 | ring_id,ring_uid,ring_name,ring_num,ring_quality,ring_result,change_reason'
+  - 'ring_compose_log | 戒指合成 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,cost_item'
+  - 'ring_decompose_log | 戒指分解 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,skills'
+  - 'ring_purify_log | 戒指洗炼 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,before_skills,after_skills,cost_item'
+  - 'ring_purify_ok_log | 戒指洗炼保存 | 服务端 | 戒指 | 养成完成时 | ring_id,ring_uid,ring_name,before_skills,after_skills'
+  - 'mining_log | 矿脉争夺战 | 服务端 | 矿脉 | 矿脉战斗结束时 | change_reason,mine_key,pid,result'
+  - 'wall_uplv_log | 城墙升级 | 服务端 | 城墙 | 养成完成时 | level_before,level_after,cost_thing,change_value'
+  - 'wall_upadvance_log | 城墙升阶 | 服务端 | 城墙 | 养成完成时 | advance_before,advance_after,cost_thing,change_value'
+  - 'wall_upstar_log | 城墙升星 | 服务端 | 城墙 | 养成完成时 | wall_id,star_before,star_after,cost_thing,change_value'
+  - 'gumu_log | 古墓探秘 | 服务端 | 副本PVE |  | gumu_lv,gumu_layer,gumu_pos,gumu_id,gumu_param,gumu_ename'
+  - 'guibao_upstar_log | 诡宝升星 | 服务端 | 诡宝 |  | guibao_id,guibao_name,star_before,star_after,cost_thing,change_value'
+  - 'guibao_upadvance_log | 诡宝升阶 | 服务端 | 诡宝 |  | guibao_id,guibao_name,advance_before,advance_after,cost_thing,change_value'
+  - 'round_mission_reward_log | 诡契追缉 | 服务端 | 任务 | 任务领取时 | task_id,task_round,task_name,award'
+  - 'battle_star | 战斗开始 | 客户端 | 战斗（合作试炼复用） | 战斗开始时 | battle_uid,battle_type,map_id,battle_array,host_id,opponent_id,opponent_battle_array'
+  - 'battle_result | 战斗结算 | 客户端 | 战斗 | 战斗结束 | battle_uid,battle_type,map_id,host_id,battle_array,opponent_battle_array,opponent_id,destroy_time,duration,round,result'
+  - 'battle_check | 战斗数据校验 | 服务端+客户端 |  | 校验战斗数据 | battle_uid,battle_type,map_id,battle_array,destroy_time,duration,reportHpMax,svrHpMax,attackedTimes,HpLost,damage,shieldHp,shieldHpLost,HealHp,damageTaken,mag_dmg_dec,final_dmg_inc,final_dmg_dec,alertFight,refreshCard,reportNpcHpMax,svrNpcHpMax'
+  - 'boss_battle_result | 部落战斗数据校验 | 服务端+客户端 |  |  | battle_uid,battle_type,map_id,battle_value,battle_time,rank_before,rank_after,wall_array,battle_array,reportHpMax,svrHpMax,refreshCard,hisDamage,nextRankDamage,nextRank'
+  - 'post_office_carriage_refresh_log | 诡都邮局马车刷新 | 服务端 | 押镖玩法 | 马车刷新结果生成时 | refresh_type,refresh_cost_type,refresh_cost_num,diamond_result,refresh_times_today,refresh_slot_num,carriage_list'
+  - 'post_office_escort_log | 诡都邮局押镖 | 服务端 | 押镖玩法 | 押镖开始/领奖时 | change_reason,escort_uid,carriage_id,carriage_quality,team_id,battle_array,duration,cost_item,rob_loss_item,award,is_robbed'
+  - 'post_office_rob_record_log | 诡都邮局劫镖记录 | 服务端 | 押镖玩法 | 劫镖战斗结束后生成记录时 | record_type,battle_uid,escort_uid,carriage_id,carriage_quality,opponent_id,award,rob_loss_item,record_time'
+  - 'pvp_log |  | 服务端 | 劫镖PVP战斗结束时 | pvp战斗结算 | escort_uid,carriage_id,carriage_quality,list_type,rob_times_left,battle_uid,battle_type,score,opponent_pid,opponent_score,my_lineup,my_attr_bonus,opponent_lineup,opponent_attr_bonus,winner_pid,score_delta'
+  - 'gem_log | 宝石获得/消耗 | 服务端 | 宝石系统 |  | change_type,gem_uid,gem_id,gem_name,quality,advance,level,advance_attr_type,advance_attr_quality,advance_attr_value,change_reason'
+  - 'gem_upgrade_log | 宝石强化 | 服务端 | 宝石系统 |  | gem_uid,gem_id,quality,advance,level_before,level_after,exp_before,exp_add,exp_after,cost_item,cost_gem,cost_silver,return_silver'
+  - 'gem_advance_log | 宝石升阶/升品 | 服务端 | 宝石系统 |  | gem_uid,quality_before,quality_after,advance_before,advance_after,operation_type,probability_exp_add,probability_exp_need,display_probability,result,cost_item,cost_gem'
+  - 'gem_inherit_log | 宝石继承 | 服务端 | 宝石系统 |  | main_gem_uid,material_gem_uid,main_before,main_after'
+  - 'mengpo_boil_log | 煮汤结果 | 服务端 | 孟婆煮汤 |  | activity_id,activity_round,activity_day,round_uid,boil_times,cost_item,pot_before,point_add,pot_after,destroyed_num,cook_item_result'
+  - 'mengpo_collect_log | 汤药收取 | 服务端 | 孟婆煮汤 |  | activity_id,activity_round,activity_day,round_uid,boil_times,pot_result,normal_num,rare_num,top_num,round_total_point,best_round_point_after,cumulative_point_after,top_collect_after'
+  - 'mengpo_repair_log | 坩埚修复 | 服务端 | 孟婆煮汤 |  | activity_id,activity_round,activity_day,round_uid,pot_pos,before_point,cost_item,repair_item_result,pot_after'
+  - 'mengpo_idle_collect_log | 雾幽露挂机领取 | 服务端 | 孟婆煮汤 |  | activity_id,activity_round,activity_day,idle_seconds,max_idle_seconds,chapter_num,efficiency_per_hour,material_num,material_result,auto_exchange_num,cook_item_result'
+  - 'mengpo_reward_log | 孟婆煮汤奖励领取 | 服务端 | 孟婆煮汤 |  | activity_id,activity_round,activity_day,reward_type,reward_id,award,is_jackpot,guarantee_before,guarantee_after,pool_round'
+  - 'guild_duel_match_log | 公会对决匹配结果 | 服务端 | 公会对决 |  | activity_id,activity_round,activity_day,qualify_status,clan_uid,clan_rank_before,duel_score_before,match_segment,opponent_clan_uid,opponent_score_before'
+  - 'guild_duel_merit_log | 公会对决功绩获得 | 服务端 | 公会对决 |  | activity_id,activity_round,activity_day,duel_day,target_type,task_id,finish_times,base_merit,book_bonus_rate,research_bonus_rate,merit_add,personal_day_merit_after,personal_total_merit_after,guild_day_merit_after,clan_uid'
+  - 'guild_duel_reward_log | 公会对决奖励领取 | 服务端 | 公会对决 |  | activity_id,activity_round,activity_day,reward_type,reward_id,duel_day,claim_type,eligible,merit_value,award'
+  - 'guild_duel_settle_log | 公会对决结算 | 服务端 | 公会对决 |  | activity_id,activity_round,activity_day,settle_type,duel_day,target_type,result,clan_uid,opponent_clan_uid,guild_day_merit,opponent_day_merit,duel_score_after,win_count_after,hidden_score_add'
+  - 'guishi_dice_log | 骰子投掷与移动 | 服务端 | 诡市寻宝 |  | activity_name,activity_id,activity_round,activity_day,roll_uid,dice_type,select_points,roll_point,is_free,cost_item,pos_before,pos_after,lap_add,lap_after,step_after,dice_result'
+  - 'guishi_grid_log | 格位经过/到达结算 | 服务端 | 诡市寻宝 |  | activity_name,activity_id,activity_round,activity_day,roll_uid,trigger_type,grid_pos,grid_type,quality_before,quality_after,exp_before,exp_add,exp_after,is_upgrade,event_id,effect_value,award,activity_currency_result'
+  - 'shop_flush_log | 杂货铺（刷新） | 服务端 | 杂货铺 |  | activity_name,activity_id,shop_id,num,res_id'
+  - 'shop_buy_log | 杂货铺（购买） | 服务端 | 杂货铺 |  | activity_name,activity_id,shop_id,goods_id,num,res_id,res_num,res_count,discount,items'
+  - 'catch_ghost_draw_log | 抓诡/探宝结果 | 服务端 | 抓小诡 | 每开启1个格位并完成扣除与发奖后上报1条；自动探宝也逐格上报 | activity_id,activity_round,pool_round,grid_pos,target_treasure_id,is_target_treasure,cost_item,award,guarantee_after,cumulative_times_after,item_result'
+  - 'gumu_log | 古墓房间事件 | 服务端 | 古墓探秘 | 房间完成/失败、成功撤离、失败结束或扫荡结算时上报 | activity_id,start_time,gumu_lv,gumu_layer,gumu_pos,gumu_id,gumu_ename,gumu_param,change_reason,room_type,battle_uid,choice_id,wall_hp_after,result'
+  - 'activity_rank_log | 活动排行榜 | 服务端 | 排行榜 | 每天更新一次 | activity_id,activity_name,activity_round,#account_id,rnum,rtype,rname,rank'
+  - 'mojin_treasure_draw_log | 摸金探宝抽奖 | 服务端 | 摸金探宝 | 单抽或十连完成扣除、抽奖、发奖后上报1条；十连结果按draw_results顺序记录 | activity_id,activity_round,draw_uid,pool_round,gacha_num,cost_item,draw_results,limited_guarantee_after,ultimate_guarantee_after,cumulative_times_after'
+  - 'rename_log | 改名日志 | 服务端 |  | 玩家改名成功后记录 | clan_uid,rename,clan_name,same_name_num,clan_member_num,history_same_name_num'
+  - 'rename_finish_log | 同名任务完成 | 服务端 | 任务 | 任务完成时 | task_id,task_name'
+  - 'rename_reward_log | 任务领取 |  | 任务 | 任务领取时 | task_id,task_name,award'
+  - 'guichu_chest_open_log | 诡橱秘宝开箱结果 | 服务端 |  | 每次确认开启1~20个宝箱，钥匙扣除及全部奖励结算成功后上报1条；弱网重试不得重复上报 | activity_id,activity_round,activity_day,open_uid,open_num,cost_item,open_results,cumulative_times_after,item_result,activity_currency_result'
+  - 'merge2048_round_log | 2048棋盘轮次结算 | 服务端 |  | 任一倍率棋盘因失败后重新开始、每日重置或活动结束而清空/重建时上报1条；取消失败弹窗、使用道具继续时不结算 | activity_id,activity_round,activity_day,round_uid,board_multiplier,end_reason,is_failed_before_reset,move_times,merge_times,stamina_cost,round_score,first_merge_bonus_score,normal_merge_score,max_piece_level,fail_trigger_times,rearrange_times,eliminate_times,single_best_score_after,daily_total_score_after'
+  - 'seafood_idle_settle_log | 海鲜挂机掉落结算 | 服务端 |  | 玩家领取挂机海鲜、跨天清除未领取海鲜或活动结束清理挂机海鲜时上报1条；同一批次仅上报1次 | activity_id,activity_round,activity_day,settle_uid,change_reason,idle_seconds,seafood_results,daily_total_drop_after,daily_total_drop_limit,pending_num_after'
+  - 'region_group_log | 跨服分组情况 | 服务端 |  | 每日上报跨服分组信息 | region_id,group_type,group_id'
+  - 'gaming_community | 游戏圈数据 | 客户端 |  | 玩家当天第一次产生对应行为时上报 | page_name,opt,result'
+  - 'slg_carriage_log | 兽车解锁与升级 | 服务端 | 兽车养成 | 兽车解锁或等级提升实际生效后，每辆兽车每次结果记一条。 | carriage_uid,group_id,action_type,level_after,source_type'
+  - 'slg_building_log | 建筑建造与升级 |  | 建筑养成 | 建筑建造、修复或升级实际生效后，每个建筑实例每次结果记一条。 | building_id,group_id,building_uid,action_type,level_before,level_after,task_uid'
+  - 'slg_population_log | 人口获得与入住 |  | 人口养成 | 人口实际入池或入住民居后。跨多栋民居时按栋记录实际入住。 | action_type,group_id,source_type,building_uid,num'
+  - 'slg_train_log | 兽兵训练领取 |  | 兽兵养成 | 训练或升兵完成，兽兵实际领取入营后记录。分批领取按实收批次记录。 | task_uid,group_id,train_mode,soldier_id,level_before,level_after,num'
+  - 'slg_research_log | 科技研究 |  | 科技养成 | 服务端扣费成功并建立研究任务时记开始，科技等级实际生效时记完成。 | action_type,group_id,task_uid,tech_id,level_after'
+  - 'slg_gather_log | 采集结果 |  | 域外采集 | 实际采过资源且完成交付结算后，每次采集记一条。 | gather_uid,group_id,target_uid,target_level,item_id,gathered_num,lost_num,is_depleted'
+  - 'slg_battle_result_log | 域外战斗结算 |  | 域外战斗 | 服务端真实交锋完成后每轮记一条，双边战报不重复记。无守军直接扣城防走攻城。 | battle_uid,group_id,battle_type,battle_result,duration,battle_group_uid,round,target_uid,target_level,target_killed,defender_role_id,rally_uid,siege_uid,loss_array'
+  - 'slg_siege_log | 攻城与占领结果 |  | 域外攻城 | 一次攻城结束，或城池归零强迁、NPC 城正式占领或完成修复时。城防燃烧过程不逐笔上报。 | siege_uid,group_id,target_type,target_uid,action_type,before,after,siege_result,rally_uid,owner_clan_uid'
+  - 'slg_mission_finish_log | 任务完成 | 服务端 | 任务 | 任务完成时 | task_id,group_id,task_type,task_name'
+  - 'slg_mission_reward_log | 任务领取 | 服务端 | 任务 | 任务领取时 | task_id,group_id,task_type,task_name,award'
+  standalone_tab_events:
+  - tab: '道具快照'
+    event: 'item_change_day | 道具每日快照 | 服务端 |  | 每日23:59:59上报当天活跃玩家道具变化总和  可延迟上报缓解服务器压力  #event_time需注意配置为统计日的23:59:59 | change_type,item_id,item_name,item_type,item_num,item_quality,item_result,change_count,change_info'
+  - tab: '礼包弹窗'
+    event: 'product_popup_log | 礼包弹窗记录 | 客户端 |  | 礼包弹出时记录 | product_type,product_id,product_name,payment'

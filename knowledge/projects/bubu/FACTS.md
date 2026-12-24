@@ -2,7 +2,7 @@
 
 status: current
 effective_date: 2026-10-08
-last_verified: 2026-12-16
+last_verified: 2026-12-22
 
 ## 基础
 - 项目：步步 / 一步两步
@@ -85,3 +85,8 @@ last_verified: 2026-12-16
 - 服务器维度后续 N 日付费及付费留存。
 - 5/6/7/8月新增周维度分R付费留存。
 - 生命周期输出天数使用 1、2、3…，不带 D，便于排序。
+
+## 支付宝渠道口径与埋点提示（2026-12-22）
+- 支付宝事件渠道筛选：`ta.v_event_22."channel_id"`，统一用 `REGEXP_REPLACE(TRIM(CAST(e."channel_id" AS VARCHAR)), '\.0$', '') = '100'`；上线观察起点为 `2024-12-27`。
+- 支付宝渠道下 `ta_mg_show`、`ta_app_start`、`create_role` 无上报，活跃事件使用 `log_in_out`。
+- `active_log.node_name` 引导节点（`EndLoading` / `Login` / `Register` / `BeginGuideMap` / `EndGuideMap` / `EnterHome`）中，`EndLoading` 与 `Register` 的 `#account_id` 上报不全（`EndLoading` 为 0、`Register` 仅少量），统计引导转化漏斗时必须按 **`#distinct_id`** 去重。

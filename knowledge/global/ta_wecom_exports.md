@@ -47,6 +47,7 @@ scope: 原生事件/留存分析取数、离线校验、已授权 WeCom CLI 新�
 - `dims resize` 必须有纯行或纯列 `range`。列宽用 `range="A:AE"` + `col_widths`；行高用 `range="1:255"` + `row_heights`，分两次调用。缺 range 或 `A1:AE255` 均报 640027。
 - `merge set` 使用 A1 矩形；数值、样式和合并均写后回读。不依赖 UI “保存成功”替代逐格校验。
 - 检查点保存计划摘要、新建 ID 和完成段；续写前确认已写段仍与计划相同。写请求结果未知不自动重试创建，已有同名表不直接覆盖。
+- **更新已有在线表格（`sheet`）时禁止新建重复文档（2026-12-22 实测）**：`doc import --overwrite-doc-id` 不支持 `sheet` 类型，但 **`sheet import --append-doc-id <原docid>`** 支持把新版 `.xlsx` 作为新子表追加进原在线表格且 100% 保留样式与自定义数字格式；标准流程为：追加导入 → `sheet cells get` 回读验收新子表 → `sheet subsheets delete` 删除旧子表 → `sheet subsheets rename` 恢复原子表名，全程保持原链接不变。
 
 ## 数数看板打包导出与企微既有子表插列补数（2026-12-08 补充）
 

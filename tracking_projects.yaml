@@ -48,6 +48,7 @@ tracking_projects:
     extract: "fangkuai_tracking_extract.json"
   - project: "下方了"
     yaml: "xiafangle_tracking.yaml"
+    updated_at: "2026-12-24"
     extract: "xiafangle_tracking_extract.json"
     anti_cheat_yaml: "xiafangle_anti_cheat_tracking.yaml"
     anti_cheat_sql: "sql/xiafangle_anti_cheat_report_v41.sql"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "textEncoding": "UTF-8/LF; BOM removed",
-  "sourceFingerprint": "8dbbf9d819a2b2dee33094486668ef951f5cf6b569e9065290af3198b6f3b6fb",
+  "sourceFingerprint": "2f3cc2d62e846115f400f755ee76efe3258f9898ebb73ec03007ac3902f85fab",
   "inputs": {
     ".codex/skills/auto-project-handoff/SKILL.md": "9a3e77f04f73c59f4a3196239ee0b50f8e0056c3ee219ac9e21882311f56579e",
     ".codex/skills/auto-project-handoff/agents/openai.yaml": "444acd93558c71a3a9cfd280afc534fb307db1e01c78a9856240da6a8fa251ec",
@@ -55,7 +55,7 @@
     "knowledge/global/ta_analysis_foundations.md": "54e4e438927290218d9e9e3a2941a89564f120ee8ae8897ed4d9107f85b44a37",
     "knowledge/global/ta_data_menu.md": "97f37b0f5b8b2609bbc0e6c44b694af3d771317ea730c8394c0c06c3bda1b615",
     "knowledge/global/ta_funnel_distribution.md": "f7828efe3b6b839ca134dc7c2706be534e2f4cbbd597a38d999a2881f03604ba",
-    "knowledge/global/ta_wecom_exports.md": "01e4b706cf06fa3d77caf197eef2e458613e40c218df53f5b91cc32b2e16336d",
+    "knowledge/global/ta_wecom_exports.md": "1936700f55df3fec56fdce5c587a65e84aed4b1ec1109076d059e1d3850e7677",
     "knowledge/projects/luobo4/P1_ACQUISITION.md": "7a62fc5fcf3c1d013f98dfd4309e53bba6add95824b4be8274346acc7df35c3f",
     "knowledge/projects/xiafangle/PAYMENT_ITEMS.md": "4454e1e3bd81a2c1ef74c613b249861aba1cee3936d381d5d1f3b1edba3782e2",
     "project_memory.yaml": "bc662a73f157200e7475f5fccd3558e9d3d4c1518501add05fd6c28d2ac6b548",
@@ -161,9 +161,9 @@
     },
     {
       "path": "projects/auto-project/packages/auto-project-chatgpt-knowledge.zip",
-      "sha256": "246c945f272fbcfdbf612098fbdfd020500effe566c4c9766ca6c8b225db7199",
+      "sha256": "1bd5ed16a49604a3af5ee4e4de992907fcc0efc4772825ffcfb21781bd054fab",
       "files": 21,
-      "bytes": 120729
+      "bytes": 121246
     }
   ]
 }

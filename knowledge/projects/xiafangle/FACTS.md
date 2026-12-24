@@ -215,3 +215,8 @@ active_channel 本身在端包池且行为渠道在端包池 → 端包用户。
 - **统一动态参数**：`${account_id}`（数数 SQL IDE「可变内容 / Variable」类型，默认测试值 `NYCLIOPT99DZ`；注意勿用 `${Text:...}`，因其展开为 `IN (...)` 条件表达式无法用于 `trim('...')`）+ `${PartDate:date}`（默认最近 90 天）。
 - **报表 1**：[单玩家付费路径明细（41_6641）](https://ta-data.feiyu.com/#/tga/ide/41_6641)，一维表 18 列（`付费序号 / 角色ID / 角色昵称 / 区服ID / 创角日期 / 付费时间 / 付费日期 / 新增后第N天 / 赛季 / 商品ID / 付费大类 / 付费小类 / 商品名称 / 支付方式 / 现金金额_元 / 代币金额_元 / 实付金额_元 / 累计现金金额_元`）；关联 `ta_ext.product_id_name_41` 须使用 `(TRY_CAST(product_id AS BIGINT), CAST(product_name AS VARCHAR))` **双键去重关联**并直接取事件表 `e."product_name"`，严禁仅按 `product_id` 单键关联导致分类错配。归档 SQL：[xiafangle_single_player_pay_path_v41.sql](../../../sql/xiafangle_single_player_pay_path_v41.sql)。
 - **报表 2**：[单玩家分天最终阵容（41_6642）](https://ta-data.feiyu.com/#/tga/ide/41_6642)，一维表 10 列（`角色ID / 创角日期 / 日期 / 新增后第N天 / 当日末次战斗时间 / 当日末次主线关卡 / 上阵英雄数 / 最终主线阵容_含星级 / 最终主线阵容 / 阵容平均星级`）；基于 `battle_star`（`battle_type = 1`）按日取末次 `battle_array` 并关联 `ta_ext.heroid_41`（兼容 `5031 -> 醒狮萱萱`、`4031 -> 雅典娜`）。归档 SQL：[xiafangle_single_player_daily_lineup_v41.sql](../../../sql/xiafangle_single_player_daily_lineup_v41.sql)。
+
+## SLG 域外霸业与任务埋点核查（2026-12-24）
+
+- **`slg_building_log` 与 `slg_siege_log` 中立城零重叠**：`slg_building_log` 仅记录玩家个人主城内建筑（`building_id = building_uid` 仅含 `100~2600` 共 26 个值，`action_type` 仅 `upgrade` / `build`），不含中立城修建或攻城动作。
+- **`in_out_log` 未上报 `group_id` 字段**：按 `group_id` 统计 `slg_mission_finish_log` 完成率时，不能以 `in_out_log` 按 `group_id` 拆分的活跃人数作分母，需改用当日完成任务总去重人数等可用口径。

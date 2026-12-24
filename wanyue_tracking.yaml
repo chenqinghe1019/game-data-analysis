@@ -5,16 +5,20 @@ project:
   user_table: 'ta.v_user_44'
   event_table: 'ta.v_event_44'
   source:
-    file: '弯月勇者-埋点说明文档 (1).xlsx'
-    imported_at: '2026-08-11'
+    file: '弯月勇者-埋点说明文档（2026-12-10更新）'
+    imported_at: '2026-12-10'
+    previous_imported_at: '2026-08-11'
     raw_excel_committed: false
     sheets:
-      events: '#事件数据!A1:K230'
+      events: '#事件数据!A1:K460'
       user_properties: '#用户属性!A1:H51'
-      common_event_properties: '#公共事件属性!A1:D21'
+      common_event_properties: '#公共事件属性!A1:D22'
       user_id_system: '#用户ID体系!A1:E5'
       anti_cheat: '外挂防治!A1:J28'
-      ios_payment: '发行ios支付渠道需求!A1:J20'
+      october_requirements: '10月埋点需求!A1:J111'
+      first_battle_nodes: '工作表1!A2:M4'
+      ios_payment: '发行ios支付渠道需求!A1:J20 (hidden)'
+      version_additions: '版本新增埋点!A1:K104 (hidden)'
   query_basics:
     release_filter: '"domain" = ''release'''
     role_id: '#account_id'
@@ -24,29 +28,40 @@ project:
     create_role_time_type: 'timestamp'
     active_event: 'in_out_log'
     online_duration: 'in_out_log.online_time, seconds'
-    payment: 'pay_log.payment; source document does not state yuan/fen, do not assume unit'
-    battle_start_event: 'battle_star'
+    payment: 'pay_log.payment (纯RMB); pay_log.token_payment (消耗代币数量*100); source document does not state yuan/fen for payment, do not assume unit'
+    battle_start_event: 'battle_start (主线及雪原远征等当前口径; 早期及合作副本表内仍出现 battle_star 拼写)'
     battle_result_event: 'battle_result'
     battle_level_field: 'map_id'
     power_field: 'fighting_power'
   summary:
-    event_count: 45
-    event_property_count: 224
+    event_count: 70
+    anti_cheat_event_count: 2
     user_property_count: 41
-    common_event_property_count: 13
+    common_event_property_count: 14
   activation_login_node_changes:
     - effective_date: '2026-12-01'
       confirmed_by_user_on: '2026-12-02'
       node_labels:
         cutscene_show: '过场动画'
         welfare_show: '千抽弹窗'
+    - source_sheet: '工作表1'
+      first_battle_timeline_nodes:
+        - {node_name: 'war_start_first', label: '【0：08】1-1 战斗开始'}
+        - {node_name: 'story_show_first', label: '【0：10】剧情文案出现'}
+        - {node_name: 'turret_show', label: '【0：12】炮台出现，引导开始'}
+        - {node_name: 'welfare_show', label: '【0：23】千抽福利拍脸（2s）'}
+        - {node_name: 'turret_overload', label: '【0：25】炮台过热'}
+        - {node_name: 'cutscene_show', label: '【0：29】过场动画展示'}
+        - {node_name: 'cutscene_over', label: '【0：33】过场动画结束'}
   critical_notes:
     - 'v44 is 弯月勇者; v46 is 方块也疯狂. Never mix them.'
-    - '弯月勇者肉鸽技能弹出事件使用 rogue_skill_show（2026-10-28 用户确认修正）；battle_star 拼写仍按已记录口径核对。'
+    - '弯月勇者肉鸽技能弹出事件使用 rogue_skill_show（2026-10-28 用户确认修正，文档中仍拼写为 rougue_skill_show）；主线战斗开始当前用 battle_start，但文档早期与合作副本段仍拼写为 battle_star。'
     - 'region_id type conflict: user property=varchar; common event property=double. Confirm online type before SQL/casting.'
-    - 'clan_uid type conflict: user property=double; common event property=varchar. Confirm online type before SQL/casting.'
+    - 'clan_uid type conflict: user property=double; common event property & event properties=varchar. Confirm online type before SQL/casting.'
     - 'boss_battle_result.battle_value conflict: main event sheet=double; anti-cheat sheet=varchar.'
-    - 'total_pay_amount=历史累计充值金额（纯RMB充值）; total_payment=历史累计消费（含代金券，实际消费）.'
+    - '用户属性累充字段名变更（2026-12-10文档）：total_payment=历史累计充值金额（*纯RMB充值），total_payment_vip=历史累计消费（含代金券，实际消费）；旧版文档为 total_pay_amount / total_payment，线上查询前请核对实际列名。'
+    - 'gacha_log 卡池字段名存在两套命名：基础段为 gacha_type，藏品/星海许愿复用段为 pool_type。'
+    - 'custom_select_gacha / custom_select 的 custom_select_list 类型列误标为 double，备注示例为 Array(Object)。'
     - 'ThinkingData property type is fixed by first ingestion; same property name with different planned types must be resolved before implementation.'
   common_event_properties:
     - {name: '#user_id', display: '用户在系统中的唯一用户标识', type: 'bigint'}
@@ -61,6 +76,7 @@ project:
     - {name: 'region_id', display: '区服ID', type: 'double', description: '区服ID'}
     - {name: 'clan_uid', display: '部落ID', type: 'varchar', description: '玩家部落id'}
     - {name: 'fighting_power', display: '战力', type: 'double', description: '发生行为时的战力'}
+    - {name: 'main_map_id', display: '主线关卡ID（玩家已通关的）', type: 'double'}
     - {name: 'channel_id', display: '渠道ID', type: 'double', description: '星云channel_id'}
   user_properties:
     - {name: '#user_id', display: '用户在系统中的唯一用户标识', type: 'bigint', update: 'user_setOnce', source: '数数预设字段'}
@@ -83,8 +99,8 @@ project:
     - {name: 'latest_online_time', display: '最后登出时间', type: 'timestamp', update: 'user_set', source: '服务端'}
     - {name: 'nick_name', display: '角色名称', type: 'varchar', update: 'user_set', source: '服务端'}
     - {name: 'fighting_power', display: '战力', type: 'double', update: 'user_set', source: '服务端'}
-    - {name: 'total_pay_amount', display: '历史累计充值金额（*纯RMB充值）', type: 'double', update: 'user_set', source: '服务端'}
-    - {name: 'total_payment', display: '历史累计消费（含代金券，实际消费）', type: 'double', update: 'user_set', source: '服务端'}
+    - {name: 'total_payment', display: '历史累计充值金额（*纯RMB充值）', type: 'double', update: 'user_set', source: '服务端'}
+    - {name: 'total_payment_vip', display: '历史累计消费（含代金券，实际消费）', type: 'double', update: 'user_set', source: '服务端'}
     - {name: 'gravity_client_id', display: '用户 client_id', type: 'unspecified', update: 'user_set', source: '引力引擎'}
     - {name: 'ad_wx_channel', display: '渠道', type: 'unspecified', update: 'user_set', source: '引力引擎'}
     - {name: 'ad_channel', display: '广告渠道', type: 'unspecified', update: 'user_set', source: '引力引擎'}
@@ -105,19 +121,25 @@ project:
     - {name: 'ad_MID6', display: '巨量引擎安卓下载详情页素材id', type: 'unspecified', update: 'user_set', source: '引力引擎'}
     - {name: 'advertiser_id', display: '广告主账户 ID', type: 'unspecified', update: 'user_set', source: '引力引擎'}
   event_property_type_conflicts:
+    activity_round:
+      'double': ['custom_select_gacha', 'custom_select']
+      'varchar': ['guild_duel_match_log', 'guild_duel_result_log', 'rank_reward_log', 'championship_sign_up']
     battle_type:
-      'double': ['battle_auto', 'boss_battle_result']
-      'varchar': ['pvp_log', 'battle_star', 'rogue_skill_show', 'rogue_skill', 'battle_result']
+      'double': ['battle_auto', 'boss_battle_result', 'battle_check', 'battle_star(合作副本)', 'battle_result(合作副本)']
+      'varchar': ['pvp_log', 'battle_star', 'battle_start(雪原远征)', 'rogue_skill_show', 'rogue_skill', 'battle_result', 'battle_result(雪原远征)']
+    battlepoint_id:
+      'unspecified': ['battle_result']
+      'double': ['battle_result(雪原远征)']
     change_reason:
-      'varchar': ['ad_log', 'in_out_log', 'pay_log', 'skin', 'voucher_log', 'money_log', 'item_log', 'click', 'battle_auto', 'guild_wish_log']
-      'double': ['hero_get_log', 'equip_log', 'home', 'clan_tech_log']
+      'varchar': ['ad_log', 'in_out_log', 'pay_log', 'skin', 'voucher_log', 'money_log', 'item_log', 'click', 'battle_auto', 'guild_wish_log', 'change_power_log', 'gumu_log']
+      'double': ['hero_get_log', 'equip_log', 'home', 'clan_tech_log', 'mining_log']
       'unspecified': ['resonance']
     change_type:
       'varchar': ['voucher_log']
       'double': ['money_log', 'item_log']
     change_value:
       'unspecified': ['home']
-      'double': ['clan_tech_log']
+      'double': ['clan_tech_log', 'wall_uplv_log', 'wall_upadvance_log', 'wall_upstar_log']
     hero_id:
       'double': ['hero_settle_log', 'hero_unsettle_log', 'hero_get_log', 'hero_star_up_log', 'equip_put_on_log', 'equip_take_off_log']
       'varchar': ['resonance']
@@ -135,7 +157,7 @@ project:
     - {name: 'ad_log', display: '激励广告', data_type: '客户端', priority: 'P0', tag: '激励广告', trigger: '激励广告位状态发生变化时', properties: ['change_reason:varchar', 'location_name:varchar', 'location_id:varchar']}
     - {name: 'in_out_log', display: '登录登出日志', data_type: '服务端', priority: 'P0', tag: '登录/登出', trigger: '玩家登录/登出服务器时', properties: ['change_reason:varchar', 'online_time:double']}
     - {name: 'online_log', display: '服务器在线人数采集', data_type: '服务端', priority: 'P0', tag: '在线人数', trigger: '1分钟上报一条在线人数', properties: ['online_count:double', 'channel_id:double']}
-    - {name: 'pay_log', display: '付费日志', data_type: '服务端', priority: 'P0', tag: '付费', trigger: '玩家充值时', properties: ['change_reason:varchar', 'order_id:unspecified', 'system:varchar', 'pay_result:double', 'product_type:varchar', 'product_id:double', 'product_name:varchar', 'payment:double', 'payment_method:varchar']}
+    - {name: 'pay_log', display: '付费日志', data_type: '服务端', priority: 'P0', tag: '付费', trigger: '玩家充值时', properties: ['change_reason:varchar', 'order_id:unspecified', 'system:varchar', 'pay_result:double', 'product_type:varchar', 'product_id:double', 'product_name:varchar', 'payment:double', 'token_payment:double', 'payment_method:varchar']}
     - {name: 'skin', display: '皮肤', data_type: '服务端', priority: '', tag: '皮肤', trigger: '皮肤变动时', properties: ['skin_id:double', 'skin_name:varchar', 'change_reason:varchar']}
     - {name: 'guide_log', display: '新手引导', data_type: '客户端', priority: 'P0', tag: '新手引导', trigger: '新手引到触发时', properties: ['node_id:double', 'node_name:varchar']}
     - {name: 'voucher_log', display: '代金券', data_type: '服务端', priority: 'P0', tag: '代金券', trigger: '代金券发生物资变动时', properties: ['change_type:varchar', 'item_id:double', 'item_name:varchar', 'item_type:varchar', 'item_num:double', 'item_quality:double', 'item_result:double', 'change_reason:varchar', 'product_type:varchar', 'product_id:double', 'product_name:varchar']}
@@ -143,13 +165,14 @@ project:
     - {name: 'item_log', display: '背包道具\n（含礼包道具、碎片道具）', data_type: '服务端', priority: 'P0', tag: '物资', trigger: '发生物资变动时', properties: ['change_type:double', 'item_id:double', 'item_name:varchar', 'item_type:varchar', 'item_num:double', 'item_quality:double', 'item_result:double', 'change_reason:varchar']}
     - {name: 'click', display: '付费项相关界面点击', data_type: '客户端', priority: 'P1', tag: '界面点击', trigger: '界面弹出/点击时', properties: ['change_reason:varchar', 'ui_name:varchar', 'good_id:varchar']}
     - {name: 'battle_auto', display: '自动战斗', data_type: '客户端', priority: 'P1', tag: '战斗功能', trigger: '战斗开始时判断，且该功能开启/关闭时', properties: ['change_reason:varchar', 'auto_type:varchar', 'battle_uid:varchar', 'battle_type:double', 'map_id:double', 'select_mode:double']}
-    - {name: 'pvp_log', display: 'PVP战报', data_type: '服务端', priority: 'P1', tag: '战斗', trigger: 'pvp结束时', properties: ['battle_uid:varchar', 'battle_type:varchar', 'score:varchar', 'opponent_pid:varchar', 'opponent_score:unspecified', 'my_lineup:Array(Object)', 'my_attr_bonus:Array(Object)', 'opponent_lineup:Array(Object)', 'opponent_attr_bonus:Array(Object)', 'winner_pid:varchar', 'score_delta:double']}
-    - {name: 'battle_star', display: '战斗开始', data_type: '客户端', priority: 'P0', tag: '战斗', trigger: '战斗开始', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_array:Array(Object)']}
+    - {name: 'pvp_log', display: 'PVP战报', data_type: '服务端', priority: 'P1', tag: '战斗/公会对抗赛/星球冠军赛', trigger: 'pvp结束时', properties: ['battle_uid:varchar', 'battle_type:varchar', 'score:varchar', 'clan_uid:varchar', 'opponent_clan_uid:varchar', 'opponent_pid:varchar', 'opponent_score:unspecified', 'my_lineup:Array(Object)', 'my_attr_bonus:Array(Object)', 'opponent_lineup:Array(Object)', 'opponent_attr_bonus:Array(Object)', 'winner_pid:varchar', 'score_delta:double']}
+    - {name: 'battle_star', display: '战斗开始', data_type: '客户端', priority: 'P0', tag: '战斗/合作副本', trigger: '战斗开始', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_array:Array(Object)', 'host_id:varchar', 'opponent_id:varchar', 'opponent_battle_array:Array(Object)']}
+    - {name: 'battle_start', display: '战斗开始（雪原远征）', data_type: '服务端', priority: '', tag: '雪原远征', trigger: '战斗开始', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_array:Array(Object)']}
     - {name: 'rogue_skill_show', display: '肉鸽技能弹出', data_type: '客户端', priority: 'P0', tag: '战斗', trigger: '肉鸽技能弹出时', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_time:double', 'skill_source:double', 'is_refresh:double', 'skill_options:Array(Object)']}
     - {name: 'rogue_skill', display: '肉鸽技能选择', data_type: '客户端', priority: 'P0', tag: '战斗', trigger: '肉鸽技能选择时', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_time:double', 'skill_source:double', 'is_refresh:double', 'skill_options:Array(Object)', 'skill_chosen:Array(Object)']}
-    - {name: 'battle_result', display: '战斗结算', data_type: '客户端', priority: 'P0', tag: '战斗', trigger: '战斗结束（跳关也上报）', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_array:Array(Object)', 'battle_result:double', 'battlepoint_id:unspecified', 'battle_time:double', 'battle_turn:double']}
-    - {name: 'gacha_log', display: '招募', data_type: '服务端', priority: 'P0', tag: '抽卡', trigger: '抽卡结束', properties: ['gacha_type:varchar', 'award_ting:Array(Object)']}
-    - {name: 'quest_log', display: '任务', data_type: '服务端', priority: 'P0', tag: '任务', trigger: '任务完成时', properties: ['task_id:double', 'task_type:double', 'task_name:varchar']}
+    - {name: 'battle_result', display: '战斗结算', data_type: '客户端/服务端', priority: 'P0', tag: '战斗/合作副本/雪原远征', trigger: '战斗结束（跳关也上报）', properties: ['battle_uid:varchar', 'battle_type:varchar', 'map_id:double', 'battle_array:Array(Object)', 'battle_result:varchar', 'battlepoint_id:double', 'battle_star:double', 'battle_time:double', 'battle_turn:double', 'host_id:varchar', 'opponent_id:varchar', 'opponent_battle_array:Array(Object)', 'destroy_time:Array(Object)']}
+    - {name: 'gacha_log', display: '招募', data_type: '服务端', priority: 'P0', tag: '抽卡/藏品/星海许愿', trigger: '抽卡结束', properties: ['gacha_type:varchar', 'pool_type:varchar', 'activity_name:varchar', 'activity_id:double', 'draw_num:double', 'award_ting:Array(Object)']}
+    - {name: 'quest_log', display: '任务', data_type: '服务端', priority: 'P0', tag: '任务', trigger: '任务完成时', properties: ['activity_name:varchar', 'activity_id:double', 'task_id:double', 'task_type:double', 'task_name:varchar']}
     - {name: 'hero_settle_log', display: '英雄上阵', data_type: '服务端', priority: 'P0', tag: '英雄', trigger: '英雄上阵时', properties: ['hero_id:double', 'hero_name:varchar', 'slot_id:double', 'star:double']}
     - {name: 'hero_unsettle_log', display: '英雄下阵', data_type: '服务端', priority: 'P0', tag: '英雄', trigger: '英雄下阵时', properties: ['hero_id:double', 'hero_name:varchar', 'slot_id:double', 'star:double']}
     - {name: 'hero_get_log', display: '英雄获得', data_type: '服务端', priority: 'P0', tag: '英雄', trigger: '英雄获得时', properties: ['hero_id:double', 'hero_name:varchar', 'star:double', 'hero_num:double', 'hero_quality:double', 'hero_result:double', 'change_reason:double']}
@@ -166,7 +189,7 @@ project:
     - {name: 'master_change', display: '精通', data_type: '服务端', priority: 'P0', tag: '精通', trigger: '养成完成时', properties: ['type:varchar', 'grade_before:double', 'grade_after:double']}
     - {name: 'resonance', display: '共鸣', data_type: '服务端', priority: 'P0', tag: '家园', trigger: '', properties: ['change_reason:unspecified', 'altar_cell_id:varchar', 'hero_id:varchar', 'star:double', 'level:double', 'altar_level:double']}
     - {name: 'home', display: '营地建筑', data_type: '服务端', priority: 'P0', tag: '家园', trigger: '营地状态变动时', properties: ['change_reason:double', 'change_reason_name:varchar', 'camp_id:double', 'camp_name:unspecified', 'level:unspecified', 'change_value:unspecified', 'start_time:unspecified']}
-    - {name: 'rank_reward_log', display: '排行榜', data_type: '服务端', priority: 'P0', tag: '排行榜', trigger: '', properties: ['activity_name:varchar', 'ranking_name:varchar', 'ranking:double', 'award:Array(Object)']}
+    - {name: 'rank_reward_log', display: '排行榜', data_type: '服务端', priority: 'P0', tag: '排行榜/星球冠军赛', trigger: '', properties: ['activity_name:varchar', 'activity_id:double', 'activity_round:varchar', 'rnum:double', 'ranking_name:varchar', 'ranking:double', 'award:Array(Object)']}
     - {name: 'role_level_log', display: '主角升级', data_type: '服务端', priority: 'P0', tag: '主角', trigger: '', properties: ['level_before:double', 'level_after:double']}
     - {name: 'clan_tech_log', display: '公会天赋', data_type: '服务端', priority: 'P0', tag: '公会', trigger: '养成完成时', properties: ['change_reason:double', 'tech_name:varchar', 'level:double', 'change_value:double']}
     - {name: 'boss_battle_result', display: '公会首领', data_type: '客户端', priority: 'P1', tag: '公会', trigger: '战斗结束', properties: ['battle_uid:varchar', 'battle_type:double', 'map_id:double', 'battle_value:double', 'battle_time:double', 'rank_before:double', 'rank_after:double', 'wall_array:Array(Object)', 'battle_array:Array(Object)']}
@@ -176,3 +199,27 @@ project:
     - {name: 'back_decoration_star_log', display: '背饰升星', data_type: '服务端', priority: 'P0', tag: '背饰', trigger: '', properties: ['back_decoration_id:double', 'back_decoration_name:varchar', 'star_before:double', 'star_after:double']}
     - {name: 'main_role_ride_level_log', display: '坐骑升级', data_type: '服务端', priority: 'P0', tag: '坐骑', trigger: '', properties: ['level_before:double', 'level_after:double']}
     - {name: 'main_role_ride_star_log', display: '坐骑升星', data_type: '服务端', priority: 'P0', tag: '坐骑', trigger: '', properties: ['main_role_ride_id:double', 'main_role_ride_name:varchar', 'star_before:double', 'star_after:double']}
+    - {name: 'title_ablity', display: '头衔晋升', data_type: '服务端', priority: '', tag: '头衔', trigger: '玩家升级头衔时记录', properties: ['title_ablity_id:double', 'cost_thing:Array(Object)']}
+    - {name: 'mount_improve', display: '坐骑洗练', data_type: '服务端', priority: '', tag: '坐骑', trigger: '玩家洗练坐骑时记录', properties: ['mount_id:double', 'level_before:double', 'level_after:double', 'cost_thing:Array(Object)']}
+    - {name: 'treasure_star_up', display: '藏品升星/激活', data_type: '服务端', priority: '', tag: '藏品', trigger: '玩家升星藏品时记录', properties: ['treasure_id:double', 'star_before:double', 'star_after:double', 'cost_thing:Array(Object)']}
+    - {name: 'treasure_lv_up', display: '藏品升级', data_type: '服务端', priority: '', tag: '藏品', trigger: '玩家升级藏品时记录', properties: ['treasure_id:double', 'level_before:double', 'level_after:double', 'cost_thing:Array(Object)']}
+    - {name: 'tactics_star_up', display: '战术升星（包含解锁）', data_type: '服务端', priority: '', tag: '战术', trigger: '玩家解锁或升星战术时记录', properties: ['tactics_id:double', 'star_before:double', 'star_after:double', 'cost_thing:Array(Object)']}
+    - {name: 'custom_select_gacha', display: '自选十连抽取记录', data_type: '服务端', priority: '', tag: '自选十连', trigger: '玩家抽取自选十连时记录', properties: ['activity_round:double', 'custom_select_list:double']}
+    - {name: 'custom_select', display: '自选十连选择时记录', data_type: '服务端', priority: '', tag: '自选十连', trigger: '玩家选择自选十连时记录', properties: ['activity_round:double', 'custom_select_list:double', 'select_id:double']}
+    - {name: 'plantation_lv_up', display: '种植园升级', data_type: '服务端', priority: '', tag: '种植园', trigger: '玩家升级种植园时记录', properties: ['land_num:double', 'cost_thing:Array(Object)', 'level_before:double', 'level_after:double']}
+    - {name: 'plantation_build_lv_up', display: '种植园建筑升级', data_type: '服务端', priority: '', tag: '种植园', trigger: '玩家升级种植园建筑时记录', properties: ['build_id:double', 'level_before:double', 'level_after:double']}
+    - {name: 'plantation_steal', display: '种植园偷取', data_type: '服务端', priority: '', tag: '种植园', trigger: '玩家在其他玩家种植园偷取结果记录', properties: ['opponent_id:varchar', 'award_ting:Array(Object)', 'result:double']}
+    - {name: 'plantation_expel', display: '种植园驱逐', data_type: '服务端', priority: '', tag: '种植园', trigger: '玩家驱逐小偷结果记录', properties: ['opponent_id:varchar', 'host_id:varchar', 'result:double']}
+    - {name: 'guild_duel_match_log', display: '公会对决匹配结果', data_type: '服务端', priority: '', tag: '公会对抗赛', trigger: '', properties: ['activity_id:double', 'activity_round:varchar', 'activity_day:double', 'qualify_status:double', 'clan_uid:varchar', 'clan_rank_before:double', 'duel_score_before:double', 'opponent_clan_uid:varchar', 'opponent_rank_before:double']}
+    - {name: 'guild_duel_result_log', display: '公会对抗赛结束结果', data_type: '服务端', priority: '', tag: '公会对抗赛', trigger: '对抗赛结算时记录', properties: ['activity_id:double', 'activity_round:varchar', 'activity_day:double', 'qualify_status:double', 'clan_uid:varchar', 'clan_rank:double', 'duel_score:double']}
+    - {name: 'change_power_log', display: '战力', data_type: '服务端', priority: '', tag: '道具物资', trigger: '战力变化时', properties: ['before:double', 'after:double', 'num:double', 'change_reason:varchar']}
+    - {name: 'vip_change_log', display: 'vip变更', data_type: '服务端', priority: '', tag: '', trigger: 'vip等级发生变化时', properties: ['before:double', 'after:double']}
+    - {name: 'wall_uplv_log', display: '城墙升级', data_type: '服务端', priority: '', tag: '城墙', trigger: '养成完成时', properties: ['level_before:double', 'level_after:double', 'cost_thing:Array(Object)', 'change_value:double']}
+    - {name: 'wall_upadvance_log', display: '城墙升阶', data_type: '服务端', priority: '', tag: '城墙', trigger: '养成完成时', properties: ['advance_before:double', 'advance_after:double', 'cost_thing:Array(Object)', 'change_value:double']}
+    - {name: 'wall_upstar_log', display: '城墙升星', data_type: '服务端', priority: '', tag: '城墙', trigger: '养成完成时', properties: ['wall_id:double', 'star_before:double', 'star_after:double', 'cost_thing:Array(Object)', 'change_value:double']}
+    - {name: 'gumu_log', display: '虫巢深渊格子事件', data_type: '服务端', priority: '', tag: '虫巢深渊', trigger: '格子完成/失败、成功撤离、失败结束或扫荡结算时上报', properties: ['activity_id:double', 'start_time:varchar', 'gumu_lv:double', 'layer_id:double', 'gumu_line:double', 'gumu_pos:double', 'gumu_id:double', 'gumu_ename:varchar', 'gumu_param:varchar', 'change_reason:varchar', 'room_type:double', 'battle_uid:varchar', 'choice_id:double', 'wall_hp_after:double', 'result:double']}
+    - {name: 'shop_flush_log', display: '商店（刷新）', data_type: '服务端', priority: '', tag: '商店', trigger: '', properties: ['activity_name:varchar', 'activity_id:double', 'shop_id:double', 'num:double', 'res_id:double']}
+    - {name: 'shop_buy_log', display: '商店（购买）', data_type: '服务端', priority: '', tag: '商店', trigger: '', properties: ['activity_name:varchar', 'activity_id:double', 'shop_id:double', 'goods_id:double', 'num:double', 'res_id:double', 'res_num:double', 'res_count:double', 'discount:double', 'items:Array(Object)']}
+    - {name: 'mining_log', display: '星穹夺宝', data_type: '服务端', priority: '', tag: '星穹夺宝', trigger: '星穹夺宝结束时', properties: ['change_reason:double', 'mine_key:varchar', 'pid:varchar', 'result:double']}
+    - {name: 'crazy_poke_log', display: '疯狂戳戳乐', data_type: '服务端', priority: '', tag: '疯狂戳戳乐', trigger: '', properties: ['activity_name:varchar', 'activity_id:double', 'pool_round:double', 'gacha_num:double', 'cumulative_times_after:unspecified', 'grid_id:unspecified', 'grid_type:unspecified', 'clear_num:unspecified', 'cost_item:Array(Object)', 'award_ting:Array(Object)']}
+    - {name: 'championship_sign_up', display: '星球冠军赛报名', data_type: '服务端', priority: '', tag: '星球冠军赛', trigger: '', properties: ['activity_name:varchar', 'activity_id:double', 'activity_round:varchar']}
