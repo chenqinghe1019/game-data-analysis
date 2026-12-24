@@ -39,6 +39,7 @@
 !/docs/repository-maintenance.md
 !/docs/optimization-impact-20261120.md
 !/docs/version-tuning-monitor-playbook.md
+!/docs/version-tuning-1221-daily-log.md
 !/.agents/
 !/.agents/skills/
 !/.agents/skills/**
