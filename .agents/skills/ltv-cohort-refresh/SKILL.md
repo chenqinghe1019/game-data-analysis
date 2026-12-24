@@ -29,5 +29,11 @@ Always insert new rows **before the last existing data row** (not appended below
    - Inspect summary cell formula (`--include formula`) to confirm range auto-expanded (e.g., `$23:$277`).
    - Leave immature future LTV nodes blank (`NULL`), never `0`.
 
+## Daily LTV growth delivery (2026-12-24, requirements only)
+
+- The user asked for a daily `wecom-cli` delivery of LTV absolute values and multipliers at D1–D7, D14, D30, D45, and D60. Show cohorts by week, with the latest week also broken down by day.
+- Applicable games and channels, account/role grain, payment basis, multiplier denominator, week boundaries, and recipient/sending time are pending confirmation. Use the confirmed project definition and check [node maturity](../../../knowledge/global/lifecycle_maturity.md) before publishing.
+- No daily delivery source or successful send was verified. The ChatGPT report records a CLI launch failure; existing WeCom sheet refresh and hourly report delivery do not verify this workflow.
+
 ## Reference Scripts (Historical)
 - `refresh_ltv_20261214.py` / `update_ltv_14_60.py` / `fix_ltv_dates.py` (session `d9335331`).
