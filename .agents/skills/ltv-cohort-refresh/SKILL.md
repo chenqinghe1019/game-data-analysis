@@ -29,11 +29,11 @@ Always insert new rows **before the last existing data row** (not appended below
    - Inspect summary cell formula (`--include formula`) to confirm range auto-expanded (e.g., `$23:$277`).
    - Leave immature future LTV nodes blank (`NULL`), never `0`.
 
-## Daily LTV growth delivery (2026-12-24, requirements only)
+## Daily LTV growth delivery (下方了, v41)
 
-- The user asked for a daily `wecom-cli` delivery of LTV absolute values and multipliers at D1–D7, D14, D30, D45, and D60. Show cohorts by week, with the latest week also broken down by day.
-- Applicable games and channels, account/role grain, payment basis, multiplier denominator, week boundaries, and recipient/sending time are pending confirmation. Use the confirmed project definition and check [node maturity](../../../knowledge/global/lifecycle_maturity.md) before publishing.
-- No daily delivery source or successful send was verified. The ChatGPT report records a CLI launch failure; existing WeCom sheet refresh and hourly report delivery do not verify this workflow.
+- The initial request on 2026-12-24 specified daily `wecom-cli` delivery of absolute LTV and multipliers at D1–D7, D14, D30, D45, and D60, by week with daily detail for the latest week. The initial implementation status is historical, superseded on 2026-12-25 by the readable repository implementation below.
+- [下方了 LTV daily report](../../../.codex/tools/gravity-report/ltv/README.md) is the reuse entry for v41. The implementation uses TA report 3912 on dashboard 41_2182_0, all-channel `nb_open_id` cohorts, data through yesterday, weekly aggregates and the latest seven cohort dates. A weekly node is shown only for a fully mature cohort. Weekly LTV is weighted by daily cohort size; multipliers divide the unrounded weekly node LTV by D1 for the same cohort and remain blank when D1 is zero.
+- Verified on 2026-12-25 from repository sources `report.py`, `publish.py`, and `test_report.py`. Five offline tests passed, including cohort weighting, missing dates, zero denominator, message layout, and simulated receipts and duplicate protection. Live delivery to the current recipient was not independently verified. These implementation settings apply to 下方了 only.
 
 ## Reference Scripts (Historical)
 - `refresh_ltv_20261214.py` / `update_ltv_14_60.py` / `fix_ltv_dates.py` (session `d9335331`).
