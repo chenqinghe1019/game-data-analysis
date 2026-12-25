@@ -12,7 +12,7 @@ description: >-
 ## 1. Clean Excel Design Invariants
 - Prefer single-sheet `10` columns (`A:J`) for executive readouts; `1 row = 1 metric/dimension`, `1 cell = 1 pure number`.
 - Use live Excel formulas for deltas (`=post-pre`) with green (`>0`) / red (`<0`) fonts; forbid subjective badges (`显著提升/正向/达标/待观察`).
-- Hide gridlines, freeze header rows (`A4`), auto-fit column widths using display width (`2.1` CJK / `1.05` ASCII + padding), and set landscape `fitToWidth = 1`.
+- Hide gridlines, **do NOT set `freeze_panes` unless the user explicitly requests frozen rows/columns**, auto-fit column widths using display width (`2.1` CJK / `1.05` ASCII + padding), and set landscape `fitToWidth = 1`.
 - Reuse `scripts/xlsx_diagnosis_kit.py` when building multi-view diagnostic workbooks.
 
 ## 2. 2x Retina PNG Rendering (Headless Chrome)
