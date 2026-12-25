@@ -35,5 +35,5 @@ description: >-
 
 ## 2. Project Reference (`《下方了》` v41, 2026-12-21 Cycle)
 - ThinkingData dashboards: `41_2348` (核心评估), `41_2344` (养成线), `41_2345` (细项); long-term D1~D7 multiplier reports: `41_6572` (付费小类), `41_6574` (付费项).
-- WeCom sheet `docid`: `e3_AHIAXniAAIQCNdbjKsl3wSY2r4We1_a`; group `chat_id`: `wrBxtDDwAAPoRMkmCS3KamMu904LZ99A`.
+- WeCom sheet `docid`: `e3_AHIAXniAAIQCNdbjKsl3wSY2r4We1_a`; group `chat_id`: `wrBxtDDwAAvBJM41oI0GWfGIGcvdmOmA` (`产品体验群v`).
 - Field pitfalls (always verify latest): `knowledge/global/field_pitfalls.md` (artifact `ostar+1`, real thresholds `≥10★/≥20★/≥30★`, net star-stone `791 - 793`, `change_reson` typo, 1-3 post-pass denominator, high-gacha `1000006`, Bainiangzi deploy-then-ult).
