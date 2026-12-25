@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倍特工作室 · 数据播报平台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#152a45;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}a,button{font:inherit;cursor:pointer;color:#285cd4;text-decoration:none}button,select,input,.btn{border:1px solid #dbe2ee;border-radius:8px;background:white;padding:8px 14px;font:inherit}button:hover,.btn:hover{background:#eef4ff}button:disabled{opacity:.45;cursor:wait}a:hover{text-decoration:underline}aside{position:fixed;inset:0 auto 0 0;width:224px;background:#11243e;color:white;padding:28px 16px;display:flex;flex-direction:column}header,nav a,.line,.identity,.title,.row,.actions{display:flex;align-items:center;gap:12px}header{padding:0 7px 24px;font-size:18px;font-weight:bold;line-height:1.4}header small{font-weight:400;display:block;color:#b5c6de;font-size:12px;letter-spacing:2px}svg{width:20px;height:20px;vertical-align:middle;flex:none}i{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#eaf1ff;color:#3569da;font-style:normal;flex:none}header i,.primary{background:#3167e3;color:#fff;border-color:transparent}.primary:hover{background:#2453bd}nav a,aside>a{color:#bfcee2;border-radius:8px;padding:12px 16px;margin:4px 0}nav a:hover,aside a:hover,nav a.current{background:#243e60;color:white;text-decoration:none}nav a.current{background:#285dcf}aside label{display:block;color:#8ca1bd;font-size:12px;padding:20px 16px 7px}aside footer{margin-top:auto;padding:16px 10px 0;border-top:1px solid #324560;color:#bbcee3;font-size:12px}main{margin-left:224px;padding:28px clamp(18px,3vw,56px) 55px;max-width:1740px}.line,.title{justify-content:space-between;flex-wrap:wrap}.title{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px}p,small,.muted{color:#667891;font-size:13px}.grid,.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.split{grid-template-columns:1fr 1fr;align-items:start}.panel,.metric{background:white;border:1px solid #e1e7f1;box-shadow:0 2px 4px #23365c04;border-radius:14px;overflow:hidden}.metric{padding:18px;display:flex;gap:14px;align-items:center}.metric b{font-size:26px;display:block;line-height:1.2;margin-top:4px}.mint{color:#008675;background:#def6ef}.purple{color:#7551ca;background:#f1ecff}.orange{background:#fff1df;color:#b76510}.panel{margin-top:20px}.line,.pad{padding:18px 22px}.panel .line{border-bottom:1px solid #e8edf4}.line a{font-size:13px}.row{display:grid;grid-template-columns:minmax(196px,1.6fr) 1fr .85fr 1fr 72px;padding:15px 22px;border-bottom:1px solid #edf0f5;gap:10px}.row:last-child{border:0}.row:not(.head):hover{background:#f8fbff}.row.head{background:#f7f9fd;color:#65748d;font-size:12px;padding-block:10px}.identity i{width:34px;height:34px;border-radius:9px}.identity b{font-weight:600}.row>a{text-align:right}.tag{font-size:12px;padding:4px 10px;border-radius:20px;background:#eef1f6;color:#63748b;display:inline-block;white-space:nowrap;width:max-content}.tag.on{background:#e4f7ef;color:#087851}.tag.err{background:#ffebe8;color:#b53526}.tag:before,footer:before{content:'';display:inline-block;width:6px;height:6px;border-radius:100%;background:currentColor;vertical-align:2px;margin-right:6px}footer:before{background:#4ed5aa}.history{grid-template-columns:1fr 1fr 1.8fr 90px}.actions{flex-wrap:wrap;gap:8px}label{font-size:13px;color:#63748b}select,input{color:#152a45;max-width:100%}.pad>*+*{margin-top:14px}pre{font:14px/1.65 "Microsoft YaHei";background:#f4f7fc;border-radius:10px;white-space:pre-wrap;padding:16px;margin-bottom:0}.report{width:100%;display:block}.danger{color:#bd3630}#note{background:#e6efff;color:#25499b;padding:12px;border-radius:9px;margin-bottom:12px}#note:empty{display:none}#note.fail{background:#ffebe8;color:#a93226}.mini{font-size:12px}.spacer{flex:1}summary{cursor:pointer}hr{border:none;border-top:1px solid #e8edf4}
+@media(max-width:1110px){aside{width:182px;padding-inline:10px}main{margin-left:182px;padding-inline:18px}.metric{padding:14px;gap:9px}.row{padding-inline:14px}.grid{gap:9px}.metric i{width:32px;height:32px}.metric b{font-size:22px}}
+@media(max-width:960px){aside{position:static;width:auto;padding:12px 14px}header{font-size:16px;padding:0 0 9px}header small,aside label,aside footer{display:none}nav{display:flex;gap:4px;overflow:auto}nav a{padding:8px;gap:5px;white-space:nowrap;font-size:13px}nav svg{display:none}main{margin:0;padding:18px 14px}.split{grid-template-columns:1fr;gap:0}}
+@media(max-width:710px){.grid{grid-template-columns:1fr 1fr}.row,.history{grid-template-columns:1fr auto;gap:7px;font-size:13px}.head{display:none}.row>span:nth-child(2){text-align:right}.row:not(.history)>span:nth-child(4){grid-column:1;grid-row:3}.row>a{grid-column:2;grid-row:3}.row:not(.history)>.tag{grid-column:2;justify-self:end}.row:not(.history)>.identity{grid-row:1/3}.line,.pad{padding:14px}.title{margin-bottom:12px;gap:6px}.panel{margin-top:13px}h1{font-size:22px}.metric{padding:12px}.history .tag{justify-self:end}.title button{padding:5px 10px}.identity{gap:6px}.identity i{width:27px;height:27px}.identity svg{width:16px}}
+</style>
+<aside><header><i id="mark"></i><div>倍特工作室<small>数据播报平台</small></div></header><nav id="nav"></nav><footer>本机服务 · 北京时间</footer></aside>
+<main><div class="title"><div><h1 id="heading">工作台</h1><p id="stamp">正在读取本机任务…</p></div><div class="actions"><button id="reload">刷新状态</button><a class="btn primary" href="#ltv">LTV 日报配置</a></div></div><div id="note" role="status"></div><div id="view"></div></main>
+<script type="module">
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const paths={home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',ads:'M3 10v4l16 5V5L3 10ZM7 16l2 5h3l-2-5M22 10v4',ltv:'M3 19V5M3 19h18M6 14l5-6 4 3 6-8',log:'M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5M12 7v5l4 2',doc:'M5 2h10l4 4v16H5zM9 11h6M9 15h6M14 2v5h5',ok:'M4 12l5 5L20 6',clock:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2',alert:'M12 3 2 21h20L12 3ZM12 10v4m0 3v.1',gear:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4'};
+const icon=x=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[x]+'"/></svg>';
+const pages={home:'工作台',ads:'投放数据播报',ltv:'监测分析播报',log:'运行记录',doc:'在线文档',gear:'系统设置'};
+$('mark').innerHTML=icon('ltv');
+$('nav').innerHTML=Object.entries(pages).map(([k,v])=>(k==='ads'?'<label>播报管理</label>':k==='log'?'<label>运维与资料</label>':'')+'<a href="#'+k+'">'+icon(k)+v+'</a>').join('');
+let d,projects,mode,filter='',pending=false;
+const api=async (url,body)=>{const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const data=await r.json();if(!r.ok)throw Error(data.error);return data};
+const badge=(s,cls='')=>'<span class="tag '+cls+'">'+esc(s)+'</span>';
+const panel=(name,right,body)=>'<section class="panel"><div class="line"><h2>'+name+'</h2>'+right+'</div>'+body+'</section>';
+const btn=(k,v,c='')=>'<button class="'+c+'" data-act="'+k+'">'+v+'</button>';
+const metric=(ic,name,n,c='')=>'<div class="metric"><i class="'+c+'">'+icon(ic)+'</i><div><p>'+name+'</p><b>'+n+'</b></div></div>';
+const name=id=>id==='ltv'?'下方了 · LTV':projects.find(x=>x.id===id)?.name||id;
+function tasks(list){
+ return '<div class="row head"><span>播报项目</span><span>类别</span><span>状态</span><span>下次执行 · 北京时间</span><span style="text-align:right">操作</span></div>'+list.map(p=>{
+ const l=p.id==='ltv',s=p.hourlyStatus?.state,open=l?d.schedule?.enabled:s==='定时推送已开启',next=l?d.schedule?.next:p.hourlyStatus.nextSendAt;
+ const status=l?(!d.schedule?'读取失败':d.schedule.running?'执行中':open?'已开启':'已关闭'):({'定时推送已关闭':'已关闭','定时推送已开启':'已开启','等待进入测试周期':'待开始','周期结束，停止推送':'已结束','本周期后续没有已选推送整点':'无后续整点'})[s]||s;
+ return '<div class="row"><div class="identity"><i class="'+(l?'mint':'')+'">'+icon(l?'ltv':'ads')+'</i><b>'+esc(p.name)+'</b></div><span>'+(l?'监测分析 · 日报':'投放 · 小时报')+'</span>'+badge(status,open?'on':'')+'<span>'+(next?esc(next.slice(5,16).replace('T',' ')):'—')+'</span><a href="'+p.settings+'">配置 →</a></div>'
+ }).join('')
+}
+function records(items){
+ return '<div class="row head history"><span>执行时间</span><span>项目</span><span>操作</span><span>结果</span></div>'+ (items.map(e=>'<div class="row history"><span>'+esc(e.time.slice(5))+'</span><span>'+esc(name(e.id))+'</span><span>'+esc(e.action)+'</span>'+badge(({success:'成功',failed:'失败',skipped:'已跳过',pending:'待核对'})[e.state]||e.state,e.state==='success'?'on':e.state==='skipped'?'':'err')+'</div>').join('')||'<p class="pad">暂无匹配记录</p>')
+}
+function render(){
+ mode=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+mode));
+ $('heading').textContent=pages[mode];
+ const l=d.ltv,t=d.schedule,p=l?.preview,all=[{name:'下方了 · LTV 增长',id:'ltv',settings:'#ltv'},...projects],today=d.events.filter(e=>e.time.startsWith(d.today)),active=projects.filter(x=>x.hourlyStatus.state==='定时推送已开启').length;
+ const doc=l?'<a target="_blank" rel="noopener" href="'+esc(l.doc)+'">查看在线倍率表 ↗</a>':'';
+ let html='';
+ if(mode==='home')html='<div class="grid">'+metric('home','播报任务',all.length)+metric('clock','当前开启',active+(t?.enabled?1:0),'purple')+metric('ok','今日成功记录',today.filter(e=>e.state==='success').length,'mint')+metric('alert','今日异常',today.filter(e=>['failed','pending'].includes(e.state)).length,'orange')+'</div>'+panel('播报任务','<a href="/projects-classic">调整投放顺序 →</a>',tasks(all))+panel('最近运行','<a href="#log">全部记录 →</a>',records(d.events.slice(0,5)));
+ if(mode==='ads')html=panel('投放项目','<a href="/projects-classic">执行顺序与历史副本 →</a>',tasks(projects));
+ if(mode==='log')html=panel('运行记录','<select aria-label="筛选记录" id="filter">'+[['','全部记录'],['ltv','LTV 日报'],['ads','投放数据'],['bad','异常与待核对']].map(([k,v])=>'<option value="'+k+'" '+(k===filter?'selected':'')+'>'+v+'</option>').join('')+'</select>',records(d.events.filter(e=>!filter||(filter==='bad'?['failed','pending'].includes(e.state):filter==='ltv'?e.id==='ltv':e.id!=='ltv'))));
+ if(mode==='doc')html=panel('下方了 · 全渠道 LTV 增长日报',doc,'<div class="pad"><p>默认打开倍率页，含绝对值、数据说明和核对明细。</p><a href="#ltv">查看日报预览 →</a></div>');
+ if(mode==='gear')html=panel('本机运行环境',badge(d.busy?'投放执行中':'投放空闲','on'),'<div class="pad"><p>投放调度　GravityWeComReport</p><p>监测调度　Beite-LTV-Daily-0900　'+(t?.next?'下一次 '+t.next:t?'已关闭':'状态未知')+'</p><p>时区　北京时间（UTC+8）　·　需要 Windows 账号保持登录</p><a href="/projects-classic">投放顺序及历史管理 →</a></div>');
+ if(mode==='ltv')html=!l?'<p>未能读取 LTV 配置，请检查本机 Python 环境。</p>':'<div class="split"><div>'+panel('下方了 · 全渠道 LTV 日报',badge(!t?'调度未知':t.running?'执行中':t.enabled?'定时已开启':'定时已关闭',t?.enabled?'on':''),'<div class="pad"><p>wecom-cli 智能机器人 · 北京时间</p><b>'+esc(l.group)+'</b><div class="actions">'+btn('targets','更换接收会话')+'</div><div id="targets"></div><hr>'+(t?'<div class="actions"><label><input type="checkbox" id="enabled" '+(t.enabled?'checked':'')+'> 每日推送</label><input aria-label="播报时间" type="time" id="time" value="'+t.time+'">'+btn('schedule','保存定时','primary')+'</div><p>下次执行　'+(t.next||'未安排')+'</p>':'<p>无法读取计划任务</p>')+'<hr><p>近 12 周及最近 7 天 · D1–7、D14、D30、D45、D60</p><div class="actions"><a href="'+esc(l.source)+'" target="_blank" rel="noopener">数数看板 ↗</a>'+doc+'</div><div class="actions">'+btn('preview','重新取数')+btn('test','测试给王斌')+btn('send','正式推送','danger')+'</div><p>重新取数只生成预览。正式推送会更新在线表格，同一数据日不重复发送。</p></div>')+panel('播报文案','<span class="muted">第 N 日对比</span>','<div class="pad"><details><summary>编辑标题与对比周数</summary><div class="pad"><input aria-label="标题" style="width:100%" id="caption" maxlength="36" value="'+esc(l.caption)+'"><div class="actions"><select aria-label="周数" id="weeks">'+[2,3,4,5].map(n=>'<option value="'+n+'" '+(l.weeks===n?'selected':'')+'>'+n+' 周</option>').join('')+'</select>'+btn('template','保存文案')+'</div><p>展示 D1、D3、D5。各周都满 D7 时追加 D7。</p></div></details><pre>'+esc(p?.text||'暂无预览')+'</pre>'+doc+'</div>')+'</div>'+panel('日报预览','<span class="muted">'+(p?'截至 '+p.date:'暂无图片')+'</span>',p?'<a href="/api/desk/image" target="_blank"><img class="report" alt="点击查看 LTV 日报原图" src="/api/desk/image"></a>':'')+'</div>';
+ $('view').innerHTML=html;
+ if($('filter'))$('filter').onchange=e=>{filter=e.target.value;render()};
+}
+function note(s,bad=false){$('note').textContent=s;$('note').className=bad?'fail':''}
+async function load(){
+ try{[d,projects]=await Promise.all([api('/api/desk/status'),api('/api/game-projects')]);$('stamp').textContent=d.today+'　·　北京时间　·　'+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai'})+' 更新';render();if(d.active)note('执行中 · '+d.active);else if(!d.schedule||!d.ltv)note('监测分析状态读取不完整，请刷新检查。',true)}
+ catch(e){note(e.message,true)}
+}
+$('view').onclick=async e=>{
+ const k=e.target.dataset.act;if(!k||pending)return;
+ const data={};
+ if(k==='template'){data.caption=$('caption').value;data.weeks=+$('weeks').value}
+ if(k==='schedule'){data.enabled=$('enabled').checked;data.time=$('time').value;if(!data.time)return note('请选择有效时间',true)}
+ if(k==='target'){data.key=$('target').value;if(!confirm('将后续每日播报发送到 '+$('target').selectedOptions[0].text+'？'))return}
+ if(k==='send'||k==='test'){data.confirm=k==='test'?'王斌':d.ltv.group;if(!confirm((k==='test'?'发送调试图文至单聊 ':'更新在线文档并正式发送图文至 ')+data.confirm+'？'))return}
+ pending=true;note('处理中，请稍候…');
+ try{
+ if(k==='targets'){
+ const arr=await api('/api/desk/targets');$('targets').innerHTML='<div class="actions"><select aria-label="接收会话" id="target">'+arr.map(a=>'<option value="'+a.key+'" '+(a.active?'selected':'')+'>'+(a.type==='group'?'群 · ':'个人 · ')+esc(a.name)+'</option>').join('')+'</select>'+btn('target','保存会话')+'</div>';note('请选择接收会话，保存后生效。');return}
+ await api('/api/desk/'+k,data);await load();note(['send','test'].includes(k)?'图文发送成功':k==='preview'?'已刷新日报预览':'配置已保存')
+ }catch(e){note(e.message,true)}finally{pending=false}
+};
+$('reload').onclick=()=>{if(!pending){note('');load()}};
+window.onhashchange=()=>{if(d){if(!pending)note('');render()}};
+await load();
+</script></html>

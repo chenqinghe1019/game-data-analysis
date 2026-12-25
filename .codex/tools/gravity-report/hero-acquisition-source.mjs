@@ -1,3 +1,4 @@
+import {waitReady} from './auth-monitor.mjs';
 import fs from 'node:fs/promises';
 import {openTaSession} from './external-hourly.mjs';
 
@@ -12,7 +13,7 @@ export async function readAcquisitionCards(chromium,directory,{timeout=120000,re
       try {
         await page.goto(url,{waitUntil:'domcontentloaded',timeout});
         const query=page.getByRole('button',{name:'查询',exact:true});
-        await query.waitFor();if(page.url()!==url) throw new Error('未进入指定数数看板');
+        await waitReady(page,query,'数数',timeout);if(page.url()!==url) throw new Error('未进入指定数数看板');
         await query.click();
         const result={source:{panel:url,cards:names,observedAt:new Date().toISOString()}};
         for(const [index,name] of names.entries()) {

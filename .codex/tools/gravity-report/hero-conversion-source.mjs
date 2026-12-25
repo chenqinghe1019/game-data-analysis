@@ -1,3 +1,4 @@
+import {waitReady} from './auth-monitor.mjs';
 import fs from 'node:fs/promises';
 import {openTaSession} from './external-hourly.mjs';
 import {parseConversion} from './hero-conversion.mjs';
@@ -12,7 +13,7 @@ export async function readConversionDashboard(chromium,report,date,onDownload=as
       try {
         await page.goto(report.url,{waitUntil:'domcontentloaded',timeout});
         const query=page.getByRole('button',{name:'查询',exact:true});
-        await query.waitFor({timeout:Math.min(timeout,30000)});
+        await waitReady(page,query,'数数',Math.min(timeout,30000));
         if(page.url()!==report.url) throw new Error('数数未进入指定看板，请检查登录状态');
         await query.click();
         const card=page.getByTestId(/^panel-report-card-\d+$/).filter({has:page.getByRole('link',{name:report.title,exact:true})});

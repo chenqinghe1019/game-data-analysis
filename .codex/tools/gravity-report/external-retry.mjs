@@ -30,7 +30,16 @@ export function externalDelivery(directory,slot) {
   };
 }
 
-export async function claimExternalAttempt(directory,slot,now=Date.now()) {
+export async function needsDispatch(directory,slot,kind,now=Date.now()) {
+  if(kind!=='external') return (await readOptional(path.join(directory,slot)))===undefined;
+  return (await externalAttempt(directory,slot,now,true))===true;
+}
+
+export function claimExternalAttempt(directory,slot,now=Date.now()) {
+  return externalAttempt(directory,slot,now,false);
+}
+
+async function externalAttempt(directory,slot,now,inspectOnly) {
   const delivery=externalDelivery(directory,slot);
   const [image,title]=await Promise.all([delivery.status('image'),delivery.status('text')]);
   // A request with no confirmed answer might already have arrived.
@@ -40,6 +49,7 @@ export async function claimExternalAttempt(directory,slot,now=Date.now()) {
     const file=attempt === 1 ? primary : primary+'.retry-'+attempt;
     const existing=await readOptional(file);
     if (existing === undefined) {
+      if(inspectOnly) return true;
       try {
         await writeFile(file,JSON.stringify({state:'running',startedAt:now}),{flag:'wx'});
       } catch (error) {

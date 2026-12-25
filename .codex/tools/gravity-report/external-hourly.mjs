@@ -1,3 +1,4 @@
+import {waitReady} from './auth-monitor.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -194,7 +195,7 @@ export async function readTaHourly(chromium, url, date, timeout, retries, parse 
         const queryId = result.getByText(/^SQL_ID[：:]\s*\d{8}_\d{6}_[\w-]+$/).filter({visible:true});
         const queryError = result.getByText(/SQLException|查询失败|计算失败/).filter({visible:true});
         const download = result.getByRole('button',{name:'全量下载',exact:true});
-        await calculate.waitFor({timeout:Math.min(timeout,30_000)});
+        await waitReady(page,calculate,'数数',Math.min(timeout,30_000));
         if (page.url() !== url) throw new Error('数数未进入指定查询，请检查登录状态和报表权限');
         const previous = await queryId.isVisible() ? await queryId.innerText() : '';
         await calculate.click();
@@ -231,7 +232,7 @@ export async function readTaDashboard(chromium, report, date, timeout, retries) 
       try {
         await page.goto(report.taPanelUrl,{waitUntil:'domcontentloaded',timeout});
         const query=page.getByRole('button',{name:'查询',exact:true});
-        await query.waitFor({timeout:Math.min(timeout,30_000)});
+        await waitReady(page,query,'数数',Math.min(timeout,30_000));
         if (page.url() !== report.taPanelUrl) throw new Error('数数未进入指定看板');
         // Query using the dashboard's saved filters, then export each card's own current results.
         await query.click();

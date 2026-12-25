@@ -1,3 +1,4 @@
+import {waitReady,authFailure} from './auth-monitor.mjs';
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -102,7 +103,7 @@ export async function openReport(page, {url:reportUrl,title,timeoutSeconds}, kin
     ? page.getByRole('button', {name:'刷新数据',exact:true})
     : page.getByText(title, {exact:true});
   const login = page.getByRole('button', {name:'登录', exact:true});
-  await report.or(login).first().waitFor({timeout:timeoutSeconds*1000});
+  await waitReady(page,report.or(login),'引力',timeoutSeconds*1000);
   if (await login.isVisible()) {
     const loginUrl = new URL(page.url());
     if (loginUrl.origin !== target.origin || !loginUrl.hash.startsWith('#/login')) {
@@ -128,11 +129,12 @@ export async function openReport(page, {url:reportUrl,title,timeoutSeconds}, kin
       console.log('引力条款已勾选，正在自动登录。');
       try {
         await login.click({timeout:10_000});
-        await report.waitFor({timeout:timeoutSeconds*1000});
+        await waitReady(page,report,'引力',timeoutSeconds*1000);
       } catch {
-        throw new Error('引力已尝试登录，未进入报表，请检查账号或额外验证要求');
+        throw new GravityLoginPending(authFailure('引力').message);
       }
     } else {
+      if(process.env.REPORT_SILENT==='1') throw new GravityLoginPending(authFailure('引力').message);
       console.log('当前未配置引力账号，请在 Chrome 窗口登录。最多等待 5 分钟。');
       try {
         await report.waitFor({timeout:300_000});

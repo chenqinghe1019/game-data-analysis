@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>游戏项目 · 企微播报</title>
+<title>数据播报平台</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f7fb;color:#19324a;font:15px/1.55 Inter,"Microsoft YaHei",sans-serif}
@@ -32,9 +32,28 @@ button{border:1px solid #bfd1e6;border-radius:7px;padding:7px 12px;background:#f
 button:disabled{opacity:.45;cursor:default}
 #saveOrder{background:#2565d4;border-color:#2565d4;color:#fff}
 #orderMessage{margin-top:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav a,#offline a{padding:8px 14px;border-radius:8px;text-decoration:none;background:white;border:1px solid #cfdeee}
+nav a[aria-current]{background:#174777;color:white}
+#offline:not([hidden]){display:flex;flex-wrap:wrap;gap:10px}
+#offline p{width:100%}
+#monitor img{display:block;width:100%;height:auto}
+#monitor details{margin-top:6px;border-top:1px solid #dae4ee;padding-top:10px}
+summary{cursor:pointer;color:#174777;font-weight:bold}
+#monitor .schedule-badge{background:#fff1cf;color:#804b02}
 </style>
 <main>
-  <h1>游戏项目</h1>
+  <a href="/projects">← 返回工作台</a><h1>投放项目管理</h1>
+  <nav aria-label="播报分类"><a href="#ads">投放数据播报</a><a href="/projects#ltv">wecom-cli监测分析播报</a></nav>
+  <section id="adsPage">
+  <div id="offline" hidden>
+    <p>在本机投放后台查看实时状态、配置播报和管理执行顺序。</p>
+    <a href="http://127.0.0.1:8732/projects" target="_blank" rel="noopener">全部投放项目</a>
+    <a href="http://127.0.0.1:8732/" target="_blank" rel="noopener">引力投放</a>
+    <a href="http://127.0.0.1:8732/hero" target="_blank" rel="noopener">英雄就是我</a>
+    <a href="http://127.0.0.1:8732/iaa" target="_blank" rel="noopener">IAA 项目</a>
+    <a href="http://127.0.0.1:8732/external" target="_blank" rel="noopener">联合小时报</a>
+  </div>
   <p id="status" role="status">正在读取项目</p>
   <section id="executionOrder" class="order-card" hidden aria-labelledby="orderTitle">
     <h2 id="orderTitle">定时执行顺序</h2>
@@ -44,12 +63,18 @@ button:disabled{opacity:.45;cursor:default}
     <p id="orderMessage" role="status"></p>
   </section>
   <section id="projects" aria-label="游戏项目列表"></section>
+  </section>
 </main>
 <script type="module">
+const local=location.protocol==='file:';
+if(location.hash==='#analysis'&&!local)location.replace('/projects#ltv');
 const status = document.getElementById('status');
 const list = document.getElementById('projects');
 const shortDate = date => date.slice(5).split('-').map(Number).join('/');
-try {
+if(local){
+  status.hidden=true;
+  document.getElementById('offline').hidden=false;
+} else try {
   const response = await fetch('/api/game-projects');
   if (!response.ok) throw new Error('项目列表读取失败');
   const projects=await response.json();

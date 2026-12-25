@@ -27,9 +27,16 @@ button{padding:8px 13px;border:1px solid #bfd1e6;border-radius:7px;background:#f
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.entry{border:1px solid #e1eaf4;border-radius:8px;padding:12px;margin:8px 0}.entry button{justify-self:start}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fc;padding:12px;border-radius:6px;min-height:44px;margin-bottom:0}
 #message{color:#9c3824}#output{overflow-wrap:anywhere}
+#wecomFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+#wecomFacts div{background:#f3f7fb;border-radius:8px;padding:12px}
+#wecomFacts dt{font-size:13px;color:#52677a}
+#wecomFacts dd{margin:5px 0 0;font-weight:600}
+#wecomFacts [data-tone="ok"]{color:#107252}
+#wecomFacts [data-tone="warn"],#syncHint{color:#945009}
+body{background:#f4f6fa;color:#152a45}main{max-width:1250px}header nav{padding:10px 0 15px}h1{font-size:26px}.card{border-radius:14px;border-color:#e1e7f1}.group{background:#f7f9fd}a{color:#285cd4}input,select,button{max-width:100%}.config-columns>*{min-width:0}pre{overflow-wrap:anywhere}
 </style>
 <main>
-<header><nav><a href="/projects">游戏项目</a> · <a href="/external">外部小时报</a></nav><h1 id="pageTitle">引力引擎企微播报后台</h1><p id="pageDescription">取北京时间「今日」累计，生成 Excel 和企微播报。</p></header>
+<header><nav><a href="/projects">← 工作台</a> · <a href="/projects#ads">投放项目</a> · <a href="/external">外部小时报</a></nav><h1 id="pageTitle">引力引擎企微播报后台</h1><p id="pageDescription">取北京时间「今日」累计，生成 Excel 和企微播报。</p></header>
 <section class="card" id="historySection" hidden><h2>历史记录</h2>
 <p>展开已存档的全部小时记录。每次生成独立的 Excel 查看副本，编辑或关闭副本均不影响定时播报。</p>
 <label>测试周期<select id="historyPeriod"></select></label>
@@ -100,10 +107,55 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fc;padding:12px;
 <section class="card actions"><button class="primary" type="submit">保存参数</button><button id="run" type="button">生成 Excel</button><button id="push" type="button" disabled>生成并推送</button><span id="saved"></span></section>
 </form>
 
+<section class="card"><h2>企业微信连接</h2>
+<p>检查本机授权和已配置的在线表。仅查询，不发群消息、不写入表格。</p>
+<button id="checkWecom" type="button">检查连接</button>
+<p id="wecomConnection" aria-live="polite">尚未检查</p>
+<dl id="wecomFacts"></dl>
+<p id="syncHint"></p>
+<p id="alertHealth" role="status"></p>
+<p id="permissionReminder"></p>
+</section>
 <section class="card" aria-live="polite"><h2>运行状态</h2><p id="status">正在读取配置</p><p id="message"></p><p id="output"></p><pre id="log" hidden></pre></section>
 </main>
 <script type="module">
 const get = id => document.getElementById(id);
+get('checkWecom').onclick=async()=>{
+  get('wecomFacts').replaceChildren();
+  get('syncHint').textContent='';
+  get('checkWecom').disabled=true;
+  get('wecomConnection').textContent='正在检查企业微信连接…';
+  try {
+    const status=await request('/api/wecom/check','POST',{});
+    const time=value=>new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+    const fact=(label,value,tone='')=>{
+      const box=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=label;
+      dd.textContent=value;
+      dd.dataset.tone=tone;
+      box.append(dt,dd);
+      get('wecomFacts').append(box);
+    };
+    fact('wecom-cli',status.version || (status.cli==='unavailable'?'无法启动':'未确认'));
+    const authorized=status.authorization==='authorized';
+    fact('企微授权',authorized?'已授权':status.authorization==='required'?'需重新授权':'未确认',authorized?'ok':'warn');
+    const doc={readable:'可读取',failed:'读取失败',mismatch:'子表不匹配',unconfigured:'未配置'};
+    fact('在线表',doc[status.document] || '未检查',status.document==='readable'?'ok':'warn');
+    if(isExternal){
+      fact('小时发送',status.scheduleEnabled?'已开启':'已关闭');
+      fact('文档同步配置',status.syncEnabled===undefined?'无法确认':status.syncEnabled?'已启用':'未启用');
+      const last=status.lastSync;
+      const states={success:'完成',pending:'待处理',planned:'仅预览'};
+      fact('上次同步记录',last?(states[last.state] || '未知')+(last.at?' · '+time(last.at):''):'暂无可用记录',last?.state==='pending'?'warn':'');
+      const hints=[];
+      if(!status.scheduleEnabled) hints.push('小时发送已关闭，定时播报不会触发补表。');
+      if(last?.missingRow) hints.push('上次同步时缺少对应日期和小时的预置行，请核对「分时数据维度」的模板日期。');
+      get('syncHint').textContent=hints.join(' ');
+    }
+    get('wecomConnection').textContent=status.message+' · 北京时间 '+time(status.checkedAt);
+  } catch(error) { get('wecomConnection').textContent=error.message; }
+  finally { get('checkWecom').disabled=false; }
+};
 const apiPrefix = location.pathname.replace(/\/$/,'');
 const isIaa = apiPrefix === '/iaa';
 const isExternal = apiPrefix === '/external';
@@ -385,13 +437,16 @@ function buttons() {
 
 async function updateJob() {
   const job=await request('/api/job');
+  get('permissionReminder').textContent=job.permissionReminder || '';
+  get('alertHealth').textContent=job.alertHealth==='ready'?'异常通知 · 已找到个人单聊':
+    job.alertHealth==='unavailable'?'异常通知 · 无法确认个人单聊，请检查企微授权和网络':'正在检查个人通知通道';
   const hourly=job.hourlyStatus;
   get('hourlyState').textContent=hourly.state;
   get('cycleState').textContent=hourly.cycle;
   get('nextSendAt').textContent=hourly.nextSendAt ? '下一次预计推送 · 北京时间 '+hourly.nextSendAt.replace('T',' ') : '';
   busy=job.busy ?? job.state==='running';
   canPush=job.canPush;
-  get('status').textContent={idle:'就绪 · 首次运行时可在 Chrome 窗口登录',running:'运行中 · 请留意 Chrome 登录窗口',success:'运行完成',skipped:'本次无消耗，已跳过',failed:'运行失败 · 请查看日志'}[job.state];
+  get('status').textContent={idle:'就绪',running:'运行中',success:'运行完成',skipped:'本次无消耗，已跳过',failed:'运行失败 · 请查看日志'}[job.state];
   if (busy && job.state!=='running') get('status').textContent += ' · 另一个项目正在取数';
   if (job.slot) get('status').textContent += ' · 定时 '+job.slot.replace('T',' ')+':00';
   if (job.attempt>1) get('status').textContent += ' · 重试 '+(job.attempt-1)+'/2';

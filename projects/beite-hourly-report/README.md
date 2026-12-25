@@ -4,6 +4,10 @@
 
 本目录统一管理项目说明、配置快照、数据归档、维护工具和 GPT 使用资料。**生产代码继续使用 [`.codex/tools/gravity-report`](../../.codex/tools/gravity-report/)，不移动正在运行的入口，不复制出另一套生产代码。**
 
+## 统一播报平台
+
+[本机工作台](http://127.0.0.1:8732/projects) 管理投放播报和 [下方了 LTV 日报](../../.codex/tools/gravity-report/ltv/README.md)。原投放排序及历史副本保留在 `/projects-classic`。LTV 使用独立的 Windows 计划任务，与 09:30 版本调优监测分开维护。
+
 ## 播报清单
 
 | 项目 | 后台 | 正式入口 | 输出 |

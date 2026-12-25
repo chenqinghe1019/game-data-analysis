@@ -1,3 +1,4 @@
+import {dashboard,deskBusy} from './dashboard.mjs';
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
 import {appendFile, readFile, mkdir, writeFile, rename} from 'node:fs/promises';
@@ -8,8 +9,10 @@ import {clearLogin,loginStatus,saveLogin} from './login.mjs';
 import {readWebhook,saveWebhook,webhookStatus} from './webhook.mjs';
 import {gameProjects,gravityProject,projectScript} from './game-projects.mjs';
 import {externalWorkbookName} from './external-hourly.mjs';
-import {claimExternalAttempt,externalAttemptTimeout} from './external-retry.mjs';
+import {claimExternalAttempt,externalAttemptTimeout,needsDispatch} from './external-retry.mjs';
 import {orderProjects,readScheduleOrder,saveScheduleOrder} from './schedule-order.mjs';
+import {checkWecomConnection} from './wecom-connection.mjs';
+import {createAlerts,failure} from './personal-alerts.mjs';
 import {beijingSlot,canScheduleSlot,hourlyScheduleStatus,periodDirectory,periodForSlot,requirePeriod,supportsTestPeriods} from './test-periods.mjs';
 
 const host = '127.0.0.1';
@@ -23,9 +26,11 @@ const logDirectory = path.join(path.dirname(configPath),'logs');
 const scheduleOrderFile=path.join(path.dirname(configPath),'scheduler.json');
 const jobs = new Map();
 let historyExport = null;
-const isRunning = () => [...jobs.values()].some(job=>job.state === 'running');
+const isRunning = () => deskBusy() || [...jobs.values()].some(job=>job.state === 'running');
 let saving = false;
 let scheduling = false;
+let wecomCheck = null;
+const alerts=createAlerts(path.dirname(configPath),logEvent);
 
 async function logEvent(event, details = {}) {
   const time = new Date();
@@ -38,13 +43,14 @@ async function logEvent(event, details = {}) {
   }
 }
 
-function startJob(project, webhook, slot = null, retry = null, period = undefined) {
+function startJob(project, webhook, slot = null, retry = null, period = undefined, mode) {
   const push = Boolean(webhook);
   const job = {state:'running',log:'',startedAt:new Date().toISOString(),push,slot,scriptId:project.scriptId};
   if (retry) job.attempt=retry.attempt;
   jobs.set(project.id,job);
   const env = {...process.env,GRAVITY_REPORT_CONFIG:project.config,GRAVITY_LOGIN_CONFIG:configPath};
   env.GRAVITY_REPORT_KIND = project.id;
+  env.REPORT_SILENT=mode==='headless'?'1':'0';
   if (push) env.GRAVITY_WECOM_WEBHOOK = webhook;
   else delete env.GRAVITY_WECOM_WEBHOOK;
   if (slot) env.GRAVITY_REPORT_SLOT = slot;
@@ -56,21 +62,68 @@ function startJob(project, webhook, slot = null, retry = null, period = undefine
   const child = spawn(process.execPath,[projectScript(project).entry,output,...(preview ? ['--preview'] : [])],{env,windowsHide:true,
     timeout:retry ? externalAttemptTimeout : 20*60*1000});
   void logEvent('job-started',{project:project.id,scriptId:project.scriptId,slot,push,startedAt:job.startedAt,...(retry ? {attempt:retry.attempt} : {})});
-  const append = message => { job.log = (job.log+message).slice(-10000); };
+  let authIssue;
+  const append = message => {
+    job.log=(job.log+message).slice(-10000);
+    const platform=job.log.match(/\[AUTH\] (引力|数数)/)?.[1];
+    if(push && platform && !authIssue){
+      authIssue=platform+'登录或安全验证未通过，请在专用浏览器确认登录';
+      void alerts.notify(project.id,'正式播报',authIssue,slot);
+    }
+  };
   for (const stream of [child.stdout,child.stderr]) stream.setEncoding('utf8').on('data',append);
   child.once('error',error => append('无法启动脚本：'+error.message));
   child.once('close',async (code,signal) => {
+    if(push && code===0 && !job.slow) void alerts.notify(project.id,'执行时长',null,slot);
     if (retry) {
-      try { await retry.finish(code === 0); }
-      catch (error) { append('无法保存重试状态：'+error.message+'\n'); }
+      try { await retry.finish(code === 0); void alerts.notify(project.id,'重试记录',null,slot); }
+      catch (error) { void alerts.notify(project.id,'重试记录','保存重试状态失败，请核对回执',slot); append('无法保存重试状态：'+error.message+'\n'); }
     }
     const skipped = code === 0 && job.log.includes('本次无投放消耗，已跳过播报和数数取数。');
     job.state = code !== 0 ? 'failed' : skipped ? 'skipped' : 'success';
     job.finishedAt = new Date().toISOString();
     if (job.state === 'success') job.output = output;
+    if(push && !skipped){
+      void alerts.notify(project.id,'正式播报',code===0?null:signal?'播报超时或进程中断，请核对回执':authIssue || failure(job.log),slot);
+      if(project.id==='external' && job.log.includes('企业文档后置任务未启动'))
+        void alerts.notify('external','在线表','文档同步任务未启动，请检查本机配置',slot);
+    }
     if (signal) append('播报进程已终止（'+signal+'）');
     void logEvent('job-finished',{project:project.id,...job,code,signal,log:job.log.replace(/https?:\/\/[^\s"'<>]+/g,'[URL]')});
   });
+}
+
+const expectedSlots=new Map();
+let watching=false;
+async function watchReports(){
+  if(watching)return;
+  watching=true;
+  try {
+    const now=Date.now(),slot=beijingSlot(new Date(now));
+    const elapsed=now-Date.parse(slot+':00:00+08:00');
+    for(const project of gameProjects){
+      const job=jobs.get(project.id);
+      if(job?.push && job.state==='running' && !job.slow && now-Date.parse(job.startedAt)>10*60000){
+        job.slow=true;
+        void alerts.notify(project.id,'执行时长','运行超过10分钟，请检查进度',job.slot);
+      }
+      try {
+        const {schedule}=await loadConfig(project.config,project.id);
+        if(elapsed<20*60000){
+          if(canScheduleSlot(schedule,slot,project.id))expectedSlots.set(project.id,slot);
+          else expectedSlots.delete(project.id);
+          continue;
+        }
+        if(expectedSlots.get(project.id)!==slot)continue;
+        expectedSlots.delete(project.id);
+        if(!canScheduleSlot(schedule,slot,project.id))continue;
+        await readFile(path.join(path.dirname(project.config),'sent-slots',slot));
+      } catch(e){
+        void alerts.notify(project.id,'时段检查',e.code==='ENOENT'?'调度窗口已结束，未找到任务启动记录':'无法检查任务启动记录',slot);
+      }
+    }
+    await alerts.document();
+  } finally { watching=false; }
 }
 
 async function checkSchedule() {
@@ -81,31 +134,41 @@ async function checkSchedule() {
   try {
     const slot = beijing.toISOString().slice(0,13);
     const order=await readScheduleOrder(scheduleOrderFile,gameProjects);
+    void alerts.notify('scheduler','调度顺序',null);
     for (const project of orderProjects(gameProjects,order)) {
       // All projects share the 20-minute dispatch window, so a higher priority
       // report's query/retry cannot make later reports expire after five minutes.
       try {
-        const {schedule} = await loadConfig(project.config,project.id);
+        const {schedule,report} = await loadConfig(project.config,project.id);
         if (!canScheduleSlot(schedule,slot,project.id)) continue;
+        const directory = path.join(path.dirname(project.config),'sent-slots');
+        if(!await needsDispatch(directory,slot,project.id)) continue;
         const period = periodForSlot(schedule,slot);
         const webhook = await readWebhook(project.config);
-        if (!webhook) continue;
-        const directory = path.join(path.dirname(project.config),'sent-slots');
+        if (!webhook) {
+          void alerts.notify(project.id,'调度','未配置群机器人，无法推送',slot);
+          continue;
+        }
+        void alerts.notify(project.id,'调度',null,slot);
         await mkdir(directory,{recursive:true});
         // Claim before launching so a restart cannot send the same project and slot twice.
         const retry=project.id === 'external' ? await claimExternalAttempt(directory,slot) : null;
         if (project.id === 'external') {
           if (!retry) continue;
         } else await writeFile(path.join(directory,slot),'started\n',{flag:'wx'});
-        startJob(project,webhook,slot,retry,period);
+        startJob(project,webhook,slot,retry,period,report.browserMode);
+        void alerts.notify(project.id,'时段检查',null,slot);
+        void alerts.notify(project.id,'调度执行',null,slot);
         return;
       } catch (error) {
         if (error.code === 'EEXIST') continue;
+        void alerts.notify(project.id,'调度执行','调度失败，请检查配置和任务记录',slot);
         console.error('小时发送调度失败：'+error.message);
         void logEvent('schedule-error',{project:project.id,message:error.message.replace(/https?:\/\/[^\s"'<>]+/g,'[URL]')});
       }
     }
   } catch(error) {
+    void alerts.notify('scheduler','调度顺序','调度顺序读取失败');
     console.error('小时发送调度失败：'+error.message);
     void logEvent('schedule-error',{message:error.message.replace(/https?:\/\/[^\s"'<>]+/g,'[URL]')});
   } finally { scheduling = false; }
@@ -141,7 +204,22 @@ const server = createServer(async (request,response) => {
       (request.url === item.settings || request.url.startsWith(item.settings+'/'))) ?? gravityProject;
     const routePath = project === gravityProject ? request.url : request.url.slice(project.settings.length) || '/';
     const route = request.method + ' ' + routePath;
-    if (route === 'GET /' || (project === gravityProject && route === 'GET /projects')) {
+    if (project===gravityProject && route==='GET /projects') {
+      const html=await readFile(new URL('./dashboard.html',import.meta.url));
+      response.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'});
+      return response.end(html);
+    }
+    if (project===gravityProject && request.url.startsWith('/api/desk/')) {
+      if (request.method!=='GET' && (request.headers.origin!==origin || !request.headers['content-type']?.startsWith('application/json'))) return json(response,403,{error:'请求必须来自本机后台页面'});
+      return await dashboard(request,response,{json,bodyOf,logDirectory,busy:()=>isRunning()||scheduling||saving});
+    }
+    if (project === gravityProject && route === 'GET /ltv-sample.png') {
+      const png=await readFile(new URL('../../../output/ltv-preview/LTV-heat.png',import.meta.url)).catch(()=>null);
+      if (!png) return json(response,404,{error:'暂无样例'});
+      response.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});
+      return response.end(png);
+    }
+    if (route === 'GET /' || (project === gravityProject && route === 'GET /projects-classic')) {
       response.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY'});
       return response.end(route === 'GET /' ? page : projectsPage);
     }
@@ -173,7 +251,7 @@ const server = createServer(async (request,response) => {
       const config=await loadConfig(project.config,project.id);
       const canPush=(await webhookStatus(project.config)).configured;
       return json(response,200,{
-        ...(jobs.get(project.id) ?? {state:'idle',log:''}),busy:isRunning(),canPush,
+        ...(jobs.get(project.id) ?? {state:'idle',log:''}),busy:isRunning(),canPush,alertHealth:alerts.health(),permissionReminder:alerts.reminder(),
         hourlyStatus:hourlyScheduleStatus(config.schedule,project.id,{hasReport:Boolean(config.report.url),canPush}),
       });
     }
@@ -181,6 +259,16 @@ const server = createServer(async (request,response) => {
     if (route === 'GET /api/webhook') return json(response,200,await webhookStatus(project.config));
     if (request.headers.origin !== origin || !request.headers['content-type']?.startsWith('application/json')) {
       return json(response,403,{error:'请求必须来自本机后台页面'});
+    }
+    if (route === 'POST /api/wecom/check') {
+      if(wecomCheck) return json(response,409,{error:'正在检查企业微信连接，请稍候'});
+      wecomCheck=checkWecomConnection(project.config);
+      try {
+        const result=await wecomCheck;
+        if(project.id==='external') result.scheduleEnabled=(await loadConfig(project.config,project.id)).schedule.enabled;
+        return json(response,200,result);
+      }
+      finally { wecomCheck=null; }
     }
     if(project===gravityProject && route==='PUT /api/schedule-order') {
       const {order}=await bodyOf(request);
@@ -284,7 +372,7 @@ const server = createServer(async (request,response) => {
         const period = requirePeriod(config.schedule,slot,push);
         const webhook = push ? await readWebhook(project.config) : null;
         if (push && !webhook) return json(response,400,{error:'请先在后台保存企微 Webhook'});
-        startJob(project,webhook,period ? slot : null,null,period);
+        startJob(project,webhook,period ? slot : null,null,period,config.report.browserMode);
         return json(response,202,jobs.get(project.id));
       } finally { saving = false; }
     }
@@ -297,5 +385,8 @@ server.listen(port,host,() => {
   console.log('引力引擎播报后台 '+origin);
   void logEvent('panel-started',{port,pid:process.pid});
   checkSchedule();
+  void alerts.probe();
+  setInterval(()=>void alerts.probe(),15*60000).unref();
   setInterval(checkSchedule,10_000).unref();
+  setInterval(()=>void watchReports().catch(()=>logEvent('monitor-error')),30_000).unref();
 });
